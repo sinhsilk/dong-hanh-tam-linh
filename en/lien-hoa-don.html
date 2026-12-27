@@ -1322,7 +1322,7 @@ function monthDeepHtml(bang, lang, topic) {
 }
 
 var LANG=document.documentElement.lang.indexOf('zh')===0?'cn':(document.documentElement.lang.indexOf('en')===0?'en':'vi');
-var S=window.__lhStr, mode='don', lastBang=null, lastQuestion='', lhTopic='T', lhDeep=false;
+var S=window.__lhStr, mode='don', lastBang=null, lastQuestion='', lhTopic='T', lhDeep=false, lhTurnSeq2058=0;/*lienHoaSnapshot2058: khoa cau hoi+que theo ma luot khi gui, retry chi dung snapshot*/
 function $(id){return document.getElementById(id);}
 function crisis(t){var raw=String(t||'').toLowerCase();
  if(['tự tử','tự sát','tự vẫn','làm hại mình','tự hại mình','tự hại','muốn chết','không muốn sống','kết liễu','treo cổ','nhảy lầu','nhảy cầu','uống thuốc độc','rạch tay','cắt tay','muốn biến mất','kết thúc cuộc đời','chán sống','giết mình',
@@ -1383,26 +1383,26 @@ function bindDeep(){var box=$('lhDeepBox');if(!box||!lastBang)return;
  if(d)d.addEventListener('click',function(){lhDeep=!lhDeep;
   box.outerHTML=deepHtml(lastBang,LANG,lhTopic,lhDeep);bindDeep();
   var nd=document.querySelector('[data-lh-deep]');if(nd)nd.focus();});}
-function sendApi(bang,summary,attempt,elOld){var el=elOld||$('apiBox');if(!el||!el.isConnected)return;
+function sendApi(snap,attempt,elOld){var el=elOld||$('apiBox');if(!el||!el.isConnected||snap.turn!==lhTurnSeq2058)return;
  var headers={'Content-Type':'application/json'};
  try{var tk=localStorage.getItem('dhtl_session');if(tk)headers.Authorization='Bearer '+tk;}catch(e){}
  var ctrl=new AbortController();var timer=setTimeout(function(){ctrl.abort();},25000);
  fetch('https://api.lll.vn/agent',{method:'POST',headers:headers,signal:ctrl.signal,
-  body:JSON.stringify({history:[{role:'user',text:lastQuestion+'\n'+summary}],
-   method:'Liên Hoa',extra:{lienHoaBang:bang},askedAt:new Date().toISOString(),
+  body:JSON.stringify({history:[{role:'user',text:snap.question+'\n'+snap.summary}],
+   method:'Liên Hoa',extra:{lienHoaBang:snap.bang},askedAt:new Date().toISOString(),
    timeZone:(Intl.DateTimeFormat().resolvedOptions().timeZone||'')})})
  .then(function(r){return r.json().catch(function(){return{};}).then(function(d){return{ok:r.ok,d:d};});})
  .then(function(x){clearTimeout(timer);
   if(x.ok&&x.d&&x.d.ok&&typeof x.d.text==='string'&&x.d.text.trim()&&!x.d.fallback){
-   if(!el.isConnected)return;el.innerHTML='<div class="card"><h2>'+S.apih+'</h2>'+x.d.text.split(/\n+/).map(function(p){return '<p>'+escHtml(p)+'</p>';}).join('')+'</div>';
-  }else if(!attempt){setTimeout(function(){if(el.isConnected)sendApi(bang,summary,1,el);},3000);}
+   if(!el.isConnected||snap.turn!==lhTurnSeq2058)return;el.innerHTML='<div class="card"><h2>'+S.apih+'</h2>'+x.d.text.split(/\n+/).map(function(p){return '<p>'+escHtml(p)+'</p>';}).join('')+'</div>';
+  }else if(!attempt){setTimeout(function(){if(el.isConnected)sendApi(snap,1,el);},3000);}
   else{apiFail1958(el);}})
- .catch(function(){clearTimeout(timer);if(!attempt){setTimeout(function(){if(el.isConnected)sendApi(bang,summary,1,el);},3000);}else{apiFail1958(el);}});}
+ .catch(function(){clearTimeout(timer);if(!attempt){setTimeout(function(){if(el.isConnected)sendApi(snap,1,el);},3000);}else{apiFail1958(el);}});}
 function apiFail1958(el){/*khachThuLuan1958: loi/timeout/fallback khong im lang, bao ro chua luan ca nhan hoa duoc*/
  if(!el||!el.isConnected||el.getAttribute('data-api-fail1958'))return;el.setAttribute('data-api-fail1958','1');
  el.innerHTML='<div class="card" role="status"><p>'+escHtml(S.apifail||S.waiting)+'</p></div>';}
 $('lap').addEventListener('click',function(){
- var q=$('viec').value.trim();lastQuestion=q;
+ var q=$('viec').value.trim();
  if(crisis(q)){setCrisis(true);$('crisisBox').scrollIntoView({behavior:'smooth',block:'center'});return;}
  setCrisis(false);
  var qok=LANG==='cn'?q.replace(/\s/g,'').length>=6:q.split(/\s+/).filter(Boolean).length>=4;
@@ -1439,7 +1439,7 @@ $('lap').addEventListener('click',function(){
  bindAskMore();bindDeep();
  var sh=$('shareBox');if(sh){sh.style.display='';if(window.dhShareBind)window.dhShareBind(document);}
  $('ket').scrollIntoView({behavior:'smooth'});
- sendApi(bang,summary);
+ lastQuestion=q;var snap2058={turn:++lhTurnSeq2058,question:q,summary:summary,bang:JSON.parse(JSON.stringify(bang))};sendApi(snap2058);
 });
 </script>
 <script src="../share.js?v=20261227audioLuong1854"></script><script src="../i18n.js?v=20261226bumpQuery2612"></script><script src="../dai-tu.js?v=20261226bumpQuery2612" defer></script><script src="../ui.js?v=20261227audioLuong1854" data-base="en" defer></script>
