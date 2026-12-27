@@ -115,7 +115,7 @@ a.inline{display:inline-flex;align-items:center;min-height:48px;padding:0 6px;fo
 <footer style="margin-top:18px;font-size:15px;line-height:2"><a class="inline" href="/cn/article/">文章</a> · <a class="inline" href="/cn/about">介绍</a> · <a class="inline" href="/cn/privacy">隐私</a> · <a class="inline" href="/cn/terms">条款</a> · <a class="inline" href="/cn/refund">退款</a>
 <p style="font-size:12px;line-height:1.5;color:#46584e;margin-top:8px">人工智能平台协助起草。</p></footer>
 <section class="qsSo" id="soQue1826" aria-label="你的应验簿——卦应验了吗？"><h2>你的应验簿——卦应验了吗？</h2><p>卦的价值在回头对照。标记今天的事，7天或30天后回来记下真实结果。应验簿只存在这台设备上，不发送到任何地方，也不保存你的问题。</p><p><b>此刻你觉得这件事会怎样？</b></p><div class="qsFeel"><button type="button" class="qsChip" data-qs-feel="顺" aria-pressed="false">顺</button><button type="button" class="qsChip" data-qs-feel="还不清楚" aria-pressed="false">还不清楚</button><button type="button" class="qsChip" data-qs-feel="需谨慎" aria-pressed="false">需谨慎</button></div><button type="button" class="qsSave" data-qs-save="7">标记，7天后对照</button><button type="button" class="qsSave alt" data-qs-save="30">标记，30天后对照</button><p class="qsMsg" data-qs-msg aria-live="polite"></p><p class="qsStats" data-qs-stats></p><div data-qs-list></div><button type="button" class="qsClear" data-qs-clear>删除整本应验簿</button></section></main>
-<script>window.__lhStr={"errq": "请再多写一点：是什么事，你在纠结什么？写一句短话，老师就能按你的真实事情起卦。", "errnum": "请填正整数，不要填小数。", "errrange": "这个数字不在老师需要的范围内，请检查一下。", "zerohalf": "这个长数字分成两半后，有一半相加等于0，老师还不能起卦。请在空着的那格再填一个数字，或换一个长数字。你填的数字原样保留。", "toolong": "这个数字超过24位了。请填短一点；你填的数字原样保留，不会自行截短。", "waiting": "老师正在为你细看，你先读下面的解读…", "apih": "老师为你进一步解读", "askmore": "向老师追问 · 每轮10点", "changed": "你改了填写的内容，老师已隐藏旧卦。请重新起卦。", "hoi": "/cn/hoi-thay.html", "askdraft": "老师，我刚用莲花遁为这件事起卦：", "askdraft2": "请为我进一步解读，我先做什么，要避开什么？", "draftfail": "你的设备没能保存文字带到提问页；什么都没发送，也没扣点。请复制上面写的事，点底部菜单的提问，再粘贴进去。", "thangopts": ["正月", "二月", "三月", "四月", "五月", "六月", "七月", "八月", "九月", "十月", "冬月（十一月）", "腊月（十二月）"]};</script>
+<script>window.__lhStr={"errq": "请再多写一点：是什么事，你在纠结什么？写一句短话，老师就能按你的真实事情起卦。", "errnum": "请填正整数，不要填小数。", "errrange": "这个数字不在老师需要的范围内，请检查一下。", "zerohalf": "这个长数字分成两半后，有一半相加等于0，老师还不能起卦。请在空着的那格再填一个数字，或换一个长数字。你填的数字原样保留。", "toolong": "这个数字超过24位了。请填短一点；你填的数字原样保留，不会自行截短。", "waiting": "老师正在为你细看，你先读下面的解读…", "apifail": "老师暂时还不能针对你的具体事情细看，所以下面是卦象的通用解读，还没有用上你刚说的全部数字和日期。请不要只凭通用部分就定下大事；你可以点下面的向老师追问，或过几分钟再起一卦。", "apih": "老师为你进一步解读", "askmore": "向老师追问 · 每轮10点", "changed": "你改了填写的内容，老师已隐藏旧卦。请重新起卦。", "hoi": "/cn/hoi-thay.html", "askdraft": "老师，我刚用莲花遁为这件事起卦：", "askdraft2": "请为我进一步解读，我先做什么，要避开什么？", "draftfail": "你的设备没能保存文字带到提问页；什么都没发送，也没扣点。请复制上面写的事，点底部菜单的提问，再粘贴进去。", "thangopts": ["正月", "二月", "三月", "四月", "五月", "六月", "七月", "八月", "九月", "十月", "冬月（十一月）", "腊月（十二月）"]};</script>
 <script>var TRI = {
  1:{vi:"Càn",el:"Kim",lines:[1,1,1],en:"Qian",elEn:"Metal",cn:"乾",elCn:"金"},
  2:{vi:"Đoài",el:"Kim",lines:[1,1,0],en:"Dui",elEn:"Metal",cn:"兌",elCn:"金"},
@@ -1383,7 +1383,7 @@ function bindDeep(){var box=$('lhDeepBox');if(!box||!lastBang)return;
  if(d)d.addEventListener('click',function(){lhDeep=!lhDeep;
   box.outerHTML=deepHtml(lastBang,LANG,lhTopic,lhDeep);bindDeep();
   var nd=document.querySelector('[data-lh-deep]');if(nd)nd.focus();});}
-function sendApi(bang,summary){var el=$('apiBox');if(!el)return;
+function sendApi(bang,summary,attempt,elOld){var el=elOld||$('apiBox');if(!el||!el.isConnected)return;
  var headers={'Content-Type':'application/json'};
  try{var tk=localStorage.getItem('dhtl_session');if(tk)headers.Authorization='Bearer '+tk;}catch(e){}
  var ctrl=new AbortController();var timer=setTimeout(function(){ctrl.abort();},25000);
@@ -1394,9 +1394,13 @@ function sendApi(bang,summary){var el=$('apiBox');if(!el)return;
  .then(function(r){return r.json().catch(function(){return{};}).then(function(d){return{ok:r.ok,d:d};});})
  .then(function(x){clearTimeout(timer);
   if(x.ok&&x.d&&x.d.ok&&typeof x.d.text==='string'&&x.d.text.trim()&&!x.d.fallback){
-   el.innerHTML='<div class="card"><h2>'+S.apih+'</h2>'+x.d.text.split(/\n+/).map(function(p){return '<p>'+escHtml(p)+'</p>';}).join('')+'</div>';
-  }else{el.innerHTML='';}})
- .catch(function(){clearTimeout(timer);el.innerHTML='';});}
+   if(!el.isConnected)return;el.innerHTML='<div class="card"><h2>'+S.apih+'</h2>'+x.d.text.split(/\n+/).map(function(p){return '<p>'+escHtml(p)+'</p>';}).join('')+'</div>';
+  }else if(!attempt){setTimeout(function(){if(el.isConnected)sendApi(bang,summary,1,el);},3000);}
+  else{apiFail1958(el);}})
+ .catch(function(){clearTimeout(timer);if(!attempt){setTimeout(function(){if(el.isConnected)sendApi(bang,summary,1,el);},3000);}else{apiFail1958(el);}});}
+function apiFail1958(el){/*khachThuLuan1958: loi/timeout/fallback khong im lang, bao ro chua luan ca nhan hoa duoc*/
+ if(!el||!el.isConnected||el.getAttribute('data-api-fail1958'))return;el.setAttribute('data-api-fail1958','1');
+ el.innerHTML='<div class="card" role="status"><p>'+escHtml(S.apifail||S.waiting)+'</p></div>';}
 $('lap').addEventListener('click',function(){
  var q=$('viec').value.trim();lastQuestion=q;
  if(crisis(q)){setCrisis(true);$('crisisBox').scrollIntoView({behavior:'smooth',block:'center'});return;}
