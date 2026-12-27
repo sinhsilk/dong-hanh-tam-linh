@@ -6445,6 +6445,76 @@ function dhSectionChan1200(viec){var txt=dhChan1200(viec);if(!txt)return "";
  var lang=dhLang1200(),head=lang==="en"?"The matter you are weighing":lang==="zh"?"你正在考虑的事情":"Việc con đang cân nhắc";
  return "<section id=\"ls-viec-con-dang-can-nhac\" data-dh1200=\"1\"><h3>"+head+"</h3><p>"+esc(txt)+"</p></section>";}
 
+/*khachThuLuan2058daiVan:start*/
+function dhABTuongLai2058(viec,segA,segB,lang,scored){ /*khachThuLuan2058daiVanBayNgay: A/B co ngay bat dau/han ky/moc dau hieu tuong lai thi bam moc khach hoi, khong dung mau thu bay ngay; tinh chenh tien tat dinh, nhac nguoi/tien san, viec hom nay cu the, hoa giai nhip giu dai van*/
+ if(!segA||!segB)return null;
+ var t=String(viec||"");
+ function dates(s){var out=[],re=/(\d{1,2})\/(\d{1,2})\/(20\d\d)/g,m;while((m=re.exec(s))!==null){out.push({d:m[0],idx:m.index,pre:s.slice(Math.max(0,m.index-60),m.index).toLowerCase(),post:s.slice(m.index+m[0].length,m.index+m[0].length+8)})}return out}
+ var all=dates(t),start=null,sign=null,moc=null;
+ all.forEach(function(x){ /*vai tro ngay theo tu khoa gan ngay nhat truoc ngay*/
+  var roles=[["start",Math.max(x.pre.lastIndexOf("bắt đầu"),x.pre.lastIndexOf("start"),x.pre.lastIndexOf("开始"),x.pre.lastIndexOf("入职"))],
+   ["sign",Math.max(x.pre.lastIndexOf("ký"),x.pre.lastIndexOf("sign"),x.pre.lastIndexOf("签"))],
+   ["moc",Math.max(x.pre.lastIndexOf("dấu hiệu"),x.pre.lastIndexOf("chọn sai"),x.pre.lastIndexOf("wrong"),x.pre.lastIndexOf("迹象"),x.pre.lastIndexOf("选错"))]];
+  if(/开始|入职/.test(x.post))roles[0][1]=999; if(/前签|签/.test(x.post))roles[1][1]=998; /*zh: ngay dung truoc dong tu*/
+  roles.sort(function(a,b){return b[1]-a[1]});
+  if(roles[0][1]<0)return;
+  if(roles[0][0]==="start"&&!start)start=x.d;
+  else if(roles[0][0]==="sign"&&!sign)sign=x.d;
+  else if(roles[0][0]==="moc"&&!moc)moc=x.d;
+ });
+ if(!moc&&/dấu hiệu|chọn sai|chose wrong|选错/.test(t.toLowerCase())&&all.length)moc=all[all.length-1].d;
+ if(!start&&!sign&&!moc)return null;
+ function sal(s){var m=String(s||"").match(/(\d+(?:[.,]\d+)?)\s*(triệu|million|万)/i);return m?{v:parseFloat(m[1].replace(",",".")),u:m[2].toLowerCase()}:null}
+ var sa=sal(segA),sb=sal(segB);
+ var chotB=!!(sa&&sb&&sb.v>sa.v);
+ var chot=chotB?"B":"A",khac=chotB?"A":"B";
+ var segChot=(chotB?segB:segA).trim(),segKhac=(chotB?segA:segB).trim();
+ var sChot=chotB?sb:sa,sKhac=chotB?sa:sb;
+ var unit=lang==="en"?"million":lang==="zh"?"万":"triệu";
+ function fmt(v){return (Math.round(v*100)/100).toString().replace(".",lang==="en"?".":",")}
+ var chenh=(sa&&sb)?Math.abs(sa.v-sb.v):null;
+ var head=t.split(/phương\s*án\s*a|option\s*a|方案\s*甲/i)[0];
+ var sav=head.match(/(?:sẵn|có|dành được|tiết kiệm|set aside|saved|存了|有)\s*(\d+(?:[.,]\d+)?)\s*(triệu|million|万)/i);
+ var savTxt=sav?(fmt(parseFloat(sav[1].replace(",",".")))+(lang==="zh"?"万":" "+unit)):null;
+ var spouse=null,sm;
+ if(lang==="en"){sm=t.match(/wife is ([A-Z][a-z]+(?: [A-Z][a-z]+){0,2})/);if(sm)spouse=sm[1]}
+ else if(lang==="zh"){sm=t.match(/妻子(?:叫|是)?([\u4e00-\u9fff]{2,4})/);if(sm)spouse=sm[1].replace(/[。,.，].*$/,"")}
+ else{sm=t.match(/[Vv]ợ (?:là )?([A-ZÀ-Ỹ][a-zà-ỹ]+(?: [A-ZÀ-Ỹ][a-zà-ỹ]+){0,2})/);if(sm)spouse=sm[1]}
+ var mocChot=moc||start||sign;
+ var nenVi="Nền lá số để con đối chiếu: bản thân "+((scored&&scored["Mệnh"])||"–")+"/10, công việc "+((scored&&scored["Quan Lộc"])||"–")+"/10, cha mẹ và người trên "+((scored&&scored["Phụ Mẫu"])||"–")+"/10. Điểm chỉ để biết chỗ nên dựa, không quyết thay con. ";
+ if(lang==="en"){
+  return "I settle on option "+chot+" — "+segChot+"; option "+khac+" as you described it is "+segKhac+". "
+   +(chenh!=null?"The pay gap is exact: "+fmt(sChot.v)+" against "+fmt(sKhac.v)+" "+unit+" is "+fmt(chenh)+" "+unit+"/month, "+fmt(chenh*12)+" "+unit+"/year, so option "+chot+" carries the household further if the terms hold. ":"")
+   +(savTxt?"Keep the "+savTxt+" you already have set aside untouched as your reserve"+(spouse?", and decide this together with your wife "+spouse:"")+". ":"")
+   +"The decade's hold rhythm does not contradict this choice: holding means keeping your base and reserve and avoiding a big turn for a short-lived chance; option "+chot+" is long-term work with clear pay"+(start?", a start date of "+start:"")+" and a clear stopping point, so it stays inside that hold rhythm. "
+   +"Right sign: by "+mocChot+", the pay and the work match what was promised"+(sChot?" ("+fmt(sChot.v)+" "+unit+"/month)":"")+" and your reserve is still intact. "
+   +"Wrong sign: before "+mocChot+", the actual pay falls short, the work differs from what was described, or you must dip into the reserve; then stop, change direction and weigh option "+khac+" again instead of pushing on. "
+   +"What you do today: read option "+chot+"'s terms closely (pay, start date, probation and the way out)"+(spouse?", talk it through with "+spouse:"")+(savTxt?" and keep the "+savTxt+" reserve untouched":"")
+   +(sign?"; only reply and sign before "+sign+" if the papers match exactly what you were told, otherwise pause and ask before signing.":".")
+   +" What is still least clear to you in this?";
+ }
+ if(lang==="zh"){
+  return "老师定方案"+(chot==="A"?"甲":"乙")+"——"+segChot+"；方案"+(khac==="A"?"甲":"乙")+"是你说的"+segKhac+"。"
+   +(chenh!=null?"收入差算得很清楚："+fmt(sChot.v)+"万对"+fmt(sKhac.v)+"万，每月差"+fmt(chenh)+"万，一年差"+fmt(chenh*12)+"万，条件属实的话方案"+(chot==="A"?"甲":"乙")+"更能撑起家里。":"")
+   +(savTxt?"家里已存的"+savTxt+"先不动，留作预备"+(spouse?"，这件事和妻子"+spouse+"一起定":"")+"。":"")
+   +"大运的守势和这个选择不矛盾：守是守住根基和预备，不为短期机会大转弯；方案"+(chot==="A"?"甲":"乙")+"是长期工作，收入清楚"+(start?"，"+start+"开始":"")+"，也有明确的停损点，所以仍在守势之内。"
+   +"对的迹象：到"+mocChot+"，收入和工作都与说好的一致"+(sChot?"（每月"+fmt(sChot.v)+"万）":"")+"，预备金仍完整。"
+   +"错的迹象："+mocChot+"前，实际收入不足、工作与描述不符，或不得不动用预备金；那时就停下来改方向，重新权衡方案"+(khac==="A"?"甲":"乙")+"，不要硬撑。"
+   +"今天就做：仔细看方案"+(chot==="A"?"甲":"乙")+"的条款（收入、开始日期、试用期和退出办法）"+(spouse?"，和"+spouse+"商量":"")+(savTxt?"，"+savTxt+"预备金不动":"")
+   +(sign?"；只有文件与说好的完全一致，才在"+sign+"前答复并签，不一致就先停下来问清楚。":"。")
+   +"这件事里你最不清楚的是什么？";
+ }
+ return "Thầy chốt đường "+chot+" — "+segChot+"; đường "+khac+" con nêu là "+segKhac+". "+nenVi
+  +(chenh!=null?"Chênh tiền tính rõ: "+fmt(sChot.v)+" so với "+fmt(sKhac.v)+" triệu là hơn "+fmt(chenh)+" triệu/tháng, tức "+fmt(chenh*12)+" triệu/năm, nên đường "+chot+" đỡ nhà con xa hơn nếu điều khoản đúng như đã nêu. ":"")
+  +(savTxt?"Khoản "+savTxt+" nhà con sẵn có cứ giữ nguyên làm dự phòng, không động vào"+(spouse?", việc này con bàn cùng vợ "+spouse+" trước khi chốt giấy":"")+". ":"")
+  +"Phần đại vận nói nhịp giữ không mâu thuẫn với chốt này: nhịp giữ là giữ nền và giữ dự phòng, tránh đổi hướng lớn chỉ vì một cơ hội ngắn; đường "+chot+" là việc dài hạn có lương rõ"+(start?", ngày bắt đầu "+start:"")+" và mốc dừng rõ, con giữ nguyên dự phòng nên vẫn đi đúng nhịp giữ, không phải nhảy việc theo hứng. "
+  +"Dấu hiệu luận đúng: tới "+mocChot+", lương và việc khớp đúng điều đã hứa"+(sChot?" ("+fmt(sChot.v)+" triệu/tháng)":"")+", dự phòng của con vẫn nguyên. "
+  +"Dấu hiệu luận sai: trước "+mocChot+", lương thực nhận thấp hơn đã nêu, việc khác hẳn mô tả, hoặc con phải động vào dự phòng; khi ấy con dừng lại, đổi hướng và cân lại đường "+khac+", không cố đi tiếp. "
+  +"Việc con làm hôm nay: đọc kỹ điều khoản của đường "+chot+" (lương, ngày bắt đầu, thử việc và đường rút lui)"+(spouse?", bàn với vợ "+spouse:"")+(savTxt?" và giữ nguyên "+savTxt+" dự phòng":"")
+  +(sign?"; chỉ trả lời và ký trước "+sign+" khi giấy tờ khớp đúng những điều con đã nêu, khác là dừng lại hỏi rõ trước khi ký.":".")
+  +" Thầy hỏi con: trong việc này, điều gì con còn chưa rõ nhất?";
+}
+/*khachThuLuan2058daiVan:end*/
 function viecSection1841(ctx,scored,ds95,fc95){/*doiD95: nhan la so that de neo chang muoi nam/nam nay*/ /* khachThuLuan1841 */
  if(ctx&&!ctx.young&&ctx.subject==="self"&&String(ctx.viec||"").trim().length>=10){var _chan1200=dhSectionChan1200(ctx.viec);if(_chan1200)return _chan1200;} /*tuViDuKien1200: nam chua ro/thieu du kien thi dung, khong hien phan luan theo nam cu, khong chot A/B*/
  var _the95=(ctx&&!ctx.young&&ctx.subject==="self")?dhTheTuVi95(ctx,scored,ds95,fc95):null; /*kyTuDaiTren95_0710*/
@@ -6490,6 +6560,7 @@ function viecSection1841(ctx,scored,ds95,fc95){/*doiD95: nhan la so that de neo 
   else if(_hoc2144)_txt2144="Thầy chốt: con tự học thử mười bốn ngày trước, chưa cần vào lớp ngay, dù con học môn gì. Mỗi ngày con học đều bốn mươi lăm phút đúng một phần nhỏ của môn ấy, làm bài hoặc thực hành ngay sau khi học và ghi lại chỗ con còn vướng; lớp ngắn hạn chỉ đáng khi con cần người kèm sửa lỗi trực tiếp, cần chứng chỉ, hoặc con không tự giữ được nhịp. "+_nen2144+"Dấu hiệu luận đúng: mười bốn ngày con giữ được ít nhất mười buổi và tự làm được những bài con chưa làm được lúc đầu, khi ấy tự học là đường hợp với con. Dấu hiệu luận sai: con bỏ dở quá nửa số buổi hoặc học xong vẫn không tự làm được bài, khi ấy con vào lớp ngắn hạn để có người kèm nhịp và sửa lỗi. Việc con làm hôm nay: chọn phần nhỏ nhất của môn con muốn học, học và làm bài trong bốn mươi lăm phút, ghi lại kết quả. Thầy hỏi con: con định học môn gì, và học để đạt điều gì?";
   else if(_timViec2144)_txt2144="Thầy chốt: con chủ động tìm việc ngay trong tuần này, đừng chờ việc tự đến. Con chọn đúng loại việc hợp sức mình, sửa hồ sơ cho khớp việc ấy rồi nộp đều mỗi ngày, đồng thời nhờ người quen giới thiệu. "+_nen2144+"Dấu hiệu luận đúng: trong hai tuần con nhận được lời mời phỏng vấn hoặc phản hồi rõ ràng từ nơi đã nộp. Dấu hiệu luận sai: hai tuần nộp đều mà không nơi nào phản hồi, khi ấy con đổi cách viết hồ sơ và mở rộng loại việc, không ngồi chờ tiếp. Việc con làm hôm nay: viết lại phần kinh nghiệm gần nhất cho rõ việc con làm được, rồi nộp hồ sơ đầu tiên. Thầy hỏi con: con đang tìm việc gì, và điều gì làm con ngại nộp nhất?";
   else if(_hoa2144)_txt2144="Thầy chốt: con mở lời làm hòa trước, bằng một việc cụ thể chứ không tranh đúng sai. Câu mở lời con nói ngắn thôi: \u201cMẹ, chuyện hôm trước con tiếc lắm. Con muốn sửa điều này, mẹ nghe con nói một chút nhé.\u201d Nói xong con nghe mẹ nói hết câu, không chen ngang, không nhắc lại lỗi cũ của mẹ. "+_nen2144+"Bảy ngày tới con làm đều ba việc: hôm nay làm một việc nhỏ cho mẹ trước khi nói; hai ngày sau hỏi thăm một câu bình thường, không đào lại chuyện cũ; cuối tuần mời mẹ ăn một bữa hoặc đi một vòng ngắn cùng nhau. Điều con tránh: nhắn tin dài phân bua, nhờ người khác ép mẹ tha thứ, và hứa điều con chưa chắc làm được. Dấu hiệu luận đúng: trong bảy ngày, mẹ chịu nói chuyện lại bình thường, nhận việc con làm cho nhà, hoặc tự hỏi thăm con một câu. Dấu hiệu luận sai: con đã mở lời nhẹ nhàng hai lần mà không khí vẫn căng thêm, khi ấy con lùi một nhịp, giữ việc chăm sóc đều đặn và nhờ người thân cả hai cùng quý đứng giữa, không ép mẹ trả lời ngay. Thầy hỏi con: điều gì giữa con và mẹ đang làm con khó mở lời nhất?"; /*tuVi2Ca2155*/
+  else if((_txt2144=dhABTuongLai2058(viec,segA,segB,(typeof dhLang1200==="function"?dhLang1200():"vi"),scored))){} /*khachThuLuan2058daiVanBayNgay*/
   else _txt2144="Thầy chốt: con thử đường A trước trong bảy ngày"+(segA?" — "+segA.trim():"")+", rồi nhìn lại bằng việc thật"+(segB?"; đường B con nêu là "+segB.trim():"")+". "+_nen2144+"Dấu hiệu luận đúng: bảy ngày tới đường A cho con một kết quả nhìn thấy được và con giữ được nhịp đều. Dấu hiệu luận sai: bảy ngày trôi qua mà việc vẫn đứng yên, khi ấy con đổi sang đường B, không tự trách mình. Việc con làm hôm nay: chọn bước nhỏ nhất của đường A và làm xong trong hôm nay. Thầy hỏi con: trong việc này, điều gì con còn chưa rõ nhất?";
   return "<section id=\"ls-viec-con-dang-can-nhac\"><h3>Việc con đang cân nhắc</h3><p>"+esc(_txt2144)+"</p></section>";
  }

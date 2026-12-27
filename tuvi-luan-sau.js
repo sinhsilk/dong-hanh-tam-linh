@@ -839,12 +839,12 @@ function daiVanDeep(fc,ds,ctx,scored,lang){
    (dvKhong.length?". This decade palace carries "+dvKhong.join(", ")+", so the void of the birth chart opens in this decade: slow at first, clearer later":"")+
    (dvChong.length?". Decade transformation overlaps the birth-year mark: "+dvChong.map(function(x){return x.hoa+" on "+x.star}).join(", "):"")+
    ". Decade rhythm: "+(nhip==="mở"?"open":nhip==="giữ"?"hold":"slow")+
-   " — do the work of this palace steadily, avoid forcing big irreversible moves when the rhythm is slow.";
+   " — do the work of this palace steadily, avoid forcing big irreversible moves when the rhythm is slow; holding keeps your base and reserve and does not forbid a well-prepared long-term job change with clear terms and a clear stopping point." /*khachThuLuan2058daiVanBayNgay*/;
   if(lang==="zh")return "年龄"+d.fromAge+"–"+d.toAge+"岁：大运入"+pl.name+"（"+PLAIN_ZH[pl.name]+"）在"+pl.chiName+
    "，纳音"+na[0]+"属"+elT(na[1],lang)+"，与本命"+elT(ds.yearNapAmEl,lang)+"对照，主星"+
    (pl.mainStars.length?mainNames(pl).join("、"):"借对宫")+"。大运宫干飞化："+loc.hoa+"入"+loc.toPalace+
    "，"+ky.hoa+"入"+ky.toPalace+"。"+(dvKhong.length?"此大运宫带"+dvKhong.join("、")+"，命盘的空亡在此运打开：先慢后明。":"")+(dvChong.length?"大运化与生年化重叠："+dvChong.map(function(x){return x.hoa+"在"+x.star}).join("、")+"。":"")+"大运节奏为"+(nhip==="mở"?"开":nhip==="giữ"?"守":"缓")+
-   "——稳做此宫之事，节奏缓时不强推不可逆的大决定。";
+   "——稳做此宫之事，节奏缓时不强推不可逆的大决定；守是守住根基和预备，不禁止准备充分、条款清楚、有明确停损点的长期换工作。" /*khachThuLuan2058daiVanBayNgay*/;
   var tamD=fc.palaces.filter(function(p){return p.chi%4===pl.chi%4&&p.name!==pl.name});
   var oppD=byName(fc,pl.oppositePalace);
   var tuoiViec=d.fromAge<16?"Chặng này việc chính là học, sức khoẻ và nề nếp nhà"
@@ -869,7 +869,7 @@ function daiVanDeep(fc,ds,ctx,scored,lang){
        :nhip==="giữ"?"giữ nhịp sinh hoạt đều, giấy tờ nhà cửa để con cháu rõ ràng; tránh thay đổi lớn không cần thiết."
        :"ưu tiên sức khoẻ, nghỉ ngơi và gia đình; hoãn việc mạo hiểm, đây là chặng giữ an.")
      :(nhip==="mở"?"nên "+(ADVICE[pl.name]?ADVICE[pl.name][0]:"nhận phần việc có trách nhiệm rõ")+"; tránh mở bằng đòn bẩy và hứa quá sức."
-       :nhip==="giữ"?"làm chắc phần "+pl.plain+" đang có, sửa chỗ mờ trong giấy tờ và lời hứa; tránh đổi hướng lớn chỉ vì một cơ hội ngắn."
+       :nhip==="giữ"?"làm chắc phần "+pl.plain+" đang có, sửa chỗ mờ trong giấy tờ và lời hứa; tránh đổi hướng lớn chỉ vì một cơ hội ngắn — nhịp giữ là giữ nền và dự phòng, không cấm một đổi việc dài hạn đã chuẩn bị kỹ, có điều khoản và mốc dừng rõ." /*khachThuLuan2058daiVanBayNgay*/
        :"ưu tiên giữ sức, giữ dự phòng và giấy tờ rõ ràng ở phần "+pl.plain+", hoãn việc mạo hiểm lớn; chặng chậm là lúc đắp nền."))})}
 function tieuVanDeep(fc,ds,ctx,scored,lang,offset){
  if(!fc||!ds||(ctx&&ctx.young))return "";
@@ -979,7 +979,7 @@ function tieuVanDeep(fc,ds,ctx,scored,lang,offset){
    :scTv>=6&&scDv<=5?"mở một cửa sổ thuận trong chặng nền hơi nặng, việc cần quyết thì tranh thủ trong năm này, vẫn giữ đường lui"
    :"cả chặng và năm cùng cần chăm, con giữ sức, giữ dự phòng, giấy tờ rõ ràng, hoãn việc mạo hiểm lớn")+
   ". Thầy chốt nhịp năm nghiêng về phần "+tvPl.plain+
-  ". Việc làm ngay trong năm "+year+": con "+(ADVICE[tvPl.name]?ADVICE[tvPl.name][1]:"làm một việc cụ thể thuộc phần này")+", rồi ghi lại kết quả bằng văn bản để cuối năm đối chiếu. "+
+  ". Việc làm ngay trong năm "+year+": con "+((ctx&&ctx.viec&&/phương\s*án\s*[ab]|lương\s*\d/i.test(ctx.viec))?"đọc kỹ điều khoản của đường đã chốt (lương, ngày bắt đầu, thử việc, đường rút lui), bàn với người nhà và giữ nguyên khoản dự phòng sẵn có, chỉ ký khi giấy tờ khớp đúng điều đã nêu":(ADVICE[tvPl.name]?ADVICE[tvPl.name][1]:"làm một việc cụ thể thuộc phần này"))+", rồi ghi lại kết quả bằng văn bản để cuối năm đối chiếu. " /*khachThuLuan2058daiVanBayNgay*/+
   "Nếu việc tiền trong năm chưa rõ giấy tờ và số liệu, thầy giữ chốt cũ, không đổi chốt chỉ vì điểm cung."+luuTxt1408("vi")}/*saoLuu1408*/
 window.DH_TUVI_SAU={sn1424:sn1424,pn1424:pn1424,palaceDeep:palaceDeep,generalDeep:generalDeep,daiVanDeep:daiVanDeep,
  tieuVanDeep:tieuVanDeep,phiHoa:phiHoa,cachCuc:cachCuc,ngoaiLe:ngoaiLe,scoreDetail:scoreDetail,napAm:napAm};
