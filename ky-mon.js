@@ -639,7 +639,7 @@ function luan(b,viec,lang){ if(lang==='en'||lang==='zh')return luanLang(b,viec,l
  if(hCon&&hViec&&KHAC[hCon]===hViec)diem+=1;
  if(hCon&&hViec&&KHAC[hViec]===hCon)diem-=1;
  var v=String(viec||'');
- var ab=(/đường\s*A/i.test(v)||/(^|[\s.])A là(?=[\s,])/.test(v))&&(/đường\s*B/i.test(v)||/(^|[\s.])B là(?=[\s,])/.test(v)); /*doiB90_2147*/
+ var ab=((/đường\s*A/i.test(v)||/(^|[\s.])A là(?=[\s,])/.test(v)||/phương án A\s*:/i.test(v))&&(/đường\s*B/i.test(v)||/(^|[\s.])B là(?=[\s,])/.test(v)||/phương án B\s*:/i.test(v))); /*khachThuLuan2018*/ /*doiB90_2147*/
  var han=dhHanChu1530(v)||''; /*tuViNhacHan1530*/
  var so=function(re){var m=v.match(re);return m?parseFloat(String(m[1]).replace(',','.')):null;};
  var danh=so(/dành(?: được)?\s*([\d.,]+)\s*triệu/i);
@@ -650,6 +650,12 @@ function luan(b,viec,lang){ if(lang==='en'||lang==='zh')return luanLang(b,viec,l
  if(chi===null){chi=so(/trả góp[^0-9]{0,16}([\d.,]+)\s*triệu/i); if(chi!==null)chiTen='khoản trả góp';}
  var luong=so(/lương[^0-9]{0,16}([\d.,]+)\s*triệu/i);
  var benKia=(v.match(/(cậu ruột|dì ruột|bác họ|cô họ|dì họ|cậu họ|chú họ|mợ|thím|dượng|cậu|dì|chú|bác|cô|anh vợ|chị vợ|em vợ|anh chồng|chị chồng|em chồng|anh họ|chị họ|em họ|anh rể|em rể|chị dâu|em dâu|anh trai|chị gái|em trai|em gái|bạn thân|đồng nghiệp|trưởng phòng|sếp cũ|đối tác|người quen)/i)||[])[1]||'phía bên kia'; /*doiB90_2147*/ var tenCon=(v.match(/tên\s+([A-ZÀ-Ỹ][a-zà-ỹ]+)/)||[])[1]||''; var viecTen=(v.match(/mở\s+([^,.;]{3,40}?)(?:,| hứa| A là| B là|$)/i)||[])[1]||''; var defA=(v.match(/(?:đường\s*A|A)\s*(?:là|:)\s*([^.;]+)/i)||[])[1]||''; var defB=(v.match(/(?:đường\s*B|B)\s*(?:là|:)\s*([^.;]+)/i)||[])[1]||''; benKia=benKia.charAt(0).toLowerCase()+benKia.slice(1); var _benM0958=v.match(/((?:[Aa]nh họ|[Cc]hị họ|[Ee]m họ|[Bb]ác họ|[Cc]ô họ|[Dd]ì họ|[Cc]ậu họ|[Cc]hú họ|[Aa]nh trai|[Cc]hị gái|[Ee]m trai|[Ee]m gái|[Aa]nh chồng|[Cc]hị chồng|[Ee]m chồng|[Aa]nh vợ|[Cc]hị vợ|[Ee]m vợ|[Aa]nh rể|[Cc]hị dâu|[Ee]m rể|[Ee]m dâu|[Bb]ạn thân|[Đđ]ối tác|[Đđ]ồng nghiệp|[Nn]gười quen)(?: bên (?:nội|ngoại))?)(?: của con| con)? là ([A-ZÀ-Ỹ][a-zà-ỹ]+(?: [A-ZÀ-Ỹ][a-zà-ỹ]+)?)(?=[\s,.]|$)/ /*kiemKhach2213kyMon*/);if(_benM0958)benKia=_benM0958[1].toLowerCase()+" "+_benM0958[2];/*khachThuLuan0958kyMon*/
+ /*khachThuLuan2018: benKia phai co bien tu, cam bia dai tu tu chu con trong tu khac (cong nghiep); anh/chi + ten that thi goi dung ten*/
+ var _anhTen2018=v.match(/(?:^|[\s,.])(anh|chị|em)\s+([A-ZÀ-Ỹ][a-zà-ỹ]+)(?=[\s,.]|$)/);
+ if(_anhTen2018)benKia=_anhTen2018[1].toLowerCase()+' '+_anhTen2018[2];
+ else if(!new RegExp('(^|[\\s,.])'+benKia.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?=[\\s,.]|$)','i').test(v))benKia='phía bên kia';
+ var _ab2018=function(L){var m=v.match(new RegExp('phương án '+L+'[^.]*?hết\\s*([\\d.,]+)\\s*triệu[^.]*?còn lại[^0-9]{0,20}([\\d.,]+)\\s*triệu','i'));return m?{von:parseFloat(m[1].replace(',','.')),thang:parseFloat(m[2].replace(',','.'))}:null;};
+ var _A2018=_ab2018('A'),_B2018=_ab2018('B');
  var fmt=function(n){return (Math.round(n*10)/10).toString().replace('.',',');};
  var giayM=v.match(/chưa (?:có )?([^,.;+]{3,60}?)(?: và | \+ )([^,.;]{3,60}?)(?:,|;| A là| B là| hẹn|$)/i); var giayTxt=(giayM&&/(giấy|hợp đồng|bảng kê|chứng|biên bản|sổ)/i.test(giayM[1]+giayM[2]))?giayM[1].trim()+' và '+giayM[2].trim():''; /*khachThuLuan0118kyMon: goi dung hai mon giay con thieu*/
  var tinh=[];
@@ -675,6 +681,7 @@ function luan(b,viec,lang){ if(lang==='en'||lang==='zh')return luanLang(b,viec,l
    :diem<=-2?'việc con hỏi chưa nên chốt lớn lúc này, điểm tắc phải gỡ trước đã.'
    :'việc con hỏi ở thế giằng co, được hay không nằm ở điều kiện con đặt ra, không nằm ở lời hứa của bên kia.'));
  }
+ if(_A2018&&_B2018)p.push('Thầy tính thu hồi vốn bằng đúng số con kể: đường A bỏ '+fmt(_A2018.von)+' triệu, mỗi tháng còn '+fmt(_A2018.thang)+' triệu thì khoảng '+fmt(_A2018.von/_A2018.thang)+' tháng mới thu hồi vốn; đường B bỏ '+fmt(_B2018.von)+' triệu, mỗi tháng còn '+fmt(_B2018.thang)+' triệu thì khoảng '+fmt(_B2018.von/_B2018.thang)+' tháng. Đường B thu hồi nhanh hơn và ít vốn chôn hơn, nên thầy nghiêng chốt B trước; chỉ xét lại A khi mặt bằng và lượng khách chắc chắn đủ bù tiền thuê cùng chi phí cố định. Dấu hiệu dừng xem xét: tới mốc con hỏi mà lượng khách/thu nhập thật thấp hơn số con ước tính, hoặc chi phí đội lên làm thời gian thu hồi kéo dài rõ rệt, thì dừng mở rộng và báo thầy xem lại bàn.'); /*khachThuLuan2018*/
  if(ab&&(defA||defB))p.push('Hai đường con kể: đường A là '+defA.trim().replace(/,?\s*B là.*$/,'')+'; đường B là '+defB.trim()+'. Đường A chỉ thắng khi '+benKia+' đưa đủ bốn mục trên giấy'+(danh!==null?' và khoản góp không quá '+fmt(danh/2)+' triệu':'')+(han?' trước ngày '+han:'')+'; thiếu một mục, đường A gãy. Đường B thắng khi con giữ nguyên khoản dành và trả lời đúng hạn.'); /*doiB95 doiB95b*/
  if(tinh.length) p.push('Thầy tính bằng đúng số con kể: '+tinh.join('; ')+'. Con nhìn các con số ấy trước khi nghe bất kỳ lời hứa nào, vì đó là phần con thật sự đặt lên bàn.');
  p.push('Phía con ở cung '+b.canNgayCung+', '+cua(ngay.mon)+', '+(SAO_Y[ngay.sao]||'sao cần kiểm chứng bằng việc thật')+' (tên riêng trong bảng chi tiết, con không cần nhớ). '+(KHAC[hCon]===hViec
