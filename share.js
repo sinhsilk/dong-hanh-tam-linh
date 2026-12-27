@@ -182,14 +182,15 @@
     if(_wantPdf&&!_vidBtn){var vb=mk("button",{type:"button","data-dh-video":""},DH_VIDEO[dhLang()]||DH_VIDEO.vi,"#173831");vb.style.width="100%";vb.style.minHeight="60px";vb.style.fontSize="18px";vb.style.marginBottom="10px";vb.onclick=dhExportVideo;bar.insertBefore(vb,grid);}
     else if(!_wantPdf&&_vidBtn){_vidBtn.remove();}
     else if(_vidBtn){_vidBtn.onclick=dhExportVideo;if(_vidBtn.textContent!==(DH_VIDEO[dhLang()]||DH_VIDEO.vi))_vidBtn.textContent=DH_VIDEO[dhLang()]||DH_VIDEO.vi;}
-    var _auBtn=bar.querySelector("[data-dh-audio1406]");/*ngheLuan1406*/
-    if(_wantPdf&&!_auBtn){var _ab1406=mk("button",{type:"button","data-dh-audio1406":""},(DH_AUDIO1406[dhLang()]||DH_AUDIO1406.vi).btn,"#5A4A3A");_ab1406.style.width="100%";_ab1406.style.minHeight="60px";_ab1406.style.fontSize="18px";_ab1406.style.marginBottom="6px";_ab1406.onclick=dhNgheLuan1406;bar.insertBefore(_ab1406,grid);
+    var _auBtn=bar.querySelector("[data-dh-audio1406]");/*ngheLuan1406 khachThuLuan2058giaoDien: chi mot bo Nghe+Tali audio - bo tren dau ket qua (dhAudioTop1424) la bo duy nhat khi co luan, khoi chia se khong chen bo thu hai*/
+    var _top2058=dhHasReading1625();
+    if(_wantPdf&&!_top2058&&!_auBtn){var _ab1406=mk("button",{type:"button","data-dh-audio1406":""},(DH_AUDIO1406[dhLang()]||DH_AUDIO1406.vi).btn,"#5A4A3A");_ab1406.style.width="100%";_ab1406.style.minHeight="60px";_ab1406.style.fontSize="18px";_ab1406.style.marginBottom="6px";_ab1406.onclick=dhNgheLuan1406;bar.insertBefore(_ab1406,grid);
       var _box1406=document.createElement("div");_box1406.setAttribute("data-dh-audio-box1406","");bar.insertBefore(_box1406,grid);
       var _pv1406=document.createElement("p");_pv1406.setAttribute("data-dh-audio-priv1406","");_pv1406.textContent=(DH_AUDIO1406[dhLang()]||DH_AUDIO1406.vi).priv;_pv1406.style.cssText="margin:0 0 10px;font-size:15px;line-height:1.5;color:#173831!important";bar.insertBefore(_pv1406,grid);}
-    else if(!_wantPdf&&_auBtn){_auBtn.remove();var _b1406=bar.querySelector("[data-dh-audio-box1406]");if(_b1406)_b1406.remove();var _p1406=bar.querySelector("[data-dh-audio-priv1406]");if(_p1406)_p1406.remove();}
+    else if((!_wantPdf||_top2058)&&_auBtn){_auBtn.remove();var _b1406=bar.querySelector("[data-dh-audio-box1406]");if(_b1406)_b1406.remove();var _p1406=bar.querySelector("[data-dh-audio-priv1406]");if(_p1406)_p1406.remove();}
     else if(_auBtn){_auBtn.onclick=dhNgheLuan1406;var _al1406=(DH_AUDIO1406[dhLang()]||DH_AUDIO1406.vi).btn;if(_auBtn.textContent!==_al1406&&!_auBtn.getAttribute("data-playing1406"))_auBtn.textContent=_al1406;}
-    /*tuViTon1424 CHAN-KHACH 15:23: Nghe luan + Tai audio NGAY TREN Xuat PDF trong khu Luu ban rieng*/
-    if(_wantPdf){
+    /*tuViTon1424 CHAN-KHACH 15:23: Nghe luan + Tai audio NGAY TREN Xuat PDF trong khu Luu ban rieng; khachThuLuan2058giaoDien: co luan thi bo tren dau ket qua thay the, khong trung*/
+    if(_wantPdf&&!_top2058){
       var _au2=bar.querySelector("[data-dh-audio1406]");
       if(_au2){_au2.style.minHeight="64px";_au2.style.fontSize="19px";}
       var _dl2=bar.querySelector("[data-dh-audio-down1424]");
