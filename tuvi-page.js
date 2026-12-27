@@ -6931,14 +6931,14 @@ function computeFrom(b){
   var bdS2232=window.DHTL_TUVI_SOLAR.boundaryDist(((solar2232.total%1440)+1440)%1440);
   if(Math.min(bd2232.dist,bdS2232.dist)<35){
    warn2232=T2232.warn+Math.round(Math.min(bd2232.dist,bdS2232.dist))+T2232.warn2;
-   var bnd2232=bdS2232.boundary,other2232=(solar2232.total<bnd2232)?bnd2232+30:bnd2232-30;
+   var bnd2232=bdS2232.boundary+dayShift*1440,other2232=(solar2232.total<bnd2232)?bnd2232+30:bnd2232-30;
    var oDay2232=Math.floor(other2232/1440),oRem2232=other2232-oDay2232*1440,oHour2232=Math.floor(oRem2232/60);
    var oDate2232=new Date(sol.y,sol.mo-1,sol.d+oDay2232+(oHour2232>=23?1:0));
    adj2232={dob:fmtDate(oDate2232),hourChi:chiFromHour(oHour2232),gender:b.gender,
-    txt:(LG2232==="en"?"Neighbouring hour range: ":"Lá kề thuộc khoảng giờ ")+CHI[chiFromHour(oHour2232)-1]+" ("+HOUR_RANGES[chiFromHour(oHour2232)-1]+"), "+fmtDate(oDate2232)+"."};
+    txt:(LG2232==="en"?"Neighbouring hour range: ":LG2232==="zh"?"相邻时辰：":"Lá kề thuộc khoảng giờ ")+CHI[chiFromHour(oHour2232)-1]+" ("+HOUR_RANGES[chiFromHour(oHour2232)-1]+"), "+fmtDate(oDate2232)+"."};
   }
   if(prov2232.side==="nam"&&sol.y===1975&&sol.mo===6&&sol.d===12&&b.hour===23)
-   warn2232=(warn2232?warn2232+" ":"")+(LG2232==="en"?"In the South, 23:00–23:59 on 12/06/1975 occurred twice when clocks went back one hour; the teacher is computing the first occurrence. If the record was the second, true solar time is 60 minutes earlier.":LG2232==="zh"?"南方1975年6月12日23:00–23:59因时钟拨回一小时而出现两次；老师按第一次计算。若记录是第二次，真太阳时早60分钟。":"Ở miền Nam, 23:00–23:59 ngày 12/06/1975 lặp hai lần khi đồng hồ lùi một giờ; thầy đang tính theo lần đầu. Nếu giấy tờ ghi lần sau, giờ mặt trời thực sớm hơn 60 phút.");
+   warn2232=(warn2232?warn2232+" ":"")+(LG2232==="en"?"In the South, 23:00–23:59 on 12/06/1975 occurred twice when clocks went back one hour; the teacher is computing the first occurrence. If the record was the second, true solar time is 60 minutes later.":LG2232==="zh"?"南方1975年6月12日23:00–23:59因时钟拨回一小时而出现两次；老师按第一次计算。若记录是第二次，真太阳时晚60分钟。":"Ở miền Nam, 23:00–23:59 ngày 12/06/1975 lặp hai lần khi đồng hồ lùi một giờ; thầy đang tính theo lần đầu. Nếu giấy tờ ghi lần sau, giờ mặt trời thực muộn hơn 60 phút.");
  }else if(exact){
   var total=b.hour*60+(b.minute||0)+(7-tz)*60;
   dayShift=Math.floor(total/1440);
