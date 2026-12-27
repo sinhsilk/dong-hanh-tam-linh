@@ -367,8 +367,8 @@ function dhHuaTra1314(text){
   for(var k=0;k<ev.length;k++){if(ev[k].kind==="other"&&/^\s*(con\s+)?(rủ|mời|đề nghị|yêu cầu|invited|asked)(?=[ \s,.:;]|$)/.test(before.slice(ev[k].end,ev[k].end+24)))return"other";}
   return ev[0].kind;}
  var pats=[
-  {promise:true,re:/(hứa\s*(trả|chia)|hứa|promis\w*(?:\s+to)?(?:\s+(pay|share|repay))?|承诺|答应)([^0-9]{0,30}?)([0-9]+(?:[.,][0-9]+)*)\s*(tỷ|tỉ|triệu|tr(?![a-zà-ỹ])|billion|million|亿|万|đồng|vnđ|vnd|nghìn|ngàn|đ(?![a-zà-ỹ]))/g},
-  {promise:false,re:/(trả lại|hoàn lại|trả(?!\s*lời|\s*góp)|chia(?!\s*sẻ)|repay|pay back|pay|share|dividend|payout|分红|支付|还)([^0-9]{0,24}?)([0-9]+(?:[.,][0-9]+)*)\s*(tỷ|tỉ|triệu|tr(?![a-zà-ỹ])|billion|million|亿|万|đồng|vnđ|vnd|nghìn|ngàn|đ(?![a-zà-ỹ]))/g}];
+  {promise:true,re:/(hứa\s*(trả|chia)|hứa|promis\w*(?:\s+to)?(?:\s+(pay|share|repay))?|承诺|答应)([^0-9]{0,48}?)([0-9]+(?:[.,][0-9]+)*)\s*(tỷ|tỉ|triệu|tr(?![a-zà-ỹ])|billion|million|亿|万|đồng|vnđ|vnd|nghìn|ngàn|đ(?![a-zà-ỹ]))/g},
+  {promise:false,re:/(trả lại|hoàn lại|trả(?!\s*lời|\s*góp)|chia(?!\s*sẻ)|repay|pay back|pay|share|dividend|payout|分红|支付|退还|返还|退|返|还|reimburse|refund|chuyển lại|chuyển khoản lại|gửi lại|send back|wire back|transfer back|寄回|汇回|转回)([^0-9]{0,24}?)([0-9]+(?:[.,][0-9]+)*)\s*(tỷ|tỉ|triệu|tr(?![a-zà-ỹ])|billion|million|亿|万|đồng|vnđ|vnd|nghìn|ngàn|đ(?![a-zà-ỹ]))/g}];
  var cands=[];
  pats.forEach(function(p){var m;while((m=p.re.exec(t))!==null){
   var verb=m[1],between=m[m.length-3]||"",amtRaw=m[m.length-2],unit=m[m.length-1];
@@ -378,12 +378,35 @@ function dhHuaTra1314(text){
   var amtStart=m.index+m[0].indexOf(amtRaw);
   /*hoiThayDiHoTro1801: tach ho tro gia dinh/doanh thu gop khoi hoan von - di hua ho tro sinh hoat 12tr/thang khong phai hua tra/chia cua doi tac, doanh thu gop khong phai tien hoan von; chi hua tra/chia/loi nhuan ro moi tinh hoan von*/
   var _cs1801=Math.max(t.lastIndexOf('.',m.index-1),t.lastIndexOf(';',m.index-1),t.lastIndexOf(',',m.index-1),t.lastIndexOf('。',m.index-1),t.lastIndexOf('，',m.index-1))+1;var _ce1801=t.length;['.',';',',','。','，'].forEach(function(c){var k=t.indexOf(c,m.index+m[0].length);if(k>=0&&k<_ce1801)_ce1801=k;});var _seg1801=t.slice(_cs1801,_ce1801);
-  var _traChia1801=/(trả(?!\s*lời|\s*góp)|trả lại|hoàn lại|hoàn vốn|chia(?!\s*sẻ)|lợi nhuận|phân chia|repay|pay back|dividend|payout|share|分红|回本|净利润)/.test(verb+" "+between)&&!/(không|chẳng|chưa|no|not|不是|不给|没有)[^.;]{0,60}(chia|lợi nhuận|dividend|payout|分红)/.test(_seg1801);
-  if(!_traChia1801&&/(hỗ trợ|trợ cấp|chu cấp|phụ cấp|cấp dưỡng|trợ giúp|tài trợ|biếu|cho con|cho tiền|gửi tiền|gửi|nuôi|help|support|cover|give|send|provide|资助|补贴|帮付|给我|承担)/.test(between))continue;
-  if(!_traChia1801&&/(sinh hoạt|chi tiêu|ăn ở|tiền nhà|tiền ăn|học phí|tiền học|chi phí|living|expenses|rent|tuition|生活|房租|学费)/.test(_seg1801))continue;
+  var _traChia1801=/(trả(?!\s*lời|\s*góp)|trả lại|hoàn lại|hoàn vốn|chia(?!\s*sẻ)|lợi nhuận|phân chia|repay|pay back|dividend|payout|share|分红|回本|净利润|还|退|返|give back|hand back|reimburse|refund)/.test(verb+" "+between)&&!/(không|chẳng|chưa|no|not|不是|不给|没有)[^.;]{0,60}(chia|lợi nhuận|dividend|payout|分红)/.test(_seg1801);
+  if(!_traChia1801&&/(hỗ trợ|trợ cấp|chu cấp|phụ cấp|cấp dưỡng|trợ giúp|tài trợ|biếu|cho con|cho tiền|gửi tiền|gửi|nuôi|help|support|cover|give|send|provide|资助|补贴|帮付|给我|承担)/.test(between)&&!/(lợi nhuận|profit|分红|back|hoàn|return)/.test(_seg1801))continue;
+  if(!_traChia1801&&/(sinh hoạt|chi tiêu|ăn ở|tiền nhà|tiền ăn|học phí|tiền học|chi phí|living|expenses|rent|tuition|生活|房租|学费)/.test(_seg1801)&&!/(cho con|to me|to us|my parents|my family|给我|还给我)/.test(_seg1801))continue;
   if(!_traChia1801&&/(doanh thu|doanh số|tổng thu|tiền bán hàng|thu về|sales|turnover|revenue|营业额|销售额|流水)/.test(_seg1801))continue;
   var payer=payerOf(m.index,p.promise);
+  if(!p.promise&&/(cho (con|tôi|mình|tớ|chúng con|chúng tôi|chúng mình|tụi con|gia đình con|nhà con|vợ con|bố mẹ con)|to me|pay me|repay me|pay us|give me|give us|my family|my parents|our family|给我|家人|我家|还我|还给我|还给我们)/.test(verb+between+" "+t.slice(m.index+m[0].length,m.index+m[0].length+28)))payer="other";
+  var _clause1918=t.slice(Math.max(t.lastIndexOf(",",m.index-1),t.lastIndexOf("，",m.index-1))+1,m.index);
+  if(!p.promise&&payer!=="other"&&_clause1918.trim().length>=2&&!/^(con|mình|tôi|tớ|i|we|自己|我们|本人|我自己|咱们|每月|đem|nhanh|then|will|later|monthly|each|mỗi|tháng nào|đều|cứ|每个月|随后|然后|rồi|sau|và|and|tự|sẽ|chính|vội|hằng|vay|mượn|nợ|borrow|loan|贷款|借款)/.test(_clause1918.trim()))payer="other";
+
+  if(payer!=="other"&&/((vay|mượn|nợ)[^.;,]{0,30}(con|tôi|mình|tớ)(?=[\s,;:.!?]|$)|(vay|mượn|nợ)[^.;]{0,80}(từ|của)\s+(phía\s+)?(con|tôi|mình)|owes[^.;]{0,60}me|(borrowed|loan)[^.;]{0,40}from me|从我[^.;]{0,6}借|借了我的|借走我的|向我借|欠我|欠着我)/.test(t.slice(Math.max(0,m.index-100),m.index+m[0].length)))payer="other";
   if(payer==="self")continue; /*con tra/hua tra la khoan con phai tra, khong phai tien hua nhan*/
+  /*khachThuLuan1918: hua gop von/dat coc/thue/mua va con tu tra no vay khong phai tien hua nhan; chi nguoi khac hua tra/chia loi nhuan moi hoi ky*/
+  var _win1918=verb+between+' '+t.slice(m.index+m[0].length,m.index+m[0].length+40);
+  if(/(chia sẻ|hoàn thành|trả lời|share[^.;]{0,20}(premises|shop|space))/.test(_win1918))continue;
+  if(/(tiền thuê|tiền cọc|tiền điện|tiền lương|tiền hàng|tiền thuế|nợ thẻ|nhà cung cấp|chủ nợ|ngân hàng|chủ nhà|rent|landlord|bank|salaries|salary|supplier|taxes|credit card|share[^.;]{0,15}costs|房贷|银行|房租|水电费|信用卡)/.test(verb+between)&&!/(cho (con|tôi|mình|chúng con)|to me|to us|pay me|pay us|my parents|my family|给我|还我|还给我|还给我们)/.test(_win1918))continue;
+  if(/(cho|to|给)\s*(chủ nợ|ngân hàng|chủ nhà|nhà cung cấp|the bank|the landlord|银行|房东)/.test(t.slice(m.index+m[0].length,m.index+m[0].length+40)))continue;
+  if(p.promise&&/^(cho|to|for)/.test(between.trim())&&/(dì|cô|mẹ|bố|cha|chú|bác|aunt|uncle|mother|father|hỗ trợ|support|sinh hoạt|trợ cấp)/.test(t.slice(Math.max(0,m.index-60),m.index+m[0].length+28)))continue;
+  var _after1918=t.slice(m.index+m[0].length,m.index+m[0].length+60);
+  var _recip1918=/(cho (con|tôi|mình|chúng con|chúng tôi|tụi con|gia đình con|nhà con|vợ con|bố mẹ con)|to me|to us|pay me|pay us|my family|my parents|our family|给我|还我|还给我|还给我们|家人|我家)/.test(_win1918);
+  if(!_recip1918&&/(cho|to|给)\s*[a-zà-ỹ]|给[一-鿿]{2}/.test(_after1918)&&!/(lợi nhuận|profit|分红)/.test(_win1918))continue;
+  if(!_recip1918&&/^\s*(phí|in rent|rent|chi phí)/.test(_after1918))continue;
+  var _obj1918=between.replace(/(lại|cho|to|me|us|con|tôi|mình|góp|the|a|of|for|每|月)/g,'').replace(/[^a-zà-ỹ一-鿿]/g,'');
+  if(!_recip1918&&/(trả|chia|pay|share|repay|还|分)/.test(verb+between.slice(0,4))&&_obj1918.length>=2&&!/(lợi nhuận|profit|分红|mua lại|buy|repurchase|deposit|押金|定金|保证金|hoàn|return|refund|back|退|返)/.test(_win1918))continue;
+  if(/(deposit|押金|定金|保证金)/.test(t.slice(Math.max(0,m.index-60),m.index+m[0].length+80))&&!/(cho (con|tôi|mình)|to me|给我|还我|trả lại|hoàn|refund|return|pay back|back|reimburse|hand back|give back|退|返|交还|归还|退回|退给)/.test(between+' '+t.slice(m.index+m[0].length,m.index+m[0].length+28)))continue;
+  var _ctx1918=t.slice(Math.max(0,m.index-100),m.index+m[0].length+28);
+  var _bare1918=/^(hứa|promis\w*(?:\s+to)?|承诺|答应)$/.test(verb);
+  if(p.promise&&_bare1918&&between.trim().length>=2&&!/^(cho|to|for)(?=[\s,;:.!?]|$)/.test(between.trim())&&!/(trả|chia|hoàn|pay|share|repay|return|refund|reimburse|pay back|give back|hand back|chuyển lại|chuyển khoản lại|gửi lại|send back|wire back|transfer back|send[^.;]{0,20}back|寄回|汇回|转回|mua lại|chuộc lại|thu mua|buy out|purchase[^.;]{0,20}back|sang nhượng|chuyển nhượng|mua[^.;]{0,30}lại|acquire[^.;]{0,20}(stake|shares)|buy[^.;]{0,20}back|repurchase|take over|回购|买回|收购|还|分|退|返|交还|归还)/.test(between+' '+t.slice(m.index+m[0].length,m.index+m[0].length+28)))continue;
+  var _sent1918=t.slice(Math.max(t.lastIndexOf(".",m.index-1),t.lastIndexOf(";",m.index-1),t.lastIndexOf("\n",m.index-1),t.lastIndexOf("。",m.index-1))+1,m.index+m[0].length+28);
+  if(!p.promise&&payer!=="other"&&/(vay|nợ|lãi|trả góp|ngân hàng|loan|borrow|debt|mortgage|interest|贷款|借款|利息)/.test(_sent1918)&&!/(cho con|to me|给我)/.test(t.slice(m.index+m[0].length,m.index+m[0].length+28))&&!/^\s*(anh|chị|em|ông|bà|mr\.?|mrs\.?|he|she|他|她)(?=[\s,;:.!?]|$)/.test(t.slice(t.lastIndexOf(",",m.index-1)+1,m.index))&&!(t.lastIndexOf("，",m.index-1)>=0&&/^\s*[一-鿿]{2,4}(还|分|支付)/.test(t.slice(t.lastIndexOf("，",m.index-1)+1,m.index+4))))continue;
   var amount=dhSoTien1813(amtRaw,unit);
   var after=t.slice(m.index+m[0].length,m.index+m[0].length+16);
   var ambiguous=/khoảng|tầm|chừng|about|around|大约|左右/.test(between)||/^\s*(?:[-–—~]|hoặc|or|到)\s*[0-9]/.test(after);
@@ -395,9 +418,9 @@ function dhHuaTra1314(text){
  }});
  if(!cands.length){
   /* hua tra/chia co nhac tien ma khong doc duoc so ro (vd khoang 5-6 trieu, hua tra mot khoan) */
-  var mm=t.match(/(hứa\s*(trả|chia)|promis\w*\s*(?:to\s*)?(pay|share|repay)|承诺|答应)[^.;。；]{0,40}?(triệu|tỷ|million|billion|万|亿)/);
+  var mm=t.match(/(hứa[^.;。；]{0,80}?(trả|chia|hoàn|gửi lại|chuyển lại|thanh toán)|promis\w*[^.;。；]{0,80}?\b(pay|share|repay|return|refund|reimburse|send back|give back|wire back|transfer back)\b|(承诺|答应)[^。；]{0,60}?(还|分|退|返|寄回|汇回|转回|补偿))[^.;。；]{0,40}?(triệu|tỷ|million|billion|万|亿)|(hứa|promis\w*|承诺|答应)[^.;。；]{0,30}?(triệu|tỷ|million|billion|万|亿)[^.;。；]{0,40}?(trả|chia|hoàn|pay|share|repay|return|还|分|退|返)/);
   if(mm&&/(hỗ trợ|trợ cấp|chu cấp|phụ cấp|cấp dưỡng|support|资助|补贴|给我|承担)/.test(mm[0])&&/(sinh hoạt|chi tiêu|living|expenses|生活|房租|学费)/.test(mm[0])&&!/(chia|lợi nhuận|dividend|分红)/.test(mm[0]))return null;/*hoiThayDiHoTro1801 fallback*/
-  if(mm&&!/trả lời|reply|答复/.test(mm[0])&&payerOf(mm.index,true)!=="self")return{found:true,index:mm.index,amount:null,period:periodNear(mm.index,mm.index+mm[0].length,mm.index),label:"",monthlyEq:0,verb:/chia|share/.test(mm[0])?"chia":"trả",payer:"other",payerKnown:true,ambiguous:true,promise:true};
+  if(mm&&!/trả lời|reply|答复/.test(mm[0])&&!(/(deposit|押金|定金)/.test(t.slice(mm.index,mm.index+mm[0].length+28))&&!/(cho (con|tôi|mình)|to me|给我|还我|trả lại|hoàn|refund|return|pay back|back|reimburse|hand back|give back|退|返|交还|归还|退回|退给)/.test(mm[0]))&&!(/(góp|hùn|đầu tư|đặt cọc|thuê|mua|contribute|invest|buy|purchase|rent|lease|order|deposit|出资|投入|入股|买|租|订|押金|定金)/.test(mm[0])&&!/(trả|chia|hoàn|gửi lại|chuyển lại|thanh toán|pay|share|repay|return|refund|reimburse|send back|give back|wire back|transfer back|还|分|退|返|寄回|汇回|转回|补偿)/.test(mm[0]))&&!/(chia sẻ|hoàn thành|trả lời|share[^.;]{0,20}(premises|shop|space)|tiền thuê|tiền cọc|tiền điện|tiền lương|tiền hàng|nợ thẻ|nhà cung cấp|chủ nợ|ngân hàng|rent|bank|salaries|salary|supplier|taxes|credit card|share[^.;]{0,15}costs|房贷|银行|水电费|信用卡|con trả|i pay|我还|trả tiền|trả phí|chia chi phí|pay utilities|pay wages|share the expenses|还工资|还税款|cho người|to the|deposit)/.test(t.slice(mm.index,mm.index+mm[0].length+80))/*khachThuLuan1918*/&&payerOf(mm.index,true)!=="self")return{found:true,index:mm.index,amount:null,period:periodNear(mm.index,mm.index+mm[0].length,mm.index),label:"",monthlyEq:0,verb:/chia|share/.test(mm[0])?"chia":"trả",payer:"other",payerKnown:true,ambiguous:true,promise:true};
   return null;}
  cands.sort(function(a,b){return a.index-b.index;});
  return cands[0];
