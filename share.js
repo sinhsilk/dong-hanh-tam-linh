@@ -1240,8 +1240,8 @@
       var _p0649=fetch("https://api.lll.vn/agent/speak",{method:"POST",signal:ctrl?ctrl.signal:undefined,
         headers:{"Content-Type":"application/json"},body:JSON.stringify({text:segs[i],lang:dhLang(),voice:"thai-son"})})
         .then(function(r){if(!r.ok)throw new Error("speak");return r.blob();})
-        .then(function(b){clearTimeout(timer);if(!b||b.size<=2000)throw new Error("speak-empty");state.blobs[i]=b;delete state.fetching2235[i];return b;},/*audioTronBo0649b timer toi het body*/
-              function(e){clearTimeout(timer);delete state.fetching2235[i];throw e;});
+        .then(function(b){clearTimeout(timer);if(!b||b.size<=2000)throw new Error("speak-empty");state.blobs[i]=b;delete state.fetching2235[i];return b;})/*audioRongThuLai0754: catch rieng, throw trong onOk cung xoa dem doan loi*/
+        .catch(function(e){clearTimeout(timer);delete state.fetching2235[i];delete state.blobs[i];throw e;});
       state.fetching2235[i]=_p0649;return _p0649;}
     function playSeg(i){
       if(state.cancelled)return;
@@ -1266,7 +1266,7 @@
         var pr=audio.play();if(pr&&pr.catch)pr.catch(function(){if(!state.cancelled&&gen1927===state.gen1927){state.paused1406=true;btn.textContent=T.resume;say(T.resume);}});/*audioIos2226 bi chan thi khach bam nut phat goc*/
       }).catch(function(){if(state.cancelled||gen1927!==state.gen1927)return;
         state.retried0649=state.retried0649||{};
-        if(!state.retried0649[i]){state.retried0649[i]=1;say(T.making+(i+1)+T.of+segs.length);
+        if(!state.retried0649[i]){state.retried0649[i]=1;if(state.fetching2235)delete state.fetching2235[i];delete state.blobs[i];/*audioRongThuLai0754 xoa dem doan loi truoc thu lai*/say(T.making+(i+1)+T.of+segs.length);
           setTimeout(function(){if(!state.cancelled&&gen1927===state.gen1927)playSeg(i);},1000);/*audioTronBo0649b thu lai doan 1 lan*/}
         else fail();});}
     function fail(){if(dhAudioState1406!==state)return;/*audioKhan1932: loi cu muon khong dung phien moi*/state.cancelled=true;state.gen1927++;state.ctrls1927.forEach(function(c){try{c.abort();}catch(e){}});if(state.player1424&&state.player1424.bar)state.player1424.bar.remove();btn.removeAttribute("data-playing1406");btn.textContent=T.btn;say(T.fail);if(dhAudioState1406===state)dhAudioState1406=null;}/*audioKhan1927: loi thi go thanh, X khong chet*/
