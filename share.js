@@ -699,7 +699,7 @@
       },300);
       abortCtrl=(window.AbortController?new AbortController():null);
       var timer=setTimeout(function(){if(abortCtrl)abortCtrl.abort();},45000);
-      var _p2235=fetch("https://api.lll.vn/agent/speak",{method:"POST",signal:abortCtrl?abortCtrl.signal:undefined,
+      return fetch("https://api.lll.vn/agent/speak",{method:"POST",signal:abortCtrl?abortCtrl.signal:undefined,/*videoVoiceReturn0659*/
         headers:{"Content-Type":"application/json"},body:JSON.stringify({text:text1146||script,lang:dhLang()})})
         .then(function(r){if(!r.ok){clearTimeout(timer);throw new Error("speak");}return r.blob();})/*p0p1ChuyenGia1252: han 45 giay giu toi khi tai het tieng*/
         .then(function(b){clearTimeout(timer);return b;})
@@ -1202,7 +1202,7 @@
       var ctrl=window.AbortController?new AbortController():null;
       if(ctrl)state.ctrls1927.push(ctrl);/*audioKhan1927: huy phien abort fetch*/
       var timer=setTimeout(function(){if(ctrl)ctrl.abort();},180000)/*audioIos2226*/;
-      return fetch("https://api.lll.vn/agent/speak",{method:"POST",signal:ctrl?ctrl.signal:undefined,
+      var _p2235=fetch("https://api.lll.vn/agent/speak",{method:"POST",signal:ctrl?ctrl.signal:undefined,/*videoVoiceReturn0659*/
         headers:{"Content-Type":"application/json"},body:JSON.stringify({text:segs[i],lang:dhLang(),voice:"thai-son"})})/*audioKhan1927: Nam mien Nam*/
         .then(function(r){clearTimeout(timer);if(!r.ok)throw new Error("speak");return r.blob();})
         .then(function(b){if(!b||b.size<=2000)throw new Error("speak-empty");state.blobs[i]=b;return b;});
