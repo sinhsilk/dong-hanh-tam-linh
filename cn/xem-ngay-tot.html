@@ -209,7 +209,8 @@ if(am){var _p1512=am.split("/"),_k1512=dhAm1512(+_p1512[0],+_p1512[1],+_p1512[2]
   +(han?" 必须在此之前完成的硬期限 "+vn(han)+".":(khongHan?" 我没有硬期限.":""))
   +(tranh?" 需要避开： "+tranh+".":"")+(nam?" 主要人物出生年份："+nam+"。":"")
   +(huong?" 大门朝向： "+huong+".":"")+(ke?" 我正在权衡的事： "+ke:"");/*khachThuLuan2118*/
- var q="请老师帮我择日。 "+basis /*kiemKhach2132: nhap khach thay chi la loi ke thuong, chi dan noi bo nam o worker*/
+ var _am2118=_kt1709.ds.slice(0,31).map(function(s){var p=s.split("-");var l=dhSolar2Lunar1512(+p[2],+p[1],+p[0]);return vn(s)+"是农历"+l.d+"/"+l.m+(l.leap?"闰月":"");}).join("；");/*khachThuLuan2118chonNgay2812*/
+ var q="请老师帮我择日。 "+basis+"每个可行日期对应的农历："+_am2118+"。"+"请结合主事人的出生年、门向、需要避开的日期时段和我给的截止期限；帮我算清 A、B 两个选择涉及的金额，提及相关人员和我尚未提供的文件，然后定一个主选日和一个备选日，并给出上午的建议时辰。" /*kiemKhach2132: nhap khach thay chi la loi ke thuong, chi dan noi bo nam o worker*/
   +" 已经按我能办的区间"+(han?"和硬期限":"")+"筛好的可行日子是："+(_kt1709.n<=31?_ds1709:("从 "+vn(tu)+" 到 "+_cuoi1709+"，共 "+_kt1709.n+" 天连续"))+"。请只在这份清单里选，不要另算区间，也不要提出清单外的日子，包括备选日子。"+(_soNgay1512===1?" 清单里只有一天，就是 "+vn(tu)+"，请只看那唯一的一天，附理由和建议时辰，不要再加任何备选日子。":" 请在上面的清单里给我两个日期选择，每个附理由和建议时辰，然后帮我定一个最该选的日子和一个备选日子，两个都在上面的清单里。")+(han?(_soNgay1512===1?" 那一天必须在硬期限之前 "+vn(han)+"。":" 两个选择都必须在硬期限之前 "+vn(han)+"。"):"");/*kiemKhach1559*/
  return {basis:basis,q:q};
 }
