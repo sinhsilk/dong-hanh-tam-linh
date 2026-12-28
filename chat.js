@@ -36,7 +36,7 @@ box.innerHTML=
  '<button id="chatSend" type="submit">Nhận gợi ý</button></form>'+
  '<p class="note chatFree">Lượt đầu con đọc miễn phí, không cần đăng ký. '+
  'Điều bạn kể chỉ lưu trên máy của bạn. Nếu bạn đang rất buồn, lo sợ hoặc thấy mình không an toàn, hãy gọi '+
- '<a href="tel:115">cấp cứu 115</a> ngay.</p>'+
+ '<a href="tel:115" style="display:inline-flex;align-items:center;justify-content:center;min-height:56px;background:#f5efe4;color:#7c2415;font-weight:800;border-radius:999px;padding:12px 22px;margin:10px 8px 0 0;text-decoration:none">cấp cứu 115</a> ngay.</p>'+
  '<div class="otherWays"><h2>Cách xem khác</h2><div class="otherGrid">'+
  '<button type="button" data-ask="Mình muốn rút 3 lá Tarot">Tarot</button>'+
  '<button type="button" data-ask="Mình muốn xem thần số học">Thần số học</button>'+
@@ -400,7 +400,7 @@ function handle(text,val){
 
  if(typeof crisisText==="function"&&crisisText(text)){
   endFlow();
-  addMsg("<p>"+esc(crisisReply())+"</p><p><a href=\"tel:115\">Bạn gọi cấp cứu 115 ngay nhé</a></p>");
+  addMsg("<p>"+esc(crisisReply())+"</p><p><a href=\"tel:115\" style=\"display:inline-flex;align-items:center;justify-content:center;min-height:56px;background:#f5efe4;color:#7c2415;font-weight:800;border-radius:999px;padding:12px 22px;margin:10px 8px 0 0;text-decoration:none\">Bạn gọi cấp cứu 115 ngay nhé</a></p>");
   return;
  }
  if(/^(thoi|huy|huy|dung lai|minh muon hoi mot dieu khac|hoi dieu khac)/.test(t)){
@@ -879,7 +879,7 @@ function sendPending(){
  if(box){box.classList.remove("show");box.innerHTML=""}
  if(note&&typeof crisisText==="function"&&crisisText(note)){
   addMsg("<p>"+esc(note)+"</p>",true);
-  addMsg("<p>"+esc(crisisReply())+"</p><p><a href=\"tel:115\">Bạn gọi cấp cứu 115 ngay nhé</a></p>");
+  addMsg("<p>"+esc(crisisReply())+"</p><p><a href=\"tel:115\" style=\"display:inline-flex;align-items:center;justify-content:center;min-height:56px;background:#f5efe4;color:#7c2415;font-weight:800;border-radius:999px;padding:12px 22px;margin:10px 8px 0 0;text-decoration:none\">Bạn gọi cấp cứu 115 ngay nhé</a></p>");
   return;
  }
  var msg=addMsg('<img class="chatPhotoImg" alt="Ảnh bạn đã gửi trong cuộc trò chuyện">'+
@@ -972,3 +972,5 @@ if(!init()){
 }
 window.DHTL_CHAT_PHOTO={init:init};
 })();
+
+/*kiemKhach1448tel115Dong nut goi 115 >=56px*/
