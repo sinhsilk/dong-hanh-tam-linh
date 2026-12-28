@@ -10735,14 +10735,14 @@ function render(data){
   return s;}
  /* ---------- trich thuc the ---------- */
  var REL="(?:bà ngoại|bà nội|ông ngoại|ông nội|mẹ chồng|bố chồng|cha chồng|mẹ vợ|bố vợ|cha vợ|chị chồng|anh chồng|em chồng|anh vợ|chị vợ|em vợ|dì họ|cậu họ|chú họ|bác họ|cô họ|mợ họ|chị họ|anh họ|em họ|chị dâu|anh rể|em rể|em dâu|chị gái họ|anh trai họ|em gái họ|em trai họ|chị gái|anh trai|em gái|em trai|bạn đồng nghiệp cũ|đồng nghiệp cũ|bạn học cũ|bạn cũ|bạn thân|hàng xóm|dì|cậu|chú|bác|cô|mợ|mẹ|bố|cha)";
- var NAME="((?!(?:hứa|rủ|mời|chưa|gánh|đỡ|san|tiếp|phụ|hỗ)\\b)[A-ZÀ-Ỹ][a-zà-ỹ]+(?:\\s+(?!(?:hứa|rủ|mời|chưa|gánh|đỡ|san|tiếp|phụ|hỗ)\\b)[A-ZÀ-Ỹ][a-zà-ỹ]+){1,2})";
+ var NAME="((?!(?:hứa|rủ|mời|chưa|gánh|đỡ|san|tiếp|phụ|hỗ|bù)\\b)[A-ZÀ-Ỹ][a-zà-ỹ]+(?:\\s+(?!(?:hứa|rủ|mời|chưa|gánh|đỡ|san|tiếp|phụ|hỗ|bù)\\b)[A-ZÀ-Ỹ][a-zà-ỹ]+){1,2})";
  function partnerOf(t){var s=S(t);
-  var re=new RegExp("("+REL+")(\\s+bên\\s+(?:nội|ngoại|mẹ|cha|bố))?(?:\\s+(?:của con|con))?\\s+(?:là\\s+)?(?:anh\\s+|chị\\s+|em\\s+|ông\\s+|bà\\s+)?"+NAME+"\\s+(?:rủ|mời|hứa chia|chưa đưa|cần con trả lời)","i");
+  var re=new RegExp("("+REL+")(\\s+bên\\s+(?:nội|ngoại|mẹ|cha|bố|chồng|vợ))?(?:\\s+(?:của con|con))?\\s+(?:là\\s+)?(?:anh\\s+|chị\\s+|em\\s+|ông\\s+|bà\\s+)?"+NAME+"\\s+(?:rủ|mời|hứa chia|chưa đưa|cần con trả lời)","i");
   var m=s.match(re);if(!m)return null;
   return {rel:(m[1]+(m[2]||"")).toLowerCase().replace(/\s+/g," "),name:m[3],full:(m[1]+(m[2]||"")).toLowerCase().replace(/\s+/g," ")+" "+m[3]};}
- function payerOf(t){var s=S(t);
-  var re=new RegExp("("+REL+")(\\s+bên\\s+(?:nội|ngoại|mẹ|cha|bố))?(?:\\s+(?:của con|con))?\\s+(?:là\\s+)?(?:anh\\s+|chị\\s+|em\\s+|ông\\s+|bà\\s+)?(?:"+NAME+"\\s+)?(?:hứa\\s+)?(san sẻ thêm|san sẻ|gánh đỡ|đỡ đần|đỡ|bù thêm|bù|tiếp sức sinh hoạt|tiếp sức|phụ thêm|hỗ trợ thêm|phụ|hỗ trợ)(?:\\s+(?:tiền thuê mặt bằng|tiền thuê nhà|tiền thuê|tiền nhà|tiền điện nước|tiền điện|tiền nước|tiền kho bãi|tiền mặt bằng|tiền học của con|tiền học|sinh hoạt|tiền xe|chi tiêu))?\\s+(\\d+(?:[.,]\\d+)?)\\s*triệu(?:\\s*/\\s*tháng|\\s+mỗi tháng|\\s+một tháng)?[^.;]{0,40}?(?:kể từ|bắt đầu từ|từ)\\s+(?:tháng\\s*)?(\\d{1,2}\\/\\d{4})","i");
-  var m=s.match(re);if(!m)return null;if(/\b(không|chẳng|chưa)\s+(?:hứa\s+)?(đỡ|bù|phụ|hỗ trợ|san sẻ|gánh|tiếp sức)/i.test(m[0]))return null;/*xa1938tarot1953giacMo2812*/
+ function payerOf(t){/*xa1958thanSo2018soDienThoai2812*/var s=S(t);
+  var re=new RegExp("("+REL+")(\\s+bên\\s+(?:nội|ngoại|mẹ|cha|bố|chồng|vợ))?(?:\\s+(?:của con|con))?\\s+(?:là\\s+)?(?:anh\\s+|chị\\s+|em\\s+|ông\\s+|bà\\s+)?(?:"+NAME+"\\s+)?(?:hứa\\s+)?(bù đắp thêm|bù đắp|san sẻ thêm|san sẻ|gánh đỡ|đỡ đần|đỡ|bù thêm|bù|tiếp sức sinh hoạt|tiếp sức|phụ thêm|hỗ trợ thêm|phụ|hỗ trợ)(?:\\s+(?:tiền thuê kho|tiền thuê xưởng|tiền thuê mặt bằng|tiền thuê nhà|tiền thuê|tiền nhà|tiền điện nước|tiền điện|tiền nước|tiền kho bãi|tiền mặt bằng|tiền học của con|tiền học phí|tiền học|sinh hoạt|tiền xe|chi tiêu))?\\s+(\\d+(?:[.,]\\d+)?)\\s*triệu(?:\\s*/\\s*tháng|\\s+mỗi tháng|\\s+một tháng)?[^.;]{0,40}?(?:kể từ|bắt đầu từ|từ)\\s+(?:tháng\\s*)?(\\d{1,2}\\/\\d{4})","i");
+  var m=s.match(re);if(!m)return null;if(/\b(không|chẳng|chưa)\s+(?:hứa\s+)?(đỡ|bù|phụ|hỗ trợ|san sẻ|gánh|tiếp sức)/i.test(m[0]))return null;/*xa1958thanSo2018soDienThoai2812-guard*/if(/\b(không|chẳng|chưa)\s+(?:hứa\s+)?(đỡ|bù|phụ|hỗ trợ|san sẻ|gánh|tiếp sức)/i.test(m[0]))return null;/*xa1938tarot1953giacMo2812*/
   var rel=(m[1]+(m[2]||"")).toLowerCase().replace(/\s+/g," ");
   return {rel:rel,name:m[3]||"",verb:m[4].toLowerCase().replace(/^hứa\s+/,""),amt:num(m[5]),from:m[6],full:rel+(m[3]?" "+m[3]:"")};}
  function giayOf(t){var out=[],m,re=/"([^"]{10,300})"|“([^”]{10,300})”/g,s=S(t);
@@ -10841,7 +10841,7 @@ function render(data){
     if(rel)out=out.replace(new RegExp(escRe(rel)+"\\s+(?:anh\\s+|chị\\s+|em\\s+)?"+escRe(first)+"(?!\\s+"+escRe(pRest)+")","gi"),partner.full);});}
    var payRelBase=pay?pay.rel.replace(/\s+bên\s+(nội|ngoại|mẹ|cha|bố)$/,""):"";
    if(relBase&&relBase!==payRelBase)
-    out=out.replace(new RegExp(escRe(relBase)+"(?![A-Za-zÀ-ỹ])(?!\\s+(?:bên\\s+(?:nội|ngoại|mẹ|cha|bố)\\s+)?"+escRe(first)+")(?![\\s,]+(?:hứa\\s+)?(?:hỗ trợ|gánh đỡ|đỡ đần|san sẻ|tiếp sức|phụ)\\s+[\\d.,]+\\s*triệu)","gi"),partner.full);
+    out=out.replace(new RegExp(escRe(relBase)+"(?![A-Za-zÀ-ỹ])(?!\\s+(?:bên\\s+(?:nội|ngoại|mẹ|cha|bố|chồng|vợ)\\s+)?"+escRe(first)+")(?![\\s,]+(?:hứa\\s+)?(?:hỗ trợ|gánh đỡ|đỡ đần|san sẻ|tiếp sức|phụ)\\s+[\\d.,]+\\s*triệu)","gi"),partner.full);
    out=out.replace(new RegExp("(?:anh|chị|em)\\s+"+escRe(partner.name),"gi"),partner.full);
    out=out.replace(new RegExp(escRe(partner.full)+"\\s+"+escRe(partner.name),"g"),partner.full);
   }
@@ -11361,14 +11361,14 @@ function render(data){
   return s;}
  /* ---------- trich thuc the ---------- */
  var REL="(?:bà ngoại|bà nội|ông ngoại|ông nội|mẹ chồng|bố chồng|cha chồng|mẹ vợ|bố vợ|cha vợ|chị chồng|anh chồng|em chồng|anh vợ|chị vợ|em vợ|dì họ|cậu họ|chú họ|bác họ|cô họ|mợ họ|chị họ|anh họ|em họ|chị dâu|anh rể|em rể|em dâu|chị gái họ|anh trai họ|em gái họ|em trai họ|chị gái|anh trai|em gái|em trai|bạn đồng nghiệp cũ|đồng nghiệp cũ|bạn học cũ|bạn cũ|bạn thân|hàng xóm|dì|cậu|chú|bác|cô|mợ|mẹ|bố|cha)";
- var NAME="((?!(?:hứa|rủ|mời|chưa|gánh|đỡ|san|tiếp|phụ|hỗ)\\b)[A-ZÀ-Ỹ][a-zà-ỹ]+(?:\\s+(?!(?:hứa|rủ|mời|chưa|gánh|đỡ|san|tiếp|phụ|hỗ)\\b)[A-ZÀ-Ỹ][a-zà-ỹ]+){1,2})";
+ var NAME="((?!(?:hứa|rủ|mời|chưa|gánh|đỡ|san|tiếp|phụ|hỗ|bù)\\b)[A-ZÀ-Ỹ][a-zà-ỹ]+(?:\\s+(?!(?:hứa|rủ|mời|chưa|gánh|đỡ|san|tiếp|phụ|hỗ|bù)\\b)[A-ZÀ-Ỹ][a-zà-ỹ]+){1,2})";
  function partnerOf(t){var s=S(t);
-  var re=new RegExp("("+REL+")(\\s+bên\\s+(?:nội|ngoại|mẹ|cha|bố))?(?:\\s+(?:của con|con))?\\s+(?:là\\s+)?(?:anh\\s+|chị\\s+|em\\s+|ông\\s+|bà\\s+)?"+NAME+"\\s+(?:rủ|mời|hứa chia|chưa đưa|cần con trả lời)","i");
+  var re=new RegExp("("+REL+")(\\s+bên\\s+(?:nội|ngoại|mẹ|cha|bố|chồng|vợ))?(?:\\s+(?:của con|con))?\\s+(?:là\\s+)?(?:anh\\s+|chị\\s+|em\\s+|ông\\s+|bà\\s+)?"+NAME+"\\s+(?:rủ|mời|hứa chia|chưa đưa|cần con trả lời)","i");
   var m=s.match(re);if(!m)return null;
   return {rel:(m[1]+(m[2]||"")).toLowerCase().replace(/\s+/g," "),name:m[3],full:(m[1]+(m[2]||"")).toLowerCase().replace(/\s+/g," ")+" "+m[3]};}
  function payerOf(t){var s=S(t);
-  var re=new RegExp("("+REL+")(\\s+bên\\s+(?:nội|ngoại|mẹ|cha|bố))?(?:\\s+(?:của con|con))?\\s+(?:là\\s+)?(?:anh\\s+|chị\\s+|em\\s+|ông\\s+|bà\\s+)?(?:"+NAME+"\\s+)?(?:hứa\\s+)?(san sẻ thêm|san sẻ|gánh đỡ|đỡ đần|đỡ|bù thêm|bù|tiếp sức sinh hoạt|tiếp sức|phụ thêm|hỗ trợ thêm|phụ|hỗ trợ)(?:\\s+(?:tiền thuê mặt bằng|tiền thuê nhà|tiền thuê|tiền nhà|tiền điện nước|tiền điện|tiền nước|tiền kho bãi|tiền mặt bằng|tiền học của con|tiền học|sinh hoạt|tiền xe|chi tiêu))?\\s+(\\d+(?:[.,]\\d+)?)\\s*triệu(?:\\s*/\\s*tháng|\\s+mỗi tháng|\\s+một tháng)?[^.;]{0,40}?(?:kể từ|bắt đầu từ|từ)\\s+(?:tháng\\s*)?(\\d{1,2}\\/\\d{4})","i");
-  var m=s.match(re);if(!m)return null;if(/\b(không|chẳng|chưa)\s+(?:hứa\s+)?(đỡ|bù|phụ|hỗ trợ|san sẻ|gánh|tiếp sức)/i.test(m[0]))return null;/*xa1938tarot1953giacMo2812*/
+  var re=new RegExp("("+REL+")(\\s+bên\\s+(?:nội|ngoại|mẹ|cha|bố|chồng|vợ))?(?:\\s+(?:của con|con))?\\s+(?:là\\s+)?(?:anh\\s+|chị\\s+|em\\s+|ông\\s+|bà\\s+)?(?:"+NAME+"\\s+)?(?:hứa\\s+)?(bù đắp thêm|bù đắp|san sẻ thêm|san sẻ|gánh đỡ|đỡ đần|đỡ|bù thêm|bù|tiếp sức sinh hoạt|tiếp sức|phụ thêm|hỗ trợ thêm|phụ|hỗ trợ)(?:\\s+(?:tiền thuê kho|tiền thuê xưởng|tiền thuê mặt bằng|tiền thuê nhà|tiền thuê|tiền nhà|tiền điện nước|tiền điện|tiền nước|tiền kho bãi|tiền mặt bằng|tiền học của con|tiền học phí|tiền học|sinh hoạt|tiền xe|chi tiêu))?\\s+(\\d+(?:[.,]\\d+)?)\\s*triệu(?:\\s*/\\s*tháng|\\s+mỗi tháng|\\s+một tháng)?[^.;]{0,40}?(?:kể từ|bắt đầu từ|từ)\\s+(?:tháng\\s*)?(\\d{1,2}\\/\\d{4})","i");
+  var m=s.match(re);if(!m)return null;if(/\b(không|chẳng|chưa)\s+(?:hứa\s+)?(đỡ|bù|phụ|hỗ trợ|san sẻ|gánh|tiếp sức)/i.test(m[0]))return null;/*xa1958thanSo2018soDienThoai2812-guard*/if(/\b(không|chẳng|chưa)\s+(?:hứa\s+)?(đỡ|bù|phụ|hỗ trợ|san sẻ|gánh|tiếp sức)/i.test(m[0]))return null;/*xa1938tarot1953giacMo2812*/
   var rel=(m[1]+(m[2]||"")).toLowerCase().replace(/\s+/g," ");
   return {rel:rel,name:m[3]||"",verb:m[4].toLowerCase().replace(/^hứa\s+/,""),amt:num(m[5]),from:m[6],full:rel+(m[3]?" "+m[3]:"")};}
  function giayOf(t){var out=[],m,re=/"([^"]{10,300})"|“([^”]{10,300})”/g,s=S(t);
@@ -11467,7 +11467,7 @@ function render(data){
     if(rel)out=out.replace(new RegExp(escRe(rel)+"\\s+(?:anh\\s+|chị\\s+|em\\s+)?"+escRe(first)+"(?!\\s+"+escRe(pRest)+")","gi"),partner.full);});}
    var payRelBase=pay?pay.rel.replace(/\s+bên\s+(nội|ngoại|mẹ|cha|bố)$/,""):"";
    if(relBase&&relBase!==payRelBase)
-    out=out.replace(new RegExp(escRe(relBase)+"(?![A-Za-zÀ-ỹ])(?!\\s+(?:bên\\s+(?:nội|ngoại|mẹ|cha|bố)\\s+)?"+escRe(first)+")(?![\\s,]+(?:hứa\\s+)?(?:hỗ trợ|gánh đỡ|đỡ đần|san sẻ|tiếp sức|phụ)\\s+[\\d.,]+\\s*triệu)","gi"),partner.full);
+    out=out.replace(new RegExp(escRe(relBase)+"(?![A-Za-zÀ-ỹ])(?!\\s+(?:bên\\s+(?:nội|ngoại|mẹ|cha|bố|chồng|vợ)\\s+)?"+escRe(first)+")(?![\\s,]+(?:hứa\\s+)?(?:hỗ trợ|gánh đỡ|đỡ đần|san sẻ|tiếp sức|phụ)\\s+[\\d.,]+\\s*triệu)","gi"),partner.full);
    out=out.replace(new RegExp("(?:anh|chị|em)\\s+"+escRe(partner.name),"gi"),partner.full);
    out=out.replace(new RegExp(escRe(partner.full)+"\\s+"+escRe(partner.name),"g"),partner.full);
   }
@@ -11924,14 +11924,14 @@ function render(data){
   return s;}
  /* ---------- trich thuc the ---------- */
  var REL="(?:bà ngoại|bà nội|ông ngoại|ông nội|mẹ chồng|bố chồng|cha chồng|mẹ vợ|bố vợ|cha vợ|chị chồng|anh chồng|em chồng|anh vợ|chị vợ|em vợ|dì họ|cậu họ|chú họ|bác họ|cô họ|mợ họ|chị họ|anh họ|em họ|chị dâu|anh rể|em rể|em dâu|chị gái họ|anh trai họ|em gái họ|em trai họ|chị gái|anh trai|em gái|em trai|bạn đồng nghiệp cũ|đồng nghiệp cũ|bạn học cũ|bạn cũ|bạn thân|hàng xóm|dì|cậu|chú|bác|cô|mợ|mẹ|bố|cha)";
- var NAME="((?!(?:hứa|rủ|mời|chưa|gánh|đỡ|san|tiếp|phụ|hỗ)\\b)[A-ZÀ-Ỹ][a-zà-ỹ]+(?:\\s+(?!(?:hứa|rủ|mời|chưa|gánh|đỡ|san|tiếp|phụ|hỗ)\\b)[A-ZÀ-Ỹ][a-zà-ỹ]+){1,2})";
+ var NAME="((?!(?:hứa|rủ|mời|chưa|gánh|đỡ|san|tiếp|phụ|hỗ|bù)\\b)[A-ZÀ-Ỹ][a-zà-ỹ]+(?:\\s+(?!(?:hứa|rủ|mời|chưa|gánh|đỡ|san|tiếp|phụ|hỗ|bù)\\b)[A-ZÀ-Ỹ][a-zà-ỹ]+){1,2})";
  function partnerOf(t){var s=S(t);
-  var re=new RegExp("("+REL+")(\\s+bên\\s+(?:nội|ngoại|mẹ|cha|bố))?(?:\\s+(?:của con|con))?\\s+(?:là\\s+)?(?:anh\\s+|chị\\s+|em\\s+|ông\\s+|bà\\s+)?"+NAME+"\\s+(?:rủ|mời|hứa chia|chưa đưa|cần con trả lời)","i");
+  var re=new RegExp("("+REL+")(\\s+bên\\s+(?:nội|ngoại|mẹ|cha|bố|chồng|vợ))?(?:\\s+(?:của con|con))?\\s+(?:là\\s+)?(?:anh\\s+|chị\\s+|em\\s+|ông\\s+|bà\\s+)?"+NAME+"\\s+(?:rủ|mời|hứa chia|chưa đưa|cần con trả lời)","i");
   var m=s.match(re);if(!m)return null;
   return {rel:(m[1]+(m[2]||"")).toLowerCase().replace(/\s+/g," "),name:m[3],full:(m[1]+(m[2]||"")).toLowerCase().replace(/\s+/g," ")+" "+m[3]};}
  function payerOf(t){var s=S(t);
-  var re=new RegExp("("+REL+")(\\s+bên\\s+(?:nội|ngoại|mẹ|cha|bố))?(?:\\s+(?:của con|con))?\\s+(?:là\\s+)?(?:anh\\s+|chị\\s+|em\\s+|ông\\s+|bà\\s+)?(?:"+NAME+"\\s+)?(?:hứa\\s+)?(san sẻ thêm|san sẻ|gánh đỡ|đỡ đần|đỡ|bù thêm|bù|tiếp sức sinh hoạt|tiếp sức|phụ thêm|hỗ trợ thêm|phụ|hỗ trợ)(?:\\s+(?:tiền thuê mặt bằng|tiền thuê nhà|tiền thuê|tiền nhà|tiền điện nước|tiền điện|tiền nước|tiền kho bãi|tiền mặt bằng|tiền học của con|tiền học|sinh hoạt|tiền xe|chi tiêu))?\\s+(\\d+(?:[.,]\\d+)?)\\s*triệu(?:\\s*/\\s*tháng|\\s+mỗi tháng|\\s+một tháng)?[^.;]{0,40}?(?:kể từ|bắt đầu từ|từ)\\s+(?:tháng\\s*)?(\\d{1,2}\\/\\d{4})","i");
-  var m=s.match(re);if(!m)return null;if(/\b(không|chẳng|chưa)\s+(?:hứa\s+)?(đỡ|bù|phụ|hỗ trợ|san sẻ|gánh|tiếp sức)/i.test(m[0]))return null;/*xa1938tarot1953giacMo2812*/
+  var re=new RegExp("("+REL+")(\\s+bên\\s+(?:nội|ngoại|mẹ|cha|bố|chồng|vợ))?(?:\\s+(?:của con|con))?\\s+(?:là\\s+)?(?:anh\\s+|chị\\s+|em\\s+|ông\\s+|bà\\s+)?(?:"+NAME+"\\s+)?(?:hứa\\s+)?(bù đắp thêm|bù đắp|san sẻ thêm|san sẻ|gánh đỡ|đỡ đần|đỡ|bù thêm|bù|tiếp sức sinh hoạt|tiếp sức|phụ thêm|hỗ trợ thêm|phụ|hỗ trợ)(?:\\s+(?:tiền thuê kho|tiền thuê xưởng|tiền thuê mặt bằng|tiền thuê nhà|tiền thuê|tiền nhà|tiền điện nước|tiền điện|tiền nước|tiền kho bãi|tiền mặt bằng|tiền học của con|tiền học phí|tiền học|sinh hoạt|tiền xe|chi tiêu))?\\s+(\\d+(?:[.,]\\d+)?)\\s*triệu(?:\\s*/\\s*tháng|\\s+mỗi tháng|\\s+một tháng)?[^.;]{0,40}?(?:kể từ|bắt đầu từ|từ)\\s+(?:tháng\\s*)?(\\d{1,2}\\/\\d{4})","i");
+  var m=s.match(re);if(!m)return null;if(/\b(không|chẳng|chưa)\s+(?:hứa\s+)?(đỡ|bù|phụ|hỗ trợ|san sẻ|gánh|tiếp sức)/i.test(m[0]))return null;/*xa1958thanSo2018soDienThoai2812-guard*/if(/\b(không|chẳng|chưa)\s+(?:hứa\s+)?(đỡ|bù|phụ|hỗ trợ|san sẻ|gánh|tiếp sức)/i.test(m[0]))return null;/*xa1938tarot1953giacMo2812*/
   var rel=(m[1]+(m[2]||"")).toLowerCase().replace(/\s+/g," ");
   return {rel:rel,name:m[3]||"",verb:m[4].toLowerCase().replace(/^hứa\s+/,""),amt:num(m[5]),from:m[6],full:rel+(m[3]?" "+m[3]:"")};}
  function giayOf(t){var out=[],m,re=/"([^"]{10,300})"|“([^”]{10,300})”/g,s=S(t);
@@ -12030,7 +12030,7 @@ function render(data){
     if(rel)out=out.replace(new RegExp(escRe(rel)+"\\s+(?:anh\\s+|chị\\s+|em\\s+)?"+escRe(first)+"(?!\\s+"+escRe(pRest)+")","gi"),partner.full);});}
    var payRelBase=pay?pay.rel.replace(/\s+bên\s+(nội|ngoại|mẹ|cha|bố)$/,""):"";
    if(relBase&&relBase!==payRelBase)
-    out=out.replace(new RegExp(escRe(relBase)+"(?![A-Za-zÀ-ỹ])(?!\\s+(?:bên\\s+(?:nội|ngoại|mẹ|cha|bố)\\s+)?"+escRe(first)+")(?![\\s,]+(?:hứa\\s+)?(?:hỗ trợ|gánh đỡ|đỡ đần|san sẻ|tiếp sức|phụ)\\s+[\\d.,]+\\s*triệu)","gi"),partner.full);
+    out=out.replace(new RegExp(escRe(relBase)+"(?![A-Za-zÀ-ỹ])(?!\\s+(?:bên\\s+(?:nội|ngoại|mẹ|cha|bố|chồng|vợ)\\s+)?"+escRe(first)+")(?![\\s,]+(?:hứa\\s+)?(?:hỗ trợ|gánh đỡ|đỡ đần|san sẻ|tiếp sức|phụ)\\s+[\\d.,]+\\s*triệu)","gi"),partner.full);
    out=out.replace(new RegExp("(?:anh|chị|em)\\s+"+escRe(partner.name),"gi"),partner.full);
    out=out.replace(new RegExp(escRe(partner.full)+"\\s+"+escRe(partner.name),"g"),partner.full);
   }
@@ -12487,14 +12487,14 @@ function render(data){
   return s;}
  /* ---------- trich thuc the ---------- */
  var REL="(?:bà ngoại|bà nội|ông ngoại|ông nội|mẹ chồng|bố chồng|cha chồng|mẹ vợ|bố vợ|cha vợ|chị chồng|anh chồng|em chồng|anh vợ|chị vợ|em vợ|dì họ|cậu họ|chú họ|bác họ|cô họ|mợ họ|chị họ|anh họ|em họ|chị dâu|anh rể|em rể|em dâu|chị gái họ|anh trai họ|em gái họ|em trai họ|chị gái|anh trai|em gái|em trai|bạn đồng nghiệp cũ|đồng nghiệp cũ|bạn học cũ|bạn cũ|bạn thân|hàng xóm|dì|cậu|chú|bác|cô|mợ|mẹ|bố|cha)";
- var NAME="((?!(?:hứa|rủ|mời|chưa|gánh|đỡ|san|tiếp|phụ|hỗ)\\b)[A-ZÀ-Ỹ][a-zà-ỹ]+(?:\\s+(?!(?:hứa|rủ|mời|chưa|gánh|đỡ|san|tiếp|phụ|hỗ)\\b)[A-ZÀ-Ỹ][a-zà-ỹ]+){1,2})";
+ var NAME="((?!(?:hứa|rủ|mời|chưa|gánh|đỡ|san|tiếp|phụ|hỗ|bù)\\b)[A-ZÀ-Ỹ][a-zà-ỹ]+(?:\\s+(?!(?:hứa|rủ|mời|chưa|gánh|đỡ|san|tiếp|phụ|hỗ|bù)\\b)[A-ZÀ-Ỹ][a-zà-ỹ]+){1,2})";
  function partnerOf(t){var s=S(t);
-  var re=new RegExp("("+REL+")(\\s+bên\\s+(?:nội|ngoại|mẹ|cha|bố))?(?:\\s+(?:của con|con))?\\s+(?:là\\s+)?(?:anh\\s+|chị\\s+|em\\s+|ông\\s+|bà\\s+)?"+NAME+"\\s+(?:rủ|mời|hứa chia|chưa đưa|cần con trả lời)","i");
+  var re=new RegExp("("+REL+")(\\s+bên\\s+(?:nội|ngoại|mẹ|cha|bố|chồng|vợ))?(?:\\s+(?:của con|con))?\\s+(?:là\\s+)?(?:anh\\s+|chị\\s+|em\\s+|ông\\s+|bà\\s+)?"+NAME+"\\s+(?:rủ|mời|hứa chia|chưa đưa|cần con trả lời)","i");
   var m=s.match(re);if(!m)return null;
   return {rel:(m[1]+(m[2]||"")).toLowerCase().replace(/\s+/g," "),name:m[3],full:(m[1]+(m[2]||"")).toLowerCase().replace(/\s+/g," ")+" "+m[3]};}
  function payerOf(t){var s=S(t);
-  var re=new RegExp("("+REL+")(\\s+bên\\s+(?:nội|ngoại|mẹ|cha|bố))?(?:\\s+(?:của con|con))?\\s+(?:là\\s+)?(?:anh\\s+|chị\\s+|em\\s+|ông\\s+|bà\\s+)?(?:"+NAME+"\\s+)?(?:hứa\\s+)?(san sẻ thêm|san sẻ|gánh đỡ|đỡ đần|đỡ|bù thêm|bù|tiếp sức sinh hoạt|tiếp sức|phụ thêm|hỗ trợ thêm|phụ|hỗ trợ)(?:\\s+(?:tiền thuê mặt bằng|tiền thuê nhà|tiền thuê|tiền nhà|tiền điện nước|tiền điện|tiền nước|tiền kho bãi|tiền mặt bằng|tiền học của con|tiền học|sinh hoạt|tiền xe|chi tiêu))?\\s+(\\d+(?:[.,]\\d+)?)\\s*triệu(?:\\s*/\\s*tháng|\\s+mỗi tháng|\\s+một tháng)?[^.;]{0,40}?(?:kể từ|bắt đầu từ|từ)\\s+(?:tháng\\s*)?(\\d{1,2}\\/\\d{4})","i");
-  var m=s.match(re);if(!m)return null;if(/\b(không|chẳng|chưa)\s+(?:hứa\s+)?(đỡ|bù|phụ|hỗ trợ|san sẻ|gánh|tiếp sức)/i.test(m[0]))return null;/*xa1938tarot1953giacMo2812*/
+  var re=new RegExp("("+REL+")(\\s+bên\\s+(?:nội|ngoại|mẹ|cha|bố|chồng|vợ))?(?:\\s+(?:của con|con))?\\s+(?:là\\s+)?(?:anh\\s+|chị\\s+|em\\s+|ông\\s+|bà\\s+)?(?:"+NAME+"\\s+)?(?:hứa\\s+)?(bù đắp thêm|bù đắp|san sẻ thêm|san sẻ|gánh đỡ|đỡ đần|đỡ|bù thêm|bù|tiếp sức sinh hoạt|tiếp sức|phụ thêm|hỗ trợ thêm|phụ|hỗ trợ)(?:\\s+(?:tiền thuê kho|tiền thuê xưởng|tiền thuê mặt bằng|tiền thuê nhà|tiền thuê|tiền nhà|tiền điện nước|tiền điện|tiền nước|tiền kho bãi|tiền mặt bằng|tiền học của con|tiền học phí|tiền học|sinh hoạt|tiền xe|chi tiêu))?\\s+(\\d+(?:[.,]\\d+)?)\\s*triệu(?:\\s*/\\s*tháng|\\s+mỗi tháng|\\s+một tháng)?[^.;]{0,40}?(?:kể từ|bắt đầu từ|từ)\\s+(?:tháng\\s*)?(\\d{1,2}\\/\\d{4})","i");
+  var m=s.match(re);if(!m)return null;if(/\b(không|chẳng|chưa)\s+(?:hứa\s+)?(đỡ|bù|phụ|hỗ trợ|san sẻ|gánh|tiếp sức)/i.test(m[0]))return null;/*xa1958thanSo2018soDienThoai2812-guard*/if(/\b(không|chẳng|chưa)\s+(?:hứa\s+)?(đỡ|bù|phụ|hỗ trợ|san sẻ|gánh|tiếp sức)/i.test(m[0]))return null;/*xa1938tarot1953giacMo2812*/
   var rel=(m[1]+(m[2]||"")).toLowerCase().replace(/\s+/g," ");
   return {rel:rel,name:m[3]||"",verb:m[4].toLowerCase().replace(/^hứa\s+/,""),amt:num(m[5]),from:m[6],full:rel+(m[3]?" "+m[3]:"")};}
  function giayOf(t){var out=[],m,re=/"([^"]{10,300})"|“([^”]{10,300})”/g,s=S(t);
@@ -12593,7 +12593,7 @@ function render(data){
     if(rel)out=out.replace(new RegExp(escRe(rel)+"\\s+(?:anh\\s+|chị\\s+|em\\s+)?"+escRe(first)+"(?!\\s+"+escRe(pRest)+")","gi"),partner.full);});}
    var payRelBase=pay?pay.rel.replace(/\s+bên\s+(nội|ngoại|mẹ|cha|bố)$/,""):"";
    if(relBase&&relBase!==payRelBase)
-    out=out.replace(new RegExp(escRe(relBase)+"(?![A-Za-zÀ-ỹ])(?!\\s+(?:bên\\s+(?:nội|ngoại|mẹ|cha|bố)\\s+)?"+escRe(first)+")(?![\\s,]+(?:hứa\\s+)?(?:hỗ trợ|gánh đỡ|đỡ đần|san sẻ|tiếp sức|phụ)\\s+[\\d.,]+\\s*triệu)","gi"),partner.full);
+    out=out.replace(new RegExp(escRe(relBase)+"(?![A-Za-zÀ-ỹ])(?!\\s+(?:bên\\s+(?:nội|ngoại|mẹ|cha|bố|chồng|vợ)\\s+)?"+escRe(first)+")(?![\\s,]+(?:hứa\\s+)?(?:hỗ trợ|gánh đỡ|đỡ đần|san sẻ|tiếp sức|phụ)\\s+[\\d.,]+\\s*triệu)","gi"),partner.full);
    out=out.replace(new RegExp("(?:anh|chị|em)\\s+"+escRe(partner.name),"gi"),partner.full);
    out=out.replace(new RegExp(escRe(partner.full)+"\\s+"+escRe(partner.name),"g"),partner.full);
   }

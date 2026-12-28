@@ -9685,7 +9685,7 @@ function dhParse95NLB(story,kind,extra){extra=extra||{};
  var luong=num(/(?:lương|thu nhập)[^0-9.;]{0,24}([\d]+(?:[.,][\d]+)*)\s*(?:triệu|đồng|vnđ|vnd)/);
  var luongNhan=/thu nhập/.test(s)&&!/lương/.test(s)?"thu nhập":"lương";
  var chi=num(/chi cố định[^0-9]{0,24}([\d]+(?:[.,][\d]+)*)\s*(?:triệu|đồng|vnđ|vnd)/);var tenChi="chi cố định";if(!chi){chi=num(/(?:^|[,;]\s*)chi\s+([\d]+(?:[.,][\d]+)?)\s*triệu/);if(chi)tenChi="chi";}/*khachThuLuan0438nhanTuongchi*/if(!chi){chi=num(/(?:^|[,;]\s*)chi\s+([\d]+(?:[.,][\d]+)?)\s*triệu/);if(chi)tenChi="chi";}/*khachThuLuan0418chiTaychi*/if(!chi){chi=num(/(?:^|[,;]\s*)chi\s+([\d]+(?:[.,][\d]+)?)\s*triệu/);if(chi)tenChi="chi";}/*khachThuLuan0358soDienThoaichi*/{var _s2038c=(typeof s!=="undefined"?s:(typeof story!=="undefined"?String(story).toLowerCase():""));var _cum2038=_s2038c.match(/(?:lương|thu nhập)(?:\s+con)?\s+([\d]+(?:[.,][\d]+)?)\s*,\s*chi cố định(?:\s+con)?\s+([\d]+(?:[.,][\d]+)?)\s*,\s*(?:con\s+)?(?:để dành|dành|tiết kiệm)/);if(_cum2038){var _so2038=function(x){x=String(x);return parseFloat(/^\d{1,3}(\.\d{3})+$/.test(x)?x.replace(/\./g,""):x.replace(",","."));};if(!luong)luong=_so2038(_cum2038[1]);if(!chi)chi=_so2038(_cum2038[2]);}}/*khachThuLuan2038conSo: cum luong/chi so tran co chu con*/if(!chi){var _s0338=(typeof s!=="undefined"?s:(typeof story!=="undefined"?String(story).toLowerCase():(typeof matter!=="undefined"?String(matter).toLowerCase():"")));var _chiTran0338=_s0338.match(/[,;]\s*chi\s+([\d]+(?:[.,][\d]+)*)\s*(?:triệu|đồng|vnđ|vnd)/);if(_chiTran0338&&typeof num==="function")chi=num(/[,;]\s*chi\s+([\d]+(?:[.,][\d]+)*)\s*(?:triệu|đồng|vnđ|vnd)/);if(chi&&typeof tenChi!=="undefined")tenChi="chi";}/*khachThuLuan0338conSo: chi tran sau dau phay*/
- if(!chi){chi=num(/(?:tiền thuê nhà|thuê nhà|tiền thuê|tiền nhà|nhà con thuê)[^0-9]{0,24}([\d]+(?:[.,][\d]+)*)\s*(?:triệu|đồng|vnđ|vnd)/);tenChi=/thuê/.test(s)?"tiền thuê nhà":"tiền nhà";}
+ if(!chi){chi=num(/(?:tiền thuê nhà|thuê nhà|tiền thuê(?!\\s*(?:kho|xưởng|mặt bằng))|tiền nhà|nhà con thuê)[^0-9]{0,24}([\d]+(?:[.,][\d]+)*)\s*(?:triệu|đồng|vnđ|vnd)/);tenChi=/thuê/.test(s)?"tiền thuê nhà":"tiền nhà";}
  var _hp1314=(typeof dhHuaTra1314==="function"?dhHuaTra1314(s):null);/*khachThuLuan1358chonNgay*/
  if(!_thuGiu1709&&_hp1314&&!(typeof dhHuaHopLe1314==="function"&&dhHuaHopLe1314(_hp1314,gop))&&!(typeof kind!=="undefined"&&kind==="nha"))return null; /*tuViHoanVon1314: thieu ky/ai tra/so mo ho hoac mot lan nho hon gop thi khong chot A/B theo so dien bua*/
  var hua=_hp1314&&_hp1314.amount?_hp1314.amount:0;
@@ -10465,14 +10465,14 @@ function dhCardNLB95Html(r){
   return s;}
  /* ---------- trich thuc the ---------- */
  var REL="(?:bà ngoại|bà nội|ông ngoại|ông nội|mẹ chồng|bố chồng|cha chồng|mẹ vợ|bố vợ|cha vợ|chị chồng|anh chồng|em chồng|anh vợ|chị vợ|em vợ|dì họ|cậu họ|chú họ|bác họ|cô họ|mợ họ|chị họ|anh họ|em họ|chị dâu|anh rể|em rể|em dâu|chị gái họ|anh trai họ|em gái họ|em trai họ|chị gái|anh trai|em gái|em trai|bạn đồng nghiệp cũ|đồng nghiệp cũ|bạn học cũ|bạn cũ|bạn thân|hàng xóm|dì|cậu|chú|bác|cô|mợ|mẹ|bố|cha)";
- var NAME="((?!(?:hứa|rủ|mời|chưa|gánh|đỡ|san|tiếp|phụ|hỗ)\\b)[A-ZÀ-Ỹ][a-zà-ỹ]+(?:\\s+(?!(?:hứa|rủ|mời|chưa|gánh|đỡ|san|tiếp|phụ|hỗ)\\b)[A-ZÀ-Ỹ][a-zà-ỹ]+){1,2})";
+ var NAME="((?!(?:hứa|rủ|mời|chưa|gánh|đỡ|san|tiếp|phụ|hỗ|bù)\\b)[A-ZÀ-Ỹ][a-zà-ỹ]+(?:\\s+(?!(?:hứa|rủ|mời|chưa|gánh|đỡ|san|tiếp|phụ|hỗ|bù)\\b)[A-ZÀ-Ỹ][a-zà-ỹ]+){1,2})";
  function partnerOf(t){var s=S(t);
-  var re=new RegExp("("+REL+")(\\s+bên\\s+(?:nội|ngoại|mẹ|cha|bố))?(?:\\s+(?:của con|con))?\\s+(?:là\\s+)?(?:anh\\s+|chị\\s+|em\\s+|ông\\s+|bà\\s+)?"+NAME+"\\s+(?:rủ|mời|hứa chia|chưa đưa|cần con trả lời)","i");
+  var re=new RegExp("("+REL+")(\\s+bên\\s+(?:nội|ngoại|mẹ|cha|bố|chồng|vợ))?(?:\\s+(?:của con|con))?\\s+(?:là\\s+)?(?:anh\\s+|chị\\s+|em\\s+|ông\\s+|bà\\s+)?"+NAME+"\\s+(?:rủ|mời|hứa chia|chưa đưa|cần con trả lời)","i");
   var m=s.match(re);if(!m)return null;
   return {rel:(m[1]+(m[2]||"")).toLowerCase().replace(/\s+/g," "),name:m[3],full:(m[1]+(m[2]||"")).toLowerCase().replace(/\s+/g," ")+" "+m[3]};}
- function payerOf(t){var s=S(t);
-  var re=new RegExp("("+REL+")(\\s+bên\\s+(?:nội|ngoại|mẹ|cha|bố))?(?:\\s+(?:của con|con))?\\s+(?:là\\s+)?(?:anh\\s+|chị\\s+|em\\s+|ông\\s+|bà\\s+)?(?:"+NAME+"\\s+)?(?:hứa\\s+)?(san sẻ thêm|san sẻ|gánh đỡ|đỡ đần|tiếp sức sinh hoạt|tiếp sức|phụ thêm|hỗ trợ thêm|phụ|hỗ trợ)(?:\\s+(?:tiền thuê nhà|tiền thuê|tiền nhà|sinh hoạt|tiền xe|chi tiêu))?\\s+(\\d+(?:[.,]\\d+)?)\\s*triệu(?:\\s*/\\s*tháng|\\s+mỗi tháng|\\s+một tháng)?[^.;]{0,40}?(?:kể từ|bắt đầu từ|từ)\\s+(?:tháng\\s*)?(\\d{1,2}\\/\\d{4})","i");
-  var m=s.match(re);if(!m)return null;
+ function payerOf(t){/*xa1958thanSo2018soDienThoai2812*//*khachThuLuan2018soDienThoai2812*/var s=S(t);
+  var re=new RegExp("("+REL+")(\\s+bên\\s+(?:nội|ngoại|mẹ|cha|bố|chồng|vợ))?(?:\\s+(?:của con|con))?\\s+(?:là\\s+)?(?:anh\\s+|chị\\s+|em\\s+|ông\\s+|bà\\s+)?(?:"+NAME+"\\s+)?(?:hứa\\s+)?(bù đắp thêm|bù đắp|san sẻ thêm|san sẻ|gánh đỡ|đỡ đần|tiếp sức sinh hoạt|tiếp sức|phụ thêm|hỗ trợ thêm|phụ|hỗ trợ)(?:\\s+(?:tiền thuê kho|tiền thuê xưởng|tiền thuê mặt bằng|tiền thuê nhà|tiền thuê|tiền nhà|tiền học phí|tiền học|sinh hoạt|tiền xe|chi tiêu))?\\s+(\\d+(?:[.,]\\d+)?)\\s*triệu(?:\\s*/\\s*tháng|\\s+mỗi tháng|\\s+một tháng)?[^.;]{0,40}?(?:kể từ|bắt đầu từ|từ)\\s+(?:tháng\\s*)?(\\d{1,2}\\/\\d{4})","i");
+  var m=s.match(re);if(!m)return null;if(/\b(không|chẳng|chưa)\s+(?:hứa\s+)?(đỡ|bù|phụ|hỗ trợ|san sẻ|gánh|tiếp sức)/i.test(m[0]))return null;/*xa1958thanSo2018soDienThoai2812-guard*/
   var rel=(m[1]+(m[2]||"")).toLowerCase().replace(/\s+/g," ");
   return {rel:rel,name:m[3]||"",verb:m[4].toLowerCase().replace(/^hứa\s+/,""),amt:num(m[5]),from:m[6],full:rel+(m[3]?" "+m[3]:"")};}
  function giayOf(t){var out=[],m,re=/"([^"]{10,300})"|“([^”]{10,300})”/g,s=S(t);
@@ -10571,7 +10571,7 @@ function dhCardNLB95Html(r){
     if(rel)out=out.replace(new RegExp(escRe(rel)+"\\s+(?:anh\\s+|chị\\s+|em\\s+)?"+escRe(first)+"(?!\\s+"+escRe(pRest)+")","gi"),partner.full);});}
    var payRelBase=pay?pay.rel.replace(/\s+bên\s+(nội|ngoại|mẹ|cha|bố)$/,""):"";
    if(relBase&&relBase!==payRelBase)
-    out=out.replace(new RegExp(escRe(relBase)+"(?![A-Za-zÀ-ỹ])(?!\\s+(?:bên\\s+(?:nội|ngoại|mẹ|cha|bố)\\s+)?"+escRe(first)+")(?![\\s,]+(?:hứa\\s+)?(?:hỗ trợ|gánh đỡ|đỡ đần|san sẻ|tiếp sức|phụ)\\s+[\\d.,]+\\s*triệu)","gi"),partner.full);
+    out=out.replace(new RegExp(escRe(relBase)+"(?![A-Za-zÀ-ỹ])(?!\\s+(?:bên\\s+(?:nội|ngoại|mẹ|cha|bố|chồng|vợ)\\s+)?"+escRe(first)+")(?![\\s,]+(?:hứa\\s+)?(?:hỗ trợ|gánh đỡ|đỡ đần|san sẻ|tiếp sức|phụ)\\s+[\\d.,]+\\s*triệu)","gi"),partner.full);
    out=out.replace(new RegExp("(?:anh|chị|em)\\s+"+escRe(partner.name),"gi"),partner.full);
    out=out.replace(new RegExp(escRe(partner.full)+"\\s+"+escRe(partner.name),"g"),partner.full);
   }
@@ -11091,14 +11091,14 @@ function dhCardNLB95Html(r){
   return s;}
  /* ---------- trich thuc the ---------- */
  var REL="(?:bà ngoại|bà nội|ông ngoại|ông nội|mẹ chồng|bố chồng|cha chồng|mẹ vợ|bố vợ|cha vợ|chị chồng|anh chồng|em chồng|anh vợ|chị vợ|em vợ|dì họ|cậu họ|chú họ|bác họ|cô họ|mợ họ|chị họ|anh họ|em họ|chị dâu|anh rể|em rể|em dâu|chị gái họ|anh trai họ|em gái họ|em trai họ|chị gái|anh trai|em gái|em trai|bạn đồng nghiệp cũ|đồng nghiệp cũ|bạn học cũ|bạn cũ|bạn thân|hàng xóm|dì|cậu|chú|bác|cô|mợ|mẹ|bố|cha)";
- var NAME="((?!(?:hứa|rủ|mời|chưa|gánh|đỡ|san|tiếp|phụ|hỗ)\\b)[A-ZÀ-Ỹ][a-zà-ỹ]+(?:\\s+(?!(?:hứa|rủ|mời|chưa|gánh|đỡ|san|tiếp|phụ|hỗ)\\b)[A-ZÀ-Ỹ][a-zà-ỹ]+){1,2})";
+ var NAME="((?!(?:hứa|rủ|mời|chưa|gánh|đỡ|san|tiếp|phụ|hỗ|bù)\\b)[A-ZÀ-Ỹ][a-zà-ỹ]+(?:\\s+(?!(?:hứa|rủ|mời|chưa|gánh|đỡ|san|tiếp|phụ|hỗ|bù)\\b)[A-ZÀ-Ỹ][a-zà-ỹ]+){1,2})";
  function partnerOf(t){var s=S(t);
-  var re=new RegExp("("+REL+")(\\s+bên\\s+(?:nội|ngoại|mẹ|cha|bố))?(?:\\s+(?:của con|con))?\\s+(?:là\\s+)?(?:anh\\s+|chị\\s+|em\\s+|ông\\s+|bà\\s+)?"+NAME+"\\s+(?:rủ|mời|hứa chia|chưa đưa|cần con trả lời)","i");
+  var re=new RegExp("("+REL+")(\\s+bên\\s+(?:nội|ngoại|mẹ|cha|bố|chồng|vợ))?(?:\\s+(?:của con|con))?\\s+(?:là\\s+)?(?:anh\\s+|chị\\s+|em\\s+|ông\\s+|bà\\s+)?"+NAME+"\\s+(?:rủ|mời|hứa chia|chưa đưa|cần con trả lời)","i");
   var m=s.match(re);if(!m)return null;
   return {rel:(m[1]+(m[2]||"")).toLowerCase().replace(/\s+/g," "),name:m[3],full:(m[1]+(m[2]||"")).toLowerCase().replace(/\s+/g," ")+" "+m[3]};}
  function payerOf(t){var s=S(t);
-  var re=new RegExp("("+REL+")(\\s+bên\\s+(?:nội|ngoại|mẹ|cha|bố))?(?:\\s+(?:của con|con))?\\s+(?:là\\s+)?(?:anh\\s+|chị\\s+|em\\s+|ông\\s+|bà\\s+)?(?:"+NAME+"\\s+)?(?:hứa\\s+)?(san sẻ thêm|san sẻ|gánh đỡ|đỡ đần|tiếp sức sinh hoạt|tiếp sức|phụ thêm|hỗ trợ thêm|phụ|hỗ trợ)(?:\\s+(?:tiền thuê nhà|tiền thuê|tiền nhà|sinh hoạt|tiền xe|chi tiêu))?\\s+(\\d+(?:[.,]\\d+)?)\\s*triệu(?:\\s*/\\s*tháng|\\s+mỗi tháng|\\s+một tháng)?[^.;]{0,40}?(?:kể từ|bắt đầu từ|từ)\\s+(?:tháng\\s*)?(\\d{1,2}\\/\\d{4})","i");
-  var m=s.match(re);if(!m)return null;
+  var re=new RegExp("("+REL+")(\\s+bên\\s+(?:nội|ngoại|mẹ|cha|bố|chồng|vợ))?(?:\\s+(?:của con|con))?\\s+(?:là\\s+)?(?:anh\\s+|chị\\s+|em\\s+|ông\\s+|bà\\s+)?(?:"+NAME+"\\s+)?(?:hứa\\s+)?(bù đắp thêm|bù đắp|san sẻ thêm|san sẻ|gánh đỡ|đỡ đần|tiếp sức sinh hoạt|tiếp sức|phụ thêm|hỗ trợ thêm|phụ|hỗ trợ)(?:\\s+(?:tiền thuê kho|tiền thuê xưởng|tiền thuê mặt bằng|tiền thuê nhà|tiền thuê|tiền nhà|tiền học phí|tiền học|sinh hoạt|tiền xe|chi tiêu))?\\s+(\\d+(?:[.,]\\d+)?)\\s*triệu(?:\\s*/\\s*tháng|\\s+mỗi tháng|\\s+một tháng)?[^.;]{0,40}?(?:kể từ|bắt đầu từ|từ)\\s+(?:tháng\\s*)?(\\d{1,2}\\/\\d{4})","i");
+  var m=s.match(re);if(!m)return null;if(/\b(không|chẳng|chưa)\s+(?:hứa\s+)?(đỡ|bù|phụ|hỗ trợ|san sẻ|gánh|tiếp sức)/i.test(m[0]))return null;/*xa1958thanSo2018soDienThoai2812-guard*/
   var rel=(m[1]+(m[2]||"")).toLowerCase().replace(/\s+/g," ");
   return {rel:rel,name:m[3]||"",verb:m[4].toLowerCase().replace(/^hứa\s+/,""),amt:num(m[5]),from:m[6],full:rel+(m[3]?" "+m[3]:"")};}
  function giayOf(t){var out=[],m,re=/"([^"]{10,300})"|“([^”]{10,300})”/g,s=S(t);
@@ -11197,7 +11197,7 @@ function dhCardNLB95Html(r){
     if(rel)out=out.replace(new RegExp(escRe(rel)+"\\s+(?:anh\\s+|chị\\s+|em\\s+)?"+escRe(first)+"(?!\\s+"+escRe(pRest)+")","gi"),partner.full);});}
    var payRelBase=pay?pay.rel.replace(/\s+bên\s+(nội|ngoại|mẹ|cha|bố)$/,""):"";
    if(relBase&&relBase!==payRelBase)
-    out=out.replace(new RegExp(escRe(relBase)+"(?![A-Za-zÀ-ỹ])(?!\\s+(?:bên\\s+(?:nội|ngoại|mẹ|cha|bố)\\s+)?"+escRe(first)+")(?![\\s,]+(?:hứa\\s+)?(?:hỗ trợ|gánh đỡ|đỡ đần|san sẻ|tiếp sức|phụ)\\s+[\\d.,]+\\s*triệu)","gi"),partner.full);
+    out=out.replace(new RegExp(escRe(relBase)+"(?![A-Za-zÀ-ỹ])(?!\\s+(?:bên\\s+(?:nội|ngoại|mẹ|cha|bố|chồng|vợ)\\s+)?"+escRe(first)+")(?![\\s,]+(?:hứa\\s+)?(?:hỗ trợ|gánh đỡ|đỡ đần|san sẻ|tiếp sức|phụ)\\s+[\\d.,]+\\s*triệu)","gi"),partner.full);
    out=out.replace(new RegExp("(?:anh|chị|em)\\s+"+escRe(partner.name),"gi"),partner.full);
    out=out.replace(new RegExp(escRe(partner.full)+"\\s+"+escRe(partner.name),"g"),partner.full);
   }
@@ -11654,14 +11654,14 @@ function dhCardNLB95Html(r){
   return s;}
  /* ---------- trich thuc the ---------- */
  var REL="(?:bà ngoại|bà nội|ông ngoại|ông nội|mẹ chồng|bố chồng|cha chồng|mẹ vợ|bố vợ|cha vợ|chị chồng|anh chồng|em chồng|anh vợ|chị vợ|em vợ|dì họ|cậu họ|chú họ|bác họ|cô họ|mợ họ|chị họ|anh họ|em họ|chị dâu|anh rể|em rể|em dâu|chị gái họ|anh trai họ|em gái họ|em trai họ|chị gái|anh trai|em gái|em trai|bạn đồng nghiệp cũ|đồng nghiệp cũ|bạn học cũ|bạn cũ|bạn thân|hàng xóm|dì|cậu|chú|bác|cô|mợ|mẹ|bố|cha)";
- var NAME="((?!(?:hứa|rủ|mời|chưa|gánh|đỡ|san|tiếp|phụ|hỗ)\\b)[A-ZÀ-Ỹ][a-zà-ỹ]+(?:\\s+(?!(?:hứa|rủ|mời|chưa|gánh|đỡ|san|tiếp|phụ|hỗ)\\b)[A-ZÀ-Ỹ][a-zà-ỹ]+){1,2})";
+ var NAME="((?!(?:hứa|rủ|mời|chưa|gánh|đỡ|san|tiếp|phụ|hỗ|bù)\\b)[A-ZÀ-Ỹ][a-zà-ỹ]+(?:\\s+(?!(?:hứa|rủ|mời|chưa|gánh|đỡ|san|tiếp|phụ|hỗ|bù)\\b)[A-ZÀ-Ỹ][a-zà-ỹ]+){1,2})";
  function partnerOf(t){var s=S(t);
-  var re=new RegExp("("+REL+")(\\s+bên\\s+(?:nội|ngoại|mẹ|cha|bố))?(?:\\s+(?:của con|con))?\\s+(?:là\\s+)?(?:anh\\s+|chị\\s+|em\\s+|ông\\s+|bà\\s+)?"+NAME+"\\s+(?:rủ|mời|hứa chia|chưa đưa|cần con trả lời)","i");
+  var re=new RegExp("("+REL+")(\\s+bên\\s+(?:nội|ngoại|mẹ|cha|bố|chồng|vợ))?(?:\\s+(?:của con|con))?\\s+(?:là\\s+)?(?:anh\\s+|chị\\s+|em\\s+|ông\\s+|bà\\s+)?"+NAME+"\\s+(?:rủ|mời|hứa chia|chưa đưa|cần con trả lời)","i");
   var m=s.match(re);if(!m)return null;
   return {rel:(m[1]+(m[2]||"")).toLowerCase().replace(/\s+/g," "),name:m[3],full:(m[1]+(m[2]||"")).toLowerCase().replace(/\s+/g," ")+" "+m[3]};}
  function payerOf(t){var s=S(t);
-  var re=new RegExp("("+REL+")(\\s+bên\\s+(?:nội|ngoại|mẹ|cha|bố))?(?:\\s+(?:của con|con))?\\s+(?:là\\s+)?(?:anh\\s+|chị\\s+|em\\s+|ông\\s+|bà\\s+)?(?:"+NAME+"\\s+)?(?:hứa\\s+)?(san sẻ thêm|san sẻ|gánh đỡ|đỡ đần|tiếp sức sinh hoạt|tiếp sức|phụ thêm|hỗ trợ thêm|phụ|hỗ trợ)(?:\\s+(?:tiền thuê nhà|tiền thuê|tiền nhà|sinh hoạt|tiền xe|chi tiêu))?\\s+(\\d+(?:[.,]\\d+)?)\\s*triệu(?:\\s*/\\s*tháng|\\s+mỗi tháng|\\s+một tháng)?[^.;]{0,40}?(?:kể từ|bắt đầu từ|từ)\\s+(?:tháng\\s*)?(\\d{1,2}\\/\\d{4})","i");
-  var m=s.match(re);if(!m)return null;
+  var re=new RegExp("("+REL+")(\\s+bên\\s+(?:nội|ngoại|mẹ|cha|bố|chồng|vợ))?(?:\\s+(?:của con|con))?\\s+(?:là\\s+)?(?:anh\\s+|chị\\s+|em\\s+|ông\\s+|bà\\s+)?(?:"+NAME+"\\s+)?(?:hứa\\s+)?(bù đắp thêm|bù đắp|san sẻ thêm|san sẻ|gánh đỡ|đỡ đần|tiếp sức sinh hoạt|tiếp sức|phụ thêm|hỗ trợ thêm|phụ|hỗ trợ)(?:\\s+(?:tiền thuê kho|tiền thuê xưởng|tiền thuê mặt bằng|tiền thuê nhà|tiền thuê|tiền nhà|tiền học phí|tiền học|sinh hoạt|tiền xe|chi tiêu))?\\s+(\\d+(?:[.,]\\d+)?)\\s*triệu(?:\\s*/\\s*tháng|\\s+mỗi tháng|\\s+một tháng)?[^.;]{0,40}?(?:kể từ|bắt đầu từ|từ)\\s+(?:tháng\\s*)?(\\d{1,2}\\/\\d{4})","i");
+  var m=s.match(re);if(!m)return null;if(/\b(không|chẳng|chưa)\s+(?:hứa\s+)?(đỡ|bù|phụ|hỗ trợ|san sẻ|gánh|tiếp sức)/i.test(m[0]))return null;/*xa1958thanSo2018soDienThoai2812-guard*/
   var rel=(m[1]+(m[2]||"")).toLowerCase().replace(/\s+/g," ");
   return {rel:rel,name:m[3]||"",verb:m[4].toLowerCase().replace(/^hứa\s+/,""),amt:num(m[5]),from:m[6],full:rel+(m[3]?" "+m[3]:"")};}
  function giayOf(t){var out=[],m,re=/"([^"]{10,300})"|“([^”]{10,300})”/g,s=S(t);
@@ -11760,7 +11760,7 @@ function dhCardNLB95Html(r){
     if(rel)out=out.replace(new RegExp(escRe(rel)+"\\s+(?:anh\\s+|chị\\s+|em\\s+)?"+escRe(first)+"(?!\\s+"+escRe(pRest)+")","gi"),partner.full);});}
    var payRelBase=pay?pay.rel.replace(/\s+bên\s+(nội|ngoại|mẹ|cha|bố)$/,""):"";
    if(relBase&&relBase!==payRelBase)
-    out=out.replace(new RegExp(escRe(relBase)+"(?![A-Za-zÀ-ỹ])(?!\\s+(?:bên\\s+(?:nội|ngoại|mẹ|cha|bố)\\s+)?"+escRe(first)+")(?![\\s,]+(?:hứa\\s+)?(?:hỗ trợ|gánh đỡ|đỡ đần|san sẻ|tiếp sức|phụ)\\s+[\\d.,]+\\s*triệu)","gi"),partner.full);
+    out=out.replace(new RegExp(escRe(relBase)+"(?![A-Za-zÀ-ỹ])(?!\\s+(?:bên\\s+(?:nội|ngoại|mẹ|cha|bố|chồng|vợ)\\s+)?"+escRe(first)+")(?![\\s,]+(?:hứa\\s+)?(?:hỗ trợ|gánh đỡ|đỡ đần|san sẻ|tiếp sức|phụ)\\s+[\\d.,]+\\s*triệu)","gi"),partner.full);
    out=out.replace(new RegExp("(?:anh|chị|em)\\s+"+escRe(partner.name),"gi"),partner.full);
    out=out.replace(new RegExp(escRe(partner.full)+"\\s+"+escRe(partner.name),"g"),partner.full);
   }
@@ -12217,14 +12217,14 @@ function dhCardNLB95Html(r){
   return s;}
  /* ---------- trich thuc the ---------- */
  var REL="(?:bà ngoại|bà nội|ông ngoại|ông nội|mẹ chồng|bố chồng|cha chồng|mẹ vợ|bố vợ|cha vợ|chị chồng|anh chồng|em chồng|anh vợ|chị vợ|em vợ|dì họ|cậu họ|chú họ|bác họ|cô họ|mợ họ|chị họ|anh họ|em họ|chị dâu|anh rể|em rể|em dâu|chị gái họ|anh trai họ|em gái họ|em trai họ|chị gái|anh trai|em gái|em trai|bạn đồng nghiệp cũ|đồng nghiệp cũ|bạn học cũ|bạn cũ|bạn thân|hàng xóm|dì|cậu|chú|bác|cô|mợ|mẹ|bố|cha)";
- var NAME="((?!(?:hứa|rủ|mời|chưa|gánh|đỡ|san|tiếp|phụ|hỗ)\\b)[A-ZÀ-Ỹ][a-zà-ỹ]+(?:\\s+(?!(?:hứa|rủ|mời|chưa|gánh|đỡ|san|tiếp|phụ|hỗ)\\b)[A-ZÀ-Ỹ][a-zà-ỹ]+){1,2})";
+ var NAME="((?!(?:hứa|rủ|mời|chưa|gánh|đỡ|san|tiếp|phụ|hỗ|bù)\\b)[A-ZÀ-Ỹ][a-zà-ỹ]+(?:\\s+(?!(?:hứa|rủ|mời|chưa|gánh|đỡ|san|tiếp|phụ|hỗ|bù)\\b)[A-ZÀ-Ỹ][a-zà-ỹ]+){1,2})";
  function partnerOf(t){var s=S(t);
-  var re=new RegExp("("+REL+")(\\s+bên\\s+(?:nội|ngoại|mẹ|cha|bố))?(?:\\s+(?:của con|con))?\\s+(?:là\\s+)?(?:anh\\s+|chị\\s+|em\\s+|ông\\s+|bà\\s+)?"+NAME+"\\s+(?:rủ|mời|hứa chia|chưa đưa|cần con trả lời)","i");
+  var re=new RegExp("("+REL+")(\\s+bên\\s+(?:nội|ngoại|mẹ|cha|bố|chồng|vợ))?(?:\\s+(?:của con|con))?\\s+(?:là\\s+)?(?:anh\\s+|chị\\s+|em\\s+|ông\\s+|bà\\s+)?"+NAME+"\\s+(?:rủ|mời|hứa chia|chưa đưa|cần con trả lời)","i");
   var m=s.match(re);if(!m)return null;
   return {rel:(m[1]+(m[2]||"")).toLowerCase().replace(/\s+/g," "),name:m[3],full:(m[1]+(m[2]||"")).toLowerCase().replace(/\s+/g," ")+" "+m[3]};}
  function payerOf(t){var s=S(t);
-  var re=new RegExp("("+REL+")(\\s+bên\\s+(?:nội|ngoại|mẹ|cha|bố))?(?:\\s+(?:của con|con))?\\s+(?:là\\s+)?(?:anh\\s+|chị\\s+|em\\s+|ông\\s+|bà\\s+)?(?:"+NAME+"\\s+)?(?:hứa\\s+)?(san sẻ thêm|san sẻ|gánh đỡ|đỡ đần|tiếp sức sinh hoạt|tiếp sức|phụ thêm|hỗ trợ thêm|phụ|hỗ trợ)(?:\\s+(?:tiền thuê nhà|tiền thuê|tiền nhà|sinh hoạt|tiền xe|chi tiêu))?\\s+(\\d+(?:[.,]\\d+)?)\\s*triệu(?:\\s*/\\s*tháng|\\s+mỗi tháng|\\s+một tháng)?[^.;]{0,40}?(?:kể từ|bắt đầu từ|từ)\\s+(?:tháng\\s*)?(\\d{1,2}\\/\\d{4})","i");
-  var m=s.match(re);if(!m)return null;
+  var re=new RegExp("("+REL+")(\\s+bên\\s+(?:nội|ngoại|mẹ|cha|bố|chồng|vợ))?(?:\\s+(?:của con|con))?\\s+(?:là\\s+)?(?:anh\\s+|chị\\s+|em\\s+|ông\\s+|bà\\s+)?(?:"+NAME+"\\s+)?(?:hứa\\s+)?(bù đắp thêm|bù đắp|san sẻ thêm|san sẻ|gánh đỡ|đỡ đần|tiếp sức sinh hoạt|tiếp sức|phụ thêm|hỗ trợ thêm|phụ|hỗ trợ)(?:\\s+(?:tiền thuê kho|tiền thuê xưởng|tiền thuê mặt bằng|tiền thuê nhà|tiền thuê|tiền nhà|tiền học phí|tiền học|sinh hoạt|tiền xe|chi tiêu))?\\s+(\\d+(?:[.,]\\d+)?)\\s*triệu(?:\\s*/\\s*tháng|\\s+mỗi tháng|\\s+một tháng)?[^.;]{0,40}?(?:kể từ|bắt đầu từ|từ)\\s+(?:tháng\\s*)?(\\d{1,2}\\/\\d{4})","i");
+  var m=s.match(re);if(!m)return null;if(/\b(không|chẳng|chưa)\s+(?:hứa\s+)?(đỡ|bù|phụ|hỗ trợ|san sẻ|gánh|tiếp sức)/i.test(m[0]))return null;/*xa1958thanSo2018soDienThoai2812-guard*/
   var rel=(m[1]+(m[2]||"")).toLowerCase().replace(/\s+/g," ");
   return {rel:rel,name:m[3]||"",verb:m[4].toLowerCase().replace(/^hứa\s+/,""),amt:num(m[5]),from:m[6],full:rel+(m[3]?" "+m[3]:"")};}
  function giayOf(t){var out=[],m,re=/"([^"]{10,300})"|“([^”]{10,300})”/g,s=S(t);
@@ -12323,7 +12323,7 @@ function dhCardNLB95Html(r){
     if(rel)out=out.replace(new RegExp(escRe(rel)+"\\s+(?:anh\\s+|chị\\s+|em\\s+)?"+escRe(first)+"(?!\\s+"+escRe(pRest)+")","gi"),partner.full);});}
    var payRelBase=pay?pay.rel.replace(/\s+bên\s+(nội|ngoại|mẹ|cha|bố)$/,""):"";
    if(relBase&&relBase!==payRelBase)
-    out=out.replace(new RegExp(escRe(relBase)+"(?![A-Za-zÀ-ỹ])(?!\\s+(?:bên\\s+(?:nội|ngoại|mẹ|cha|bố)\\s+)?"+escRe(first)+")(?![\\s,]+(?:hứa\\s+)?(?:hỗ trợ|gánh đỡ|đỡ đần|san sẻ|tiếp sức|phụ)\\s+[\\d.,]+\\s*triệu)","gi"),partner.full);
+    out=out.replace(new RegExp(escRe(relBase)+"(?![A-Za-zÀ-ỹ])(?!\\s+(?:bên\\s+(?:nội|ngoại|mẹ|cha|bố|chồng|vợ)\\s+)?"+escRe(first)+")(?![\\s,]+(?:hứa\\s+)?(?:hỗ trợ|gánh đỡ|đỡ đần|san sẻ|tiếp sức|phụ)\\s+[\\d.,]+\\s*triệu)","gi"),partner.full);
    out=out.replace(new RegExp("(?:anh|chị|em)\\s+"+escRe(partner.name),"gi"),partner.full);
    out=out.replace(new RegExp(escRe(partner.full)+"\\s+"+escRe(partner.name),"g"),partner.full);
   }
