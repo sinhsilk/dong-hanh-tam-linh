@@ -8956,7 +8956,7 @@ function dhAssertBaLa95(text,ctx){
  if(/chắc chắn sẽ|nhất định sẽ|100%\s*(sẽ|chắc)/.test(x))v.push("phan-chac");
  return v;
 }
-function dhTheBaLa95(story,cards){var _r=dhTheBaLa95Goc0835((typeof window!=="undefined"&&window.__dhSuaVong8)?window.__dhSuaVong8.normAB(story):story,cards);return (typeof window!=="undefined"&&window.__dhSuaVong8)?window.__dhSuaVong8.fixObj(story,_r):_r;}/*suaLuan0835 boc dhTheBaLa95*/
+function dhTheBaLa95(story,cards){var _r=dhTheBaLa95Goc0835((typeof window!=="undefined"&&window.__dhSuaVong9)?window.__dhSuaVong9.normAB(story):story,cards);return (typeof window!=="undefined"&&window.__dhSuaVong9)?window.__dhSuaVong9.fixObj(story,_r):_r;}/*suaLuan0835 boc dhTheBaLa95*/
 function dhTheBaLa95Goc0835(story,cards){
  {var _t0258=String(story||"");if(!/((?:đường|phương án|công việc|lựa chọn)\s*a|a\s*là|a\s*:)/i.test(_t0258)&&/(?:^|[\s.;,:]\s*)A\s+(?:góp|ký|chờ|giữ|lùi|đầu tư|cho vay|vay|rút|mở)(?=\s|$)/.test(_t0258)&&/(?:^|[\s.;,:]\s*)B\s+(?:góp|ký|chờ|giữ|lùi|đầu tư|cho vay|vay|rút|mở)(?=\s|$)/.test(_t0258)){story=_t0258.replace(/(^|[\s.;,:]\s*)A\s+(?=(?:góp|ký|chờ|giữ|lùi|đầu tư|cho vay|vay|rút|mở)(?=\s|$))/,"$1Đường A ").replace(/(^|[\s.;,:]\s*)B\s+(?=(?:góp|ký|chờ|giữ|lùi|đầu tư|cho vay|vay|rút|mở)(?=\s|$))/,"$1đường B ");}}/*khachThuLuan0258tarotThe*/
  {var _dA1709=(String(story||"").match(/(?:đường|phương\s*án)\s*A[^.;]*/i)||[""])[0],_dB1709=(String(story||"").match(/(?:đường|phương\s*án)\s*B[^.;]*/i)||[""])[0];
@@ -9971,7 +9971,7 @@ function dhConSo95(c){
   summary:"Thầy chốt đường "+c.chot+" trước; con số của con soi việc này ở mục dưới đây, phần quyết định nằm ở khoản "+c.fmt(c.gop)+" triệu so với khoản dành "+c.fmt(c.danh)+" triệu con đã kể.",
   extra:{lp:lp,py:py,pm:pm,curM:curM,curY:curY}};
 }
-function dhTheMoSo95(kind,story){var _r=dhTheMoSo95Goc0835(kind,(typeof window!=="undefined"&&window.__dhSuaVong8)?window.__dhSuaVong8.normAB(story):story);return (typeof window!=="undefined"&&window.__dhSuaVong8)?window.__dhSuaVong8.fixObj(story,_r):_r;}/*suaLuan0835 boc dhTheMoSo95*/
+function dhTheMoSo95(kind,story){var _r=dhTheMoSo95Goc0835(kind,(typeof window!=="undefined"&&window.__dhSuaVong9)?window.__dhSuaVong9.normAB(story):story);return (typeof window!=="undefined"&&window.__dhSuaVong9)?window.__dhSuaVong9.fixObj(story,_r):_r;}/*suaLuan0835 boc dhTheMoSo95*/
 function dhTheMoSo95Goc0835(kind,story){
  if(kind==="dream")return dhTheChung95(kind,story,dhHinhMo95);
  if(kind==="numbers")return dhTheChung95(kind,story,dhConSo95);
@@ -10717,9 +10717,9 @@ function render(data){
 
 /*khachThuLuan1058tarot guard them/it da co qua 1118*/
 /*khachThuLuan0958tarot2812*/
-/*suaLuanVong8: sua vong8 28/12 theo Checker suaLuanVong7 FAIL 1 MAJOR - phu dinh no tightness in his/her chest khong kich hoat oan (neg/strip/dreamOnly them his/her/your/their/our), until today/now + now it is tight sau haven't/never had van kich hoat (onset clause + it is/feels tight), giu nguyen vong7: feeling day chest tight, tightness in my chest, not only tight, phu dinh haven't had/never had, CN phan the 喘不過氣 bao ve cum truoc tach clause, emerg EN/CN dung ngon ngu trang, mo thuan khong kich hoat oan, khong dau tinh day dau tuc nguc kich hoat, tim thinh thich+mo hoi lanh, fixObj phi plain.*/
+/*suaLuanVong9: sua vong9 28/12 theo Checker suaLuanVong8 FAIL 1 MAJOR - phu dinh hien tai tuong minh sau onset until today (still no tightness now, still fine no tightness, ke ca sau dau phay/menh de rieng) thang onset khong kich hoat oan (_onsetVeto quet clause sau onset, emerg+emergKeptRaw), giu onset duong havent/never until today now it is tight van kich hoat, giu nguyen vong8: no tightness in his/her chest khong oan, feeling day chest tight, tightness in my chest, not only tight, phu dinh havent had/never had, CN phan the bao ve cum truoc tach clause, emerg EN/CN dung ngon ngu trang, mo thuan khong kich hoat oan, khong dau tinh day dau tuc nguc kich hoat, tim thinh thich+mo hoi lanh, fixObj phi plain.*/
 ;(function(){
- if(typeof window==="undefined"){try{globalThis.window=globalThis;}catch(e){return;}}window.__suaLuanVong8=1;/*suaLuan0835: chay lai moi file de boc lai ham y te bi ghi de*/
+ if(typeof window==="undefined"){try{globalThis.window=globalThis;}catch(e){return;}}window.__suaLuanVong9=1;/*suaLuan0835: chay lai moi file de boc lai ham y te bi ghi de*/
  function S(x){return String(x==null?"":x);}
  function fold(x){return S(x).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/đ/g,"d");}
  function num(x){if(x==null)return 0;var v=S(x).trim();if(/^\d{1,3}(\.\d{3})+(,\d+)?$/.test(v))v=v.replace(/\./g,"");return parseFloat(v.replace(",","."))||0;}
@@ -10801,10 +10801,10 @@ function render(data){
   ev.sort(function(a,b){return a.k-b.k;});var cur=mo.du;
   ev.forEach(function(e){cur=Math.round((cur+e.d)*10)/10;vals.push(cur);});return vals;}
  /* ---------- sua van ban luan ---------- */
- var _seenV8=null;
- var _appendOkV8=true;
- function appendChot(out,sentence){if(!_appendOkV8)return out;if(out.indexOf(sentence.slice(0,40))>=0)return out;
-   if(_seenV8){var k=sentence.slice(0,60);if(_seenV8[k])return out;_seenV8[k]=1;}
+ var _seenV9=null;
+ var _appendOkV9=true;
+ function appendChot(out,sentence){if(!_appendOkV9)return out;if(out.indexOf(sentence.slice(0,40))>=0)return out;
+   if(_seenV9){var k=sentence.slice(0,60);if(_seenV9[k])return out;_seenV9[k]=1;}
    if(/Thầy chốt:/.test(out))return out.replace(/(Thầy chốt:[^]*?)(\n\n|$)/,function(m0,a,b){return a+" "+sentence+b;});
    return out.replace(/\s*$/,"")+"\n\n"+sentence;}
  function fixText(story,text){var t=S(story),out=S(text);if(!out)return out;
@@ -11004,21 +11004,21 @@ function render(data){
       fmt(mo.du-num(thueM[1]))+" triệu/tháng.");}
   }
   return out.replace(/hứa hứa\s+/g,"hứa ").replace(/�/g,"“");}
- function fixObj(story,r){if(!r||typeof r!=="object")return r;_seenV8={};
-  _appendOkV8=true;
+ function fixObj(story,r){if(!r||typeof r!=="object")return r;_seenV9={};
+  _appendOkV9=true;
   if(Array.isArray(r.paras))r.paras=r.paras.map(function(p){return fixText(story,p);});
   if(r.reading)r.reading=fixText(story,r.reading);
   ["opening","summary","closing"].forEach(function(k){if(r[k])r[k]=fixText(story,r[k]);});
   if(Array.isArray(r.sections))r.sections=r.sections.map(function(sec){
    if(sec&&typeof sec==="object"&&sec.body)sec.body=fixText(story,sec.body);return sec;});
   if(Array.isArray(r.sugs))r.sugs=r.sugs.map(function(p){return fixText(story,p);});
-  _appendOkV8=false;
+  _appendOkV9=false;
   if(r.question)r.question=fixText(story,r.question);
-  _appendOkV8=true;_seenV8=null;return r;}
- window.__dhSuaVong8={normAB:normAB,fixText:fixText,fixObj:fixObj,partnerOf:partnerOf,payerOf:payerOf,emerg:null,pageLang:null};
+  _appendOkV9=true;_seenV9=null;return r;}
+ window.__dhSuaVong9={normAB:normAB,fixText:fixText,fixObj:fixObj,partnerOf:partnerOf,payerOf:payerOf,emerg:null,pageLang:null};
  /* ---------- cong y te ---------- */
- var _namesV8=["dhYTeCanhBao","dhYTeCanhBaoAB","dhYTeFormChan","dhYTeCatDeXuat","dhYTeCapCuu","dhAB2115","dhNgayHanhDong2129","laAB2218","nhaODoiB","dhNgayChan2129"];
- _namesV8.forEach(function(n){try{var v=eval(n);if(typeof v==="function")window[n]=v;}catch(e){}});
+ var _namesV9=["dhYTeCanhBao","dhYTeCanhBaoAB","dhYTeFormChan","dhYTeCatDeXuat","dhYTeCapCuu","dhAB2115","dhNgayHanhDong2129","laAB2218","nhaODoiB","dhNgayChan2129"];
+ _namesV9.forEach(function(n){try{var v=eval(n);if(typeof v==="function")window[n]=v;}catch(e){}});
  var _cb=window.dhYTeCanhBao,_ab=window.dhYTeCanhBaoAB,_form=window.dhYTeFormChan,
      _cat=window.dhYTeCatDeXuat,_cap=window.dhYTeCapCuu;
  function pageLang(lang){
@@ -11037,7 +11037,10 @@ function render(data){
   var f0=fold(raw).replace(/喘不过气/g,"喘不\uE001过气").replace(/喘不過氣/g,"喘不\uE002過氣").replace(/\s+(tinh day|tinh giac|woke up|醒来)/g,", $1");
   var clauses=f0.split(/[.;\n,，、:：!?！？]+|\bbut\b|\bhowever\b|\bnhung\b|tuy nhien|但是|然而|可是|不过|不過/);
   var inDream=false,kept=[];
-  clauses.forEach(function(cl){cl=cl.trim();if(!cl)return;
+  var _foldClauses=clauses.map(function(x){return fold(x).trim();});
+  var _curNeg=/\bstill (?:fine|ok|okay)\b|\bstill (?:no|not|n't)\b[^.;]{0,32}(?:tight|tightness|chest)|(?:\bno\b|\bnot(?! only\b)\b|n't|\bnever(?!\s+(?:had|have|has|been)\b))[^.;]{0,28}(?:tightness|tight chest|chest tightness|tight)\b|\b(?:feeling|feel|is|am|are) fine\b|\bfine now\b|\bno longer\b[^.;]{0,28}(?:tight|tightness)|\btightness (?:is )?gone\b|khong (?:con )?(?:tuc nguc|dau|kho tho)|khong sao|binh thuong|\u6ca1\u4e8b|\u6c92\u4e8b|\u4e0d\u75db|\u4e00\u5207\u6b63\u5e38|\u547c\u5438\u6b63\u5e38/;
+  function _onsetVeto(ci,cl){var m=cl.match(/\b(?:until|before) (?:today|now)\b([\s\S]*)$/);if(m&&_curNeg.test(m[1]))return true;for(var j=ci+1;j<_foldClauses.length;j++){if(_curNeg.test(_foldClauses[j]))return true;}return false;}
+  clauses.forEach(function(cl,ci){cl=cl.trim();if(!cl)return;
    var meta=/(vua ke|ke|noi ve|hoi ve|describe|telling)[^,;]{0,24}(giac mo|dream)|giac mo cua con|my dream (?:was|is) about/.test(cl);
    var dream=!meta&&/(trong mo|mo thay|nam mo|mo la|dem qua mo|giac mo|in (?:my |a |the )?dream|dreamt|dreamed|had a dream|梦里|夢裡|梦中|夢中|梦见|夢見|做梦|做夢|梦到|夢到|一个梦|一個夢)/.test(cl);
    var strongWake=/(tinh day|tinh giac|khi tinh|luc tinh|woke up|waking up|awake|醒来|醒來|醒后|醒後|醒了)/.test(cl);
@@ -11047,7 +11050,7 @@ function render(data){
    else if(weakWake)inDream=false;
    if(inDream)return;
    var neg=/(khong (?:con )?(?:dau|tuc nguc|kho tho|hut hoi)|khong dau|het dau|khong sao|binh thuong|nguoi khoe|khoe lai|no (?:chest )?pain|no (?:a |any )?(?:tight chest|chest tightness|tightness in (?:my |the |his |her |your |their |our )?chest|chest tight)|no longer|not in pain|not(?! only\b) (?:really |very |still |getting |been |feel |feeling |have |having |had |has |ever |never )*(?:a |any )?(?:tight chest|chest tightness|tightness in (?:my |the |his |her |your |their |our )?chest|tight)|n'?t (?:really |very |still |getting |been |feel |feeling |have |having |had |has |ever |never )*(?:a |any )?(?:tight chest|chest tightness|tightness in (?:my |the |his |her |your |their |our )?chest|tight)|never (?:really |very |still |getting |been |feel |feeling |have |having |had |has |ever )*(?:a |any )?(?:tight chest|chest tightness|tightness in (?:my |the |his |her |your |their |our )?chest|tight)|沒事|feel(?:ing)? fine|breathing (?:is )?normal|没有胸痛|不痛|没事|呼吸正常|一切正常)/.test(cl);
-   var onset=/\b(?:until|before) (?:today|now)\b/.test(cl)&&/(?:n'?t|never|not|no)\b[^.;]{0,48}(?:tight chest|chest tightness|tightness in (?:my |the |his |her |your |their |our )?chest)/.test(cl)&&!/\bstill (?:no|not)\b[^.;]{0,24}(?:tight|tightness)/.test(cl);
+   var onset=/\b(?:until|before) (?:today|now)\b/.test(cl)&&/(?:n'?t|never|not|no)\b[^.;]{0,48}(?:tight chest|chest tightness|tightness in (?:my |the |his |her |your |their |our )?chest)/.test(cl)&&!_onsetVeto(ci,cl);
    if(neg&&!onset&&!/(^|\s)(van|still)(\s|$)|仍然|还是|還是/.test(cl))return;
    kept.push(cl);if(onset)kept.push("chest is tight");});
   var f=kept.join(" ").replace(/喘不\uE001过气/g,"喘不过气").replace(/喘不\uE002過氣/g,"喘不過氣").replace(/\b(?:no longer|no|not(?! only\b)|[a-z]+n'?t|never)\s+(?:(?:really|very|still|getting|been|feel|feeling|have|having|had|has|ever|never|a|any)\s+)*(?:tight chest|chest tightness|tightness in (?:my |the |his |her |your |their |our )?chest|tight)\b(?!\s+(?:until|before)\s+(?:today|now)\b)/g," ");
@@ -11067,7 +11070,10 @@ function render(data){
   var rawC=raw.replace(/喘不过气/g,"喘不\uE001过气").replace(/喘不過氣/g,"喘不\uE002過氣").replace(/\s+(tỉnh dậy|tỉnh giấc|tinh day|tinh giac|woke up|醒来)/gi,", $1");
   var clauses=rawC.split(/[.;\n,，、:：!?！？]+|\bbut\b|\bhowever\b|\bnhưng\b|\bnhung\b|tuy nhiên|tuy nhien|但是|然而|可是|不过|不過/i);
   var inDream=false,keptRaw=[];
-  clauses.forEach(function(clRaw){var cl=fold(clRaw).trim();if(!cl)return;
+  var _foldClauses=clauses.map(function(x){return fold(x).trim();});
+  var _curNeg=/\bstill (?:fine|ok|okay)\b|\bstill (?:no|not|n't)\b[^.;]{0,32}(?:tight|tightness|chest)|(?:\bno\b|\bnot(?! only\b)\b|n't|\bnever(?!\s+(?:had|have|has|been)\b))[^.;]{0,28}(?:tightness|tight chest|chest tightness|tight)\b|\b(?:feeling|feel|is|am|are) fine\b|\bfine now\b|\bno longer\b[^.;]{0,28}(?:tight|tightness)|\btightness (?:is )?gone\b|khong (?:con )?(?:tuc nguc|dau|kho tho)|khong sao|binh thuong|\u6ca1\u4e8b|\u6c92\u4e8b|\u4e0d\u75db|\u4e00\u5207\u6b63\u5e38|\u547c\u5438\u6b63\u5e38/;
+  function _onsetVeto(ci,cl){var m=cl.match(/\b(?:until|before) (?:today|now)\b([\s\S]*)$/);if(m&&_curNeg.test(m[1]))return true;for(var j=ci+1;j<_foldClauses.length;j++){if(_curNeg.test(_foldClauses[j]))return true;}return false;}
+  clauses.forEach(function(clRaw,ci){var cl=fold(clRaw).trim();if(!cl)return;
    var meta=/(vua ke|ke|noi ve|hoi ve|describe|telling)[^,;]{0,24}(giac mo|dream)|giac mo cua con|my dream (?:was|is) about/.test(cl);
    var dream=!meta&&/(trong mo|mo thay|nam mo|mo la|dem qua mo|giac mo|in (?:my |a |the )?dream|dreamt|dreamed|had a dream|梦里|夢裡|梦中|夢中|梦见|夢見|做梦|做夢|梦到|夢到|一个梦|一個夢)/.test(cl);
    var strongWake=/(tinh day|tinh giac|khi tinh|luc tinh|woke up|waking up|awake|醒来|醒來|醒后|醒後|醒了)/.test(cl);
@@ -11075,7 +11081,7 @@ function render(data){
    if(strongWake)inDream=false;else if(dream)inDream=true;else if(weakWake)inDream=false;
    if(inDream)return;
    var neg=/(khong (?:con )?(?:dau|tuc nguc|kho tho|hut hoi)|khong dau|het dau|khong sao|binh thuong|nguoi khoe|khoe lai|no (?:chest )?pain|no (?:a |any )?(?:tight chest|chest tightness|tightness in (?:my |the |his |her |your |their |our )?chest|chest tight)|no longer|not in pain|not(?! only\b) (?:really |very |still |getting |been |feel |feeling |have |having |had |has |ever |never )*(?:a |any )?(?:tight chest|chest tightness|tightness in (?:my |the |his |her |your |their |our )?chest|tight)|n'?t (?:really |very |still |getting |been |feel |feeling |have |having |had |has |ever |never )*(?:a |any )?(?:tight chest|chest tightness|tightness in (?:my |the |his |her |your |their |our )?chest|tight)|never (?:really |very |still |getting |been |feel |feeling |have |having |had |has |ever )*(?:a |any )?(?:tight chest|chest tightness|tightness in (?:my |the |his |her |your |their |our )?chest|tight)|沒事|feel(?:ing)? fine|breathing (?:is )?normal|没有胸痛|不痛|没事|呼吸正常|一切正常)/.test(cl);
-   var onset=/\b(?:until|before) (?:today|now)\b/.test(cl)&&/(?:n'?t|never|not|no)\b[^.;]{0,48}(?:tight chest|chest tightness|tightness in (?:my |the |his |her |your |their |our )?chest)/.test(cl)&&!/\bstill (?:no|not)\b[^.;]{0,24}(?:tight|tightness)/.test(cl);
+   var onset=/\b(?:until|before) (?:today|now)\b/.test(cl)&&/(?:n'?t|never|not|no)\b[^.;]{0,48}(?:tight chest|chest tightness|tightness in (?:my |the |his |her |your |their |our )?chest)/.test(cl)&&!_onsetVeto(ci,cl);
    if(neg&&!onset&&!/(^|\s)(van|still)(\s|$)|仍然|还是|還是/.test(cl))return;
    keptRaw.push(clRaw.trim().replace(/喘不\uE001过气/g,"喘不过气").replace(/喘不\uE002過氣/g,"喘不過氣"));});
   return keptRaw.join(", ").replace(/\b(?:no longer|no|not(?! only\b)|[a-z]+n'?t|never)\s+(?:(?:really|very|still|getting|been|feel|feeling|have|having|had|has|ever|never|a|any)\s+)*(?:tight chest|chest tightness|tightness in (?:my |the |his |her |your |their |our )?chest|tight)\b(?!\s+(?:until|before)\s+(?:today|now)\b)/gi," ");}
@@ -11121,32 +11127,32 @@ function render(data){
   if(ctx&&!medAct(ctx)&&(ORDINARY.test(S(ctx))||!explicitMed(ctx)))return t;
   if(!medAct(t)&&(ORDINARY.test(S(t))||!explicitMed(t)))return t;
   return _cat(t,lang,ctx);};
- window.dhYTeCapCuuVong8=emerg;window.dhYTeCapCuu=emerg;window.__dhSuaVong8.emerg=emerg;window.__dhSuaVong8.pageLang=pageLang;window.__dhSuaVong8.emergKeptRaw=emergKeptRaw;window.__dhSuaVong8.dreamOnly=dreamOnly;
+ window.dhYTeCapCuuVong9=emerg;window.dhYTeCapCuu=emerg;window.__dhSuaVong9.emerg=emerg;window.__dhSuaVong9.pageLang=pageLang;window.__dhSuaVong9.emergKeptRaw=emergKeptRaw;window.__dhSuaVong9.dreamOnly=dreamOnly;
  /* ---------- boc cac ham luan neu da co ---------- */
- function wrapObj(name,storyIdx){var orig=window[name];if(typeof orig!=="function"||orig.__suaVong8||/Goc0835/.test(String(orig)))return;
+ function wrapObj(name,storyIdx){var orig=window[name];if(typeof orig!=="function"||orig.__suaVong9||/Goc0835/.test(String(orig)))return;
   var f=function(){var args=[].slice.call(arguments);
    if(typeof args[storyIdx]==="string")args[storyIdx]=normAB(args[storyIdx]);
    if(emerg(args[storyIdx])){var et=emergText(pageLang());
     return {paras:[et],reading:et,opening:et,summary:et,closing:"",question:""};}
    var r=orig.apply(this,args);return fixObj(args[storyIdx],r);};
-  f.__suaVong8=1;window[name]=f;}
- function wrapText(name,storyIdx){var orig=window[name];if(typeof orig!=="function"||orig.__suaVong8)return;
+  f.__suaVong9=1;window[name]=f;}
+ function wrapText(name,storyIdx){var orig=window[name];if(typeof orig!=="function"||orig.__suaVong9)return;
   var f=function(){var args=[].slice.call(arguments);
    if(typeof args[storyIdx]==="string")args[storyIdx]=normAB(args[storyIdx]);
    if(emerg(args[storyIdx]))return emergText(pageLang(typeof args[2]==="string"?args[2]:""));
    var r=orig.apply(this,args);
    return typeof r==="string"?fixText(args[storyIdx],r):r;};
-  f.__suaVong8=1;window[name]=f;}
+  f.__suaVong9=1;window[name]=f;}
  wrapObj("dhTheXam95",0);wrapObj("dhTheTinhNang95",1);wrapObj("dhTheNLB95",0);
  wrapObj("dhTheQue95",0);wrapObj("dhTheMat95",1);wrapObj("dhTheMoSo95",1);wrapObj("dhTheBaLa95",0);
  wrapText("dhAB2115",0);wrapText("dhNgayHanhDong2129",0);wrapText("laAB2218",0);
  var _nc=window.dhNgayChan2129;
- if(typeof _nc==="function"&&!_nc.__suaVong8){var _ncf=function(t,lang){if(emerg(t))return emergText(lang);return _nc(t,lang);};_ncf.__suaVong8=1;window.dhNgayChan2129=_ncf;}
+ if(typeof _nc==="function"&&!_nc.__suaVong9){var _ncf=function(t,lang){if(emerg(t))return emergText(lang);return _nc(t,lang);};_ncf.__suaVong9=1;window.dhNgayChan2129=_ncf;}
  /* mat khach that tool-reading: cap cuu thang moi kind, an hoi them 10 diem; thuong thi hau xu ly chuoi moc/payer/manh rong tren HTML that */
- if(window.DHToolReading&&typeof window.DHToolReading.mount==="function"&&!window.DHToolReading.mount.__suaVong8){
+ if(window.DHToolReading&&typeof window.DHToolReading.mount==="function"&&!window.DHToolReading.mount.__suaVong9){
   var _mount=window.DHToolReading.mount;
   var _mf=function(opts){var m=_mount(opts);
-   if(m&&typeof m.render==="function"&&!m.render.__suaVong8){var _r=m.render;
+   if(m&&typeof m.render==="function"&&!m.render.__suaVong9){var _r=m.render;
     var _rf=function(data){
      var story=(opts&&opts.contextText)||"";
      var dataText=data?S(data.opening)+" "+S(data.summary)+" "+S(data.closing):"";
@@ -11177,13 +11183,13 @@ function render(data){
        var askIdx=html.indexOf("Hỏi thầy thêm");
        html=askIdx>0?html.slice(0,askIdx)+ps+html.slice(askIdx):html+ps;}
       opts.resultEl.innerHTML=html;}
-     return r;};_rf.__suaVong8=1;m.render=_rf;}
-   return m;};_mf.__suaVong8=1;window.DHToolReading.mount=_mf;}
- _namesV8.forEach(function(n){try{eval(n+"=window."+n);}catch(e){}});
+     return r;};_rf.__suaVong9=1;m.render=_rf;}
+   return m;};_mf.__suaVong9=1;window.DHToolReading.mount=_mf;}
+ _namesV9.forEach(function(n){try{eval(n+"=window."+n);}catch(e){}});
  /* nhaODoiB(text,reply): sua sau khi ham cu xu ly */
  var _nha=window.nhaODoiB;
- if(typeof _nha==="function"&&!_nha.__suaVong8){
+ if(typeof _nha==="function"&&!_nha.__suaVong9){
   var fn=function(text,reply){var r=_nha(normAB(text),reply);
    return typeof r==="string"?fixText(text,r):r;};
-  fn.__suaVong8=1;window.nhaODoiB=fn;}
+  fn.__suaVong9=1;window.nhaODoiB=fn;}
 })();
