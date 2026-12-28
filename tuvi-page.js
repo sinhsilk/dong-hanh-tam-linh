@@ -7040,7 +7040,7 @@ function renderAll(ds,ctx){ /* khachThuLuan1900 */ ctx=ctx||{subject:"self",labe
  out.innerHTML=dich1458(html);/*kiemKhach1222-1458*/
  dhBoTri1857(out);/*tuViBoTri1857*/
  var slot1902=document.getElementById("lsAskSlot1902");if(slot1902&&askBtn)slot1902.appendChild(askBtn); /*tuViThuTu1902*/
- /*tuViLoTrinh0957 KHOA TAM P0 tien 10:38 28/12/2026: nut xuat tra phi tam khoa, khong goi dhLoTrinh0957 cho toi khi sua 3 ca tien + Checker >=4,5/5 0 MAJOR*/
+ dhLoTrinh0957(ds,ctx,scored); /*tuViLoTrinh0957*/
  /*kiemKhach0434: phu luc bam la mo/thu that, chu trang thai doi theo*/
  /*kiemKhach0434e: phu luc hien san*/
  out.querySelectorAll("#lsMoLaSo1902 .lsCell[data-palace]").forEach(function(btn){
@@ -7465,14 +7465,14 @@ shareBox(false);/*kiemKhach0434*/
 /*kiemKhach2058: ho so sinh tu nap gan phien luc tai; doi/dang xuat tai khoan o tab khac thi an ngay sinh + la so tu nap cua nguoi truoc, tai ho so tai khoan hien tai; khach da tu ghi thi giu nguyen*/
 /*tuViLoTrinh0957: Xuat lo trinh cuoc doi mot trang (anh doc 1080x3600 + PDF A4),
   dung tren may khach tu du lieu la that, khong gui anh/PDF/ngay sinh dang ro len may chu.
-  Mac dinh khong in ten/ngay sinh day du. Ledger-first: dung file thanh cong truoc,
-  kiem dang nhap + so du that (/me), xac nhan gia, roi POST /wallet/spend {points:10, ref}.
-  Ref la ma NGAU NHIEN theo (tai khoan, la, may/trinh duyet nay) luu local, khong suy ra
-  duoc ngay sinh tu ref trong log vi; tai lai cung la cung tai khoan tren cung may 0 diem
-  (server idempotent theo ref), doi may/xoa du lieu trinh duyet thi tinh lan dau tren may do
-  va loi tren trang noi ro dieu nay. Co "da tra" nam trong dhtl_account theo hash tai khoan
-  nen dang xuat (clearSession xoa dhtl_account) la xoa co; ref giu lai theo hash tai khoan
-  de dang nhap lai cung tai khoan tren may nay van tai lai 0 diem. Loi bao tru diem dua tren
+  Mac dinh khong in ten/ngay sinh day du. P0 tien 10:38 28/12/2026: tai khoan duoc
+  CO DINH ngay tu luc bam (doi tai khoan luc dung file thi dung, khong tru tai khoan moi);
+  ma giao dich tat dinh theo (tai khoan, la) KHONG phu thuoc localStorage nen trinh duyet
+  khong luu duoc ma thi tai lai cung la cung tai khoan van cung ma, server ledger unique
+  (userId,reason,ref) idempotent khong tru them; truoc khi tru kiem ma trong
+  GET /wallet/history (ledger-first), da co ma thi tai 0 diem khong goi spend, kiem loi thi
+  dung truoc khi tru. Loi tai file SAU khi da tru bao dung da tru + tai lai 0 diem.
+  Loi bao tru diem dua tren
   so du truoc-sau (hoac truong charged/duplicate neu server tra), khong dua co may.
   Timeout/mat mang sau khi da goi tru: khong khang dinh chua tru, xep ref vao
   dhtl_pending_spends (queueSpend cua account.js) de doi soat, bam lai cung ref khong tru hai lan.
@@ -7482,7 +7482,7 @@ shareBox(false);/*kiemKhach0434*/
   khong suy tuoi tho; ban do tham khao, khong hua chac, suc khoe khong chan doan.
   Marker: tuViLoTrinh0957-20261228*/
 function ltAllText0957(){return {
-vi:{btn:"Xuất lộ trình cuộc đời · 10 điểm lần đầu trên máy này, tải lại cùng lá 0 điểm",
+vi:{btn:"Xuất lộ trình cuộc đời · 10 điểm lần đầu, tải lại cùng lá 0 điểm",
  title:"Lộ trình cuộc đời",brand:"ĐỒNG HÀNH TÂM LINH · TỬ VI",
  sub:"Một trang này là bản đồ tham khảo để nhìn nhịp đời, không phải lời hứa chắc về số phận.",
  menh:"Mệnh tại ",than:"Thân cư ",cuc:"Cục ",ageNow:"Tuổi âm lịch nay khoảng ",
@@ -7492,24 +7492,27 @@ vi:{btn:"Xuất lộ trình cuộc đời · 10 điểm lần đầu trên máy 
  bright:"Điểm sáng",caution:"Thận trọng",todo:"Việc nên làm",
  open:"MỞ",steady:"GIỮ NHỊP",care:"CHĂM NỀN",later:"Để sau",
  dlImg:"Tải ảnh dọc",dlPdf:"Tải PDF A4 một trang",preview:"Xem trước một trang của con",
- paidNote:"Lần xuất đầu của lá này trên máy/trình duyệt này là 10 điểm; tải lại đúng lá này bằng cùng tài khoản trên máy này là 0 điểm. Ảnh và PDF dựng ngay trên máy của con; khi trừ điểm, máy chủ chỉ nhận một mã tham chiếu ngẫu nhiên của lá trên máy này cùng số điểm, không nhận ảnh, PDF hay ngày sinh dạng rõ. Đổi máy, đổi trình duyệt hoặc xoá dữ liệu trình duyệt thì lá có thể được tính là lần xuất đầu trên máy đó.",
- confirm1:"Xuất lộ trình cuộc đời cho lá này trên máy này: lần đầu hết 10 điểm.",
+ paidNote:"Lần xuất đầu của lá này là 10 điểm; tải lại đúng lá này bằng cùng tài khoản là 0 điểm, kể cả khi trình duyệt không lưu được mã giao dịch. Trước khi trừ, thầy kiểm mã giao dịch của lá này trong sổ điểm của tài khoản con; đã có mã rồi thì không trừ thêm. Ảnh và PDF dựng ngay trên máy của con; khi trừ điểm, máy chủ chỉ nhận mã giao dịch của lá này cùng số điểm, không nhận ảnh, PDF hay ngày sinh dạng rõ.",
+ confirm1:"Xuất lộ trình cuộc đời cho lá này: lần đầu hết 10 điểm.",
  confirmBal:" Điểm hiện tại của con là ",confirmAfter:", nếu trừ 10 điểm thì còn khoảng ",
- confirmFree:" Nếu tài khoản này đã xuất đúng lá này trên máy này rồi thì lần này là 0 điểm, thầy không trừ thêm.",
- login:"Con đăng nhập giúp thầy trước nhé, để điểm trừ đúng vào tài khoản của con và lần sau tải lại lá này trên máy này không trừ nữa.",
- loginBtn:"Đăng nhập / Đăng ký",insufficient:"Điểm của con chưa đủ 10 điểm cho lần xuất đầu của lá này trên máy này. Con nạp thêm hoặc nhận điểm miễn phí rồi quay lại nhé; lượt này máy chủ chưa trừ điểm nào.",
+ confirmFree:" Nếu tài khoản này đã xuất đúng lá này rồi thì lần này là 0 điểm, thầy không trừ thêm.",
+ login:"Con đăng nhập giúp thầy trước nhé, để điểm trừ đúng vào tài khoản của con và lần sau tải lại lá này không trừ nữa.",
+ loginBtn:"Đăng nhập / Đăng ký",insufficient:"Điểm của con chưa đủ 10 điểm cho lần xuất đầu của lá này. Con nạp thêm hoặc nhận điểm miễn phí rồi quay lại nhé; lượt này máy chủ chưa trừ điểm nào.",
  failBuild:"Thầy chưa dựng được file nên chưa gọi trừ điểm của con. Con thử lại giúp thầy nhé.",
  failBeforeCharge:"Thầy chưa kết nối được để kiểm tra điểm nên chưa trừ điểm của con. Con thử lại giúp thầy nhé.",
- failAmbiguous:"Mạng vừa gián đoạn nên thầy chưa rõ lượt này đã trừ điểm hay chưa. Con bấm tải lại đúng lá này bằng cùng tài khoản trên máy này giúp thầy nhé: thầy dùng lại cùng mã tham chiếu và đã xếp lượt này để đối soát, nên không trừ hai lần; file sẽ tải khi máy chủ xác nhận.",
- sessionChanged:"Tài khoản vừa thay đổi giữa lúc xuất nên thầy dừng lượt này để không trừ nhầm người. Con kiểm tra đúng tài khoản rồi bấm lại giúp thầy nhé; nếu lượt trước đã trừ cho tài khoản cũ, tải lại cùng lá bằng tài khoản đó trên máy này sẽ không trừ thêm.",
- done10:"Đã xuất xong và trừ 10 điểm cho lần đầu của lá này trên máy này. Tải lại cùng lá bằng cùng tài khoản trên máy này sau đó là 0 điểm con nhé.",
- done0:"Đã xuất xong. Lá này tài khoản của con đã xuất trên máy này rồi nên lần này không trừ điểm.",
+ failAmbiguous:"Mạng vừa gián đoạn nên thầy chưa rõ lượt này đã trừ điểm hay chưa. Con bấm tải lại đúng lá này bằng cùng tài khoản giúp thầy nhé: thầy dùng lại cùng mã giao dịch và đã xếp lượt này để đối soát, nên không trừ hai lần; file sẽ tải khi máy chủ xác nhận.",
+ sessionChanged:"Tài khoản vừa thay đổi giữa lúc xuất nên thầy dừng lượt này để không trừ nhầm người, và chưa trừ vào tài khoản mới. Con kiểm tra đúng tài khoản rồi bấm lại giúp thầy nhé; nếu lượt trước đã trừ cho tài khoản cũ, tải lại cùng lá bằng tài khoản đó sẽ không trừ thêm.",
+ done10:"Đã xuất xong và trừ 10 điểm cho lần đầu của lá này. Tải lại cùng lá bằng cùng tài khoản sau đó là 0 điểm con nhé.",
+ doneDownloadFail10:"Lượt này đã trừ 10 điểm cho lần đầu của lá này rồi, nhưng file chưa tải xuống được. Con bấm tải lại đúng lá này bằng cùng tài khoản giúp thầy nhé: lần tải lại là 0 điểm, thầy không trừ thêm.",
+ doneDownloadFail0:"Lá này đã xuất trước đó nên lượt này không trừ điểm, nhưng file chưa tải xuống được. Con bấm tải lại đúng lá này bằng cùng tài khoản giúp thầy nhé: lần tải lại vẫn là 0 điểm.",
+ doneDownloadFailUnknown:"File chưa tải xuống được. Con bấm tải lại đúng lá này bằng cùng tài khoản giúp thầy nhé: thầy dùng lại cùng mã giao dịch nên không trừ hai lần; con xem lịch sử điểm để biết lượt này đã trừ bao nhiêu nhé.",
+ done0:"Đã xuất xong. Lá này tài khoản của con đã xuất rồi nên lần này không trừ điểm.",
  doneUnknown:"Đã xuất xong. Điểm hiện tại của con là {bal}; con xem lịch sử điểm giúp thầy để biết lượt này đã trừ bao nhiêu nhé.",
  doneUnknownNoBal:"Đã xuất xong. Con xem lịch sử điểm giúp thầy để biết lượt này đã trừ bao nhiêu nhé.",
  youngNote:"Bé còn nhỏ nên thầy không xếp hạng tình cảm, tiền bạc và công việc cho bé.",
  foot:"lll.vn · Bản đồ tham khảo, quyết định vẫn thuộc về con. Không in tên và ngày sinh đầy đủ trên bản này.",
  dom:{work:"Công việc",money:"Tiền bạc",love:"Tình cảm",health:"Sức khoẻ",family:"Gia đình",travel:"Đi xa",self:"Nền của bé",parents:"Cha mẹ, người chăm sóc",siblings:"Anh chị em, bạn cùng lứa"}},
-en:{btn:"Export my life roadmap · 10 points first time on this device, re-downloads of this chart free",
+en:{btn:"Export my life roadmap · 10 points first time, re-downloads of this chart free",
  title:"Life roadmap",brand:"DONG HANH TAM LINH · TU VI",
  sub:"This one page is a reference map for the rhythm of a life, not a promise about fate.",
  menh:"Self palace in ",than:"Body palace in ",cuc:"Element bureau ",ageNow:"Lunar age now about ",
@@ -7519,24 +7522,27 @@ en:{btn:"Export my life roadmap · 10 points first time on this device, re-downl
  bright:"Bright spots",caution:"Take care",todo:"Worth doing",
  open:"OPEN",steady:"STEADY",care:"BUILD BASE",later:"Later",
  dlImg:"Download tall image",dlPdf:"Download one-page A4 PDF",preview:"Preview of your one page",
- paidNote:"The first export of this chart on this device/browser is 10 points; re-downloading this same chart with the same account on this device is free. The image and PDF are built on your device; when points are charged, the server receives only a random reference code for this chart on this device and the points, not your image, PDF or birth date in plain form. On another device/browser, or after clearing browser data, the chart may count as a first export there.",
- confirm1:"Exporting the life roadmap for this chart on this device: 10 points the first time.",
+ paidNote:"The first export of this chart is 10 points; re-downloading this same chart with the same account is free, even if the browser cannot store the transaction code. Before charging, the transaction code for this chart is checked in your account points ledger; if it is already there, nothing more is charged. The image and PDF are built on your device; when points are charged, the server receives only this chart transaction code and the points, not your image, PDF or birth date in plain form.",
+ confirm1:"Exporting the life roadmap for this chart: 10 points the first time.",
  confirmBal:" Your current balance is ",confirmAfter:" points; if 10 points are charged, about ",
- confirmFree:" If this account has already exported this chart on this device, this time is free and nothing more is charged.",
- login:"Please sign in first, so the points go to your account and later re-downloads of this chart on this device stay free.",
- loginBtn:"Sign in / Register",insufficient:"You do not have 10 points yet for the first export of this chart on this device. Please top up or earn free points and come back; the server has not charged anything for this attempt.",
+ confirmFree:" If this account has already exported this chart, this time is free and nothing more is charged.",
+ login:"Please sign in first, so the points go to your account and later re-downloads of this chart stay free.",
+ loginBtn:"Sign in / Register",insufficient:"You do not have 10 points yet for the first export of this chart. Please top up or earn free points and come back; the server has not charged anything for this attempt.",
  failBuild:"The file could not be built, so no charge was requested. Please try again.",
  failBeforeCharge:"The points balance could not be checked, so nothing has been charged. Please try again.",
- failAmbiguous:"The connection dropped, so it is not yet clear whether this attempt was charged. Please download this same chart again with the same account on this device: the same reference code is reused and this attempt has been queued for reconciliation, so you will not be charged twice; the file downloads once the server confirms.",
- sessionChanged:"The account changed during the export, so this attempt was stopped to avoid charging the wrong person. Please check the account and try again; if the earlier attempt charged the previous account, re-downloading this chart with that account on this device will not charge again.",
- done10:"Exported, and 10 points charged for the first export of this chart on this device. Re-downloads of the same chart with the same account on this device are free.",
- done0:"Exported. This account had already exported this chart on this device, so this time was free.",
+ failAmbiguous:"The connection dropped, so it is not yet clear whether this attempt was charged. Please download this same chart again with the same account: the same transaction code is reused and this attempt has been queued for reconciliation, so you will not be charged twice; the file downloads once the server confirms.",
+ sessionChanged:"The account changed during the export, so this attempt was stopped to avoid charging the wrong person, and the new account was not charged. Please check the account and try again; if the earlier attempt charged the previous account, re-downloading this chart with that account will not charge again.",
+ done10:"Exported, and 10 points charged for the first export of this chart. Re-downloads of the same chart with the same account are free.",
+ doneDownloadFail10:"This attempt already charged 10 points for the first export of this chart, but the file did not download. Please download this same chart again with the same account: the re-download is free and nothing more will be charged.",
+ doneDownloadFail0:"This chart was already exported, so this attempt charged nothing, but the file did not download. Please download this same chart again with the same account: the re-download stays free.",
+ doneDownloadFailUnknown:"The file did not download. Please download this same chart again with the same account: the same transaction code is reused so you will not be charged twice; please check your points history to see what this attempt charged.",
+ done0:"Exported. This account had already exported this chart, so this time was free.",
  doneUnknown:"Exported. Your current balance is {bal} points; please check your points history to see what this attempt charged.",
  doneUnknownNoBal:"Exported. Please check your points history to see what this attempt charged.",
  youngNote:"Your child is still young, so love, money and career are not ranked for your child.",
  foot:"lll.vn · A reference map; decisions remain yours. No name or full birth date is printed on this page.",
  dom:{work:"Career",money:"Money",love:"Love",health:"Health",family:"Family",travel:"Travel",self:"Child's foundation",parents:"Parents and carers",siblings:"Siblings and peers"}},
-zh:{btn:"导出人生路线图 · 本设备首次10点，同一命盘再次下载免费",
+zh:{btn:"导出人生路线图 · 首次10点，同一命盘再次下载免费",
  title:"人生路线图",brand:"同行心灵 · 紫微",
  sub:"这一页是看人生节奏的参考地图，不是命运的保证。",
  menh:"命宫在",than:"身宫在",cuc:"局数 ",ageNow:"今虚岁约",
@@ -7546,18 +7552,21 @@ zh:{btn:"导出人生路线图 · 本设备首次10点，同一命盘再次下�
  bright:"亮点",caution:"留意",todo:"值得做",
  open:"开",steady:"稳",care:"打基础",later:"以后再看",
  dlImg:"下载竖版图片",dlPdf:"下载一页A4 PDF",preview:"你的一页预览",
- paidNote:"这张命盘在本设备/浏览器首次导出10点，之后用同一账户在本设备再次下载同一命盘免费。图片和PDF在你的设备上生成；扣点时服务器只收到这张命盘在本设备的一个随机参考码和点数，不会收到你的图片、PDF或明文出生日期。换设备、换浏览器或清除浏览器数据后，这张命盘在那边可能按首次导出计算。",
- confirm1:"在本设备导出这张命盘的人生路线图：首次需10点。",
+ paidNote:"这张命盘首次导出10点，之后用同一账户再次下载同一命盘免费，即使浏览器无法保存交易码。扣点前会先在你的账户点数账本中核对这张命盘的交易码；已有该码就不会再扣。图片和PDF在你的设备上生成；扣点时服务器只收到这张命盘的交易码和点数，不会收到你的图片、PDF或明文出生日期。",
+ confirm1:"导出这张命盘的人生路线图：首次需10点。",
  confirmBal:" 你现有",confirmAfter:"点，若扣10点约剩",
- confirmFree:" 若这个账户已在本设备导出过这张命盘，这次免费，不会再扣。",
- login:"请先登录，这样点数记在你的账户，之后在本设备再次下载这张命盘免费。",
- loginBtn:"登录 / 注册",insufficient:"你的点数还不够本设备首次导出的10点。请充值或领取免费点后再来；这次服务器尚未扣任何点。",
+ confirmFree:" 若这个账户已导出过这张命盘，这次免费，不会再扣。",
+ login:"请先登录，这样点数记在你的账户，之后再次下载这张命盘免费。",
+ loginBtn:"登录 / 注册",insufficient:"你的点数还不够首次导出的10点。请充值或领取免费点后再来；这次服务器尚未扣任何点。",
  failBuild:"文件未能生成，所以没有请求扣点。请再试一次。",
  failBeforeCharge:"未能连接核对点数，所以尚未扣点。请再试一次。",
- failAmbiguous:"网络刚中断，还不清楚这次是否已扣点。请用同一账户在本设备再次下载同一命盘：会复用同一个参考码，这次也已排入对账，所以不会扣两次；服务器确认后文件就会下载。",
- sessionChanged:"导出途中账户发生了变化，为避免扣错人已停止这次。请核对账户后再试；若上次已扣了旧账户的点，用那个账户在本设备再次下载同一命盘不会再扣。",
- done10:"已导出，并扣除这张命盘在本设备首次导出的10点。之后用同一账户在本设备再次下载同一命盘免费。",
- done0:"已导出。这个账户已在本设备导出过这张命盘，这次免费。",
+ failAmbiguous:"网络刚中断，还不清楚这次是否已扣点。请用同一账户再次下载同一命盘：会复用同一个交易码，这次也已排入对账，所以不会扣两次；服务器确认后文件就会下载。",
+ sessionChanged:"导出途中账户发生了变化，为避免扣错人已停止这次，也没有扣新账户的点。请核对账户后再试；若上次已扣了旧账户的点，用那个账户再次下载同一命盘不会再扣。",
+ done10:"已导出，并扣除这张命盘首次导出的10点。之后用同一账户再次下载同一命盘免费。",
+ doneDownloadFail10:"这次已扣除这张命盘首次导出的10点，但文件未能下载。请用同一账户再次下载同一命盘：再次下载免费，不会再扣。",
+ doneDownloadFail0:"这张命盘已导出过，所以这次没有扣点，但文件未能下载。请用同一账户再次下载同一命盘：再次下载仍免费。",
+ doneDownloadFailUnknown:"文件未能下载。请用同一账户再次下载同一命盘：会复用同一个交易码，所以不会扣两次；请查看点数记录确认这次扣了多少。",
+ done0:"已导出。这个账户已导出过这张命盘，这次免费。",
  doneUnknown:"已导出。你现有{bal}点；请查看点数记录，确认这次扣了多少。",
  doneUnknownNoBal:"已导出。请查看点数记录，确认这次扣了多少。",
  youngNote:"孩子还小，所以不为孩子排感情、金钱和事业。",
@@ -7603,16 +7612,23 @@ function ltRandomRef0957(){
 }
 function ltLsGet0957(k,fb){try{var v=localStorage.getItem(k);return v==null?fb:JSON.parse(v)}catch(e){return fb}}
 function ltLsSet0957(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
-/* ref ngau nhien theo (hash tai khoan, la) tren may nay; tai khoan B cung may co ref khac */
-function ltRefFor0957(acctKey,chartKey){
- var store=ltLsGet0957("dhtl_lo_trinh_refs",null);
- if(!store||store.v!==2||!store.byAcct)store={v:2,byAcct:{}};
- if(!store.byAcct[acctKey])store.byAcct[acctKey]={};
- var mine=store.byAcct[acctKey];
- if(!mine[chartKey]){mine[chartKey]=ltRandomRef0957();
-  var keys=Object.keys(mine);while(keys.length>500){delete mine[keys.shift()];}
-  ltLsSet0957("dhtl_lo_trinh_refs",store);}
- return mine[chartKey];
+/* P0 tien: ma giao dich tat dinh theo (tai khoan, la), KHONG phu thuoc
+   localStorage: trinh duyet khong luu duoc ma thi tai lai cung la cung tai
+   khoan van cung ma, server ledger unique (userId,reason,ref) khong tru them.
+   Tai khoan khac co ma khac. Ma la ham bam nhieu vong, khong phai ngay sinh dang ro. */
+function ltTxRef0957(email,ds){
+ var lb=(ds&&ds.lunarBirth)||{};
+ var base="tuvi-lo-trinh-v2|"+String(email||"").trim().toLowerCase()+"|"+
+  [lb.day,lb.month,lb.year,lb.leap?1:0,ds&&ds.profile&&ds.profile.hourChi,
+   ds&&ds.profile&&ds.profile.gender||"",ds&&ds.chart&&ds.chart.menhChi,
+   ds&&ds.chart&&ds.chart.cuc].join("|");
+ var h="";
+ for(var i=0;i<4;i++)h+=ltHash0957(base+"|"+i+"|"+h).slice(0,8);
+ return "tuvi-lo-trinh-"+h;
+}
+function ltRefFor0957(acctKey,chartKey){ /* tuong thich test cu: tat dinh, khong luu local */
+ var h="";for(var i=0;i<4;i++)h+=ltHash0957("tuvi-lo-trinh-v2|"+acctKey+"|"+chartKey+"|"+i+"|"+h).slice(0,8);
+ return "tuvi-lo-trinh-"+h;
 }
 function ltSession0957(){
  var token="",email="";
@@ -7890,8 +7906,12 @@ function ltSameSession0957(sess){
  var now=ltSession0957();
  return now.token===sess.token&&now.email===sess.email;
 }
-/* Luong xuat: dung file -> dang nhap -> so du that -> xac nhan (neu chua co co da tra
-   cua dung tai khoan) -> tru diem -> bao theo so that tru. ui tiem duoc de test. */
+/* Luong xuat P0 tien: CO DINH tai khoan ngay tu luc bam -> dung file ->
+   phien con nguyen? -> /me so du that -> KIEM MA GIAO DICH trong
+   /wallet/history (ledger-first: da co ma thi tai 0 diem, khong goi spend;
+   kiem loi thi dung truoc khi tru) -> xac nhan gia -> phien con nguyen? ->
+   spend (server idempotent theo ma) -> tai file (loi tai sau tru bao dung
+   da tru + tai lai 0 diem). ui tiem duoc de test. */
 function ltDoExport0957(kind,ds,d,ui){
  ui=ui||{};
  var T=ltT0957();
@@ -7907,66 +7927,101 @@ function ltDoExport0957(kind,ds,d,ui){
   var pre=LG2232==="en"?"/en/":LG2232==="zh"?"/cn/":"/";
   setHtml(esc(T.login)+" <a href=\""+pre+"tai-khoan.html\">"+esc(T.loginBtn)+"</a>");
   return {state:"login"};}
+ /* 1) Co dinh tai khoan NGAY TU LUC BAM, truoc khi dung file */
+ var sess=ltSession0957();
+ if(!sess.token||!sess.email)return Promise.resolve(loginMsg());
+ var ref=ltTxRef0957(sess.email,ds);
+ function sessionChanged(){setMsg(T.sessionChanged);return {state:"session-changed",ref:ref};}
+ function deliver(blob,charged,balanceBefore,balanceAfter){
+  /* Loi tai file sau khi da xac dinh tru/khong tru: bao dung, khong bao chua tru */
+  try{downloadFn(blob,kind==="img"?"lo-trinh-cuoc-doi.png":"lo-trinh-cuoc-doi-a4.pdf");}
+  catch(e){
+   setMsg(charged===10?T.doneDownloadFail10:charged===0?T.doneDownloadFail0:T.doneDownloadFailUnknown);
+   return {state:"download-error",ref:ref,charged:charged,
+    balanceBefore:balanceBefore,balanceAfter:balanceAfter};}
+  setMsg(charged===10?T.done10:charged===0?T.done0
+   :(typeof balanceAfter==="number"?T.doneUnknown.replace("{bal}",balanceAfter):T.doneUnknownNoBal));
+  return {state:"ok",ref:ref,charged:charged,balanceBefore:balanceBefore,balanceAfter:balanceAfter};}
+ var phase="build";
  return Promise.resolve().then(buildFn).then(function(blob){
-  var sess=ltSession0957();
-  if(!sess.token||!sess.email)return loginMsg();
-  var ref=ltRefFor0957(sess.acctKey,ltChartKey0957(ds));
-  var paidFlag=ltPaidFlag0957(sess.acctKey,ref);
+  phase="check";
+  /* 2) Doi tai khoan luc dung file: dung, KHONG tru vao tai khoan moi */
+  if(!ltSameSession0957(sess))return sessionChanged();
   return ltFetchJson0957("https://api.lll.vn/me",sess.token,null,15000).then(function(me){
-   if(!ltSameSession0957(sess)){setMsg(T.sessionChanged);return {state:"session-changed",ref:ref};}
+   if(!ltSameSession0957(sess))return sessionChanged();
    if(me.status===401)return loginMsg();
    var user=me.data&&me.data.user;
    if(!me.ok||!user||typeof user.email!=="string"||typeof user.points!=="number"){
     setMsg(T.failBeforeCharge);return {state:"error-before-charge",ref:ref};}
-   if(user.email.trim().toLowerCase()!==sess.email.trim().toLowerCase()){
-    setMsg(T.sessionChanged);return {state:"session-changed",ref:ref};}
+   if(user.email.trim().toLowerCase()!==sess.email.trim().toLowerCase())return sessionChanged();
    var balanceBefore=user.points;
-   if(!paidFlag){
-    var q=T.confirm1+T.confirmBal+balanceBefore+T.confirmAfter+Math.max(0,balanceBefore-10)+"."+T.confirmFree;
-    if(!confirmFn(q))return {state:"cancelled",ref:ref,balanceBefore:balanceBefore};}
-   return ltFetchJson0957("https://api.lll.vn/wallet/spend",sess.token,{points:10,ref:ref},20000)
-   .then(function(res){
-    var dd=res.data||{};
-    if(res.ok&&dd.ok!==false){
+   /* 3) Kiem ma giao dich trong so diem TRUOC khi tru (ledger-first) */
+   return ltFetchJson0957("https://api.lll.vn/wallet/history",sess.token,null,15000)
+   .then(function(hist){
+    if(!ltSameSession0957(sess))return sessionChanged();
+    if(hist.status===401)return loginMsg();
+    var rows=hist.data&&hist.data.history;
+    if(!hist.ok||!Array.isArray(rows)){
+     setMsg(T.failBeforeCharge);return {state:"error-before-charge",ref:ref};}
+    var already=rows.some(function(h){return h&&h.ref===ref&&h.reason==="spend";});
+    if(already){
      ltClearPending0957(ref,sess.email);
-     var after=(typeof dd.balance==="number")?dd.balance:null;
-     var finish=function(balanceAfter){
-      var charged=null;
-      if(dd.charged===true||dd.charged===10)charged=10;
-      else if(dd.charged===false||dd.charged===0||dd.duplicate===true)charged=0;
-      else if(typeof balanceAfter==="number"){
-       var delta=balanceBefore-balanceAfter;
-       if(delta===10)charged=10;else if(delta===0)charged=0;}
-      if(!ltSameSession0957(sess)){setMsg(T.sessionChanged);
-       return {state:"session-changed",ref:ref,charged:charged,balanceBefore:balanceBefore,balanceAfter:balanceAfter};}
-      ltMarkPaid0957(sess.email,sess.acctKey,ref,balanceAfter);
-      downloadFn(blob,kind==="img"?"lo-trinh-cuoc-doi.png":"lo-trinh-cuoc-doi-a4.pdf");
-      setMsg(charged===10?T.done10:charged===0?T.done0
-       :(typeof balanceAfter==="number"?T.doneUnknown.replace("{bal}",balanceAfter):T.doneUnknownNoBal));
-      return {state:"ok",ref:ref,charged:charged,balanceBefore:balanceBefore,balanceAfter:balanceAfter};};
-     if(after!==null)return finish(after);
-     return ltFetchJson0957("https://api.lll.vn/me",sess.token,null,15000)
-      .then(function(me2){var u2=me2.data&&me2.data.user;
-       return finish(u2&&typeof u2.points==="number"?u2.points:null);})
-      .catch(function(){return finish(null);});
-    }
-    if(dd.error==="insufficient"){ltClearPending0957(ref,sess.email);
-     setMsg(T.insufficient);return {state:"insufficient",ref:ref,balanceBefore:balanceBefore};}
-    if(res.status===401){ltQueuePending0957(ref,sess.email);return loginMsg();}
-    /* loi may chu khong ro da tru hay chua: doi soat, khong khang dinh chua tru */
-    ltQueuePending0957(ref,sess.email);
-    setMsg(T.failAmbiguous);return {state:"ambiguous",ref:ref,balanceBefore:balanceBefore};
+     ltMarkPaid0957(sess.email,sess.acctKey,ref,balanceBefore);
+     return deliver(blob,0,balanceBefore,balanceBefore);}
+    if(balanceBefore<10){setMsg(T.insufficient);
+     return {state:"insufficient",ref:ref,balanceBefore:balanceBefore};}
+    var q=T.confirm1+T.confirmBal+balanceBefore+T.confirmAfter+(balanceBefore-10)+"."+T.confirmFree;
+    if(!confirmFn(q))return {state:"cancelled",ref:ref,balanceBefore:balanceBefore};
+    /* 4) Phien phai con nguyen ngay truoc khi tru */
+    if(!ltSameSession0957(sess))return sessionChanged();
+    phase="spend";
+    return ltFetchJson0957("https://api.lll.vn/wallet/spend",sess.token,{points:10,ref:ref},20000)
+    .then(function(res){
+     var dd=res.data||{};
+     if(res.ok&&dd.ok!==false){
+      ltClearPending0957(ref,sess.email);
+      var after=(typeof dd.balance==="number")?dd.balance:null;
+      var finish=function(balanceAfter){
+       var charged=null;
+       if(dd.duplicate===true||dd.charged===false||dd.charged===0)charged=0;
+       else if(dd.charged===true||dd.charged===10)charged=10;
+       else if(typeof balanceAfter==="number"){
+        var delta=balanceBefore-balanceAfter;
+        if(delta===10)charged=10;else if(delta===0)charged=0;}
+       if(!ltSameSession0957(sess)){
+        /* Da tru cho tai khoan co dinh, phien vua doi: bao trung thuc, khong ghi sang tai khoan moi */
+        setMsg(T.sessionChanged);
+        return {state:"session-changed",ref:ref,charged:charged,
+         balanceBefore:balanceBefore,balanceAfter:balanceAfter};}
+       ltMarkPaid0957(sess.email,sess.acctKey,ref,balanceAfter);
+       return deliver(blob,charged,balanceBefore,balanceAfter);};
+      if(after!==null)return finish(after);
+      return ltFetchJson0957("https://api.lll.vn/me",sess.token,null,15000)
+       .then(function(me2){var u2=me2.data&&me2.data.user;
+        return finish(u2&&typeof u2.points==="number"?u2.points:null);})
+       .catch(function(){return finish(null);});
+     }
+     if(dd.error==="insufficient"){ltClearPending0957(ref,sess.email);
+      setMsg(T.insufficient);return {state:"insufficient",ref:ref,balanceBefore:balanceBefore};}
+     if(res.status===401){/* server tu choi auth truoc khi ghi ledger: chua tru, khong xep hang */
+      return loginMsg();}
+     ltQueuePending0957(ref,sess.email);
+     setMsg(T.failAmbiguous);return {state:"ambiguous",ref:ref,balanceBefore:balanceBefore};
+    },function(){
+     ltQueuePending0957(ref,sess.email);
+     if(!ltSameSession0957(sess))return sessionChanged();
+     setMsg(T.failAmbiguous);return {state:"ambiguous",ref:ref,balanceBefore:balanceBefore};
+    });
    },function(){
-    /* timeout/mat mang sau khi da goi tru: co the da tru, xep hang doi soat cung ref */
-    ltQueuePending0957(ref,sess.email);
-    if(!ltSameSession0957(sess)){setMsg(T.sessionChanged);return {state:"session-changed",ref:ref};}
-    setMsg(T.failAmbiguous);return {state:"ambiguous",ref:ref,balanceBefore:balanceBefore};
-   });
+    /* Kiem ma loi: dung truoc khi tru, khong tru mu */
+    if(!ltSameSession0957(sess))return sessionChanged();
+    setMsg(T.failBeforeCharge);return {state:"error-before-charge",ref:ref};});
   },function(){
-   /* chua goi tru diem: khang dinh chua tru la dung */
+   if(!ltSameSession0957(sess))return sessionChanged();
    setMsg(T.failBeforeCharge);return {state:"error-before-charge",ref:ref};});
  }).catch(function(){
-  setMsg(T.failBuild);return {state:"build-error"};});
+  if(phase==="build"){setMsg(T.failBuild);return {state:"build-error",ref:ref};}
+  setMsg(T.failAmbiguous);return {state:"ambiguous",ref:ref};});
 }
 function dhLoTrinh0957(ds,ctx,scored){
  try{
@@ -8010,7 +8065,6 @@ function dhLoTrinh0957(ds,ctx,scored){
   sec.querySelector("#lsLoTrinhPdf0957").addEventListener("click",function(){doExport("pdf")});
  }catch(e){}
 }
-
 var auto2058=null,sess2058="";try{sess2058=localStorage.getItem("dhtl_session")||""}catch(e){}
 function curSess2058(){try{return localStorage.getItem("dhtl_session")||""}catch(e){return ""}}
 function clearAuto2058(){if(!form)return;filling=true;
