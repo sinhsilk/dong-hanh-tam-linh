@@ -318,7 +318,7 @@ function canCu0610(q,dungThan){/*canCuQue0610: ten que + the/ung/dung than, can 
   dongs.forEach(function(r){if(r.than)paras.push("Hào động là {line} {than} {cc}, đang {vuong}; hào này biến thành {bthan} {bcc}, nên chỗ chuyển của việc nằm ở đó.".replace("{line}","hào {n}".replace("{n}",r.pos)).replace("{than}",esc0610(thanOf(r.than))).replace("{cc}",esc0610(r.canChi||"")).replace("{vuong}",esc0610(r.vuong||"")).replace("{bthan}",esc0610(thanOf(r.bThan||""))).replace("{bcc}",esc0610(r.bCanChi||"")));});
   if(dungThan){var dr=rows.filter(function(r){return normThan(r.than)===dungThan;});
    if(dr.length)paras.push("Dụng thần của việc này là {than} ({y}), ở {where}; thầy nhìn sức mạnh yếu của nó theo tháng/ngày lập quẻ rồi mới kết luận.".replace("{than}",esc0610(thanOf(dungThan))).replace("{y}",esc0610(ROLEY0610[dungThan]||"")).replace("{where}",dr.map(function(r){return "hào {n}".replace("{n}",r.pos)+(r.vuong?" ("+esc0610(r.vuong)+")":"");}).join(", ")));
-   else paras.push("Dụng thần của việc này là {than} ({y}) chưa hiện trên quẻ (phục thần ở {line}), nên mặt ấy chưa lộ rõ, thầy không kết luận vội ở đó.".replace("{than}",esc0610(thanOf(dungThan))).replace("{y}",esc0610(ROLEY0610[dungThan]||"")).replace("{line}",""));}
+   else paras.push("Dụng thần của việc này là {than} ({y}) chưa hiện trên quẻ (phục thần ở {line}), nên mặt ấy chưa lộ rõ, thầy không kết luận vội ở đó.".replace("{than}",esc0610(thanOf(dungThan))).replace("{y}",esc0610(ROLEY0610[dungThan]||"")).replace("{line}","hào chưa rõ"));}
   else{var seen={},list=[];
    rows.forEach(function(r){if(r.than&&!seen[normThan(r.than)]){seen[normThan(r.than)]=1;list.push(esc0610(thanOf(normThan(r.than)))+" ("+esc0610(ROLEY0610[normThan(r.than)]||"")+") — "+"hào {n}".replace("{n}",r.pos)+(r.vuong?", "+esc0610(r.vuong):""));}});
    if(list.length)paras.push("Các vai trong quẻ: {list}. Thầy đối chiếu vai nào gắn với việc con hỏi, vai ấy mạnh hay yếu, rồi mới tới lời khuyên ở dưới.".replace("{list}",list.join("; ")));}
@@ -642,7 +642,8 @@ function dhAssertMat95(text,ctx){
  if(ctx.nhipNghieng&&x.indexOf("không lấy band")<0&&x.indexOf("không lấy nhịp")<0&&x.indexOf("chốt vẫn theo")<0)v.push("nhip-nguoc-thieu-noi-thang");
  return v;
 }
-function dhTheMat95(kind,story,extra){
+function dhTheMat95(kind,story,extra){var _r=dhTheMat95Goc0835(kind,(typeof window!=="undefined"&&window.__dhSua0835)?window.__dhSua0835.normAB(story):story,extra);return (typeof window!=="undefined"&&window.__dhSua0835)?window.__dhSua0835.fixObj(story,_r):_r;}/*suaLuan0835 boc dhTheMat95*/
+function dhTheMat95Goc0835(kind,story,extra){
  var c=dhParse95Mat(story);if(!c)return null;
  var fmt=c.fmt,ben=c.ben,han=c.han,moc=c.moc,giayTxt=c.giayTxt,chot=c.chot;
  
@@ -763,7 +764,7 @@ function renderLuan(d,a,b,up,lo,moving,purpose,story){/*khachThuLuan2018: viec k
   +"<div class='lh-sec'><p>"+esc(_the95.closing)+"</p><p>"+esc(_the95.question)+"</p>"
   +"<p>Con muốn hỏi thầy thêm không? Con chạm một câu gợi ý, thầy ghi vào ô hỏi giúp con. Con sửa lại được, rồi bấm nút hỏi thêm ở dưới. Mỗi lượt gửi trừ 10 điểm. "
   +esc(_the95.sugs.join(" "))+" Hoặc con tự hỏi thầy. Hỏi thầy thêm · 10 điểm</p></div>"
-  +"<details class='lh-sec'><summary>Căn cứ quẻ thầy đã lập</summary>"+_cc0610.replace(/<h3[^>]*>Căn cứ quẻ thầy đã lập<\/h3>/,"")+"</details>";/*khachThuLuan1258sdt*/
+  +"";/*suaLuan0835: bo khoi Kinh Dich lot trang so dien thoai*/
  var levelWhy=[
   "Mặt "+pur[0]+" của số "+(dung.phuc?"chưa lộ rõ qua số, nhưng":"đang có lực và")+" điểm thuận nhiều hơn hẳn điểm lưu ý. Số này đi cùng nhịp của con, con giữ lại mà dùng, đừng đổi vì nghe người ta nói.",
   (dung.phuc?("Mặt "+pur[0]+" của số chưa lộ rõ qua số, thầy chưa kết luận vội ở mặt ấy; nhưng điểm thuận vẫn nhiều hơn điểm lưu ý nên con giữ lại dùng đúng việc, ghi lại kết quả thật rồi mới quyết định giữ hay đổi.")
@@ -831,7 +832,7 @@ function renderLuan(d,a,b,up,lo,moving,purpose,story){/*khachThuLuan2018: viec k
   ["Kết quả chính",true,/*khachThuLuan2018: khong lap tieu de/viec lam ngay o tom tat, muc nay va ket luan*/
    "<p>Thầy xét riêng mặt con chọn là <b>"+pur[0]+"</b> trước (mặt ấy đang "+matChon2018+"), rồi nhìn dãy số ở các mục dưới. Điểm thuận "+thuan.length+", điểm lưu ý "+luu.length+" là căn cứ của lời khuyên ở đầu trang. Kết quả này nói về dãy số và thời gian con xem, chưa xét ngày giờ sinh của chính con.</p>"
    ],
-  ["Căn cứ quẻ thầy đã lập",true,_cc0610],/*doiC90_2147: khong lap loi khuyen o tom tat + ket qua chinh*/
+  /*suaLuan0835: bo muc Can cu que khoi trang so dien thoai*/
   ["Thấy gì trên dãy số",true,digitSec2120],/*sdtDoiE2120*/
   ["Dùng cho công việc",true,matPara("Quan Quỷ","Khi dùng cho công việc")/*sdtDoiE2120*/
    +"<p>Khi dùng số này cho việc làm ăn hay xin việc, con nói rõ ràng từ đầu, hẹn gì ghi lại bằng tin nhắn để khỏi quên.</p>"],
@@ -1198,4 +1199,4 @@ async function openCombo(){
  }finally{comboBusy=false;}
 };
 })();
-</script><!--seoTocDoConLai1123: share.js nap luoi boi ui.js khi co slot--><script src="dai-tu.js?v=20261228xa0745" defer></script><script src="pwa.js?v=20261223kiemKhach1223-0423" defer></script><!--kiemKhach1213b: ui.js ban moi de co menu day 5 muc--><!--kiemKhach0138: gia mo dau Luot dau mien phi tron ho cong cu--><!--kiemKhach0359--></body></html>
+</script><!--seoTocDoConLai1123: share.js nap luoi boi ui.js khi co slot--><script src="dai-tu.js?v=20261228sua0835" defer></script><script src="pwa.js?v=20261223kiemKhach1223-0423" defer></script><!--kiemKhach1213b: ui.js ban moi de co menu day 5 muc--><!--kiemKhach0138: gia mo dau Luot dau mien phi tron ho cong cu--><!--kiemKhach0359--></body></html>

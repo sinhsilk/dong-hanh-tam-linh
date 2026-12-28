@@ -325,7 +325,7 @@ function bangClient(){ /*kinhDichThuanKhon1510 lucHaoFallbackQt73ay: may chu ban
   rows:castVals.map(function(v,i){return {pos:i+1,yang:lines[i]===1,dong:(v===6||v===9)};})}});
 }
 function esc(s){return s.replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
-function dhNgayChan1114(q,lang){/*kinhDichNgay1114: dung chung bo kiem ngay, dai-tu.js loi tai thi tu kiem ngay slash*/
+function dhNgayChan1114(q,lang){/*kinhDichNgay1114: dung chung bo kiem ngay, dai-tu.js?v=20261228sua0835 loi tai thi tu kiem ngay slash*/
  try{if(window.dhNgayChan2129)return window.dhNgayChan2129(q,lang);}catch(e){}
  var s=String(q||""),m,re=/\b(\d{1,2})\/(\d{1,2})(?:\/(\d{4}))?\b/g;
  var _extra1114=[];var _mon1114={january:1,february:2,march:3,april:4,may:5,june:6,july:7,august:8,september:9,october:10,november:11,december:12,jan:1,feb:2,mar:3,apr:4,jun:6,jul:7,aug:8,sep:9,sept:9,oct:10,nov:11,dec:12};
@@ -1658,7 +1658,8 @@ function dhAssertQue95(text,ctx){
  if(ctx.kind==="kinh"&&_mp.toLowerCase().indexOf("sáu lần gieo")<0)v.push("kinh-thieu-sau-lan-gieo");
  return v;
 }
-function dhTheQue95(kind,story,que,nums,cast){
+function dhTheQue95(kind,story,que,nums,cast){var _r=dhTheQue95Goc0835(kind,(typeof window!=="undefined"&&window.__dhSua0835)?window.__dhSua0835.normAB(story):story,que,nums,cast);return (typeof window!=="undefined"&&window.__dhSua0835)?window.__dhSua0835.fixObj(story,_r):_r;}/*suaLuan0835 boc dhTheQue95*/
+function dhTheQue95Goc0835(kind,story,que,nums,cast){
  var c=dhParse95Que(story);if(!c)return null;
  if(c.huaThieu&&c.huaThieu.length)return {thieuOnly:true,chot:"",opening:(c.ten?c.ten+", ":"")+"thầy đọc quẻ cho việc "+c.viec+".",summary:"",paras:[dhThieuQue1418Txt(c.huaThieu,"vi")],closing:"Thầy luận tối đa theo điều con kể, không chắc 100%. Nền tảng trí tuệ nhân tạo hỗ trợ soạn thảo.",question:"Thầy hỏi con: "+c.huaThieu.join("; ")+" — con bổ sung giúp thầy nhé?",sugs:[],violations:[],ctx:{}};/*kinhHoanVon1418 thieu chi hoi bo sung*/
  var fmt=c.fmt,ben=c.ben,han=c.han,moc=c.moc,giayTxt=c.giayTxt,chot=c.chot;
@@ -2103,7 +2104,7 @@ form.addEventListener("submit",function(e){
 
 <!--loaiTiengAnh0543: trang Viet khong tai i18n-->
 <script src="assets/dh-motion.js?v=20261223tarotDiem1121Boi" defer data-dh-gsap-lazy></script><!--seoTocDoConLai1123: share.js nap luoi boi ui.js khi co slot-->
-<script src="dai-tu.js?v=20261228tienAB0833" defer></script><script>/*kiemKhach0033xoa: khach go tiep thi loi bao cu xoa ngay*/(function(){["qText","qNum1","qNum2"].forEach(function(id){var e=document.getElementById(id);if(e)e.addEventListener("input",function(){e.style.removeProperty("border");e.removeAttribute("aria-invalid");/*kiemKhach1405*/var q=document.getElementById("qErr");if(q)q.textContent="";var n=document.getElementById("queNote");if(n&&/Con kể|Con ghi|Con nghĩ/.test(n.textContent))n.textContent="";});});})();</script><!--napNhieuNoi1144 raSoatNgoai1652: nut nap trong luong noi dung, khong noi che nut gui/menu--><a class="dh-nap-trong" href="diem#nap-diem">Nạp điểm</a><!--fixToanBo2121--><script>/*queSong1826*/
+<script src="dai-tu.js?v=20261228sua0835" defer></script><script>/*kiemKhach0033xoa: khach go tiep thi loi bao cu xoa ngay*/(function(){["qText","qNum1","qNum2"].forEach(function(id){var e=document.getElementById(id);if(e)e.addEventListener("input",function(){e.style.removeProperty("border");e.removeAttribute("aria-invalid");/*kiemKhach1405*/var q=document.getElementById("qErr");if(q)q.textContent="";var n=document.getElementById("queNote");if(n&&/Con kể|Con ghi|Con nghĩ/.test(n.textContent))n.textContent="";});});})();</script><!--napNhieuNoi1144 raSoatNgoai1652: nut nap trong luong noi dung, khong noi che nut gui/menu--><a class="dh-nap-trong" href="diem#nap-diem">Nạp điểm</a><!--fixToanBo2121--><script>/*queSong1826*/
 (function(){
 "use strict";
 var hero=document.querySelector("[data-que-song='1826']");if(!hero)return;
