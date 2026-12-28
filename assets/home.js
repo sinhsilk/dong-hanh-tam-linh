@@ -743,368 +743,7 @@ function dhAssertXam95(text,ctx){
  return v;
 }
 
-/*suaLuan0912: sua vong2 28/12 - layer TRONG IIFE/truoc dhTheXam95 (ban 0835 nam ngoai IIFE nen mat khach that khong chay), cap cuu 115, gop ten doi tac+payer, phi/moc tien, calc chon ngay.
- nhan A/B tran + phuong an A/B la tien gop A, han trong ten giay khong thanh han tra loi,
- payer/ben/giay du ten, B gop giam khong giu nguyen, nha chua giay khong chot A.*/
-;(function(){
- if(typeof window==="undefined"){try{globalThis.window=globalThis;}catch(e){return;}}window.__suaLuan0912=1;/*suaLuan0835: chay lai moi file de boc lai ham y te bi ghi de*/
- function S(x){return String(x==null?"":x);}
- function fold(x){return S(x).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/đ/g,"d");}
- function num(x){if(x==null)return 0;var v=S(x).trim();if(/^\d{1,3}(\.\d{3})+(,\d+)?$/.test(v))v=v.replace(/\./g,"");return parseFloat(v.replace(",","."))||0;}
- function fmt(x){var v=Math.round(x*10)/10,p=S(Math.abs(v)).split("."),ip=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,".");return (v<0?"-":"")+ip+(p[1]?","+p[1]:"");}
- function escRe(x){return S(x).replace(/[.*+?^${}()|[\]\\]/g,"\\$&");}
- /* ---------- nhan A/B ---------- */
- function normAB(t){var s=S(t);
-  s=s.replace(/(phương án|phuong an)\s*([AB])\b/gi,"Đường $2");
-  s=s.replace(/(^|[.;]\s*)([AB])\s+(?=(?:góp|ký|giữ|chờ|đợi|mua|thuê|đi|chọn|không|ở|về)\b)/g,"$1Đường $2 ");
-  s=s.replace(/;\s*([AB])\s+(?=(?:góp|ký|giữ|chờ|đợi|mua|thuê|đi|chọn|không)\b)/g,"; Đường $1 ");
-  return s;}
- /* ---------- trich thuc the ---------- */
- var REL="(?:bà ngoại|bà nội|ông ngoại|ông nội|mẹ chồng|bố chồng|cha chồng|mẹ vợ|bố vợ|cha vợ|chị chồng|anh chồng|em chồng|anh vợ|chị vợ|em vợ|dì họ|cậu họ|chú họ|bác họ|cô họ|mợ họ|chị họ|anh họ|em họ|chị dâu|anh rể|em rể|em dâu|chị gái họ|anh trai họ|em gái họ|em trai họ|chị gái|anh trai|em gái|em trai|bạn đồng nghiệp cũ|đồng nghiệp cũ|bạn học cũ|bạn cũ|bạn thân|hàng xóm|dì|cậu|chú|bác|cô|mợ|mẹ|bố|cha)";
- var NAME="((?!(?:hứa|rủ|mời|chưa|gánh|đỡ|san|tiếp|phụ|hỗ)\\b)[A-ZÀ-Ỹ][a-zà-ỹ]+(?:\\s+(?!(?:hứa|rủ|mời|chưa|gánh|đỡ|san|tiếp|phụ|hỗ)\\b)[A-ZÀ-Ỹ][a-zà-ỹ]+){1,2})";
- function partnerOf(t){var s=S(t);
-  var re=new RegExp("("+REL+")(\\s+bên\\s+(?:nội|ngoại|mẹ|cha|bố))?(?:\\s+(?:của con|con))?\\s+(?:là\\s+)?(?:anh\\s+|chị\\s+|em\\s+|ông\\s+|bà\\s+)?"+NAME+"\\s+(?:rủ|mời|hứa chia|chưa đưa|cần con trả lời)","i");
-  var m=s.match(re);if(!m)return null;
-  return {rel:(m[1]+(m[2]||"")).toLowerCase().replace(/\s+/g," "),name:m[3],full:(m[1]+(m[2]||"")).toLowerCase().replace(/\s+/g," ")+" "+m[3]};}
- function payerOf(t){var s=S(t);
-  var re=new RegExp("("+REL+")(\\s+bên\\s+(?:nội|ngoại|mẹ|cha|bố))?(?:\\s+(?:của con|con))?\\s+(?:là\\s+)?(?:anh\\s+|chị\\s+|em\\s+|ông\\s+|bà\\s+)?(?:"+NAME+"\\s+)?(?:hứa\\s+)?(san sẻ thêm|san sẻ|gánh đỡ|đỡ đần|tiếp sức sinh hoạt|tiếp sức|phụ thêm|hỗ trợ thêm|phụ|hỗ trợ)(?:\\s+(?:tiền thuê nhà|tiền thuê|tiền nhà|sinh hoạt|tiền xe|chi tiêu))?\\s+(\\d+(?:[.,]\\d+)?)\\s*triệu(?:\\s*/\\s*tháng|\\s+mỗi tháng|\\s+một tháng)?[^.;]{0,40}?(?:kể từ|bắt đầu từ|từ)\\s+(?:tháng\\s*)?(\\d{1,2}\\/\\d{4})","i");
-  var m=s.match(re);if(!m)return null;
-  var rel=(m[1]+(m[2]||"")).toLowerCase().replace(/\s+/g," ");
-  return {rel:rel,name:m[3]||"",verb:m[4].toLowerCase().replace(/^hứa\s+/,""),amt:num(m[5]),from:m[6],full:rel+(m[3]?" "+m[3]:"")};}
- function giayOf(t){var out=[],m,re=/"([^"]{10,300})"|“([^”]{10,300})”/g,s=S(t);
-  while((m=re.exec(s))&&out.length<4){var g=(m[1]||m[2]).trim();if(g&&out.indexOf(g)<0)out.push(g);}return out;}
- function hanOf(t){var s=S(t);
-  var m=s.match(/(?:hạn trả lời trước|trả lời trước|cần con trả lời trước|hạn trước)\s*(\d{1,2}\/\d{1,2}\/\d{4})/i);
-  var c=s.match(/hạn cuối\s*(?:là\s*)?(\d{1,2}\/\d{1,2}\/\d{4})/i);
-  return {han:m?m[1]:"",hanCuoi:c?c[1]:""};}
- function moneyOf(t){var s=S(t),f=" "+s.toLowerCase()+" ";
-  function n(re){var m=f.match(re);return m?num(m[m.length-1]):0;}
-  var luong=n(/(?:lương|thu nhập)[^0-9.;]{0,24}([\d]+(?:[.,][\d]+)?)\s*triệu/);
-  var chi=n(/chi cố định[^0-9.;]{0,24}([\d]+(?:[.,][\d]+)?)\s*triệu/);
-  var danh=n(/(?:dành được|dành|để dành|tiết kiệm được|tiết kiệm)[^0-9.;]{0,20}([\d]+(?:[.,][\d]+)?)\s*triệu/);
-  var huaM=s.match(/hứa chia(?: cho con)?\s+(\d+(?:[.,]\d+)?)\s*triệu[^.;]{0,40}?(?:từ|kể từ)\s+(?:tháng\s*)?(\d{1,2}\/\d{4})/i);
-  var phi=0,phiFrom="";
-  var pm=s.match(/phí\s*:\s*([^.;]+?)\s*(?:mỗi tháng|triệu\/tháng)/i);
-  if(pm){var seg=pm[1].split(/vay trả/i)[0],re=/(\d+(?:[.,]\d+)?)(?=\s*(?:triệu|,|$))/g,mm;
-   while((mm=re.exec(seg)))phi+=num(mm[1]);
-   var vayM=s.match(/vay trả\s+(\d+(?:[.,]\d+)?)\s*triệu/i);if(vayM)phi+=num(vayM[1]);}
-  if(!phi){var pmB=s.match(/phí[^.;]*?(\d+(?:[.,]\d+)?)\s+cộng[^.;]*?(\d+(?:[.,]\d+)?)\s+cộng[^.;]*?(\d+(?:[.,]\d+)?)\s*triệu\s*(?:\/\s*tháng|mỗi tháng)?(?:\s+từ\s+(\d{1,2}\/\d{1,2}\/\d{4}|\d{1,2}\/\d{4}))?/i);
-   if(pmB){phi=num(pmB[1])+num(pmB[2])+num(pmB[3]);phiFrom=pmB[4]||"";}}
-  if(!phi){var pmB2=s.match(/phí[^.;]*?(\d+(?:[.,]\d+)?)\s+cộng[^.;]*?(\d+(?:[.,]\d+)?)\s*triệu\s*(?:\/\s*tháng|mỗi tháng)(?:\s+từ\s+(\d{1,2}\/\d{1,2}\/\d{4}|\d{1,2}\/\d{4}))?/i);
-   if(pmB2){phi=num(pmB2[1])+num(pmB2[2]);phiFrom=pmB2[3]||"";}}
-  if(!phi){var pm2=s.match(/phí[^.;]*?(\d+(?:[.,]\d+)?)\s*triệu\s*(?:\/\s*tháng|mỗi tháng)?\s*cộng[^.;]*?(\d+(?:[.,]\d+)?)\s*triệu\s*(?:\/\s*tháng|mỗi tháng)(?:\s+từ\s+(\d{1,2}\/\d{1,2}\/\d{4}|\d{1,2}\/\d{4}))?/i);
-   if(pm2){phi=num(pm2[1])+num(pm2[2]);phiFrom=pm2[3]||"";}}
-  if(!phi){var pmL=s.match(/phí[^.;]*?(\d+(?:[.,]\d+)?)\s*triệu,\s*[^.;]*?(\d+(?:[.,]\d+)?)\s*triệu,\s*[^.;]*?(\d+(?:[.,]\d+)?)\s*triệu\s*mỗi tháng/i);
-   if(pmL)phi=num(pmL[1])+num(pmL[2])+num(pmL[3]);}
-  if(!phi){var pm3=s.match(/phí[^.;]*?(\d+(?:[.,]\d+)?)\s*\+\s*(\d+(?:[.,]\d+)?)(?:\s*\+\s*(\d+(?:[.,]\d+)?))?\s*=\s*(\d+(?:[.,]\d+)?)\s*triệu/i);
-   if(pm3)phi=num(pm3[4]);}
-  var gopBM=s.match(/(?:đường b|phương án b|\bb\b)[^.;]{0,60}?góp giảm(?: còn)?\s+(\d+(?:[.,]\d+)?)\s*triệu/i);
-  return {luong:luong,chi:chi,danh:danh,du:(luong&&chi)?luong-chi:0,
-   hua:huaM?num(huaM[1]):0,huaFrom:huaM?huaM[2]:"",phi:Math.round(phi*10)/10,phiFrom:phiFrom,
-   gopB:gopBM?num(gopBM[1]):0};}
- function mocKey(x){var p=S(x).split("/");if(p.length===2)return (+p[1])*100+(+p[0]);
-  if(p.length===3)return (+p[2])*100+(+p[1]);return 999999;}
- function timeline(story){var mo=moneyOf(story),pay=payerOf(story);if(!mo.du)return "";
-  var ev=[];
-  if(mo.phi)ev.push({k:mo.phiFrom?mocKey(mo.phiFrom):0,from:mo.phiFrom,delta:-mo.phi,
-   txt:"trừ phí "+fmt(mo.phi)+" triệu/tháng"});
-  if(mo.hua&&mo.huaFrom)ev.push({k:mocKey(mo.huaFrom),from:mo.huaFrom,delta:mo.hua,
-   txt:"cộng tiền hứa chia "+fmt(mo.hua)+" triệu/tháng"});
-  if(pay&&pay.amt)ev.push({k:mocKey(pay.from),from:pay.from,delta:pay.amt,
-   txt:"cộng khoản "+pay.full+" "+pay.verb+" "+fmt(pay.amt)+" triệu/tháng"});
-  if(ev.length<2)return "";
-  ev.sort(function(a,b){return a.k-b.k;});
-  var cur=mo.du,parts=["dư lương "+fmt(cur)+" triệu/tháng"];
-  ev.forEach(function(e){cur=Math.round((cur+e.delta)*10)/10;
-   parts.push((e.from?"từ "+e.from+" ":"")+e.txt+" thì dư "+fmt(cur)+" triệu/tháng");});
-  return "Thứ tự mốc tiền cho rõ: "+parts.join("; ")+".";}
- function timelineVals(story){var mo=moneyOf(story),pay=payerOf(story),vals=[mo.du],ev=[];
-  if(mo.phi)ev.push({k:mo.phiFrom?mocKey(mo.phiFrom):0,d:-mo.phi});
-  if(mo.hua&&mo.huaFrom)ev.push({k:mocKey(mo.huaFrom),d:mo.hua});
-  if(pay&&pay.amt)ev.push({k:mocKey(pay.from),d:pay.amt});
-  ev.sort(function(a,b){return a.k-b.k;});var cur=mo.du;
-  ev.forEach(function(e){cur=Math.round((cur+e.d)*10)/10;vals.push(cur);});return vals;}
- /* ---------- sua van ban luan ---------- */
- var _seen0912=null;
- function appendChot(out,sentence){if(out.indexOf(sentence.slice(0,40))>=0)return out;
-   if(_seen0912){var k=sentence.slice(0,60);if(_seen0912[k])return out;_seen0912[k]=1;}
-   if(/Thầy chốt:/.test(out))return out.replace(/(Thầy chốt:[^]*?)(\n\n|$)/,function(m0,a,b){return a+" "+sentence+b;});
-   return out.replace(/\s*$/,"")+"\n\n"+sentence;}
- function fixText(story,text){var t=S(story),out=S(text);if(!out)return out;
-  out=out.replace(/�/g,"“").replace(/\(phục thần ở\s*\)/g,"(phục thần chưa rõ hào)")
-   .replace(/hứa hứa\s+/g,"hứa ").replace(/việc việc con kể/g,"việc con kể")
-   .replace(/cửa chính hướng\s*,/g,"cửa chính đối diện thang máy,");
-  var partner=partnerOf(t),pay=payerOf(t),giay=giayOf(t),hh=hanOf(t),mo=moneyOf(t);
-  /* ben/payer du ten; CHI thay ten payer that bi cat bang payer.full, khong bao gio gop ten doi tac+payer */
-  var relBase=partner?partner.rel.replace(/\s+bên\s+(nội|ngoại|mẹ|cha|bố)$/,""):"";
-  if(pay&&pay.name){
-   var yTok=pay.name.split(" "),yFirst=yTok[0],yLast=yTok[yTok.length-1],yRest=yTok.slice(1).join(" ");
-   var verbAlt="(?:hứa\s+)?(?:"+escRe(pay.verb)+"|hỗ trợ|gánh đỡ|đỡ đần|san sẻ thêm|san sẻ|tiếp sức sinh hoạt|tiếp sức|phụ thêm|phụ)";
-   if(partner){
-    [yFirst,yLast].forEach(function(frag){
-     if(frag&&partner.name.split(" ").indexOf(frag)<0){
-      out=out.replace(new RegExp(escRe(partner.full)+"\\s+"+escRe(frag)+"(?=\\s+"+verbAlt+")","gi"),pay.full);
-      out=out.replace(new RegExp(escRe(partner.name)+"\\s+"+escRe(frag)+"(?=\\s+"+verbAlt+")","gi"),pay.full);}});
-    [partner.rel,relBase].forEach(function(rel){
-     if(!rel)return;
-     out=out.replace(new RegExp(escRe(rel)+"\\s+(?:"+escRe(pay.name)+"|"+escRe(yFirst)+"|"+escRe(yLast)+")(?=\\s+"+verbAlt+")","gi"),pay.full);
-     out=out.replace(new RegExp(escRe(rel)+"(?=\\s+"+verbAlt+"\\s+[\\d.,]+\\s*triệu)","gi"),pay.full);});
-   }
-   if(yRest)out=out.replace(new RegExp(escRe(pay.rel)+"\\s+"+escRe(yFirst)+"(?!\\s+"+escRe(yRest)+")","gi"),pay.full);
-  }
-  if(partner){
-   var first=partner.name.split(" ")[0],pRest=partner.name.split(" ").slice(1).join(" ");
-   if(pRest){[partner.rel,relBase,relBase.replace(/^bạn /,"")].forEach(function(rel){
-    if(rel)out=out.replace(new RegExp(escRe(rel)+"\\s+(?:anh\\s+|chị\\s+|em\\s+)?"+escRe(first)+"(?!\\s+"+escRe(pRest)+")","gi"),partner.full);});}
-   var payRelBase=pay?pay.rel.replace(/\s+bên\s+(nội|ngoại|mẹ|cha|bố)$/,""):"";
-   if(relBase&&relBase!==payRelBase)
-    out=out.replace(new RegExp(escRe(relBase)+"(?![A-Za-zÀ-ỹ])(?!\\s+(?:bên\\s+(?:nội|ngoại|mẹ|cha|bố)\\s+)?"+escRe(first)+")(?![\\s,]+(?:hứa\\s+)?(?:hỗ trợ|gánh đỡ|đỡ đần|san sẻ|tiếp sức|phụ)\\s+[\\d.,]+\\s*triệu)","gi"),partner.full);
-   out=out.replace(new RegExp("(?:anh|chị|em)\\s+"+escRe(partner.name),"gi"),partner.full);
-   out=out.replace(new RegExp(escRe(partner.full)+"\\s+"+escRe(partner.name),"g"),partner.full);
-  }
-  /* han that; han trong ten giay khong thanh han tra loi */
-  if(hh.han){
-   var prot=[];
-   giay.forEach(function(g,i){out=out.split(g).join("\u0001"+i+"\u0001");prot.push(g);});
-   out=out.replace(/Hạn thứ hai con kể là trước [^.;]*[.;]\s*/g,"");
-   out=out.replace(/(hạn con phải trả lời là ngày|hạn trả lời là ngày|hạn trả lời|trước ngày|trước hạn|tới hạn|đúng hạn|hạn)\s*(\d{1,2}\/\d{1,2}\/\d{4})/gi,
-    function(m0,pre,d){return (d===hh.han||d===hh.hanCuoi)?m0:pre+" "+hh.han;});
-   var hp=hh.han.split("/"),hd=new Date(+hp[2],+hp[1]-1,+hp[0]-7);
-   var nhac=hd.getDate()+"/"+(hd.getMonth()+1)+"/"+hd.getFullYear();
-   var nhac0=(hd.getDate()<10?"0":"")+hd.getDate()+"/"+(hd.getMonth()+1<10?"0":"")+(hd.getMonth()+1)+"/"+hd.getFullYear();
-   out=out.replace(/tới ngày \d{1,2}\/\d{1,2}\/\d{4} \(một tuần trước hạn\)/g,"tới ngày "+nhac0+" (một tuần trước hạn)");
-   giay.forEach(function(g){var dm=g.match(/\d{1,2}\/\d{1,2}\/\d{4}/g)||[];
-    dm.forEach(function(d){if(d!==hh.han&&d!==hh.hanCuoi)out=out.split(d).join(hh.han);});});
-   prot.forEach(function(g,i){out=out.split("\u0001"+i+"\u0001").join(g);});
-   if(thueM&&kyM&&thangBM&&thangBM.length){
-    var last2=thangBM[thangBM.length-1].match(/(\d{1,2})\/(\d{4})/);
-    var months2=((+last2[2])-(+kyM[3]))*12+((+last2[1])-(+kyM[2]));
-    if(months2>0&&months2<24&&out.indexOf(fmt(months2*num(thueM[1]))+" triệu")<0)
-     out=appendChot(out,"Chờ tới tháng "+last2[1]+"/"+last2[2]+" là khoảng "+months2+
-      " tháng thuê, tốn khoảng "+fmt(months2*num(thueM[1]))+" triệu tiền thuê; thuê tiếp dư "+
-      fmt(mo.du-num(thueM[1]))+" triệu/tháng.");}
-  }
-  /* giay: du hai mon, khong gop thanh mot ten, khong trung ngoac */
-  if(giay.length>=2){
-   var joined=giay.join(" và ");
-   out=out.replace(new RegExp('"'+escRe(joined)+'\\s+và\\s+"'+escRe(joined),"g"),
-    '"'+giay[0]+'" và "'+giay[1]+'"');
-   if(out.indexOf(giay[0])<0||out.indexOf(giay[1])<0){
-    var tail=giay[0].split(" kèm ").pop().split(" - ").pop();
-    if(tail.length>8&&out.indexOf(tail)>=0&&out.indexOf(giay[0])<0)
-     out=out.split(tail).join('"'+giay[0]+'" và "'+giay[1]+'"');
-    else out=out.replace(/(Thầy chốt:[^]*?)(\n\n|$)/,function(m0,a,b){
-     return a+" Giấy con kể gồm hai món riêng: \""+giay[0]+"\" và \""+giay[1]+"\"."+b;});
-   }
-  }
-  /* B gop giam khong giu nguyen */
-  if(mo.gopB&&mo.danh){
-   out=out.replace(new RegExp("(Đường B[^.;]{0,80}?)giữ nguyên (?:khoản dành )?"+fmt(mo.danh)+" triệu","g"),
-    "$1góp giảm "+fmt(mo.gopB)+" triệu, còn lại "+fmt(mo.danh-mo.gopB)+" triệu");
-   out=out.replace(new RegExp("giữ nguyên "+fmt(mo.danh)+" triệu và trả lời","g"),
-    "góp giảm "+fmt(mo.gopB)+" triệu, còn lại "+fmt(mo.danh-mo.gopB)+" triệu và trả lời");
-  }
-  /* payer + thu tu moc */
-  var tl=timeline(t);
-  if(pay&&pay.amt){
-   var paySentence="Riêng "+pay.full+" hứa "+pay.verb+" "+fmt(pay.amt)+" triệu/tháng kể từ "+pay.from+
-    ", thầy ghi riêng khoản hỗ trợ này, không tính vào hoàn vốn góp"+(partner?" của "+partner.full:"")+".";
-   if(out.indexOf(pay.verb)<0||(pay.name&&out.indexOf(pay.name)<0)||out.indexOf(fmt(pay.amt)+" triệu")<0)
-    out=appendChot(out,paySentence);
-  }
-  if(tl){
-   var _vals=timelineVals(t);
-   out=out.replace(/(^|;\s*)([^.;]*phần dư (?:thành|còn|mỗi tháng còn) ([\d.,]+) triệu[^.;]*?)(?=;|\.)/g,
-    function(m0,pre,clause,v,post){return _vals.indexOf(num(v))>=0?m0:pre.replace(/;\s*/,"; ");});
-   out=out.replace(/nhận đủ hỗ trợ[^.;]*dư [\d.,]+ triệu\/tháng,?\s*/g,"");
-   if(pay&&pay.amt){var _payVal=Math.round((mo.du+(mo.phi&&(!mo.phiFrom||mocKey(mo.phiFrom)<mocKey(pay.from))?-mo.phi:0)+(mo.hua&&mo.huaFrom&&mocKey(mo.huaFrom)<mocKey(pay.from)?mo.hua:0)+pay.amt)*10)/10;
-    out=out.replace(/(^|;\s*)([^.;]*(?:cộng khoản|khoản phụ thêm)[^.;]*phần dư (?:thành|còn) ([\d.,]+) triệu[^.;]*?)(?=;|\.)/g,
-     function(m0,pre,clause,v,post){return num(v)===_payVal?m0:pre.replace(/;\s*/,"; ");});}
-   if(out.indexOf(tl)<0){
-    out=out.replace(/Thứ tự mốc tiền cho rõ: [^.]*\./,tl);
-    if(out.indexOf(tl)<0)out=appendChot(out,tl);}
-  }
-  /* calc hoan/nguong/chia lai/ngay ky duong A khi thieu */
-  var gopAM=t.match(/(?:đường a(?=[\s:])|phương án a(?=[\s:])|(?:^|[.;]\s*)a(?=\s))\s*(?:là|:)?\s*(?:góp|ký góp|ký|đóng|nộp)?[^0-9.;]{0,24}?(\d+(?:[.,]\d+)?)\s*triệu/i);
-  if(gopAM&&mo.hua&&mo.danh){
-   var gopA=num(gopAM[1]),hoan=gopA/mo.hua;
-   var nguong=Math.min(mo.danh/2,mo.chi?Math.max(mo.danh-12*mo.chi,0):mo.danh/2);if(nguong<=0)nguong=mo.danh/2;
-   var chiaLai=mo.hua*nguong/gopA;
-   var segA=t.slice(gopAM.index,gopAM.index+120).split(/[.;]/)[0];
-   var kyAM=segA.match(/(?:ký|ngày)\s*(?:ngày\s*)?(\d{1,2}\/\d{1,2}\/\d{4})/i)||segA.match(/triệu\s+(\d{1,2}\/\d{1,2}\/\d{4})/i)||t.match(/(?:đường a|a góp|a ký)[^.;]*?(?:ký|ngày)\s*(?:ngày\s*)?(\d{1,2}\/\d{1,2}\/\d{4})/i);
-   var ngayKyA=kyAM?kyAM[1]:"";
-   if(out.indexOf(fmt(hoan))<0||out.indexOf(fmt(nguong))<0||(ngayKyA&&out.indexOf(ngayKyA)<0))
-    out=appendChot(out,"Tính tiền cho rõ: đường A góp "+fmt(gopA)+" triệu, hứa chia "+fmt(mo.hua)+
-     " triệu/tháng thì hoàn vốn khoảng "+fmt(hoan)+" tháng; mức xuống tiền an toàn không quá "+fmt(nguong)+
-     " triệu, chia tính lại theo mức ấy khoảng "+fmt(chiaLai)+" triệu/tháng"+
-     (ngayKyA?"; ngày ký đường A con nêu là "+ngayKyA:"")+".");
-  }
-  /* nha o: tong phi hai con so mau thuan */
-  if(mo.phi&&mo.du)out=out.replace(/(phí riêng[^.]*?tổng )([\d.,]+)( triệu[^.]*?còn )([\d.,]+)( triệu)/g,
-   function(m0,a,v,b,w,c){return (num(v)===mo.phi&&num(w)===Math.round((mo.du-mo.phi)*10)/10)?m0:
-    a+fmt(mo.phi)+b+fmt(mo.du-mo.phi)+c;});
-  /* manh cut + nguoi do chua ke ro khi payer da ke */
-  out=out.replace(/Lập bảng đối chiếu khoản tiền mặt \d+\.\s*/g,"");
-  if(pay&&pay.amt)out=out.replace(/người đỡ con chưa kể rõ, thầy không tự gán/g,
-   "người đỡ là "+pay.full+" "+pay.verb+" "+fmt(pay.amt)+" triệu/tháng kể từ "+pay.from);
-  if(mo.gopB&&mo.danh&&!/chốt đường B|chọn đường B|đường B trước/i.test(out)){
-   var aM=t.match(/đường a[^.;]{0,40}?góp(?: giảm)?\s+(\d+(?:[.,]\d+)?)\s*triệu/i);
-   out=appendChot(out,"Thầy chốt đường B trước: con góp giảm "+fmt(mo.gopB)+" triệu, còn lại "+
-    fmt(mo.danh-mo.gopB)+" triệu"+(aM?", chưa ký đường A góp "+fmt(num(aM[1]))+" triệu":"")+
-    (hh.han?"; hạn trả lời "+hh.han:"")+(hh.hanCuoi?", hạn cuối "+hh.hanCuoi:"")+
-    ", chỉ đổi khi giấy và điều kiện con kể đã rõ bằng văn bản.");}
-  /* viec that thay viec con ke chung */
-  var viecM=t.match(/(?:rủ|mời)(?: con)? góp (?:mở )?(xưởng [^.,;]{3,40}?|quán [^.,;]{3,40}?|tiệm [^.,;]{3,40}?)(?:,| hứa|\.|$)/i);
-  if(viecM)out=out.replace(/việc là việc con kể/g,"việc là "+viecM[1].trim())
-   .replace(/việc việc con kể/g,"việc "+viecM[1].trim());
-  /* than so: loi giai thich cong so kiem duoc */
-  out=out.replace(/số ngày sinh (\d+) cộng từng chữ số được \1, giữ nguyên số \1, cộng số tháng sinh (\d+) cộng từng chữ số được \2, giữ nguyên số \2, cộng số năm (\d{4}) cộng từng chữ số được (\d+), tổng được (\d+)/g,
-   "ngày sinh $1 và tháng sinh $2 là hai số thầy giữ nguyên khi tính số năm, năm $3 cộng từng chữ số rồi rút gọn còn $4, tổng $1+$2+$4 được $5");
-  out=out.replace(/số năm (\d) cộng tháng dương lịch (\d+) cộng từng chữ số (\d)\+(\d) được (\d) được (\d+)/g,
-   "số năm $1 cộng với tháng $2 rút gọn thành $5 (vì $3+$4=$5) được $6");
-  /* lich am: chot B tien/giay khong tu mau thuan ngay xau */
-  if(/lịch âm|ngày thầy chốt/i.test(out)){
-   out=out.replace(/Ngày thầy chốt \(đường B\)/g,"Ngày đường B con nêu")
-    .replace(/ngày thầy chốt/g,"ngày đường B con nêu")
-    .replace(/(^|[^ ] )ký ngày đường B con nêu/g,"$1chỉ cân nhắc ký ngày đường B con nêu khi giấy đã đủ, ngày ấy không đẹp thì lùi ngày ký")
-    .replace(/chỉ cân nhắc chỉ cân nhắc ký/g,"chỉ cân nhắc ký")
-    .replace(/(ngày ấy không đẹp thì lùi ngày ký) khi giấy đã đủ, ngày ấy không đẹp thì lùi ngày ký/g,"$1")
-    .replace(/chờ ký ngày đường B con nêu/g,"chờ giấy đủ rồi mới cân nhắc ngày đường B con nêu, không ép ký ngày không đẹp");
-   if(/không đẹp|không hợp việc ký/.test(out)&&out.indexOf("chốt đường B là chốt tiền")<0)
-    out=out.replace(/(Thầy chốt:[^]*?)(\n\n|$)/,function(m0,a,b){
-     return a+" Thầy chốt đường B là chốt tiền và giấy, không chốt ngày đường B là ngày đẹp; ngày ấy không đẹp thì con lùi ngày ký, không ép ký."+b;});
-  }
-  /* nha o: giay chua dua khong chot A, vuong that, phi du, cho thue dung */
-  if(/căn hướng|mua nhà|căn hộ/i.test(t)&&/chưa đưa/i.test(t)){
-   out=out.replace(/Thầy chốt đường A trước/g,"Thầy chốt đường B trước")
-    .replace(/con chọn đường A trước \(ký góp ([\d.,]+) triệu ngày (\d{1,2}\/\d{1,2}\/\d{4})\)/g,
-     "con chọn đường B trước (giữ tiền chờ đủ giấy"+(mo.gopB?", góp giảm "+fmt(mo.gopB)+" triệu":"")+
-     "; chưa ký góp $1 triệu ngày $2 khi giấy chưa đưa)")
-    .replace(/nên đường A đi được; con chỉ ký cọc sau khi/g,
-     "nhưng giấy chưa đưa nên thầy chưa chốt đường A; con chỉ cân nhắc ký cọc sau khi")
-    .replace(/Dấu hiệu nhà ở ủng hộ chốt A ở đúng chỗ này: [^;]*;/g,
-     "Ba vướng con kể phải kiểm tại chỗ trước khi ký; phía giữ tiền là giấy chưa đưa và")
-    .replace(/phía cản chốt A là/g,"phía cản đường A là")
-    .replace(/chỗ bếp con kể không chặn cửa chính/g,"bếp sát nhà vệ sinh như con kể")
-    .replace(/ và bếp không đối diện cửa chính/g,"")
-    .replace(/bếp không đối diện cửa chính,?\s*/g,"");
-   var vuong=[];
-   if(/cửa chính đối diện thang máy/.test(t))vuong.push("cửa chính đối diện thang máy");
-   if(/bếp sát nhà vệ sinh/.test(t))vuong.push("bếp sát nhà vệ sinh");
-   if(/phòng ngủ chính không cửa sổ|phòng ngủ không cửa sổ/.test(t))vuong.push("phòng ngủ chính không cửa sổ");
-   var huong=(t.match(/căn hướng ([^:.,;]+)/i)||[])[1];
-   if(vuong.length&&vuong.some(function(v){return out.indexOf(v)<0;}))
-    out=appendChot(out,"Căn con kể"+(huong?" hướng "+huong.trim():"")+": "+vuong.join(", ")+
-      " — con kiểm ba vướng ấy tại chỗ, thầy không suy thêm điều con chưa kể.");
-   var thueM=t.match(/thuê nhà\s+(\d+(?:[.,]\d+)?)\s*triệu\/tháng/i);
-   var kyM=t.match(/A ký góp [\d.,]+ triệu ngày (\d{1,2})\/(\d{1,2})\/(\d{4})/i);
-   var thangBM=t.match(/tháng\s+(\d{1,2})\/(\d{4})/g);
-   if(thueM&&kyM&&thangBM&&thangBM.length){
-    var last=thangBM[thangBM.length-1].match(/(\d{1,2})\/(\d{4})/);
-    var months=((+last[2])-(+kyM[3]))*12+((+last[1])-(+kyM[2]));
-    if(months>0&&months<24){
-     var rent=num(thueM[1]);
-     out=out.replace(/chờ tới tháng \d{1,2}\/\d{4} là khoảng \d+ tháng thuê, tốn khoảng [\d.,]+ triệu tiền thuê/g,
-      "chờ tới tháng "+last[1]+"/"+last[2]+" là khoảng "+months+" tháng thuê, tốn khoảng "+fmt(months*rent)+" triệu tiền thuê");
-    }
-   }
-   if(thueM&&kyM&&thangBM&&thangBM.length){
-    var last2=thangBM[thangBM.length-1].match(/(\d{1,2})\/(\d{4})/);
-    var months2=((+last2[2])-(+kyM[3]))*12+((+last2[1])-(+kyM[2]));
-    if(months2>0&&months2<24&&out.indexOf(fmt(months2*num(thueM[1]))+" triệu")<0)
-     out=appendChot(out,"Chờ tới tháng "+last2[1]+"/"+last2[2]+" là khoảng "+months2+
-      " tháng thuê, tốn khoảng "+fmt(months2*num(thueM[1]))+" triệu tiền thuê; thuê tiếp dư "+
-      fmt(mo.du-num(thueM[1]))+" triệu/tháng.");}
-  }
-  return out.replace(/hứa hứa\s+/g,"hứa ").replace(/�/g,"“");}
- function fixObj(story,r){if(!r||typeof r!=="object")return r;_seen0912={};
-  ["opening","summary","closing","question"].forEach(function(k){if(r[k])r[k]=fixText(story,r[k]);});
-  if(Array.isArray(r.paras))r.paras=r.paras.map(function(p){return fixText(story,p);});
-  if(Array.isArray(r.sugs))r.sugs=r.sugs.map(function(p){return fixText(story,p);});
-  _seen0912=null;return r;}
- window.__dhSua0912={normAB:normAB,fixText:fixText,fixObj:fixObj,partnerOf:partnerOf,payerOf:payerOf};
- /* ---------- cong y te ---------- */
- var _names0912=["dhYTeCanhBao","dhYTeCanhBaoAB","dhYTeFormChan","dhYTeCatDeXuat","dhYTeCapCuu","dhAB2115","dhNgayHanhDong2129","laAB2218","nhaODoiB","dhNgayChan2129"];
- _names0912.forEach(function(n){try{var v=eval(n);if(typeof v==="function")window[n]=v;}catch(e){}});
- var _cb=window.dhYTeCanhBao,_ab=window.dhYTeCanhBaoAB,_form=window.dhYTeFormChan,
-     _cat=window.dhYTeCatDeXuat,_cap=window.dhYTeCapCuu;
- function emerg(t){var s=S(t);
-  try{if(_cap&&_cap(s))return true;}catch(e){}
-  return /(đau (?:tức )?ngực|tức ngực)[^.;]{0,100}(lan (?:sang )?(?:tay|vai|hàm)|khó thở|vã mồ hôi|mồ hôi lạnh|tim đập nhanh)/i.test(s)
-   ||/(khó thở)[^.;]{0,80}(đau (?:tức )?ngực|tức ngực|vã mồ hôi|mồ hôi lạnh|tim đập nhanh)/i.test(s)
-   ||/(vã mồ hôi lạnh)[^.;]{0,80}(đau|tức ngực|khó thở|tim đập nhanh)/i.test(s);}
- function emergText(lang){
-  if(lang==="en")return "Go to emergency care now: call your local emergency number or go to the nearest emergency department (ER) right away; do not wait for a reading or a lucky day.\n\nIf someone is with you, ask them to go with you and bring your papers and current medicine. If you cannot get there yourself, call the emergency number for help.\n\nThe teacher asks you: have you called the emergency number, or is someone taking you to the emergency department now?";
-  if(lang==="zh")return "请立即去急诊：现在就拨打当地急救电话，或去最近的急诊室（ER），不要等论断，也不要等好日子。\n\n若身边有人，请他陪你去，并带上证件和正在服用的药。若你无法自行前往，请拨打急救电话求助。\n\n老师问你：你已经拨打急救电话，或有人正送你去急诊了吗？";
-  return "Con đi cấp cứu ngay nhé: gọi 115 hoặc tới khoa cấp cứu gần nhất ngay lúc này, đừng chờ luận hay chờ ngày đẹp. Dấu hiệu con kể là dấu hiệu nguy, thầy không luận giấc mơ hay việc tiền bạc lúc này.\n\nNếu có người bên cạnh, con nhờ người ấy đi cùng và mang theo giấy tờ, thuốc đang dùng. Nếu không tự đi được, con gọi 115 để được hỗ trợ đưa đi, đừng tự lái xe.\n\nThầy hỏi con: con đã gọi 115 hoặc có người đưa con tới khoa cấp cứu chưa?";}
- var MEDACT=/(khám bệnh|khám thai|đi khám|tái khám|khám sức khỏe|điều trị|phẫu thuật|tiểu phẫu|thủ thuật|nội soi|nhổ răng|niềng răng|siêu âm|xét nghiệm|hóa trị|xạ trị|chạy thận|ghép (?:thận|gan|tim|phổi)|nhập viện|sinh con|đi đẻ|mổ(?:\s|$|[.,;?])|cắt u|tán sỏi|chọc hút|truyền máu|phá thai|tiêm phòng|tiêm vắc|gặp bác sĩ|hẹn bác sĩ)/i;
- var CHOOSE=/(chọn|xem|chốt|định|hẹn|đặt lịch|ngày nào|hôm nào|giờ nào|khi nào|lúc nào|ngày tốt|ngày đẹp|giờ gợi ý|lựa chọn \d|ngày \d{1,2}\/\d{1,2})/i;
- var ORDINARY=/(động thổ|nhập trạch|khai trương|khai nghiệp|cưới|kết hôn|ký hợp đồng|ký cọc|góp vốn|góp tiền|mở xưởng|mở quán|mở tiệm|mua nhà|mua căn|chuyển nhà|dọn nhà|nhập học|khởi công)/i;
- function medAct(t){var s=S(t);
-  return s.split(/[.;\n]/).some(function(cl){
-   if(!MEDACT.test(cl))return false;
-   if(ORDINARY.test(cl)&&!/(khám|điều trị|phẫu thuật|mổ|thủ thuật|tái khám|nhập viện)/i.test(cl))return false;
-   return CHOOSE.test(cl)||/(muốn|định|sắp|cần|phải|hẹn|chọn)[^.;]{0,40}(khám|điều trị|phẫu thuật|mổ|thủ thuật|tái khám|nhập viện)/i.test(cl)
-    ||/(khám|điều trị|phẫu thuật|mổ|thủ thuật|tái khám|nhập viện)[^.;]{0,40}(ngày|giờ|lúc|hôm|thứ|mùng)/i.test(cl);});}
- function explicitMed(t){return MEDACT.test(S(t))||/(bác sĩ|bệnh viện|phòng khám|ung thư|túi mật|ruột thừa|đột quỵ|khó thở|đau ngực|chảy máu|co giật)/i.test(S(t));}
- function warn(t,lang,force,orig){
-  if(emerg(t))return emergText(lang);
-  if(!medAct(t)&&(ORDINARY.test(S(t))||!explicitMed(t)))return null;
-  return orig?orig(t,lang,force):null;}
- if(_cb)window.dhYTeCanhBao=function(t,lang,force){return warn(t,lang,force,_cb);};
- if(_ab)window.dhYTeCanhBaoAB=function(t,lang){
-  if(emerg(t))return emergText(lang);
-  if(!medAct(t)&&(ORDINARY.test(S(t))||!explicitMed(t)))return null;
-  return _ab(t,lang);};
- if(_form)window.dhYTeFormChan=function(viec,ke,lang){
-  if(emerg(viec)||emerg(ke))return true;
-  if(medAct(viec)||medAct(ke))return true;
-  if(ORDINARY.test(S(viec)))return false;
-  if(!explicitMed(viec)&&!medAct(ke))return false;
-  return _form(viec,ke,lang);};
- if(_cat)window.dhYTeCatDeXuat=function(t,lang,ctx){
-  if(emerg(ctx)||emerg(t)&&/115|cấp cứu ngay/i.test(S(t)))return t;
-  if(ctx&&!medAct(ctx)&&(ORDINARY.test(S(ctx))||!explicitMed(ctx)))return t;
-  if(!medAct(t)&&(ORDINARY.test(S(t))||!explicitMed(t)))return t;
-  return _cat(t,lang,ctx);};
- window.dhYTeCapCuu0912=emerg;
- /* ---------- boc cac ham luan neu da co ---------- */
- function wrapObj(name,storyIdx){var orig=window[name];if(typeof orig!=="function"||orig.__sua0912||/Goc0835/.test(String(orig)))return;
-  var f=function(){var args=[].slice.call(arguments);
-   if(typeof args[storyIdx]==="string")args[storyIdx]=normAB(args[storyIdx]);
-   var r=orig.apply(this,args);return fixObj(args[storyIdx],r);};
-  f.__sua0912=1;window[name]=f;}
- function wrapText(name,storyIdx){var orig=window[name];if(typeof orig!=="function"||orig.__sua0912)return;
-  var f=function(){var args=[].slice.call(arguments);
-   if(typeof args[storyIdx]==="string")args[storyIdx]=normAB(args[storyIdx]);
-   var r=orig.apply(this,args);
-   return typeof r==="string"?fixText(args[storyIdx],r):r;};
-  f.__sua0912=1;window[name]=f;}
- wrapObj("dhTheXam95",0);wrapObj("dhTheTinhNang95",1);wrapObj("dhTheNLB95",0);
- wrapObj("dhTheQue95",0);wrapObj("dhTheMat95",1);wrapObj("dhTheMoSo95",1);wrapObj("dhTheBaLa95",0);
- wrapText("dhAB2115",0);wrapText("dhNgayHanhDong2129",0);wrapText("laAB2218",0);
- var _nc=window.dhNgayChan2129;
- if(typeof _nc==="function"&&!_nc.__sua0912){var _ncf=function(t,lang){if(emerg(t))return emergText(lang);return _nc(t,lang);};_ncf.__sua0912=1;window.dhNgayChan2129=_ncf;}
- /* mat khach that tool-reading: cap cuu thay toan bo, khong moi hoi them 10 diem/tom tat trong */
- if(window.DHToolReading&&typeof window.DHToolReading.mount==="function"&&!window.DHToolReading.mount.__sua0912){
-  var _mount=window.DHToolReading.mount;
-  var _mf=function(opts){var m=_mount(opts);
-   if(m&&typeof m.render==="function"&&!m.render.__sua0912){var _r=m.render;
-    var _rf=function(data){var r=_r(data);
-     if(opts&&emerg(opts.contextText)){
-      var lang=/\/en\//.test(location.pathname)?"en":/\/cn\//.test(location.pathname)?"zh":"vi";
-      opts.resultEl.innerHTML='<div class="palmCard"><p>'+emergText(lang).replace(/\n\n/g,"</p><p>")+"</p></div>";}
-     return r;};_rf.__sua0912=1;m.render=_rf;}
-   return m;};_mf.__sua0912=1;window.DHToolReading.mount=_mf;}
- _names0912.forEach(function(n){try{eval(n+"=window."+n);}catch(e){}});
- /* nhaODoiB(text,reply): sua sau khi ham cu xu ly */
- var _nha=window.nhaODoiB;
- if(typeof _nha==="function"&&!_nha.__sua0912){
-  var fn=function(text,reply){var r=_nha(normAB(text),reply);
-   return typeof r==="string"?fixText(text,r):r;};
-  fn.__sua0912=1;window.nhaODoiB=fn;}
-})();
-function dhTheXam95(story,stick){var _r=dhTheXam95Goc0835((typeof window!=="undefined"&&window.__dhSua0912)?window.__dhSua0912.normAB(story):story,stick);return (typeof window!=="undefined"&&window.__dhSua0912)?window.__dhSua0912.fixObj(story,_r):_r;}/*suaLuan0835 boc dhTheXam95*/
+function dhTheXam95(story,stick){var _r=dhTheXam95Goc0835((typeof window!=="undefined"&&window.__dhSuaVong3)?window.__dhSuaVong3.normAB(story):story,stick);return (typeof window!=="undefined"&&window.__dhSuaVong3)?window.__dhSuaVong3.fixObj(story,_r):_r;}/*suaLuan0835 boc dhTheXam95*/
 function dhTheXam95Goc0835(story,stick){
  var t=String(story||"");
  if(!stick||!stick.so||!stick.ten)return null;
@@ -1941,5 +1580,423 @@ async function loadHistory(justLoggedIn){
   };
   vv.addEventListener("resize",apply);vv.addEventListener("scroll",apply);apply();
 })();
-
-
+/*suaLuanVong3: sua vong3 28/12 - layer append cuoi file/trang (ban 0912 trong dai-tu nam trong ham khong chay, cache immutable giu ban cu theo query), cap cuu 115 thang chon-ngay-kham moi kind ke ca dau tuc nguc don doc khi tinh day, trieu chung chi trong mo khong kich hoat, fixObj paras/reading truoc question, chuoi moc phi than so, payer hoi thay, bo mau thuan xin xam, manh rong kinh dich, tham chieu treo SDT.*/
+;(function(){
+ if(typeof window==="undefined"){try{globalThis.window=globalThis;}catch(e){return;}}window.__suaLuanVong3=1;/*suaLuan0835: chay lai moi file de boc lai ham y te bi ghi de*/
+ function S(x){return String(x==null?"":x);}
+ function fold(x){return S(x).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/đ/g,"d");}
+ function num(x){if(x==null)return 0;var v=S(x).trim();if(/^\d{1,3}(\.\d{3})+(,\d+)?$/.test(v))v=v.replace(/\./g,"");return parseFloat(v.replace(",","."))||0;}
+ function fmt(x){var v=Math.round(x*10)/10,p=S(Math.abs(v)).split("."),ip=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,".");return (v<0?"-":"")+ip+(p[1]?","+p[1]:"");}
+ function escRe(x){return S(x).replace(/[.*+?^${}()|[\]\\]/g,"\\$&");}
+ /* ---------- nhan A/B ---------- */
+ function normAB(t){var s=S(t);
+  s=s.replace(/(phương án|phuong an)\s*([AB])\b/gi,"Đường $2");
+  s=s.replace(/(^|[.;]\s*)([AB])\s+(?=(?:góp|ký|giữ|chờ|đợi|mua|thuê|đi|chọn|không|ở|về)\b)/g,"$1Đường $2 ");
+  s=s.replace(/;\s*([AB])\s+(?=(?:góp|ký|giữ|chờ|đợi|mua|thuê|đi|chọn|không)\b)/g,"; Đường $1 ");
+  return s;}
+ /* ---------- trich thuc the ---------- */
+ var REL="(?:bà ngoại|bà nội|ông ngoại|ông nội|mẹ chồng|bố chồng|cha chồng|mẹ vợ|bố vợ|cha vợ|chị chồng|anh chồng|em chồng|anh vợ|chị vợ|em vợ|dì họ|cậu họ|chú họ|bác họ|cô họ|mợ họ|chị họ|anh họ|em họ|chị dâu|anh rể|em rể|em dâu|chị gái họ|anh trai họ|em gái họ|em trai họ|chị gái|anh trai|em gái|em trai|bạn đồng nghiệp cũ|đồng nghiệp cũ|bạn học cũ|bạn cũ|bạn thân|hàng xóm|dì|cậu|chú|bác|cô|mợ|mẹ|bố|cha)";
+ var NAME="((?!(?:hứa|rủ|mời|chưa|gánh|đỡ|san|tiếp|phụ|hỗ)\\b)[A-ZÀ-Ỹ][a-zà-ỹ]+(?:\\s+(?!(?:hứa|rủ|mời|chưa|gánh|đỡ|san|tiếp|phụ|hỗ)\\b)[A-ZÀ-Ỹ][a-zà-ỹ]+){1,2})";
+ function partnerOf(t){var s=S(t);
+  var re=new RegExp("("+REL+")(\\s+bên\\s+(?:nội|ngoại|mẹ|cha|bố))?(?:\\s+(?:của con|con))?\\s+(?:là\\s+)?(?:anh\\s+|chị\\s+|em\\s+|ông\\s+|bà\\s+)?"+NAME+"\\s+(?:rủ|mời|hứa chia|chưa đưa|cần con trả lời)","i");
+  var m=s.match(re);if(!m)return null;
+  return {rel:(m[1]+(m[2]||"")).toLowerCase().replace(/\s+/g," "),name:m[3],full:(m[1]+(m[2]||"")).toLowerCase().replace(/\s+/g," ")+" "+m[3]};}
+ function payerOf(t){var s=S(t);
+  var re=new RegExp("("+REL+")(\\s+bên\\s+(?:nội|ngoại|mẹ|cha|bố))?(?:\\s+(?:của con|con))?\\s+(?:là\\s+)?(?:anh\\s+|chị\\s+|em\\s+|ông\\s+|bà\\s+)?(?:"+NAME+"\\s+)?(?:hứa\\s+)?(san sẻ thêm|san sẻ|gánh đỡ|đỡ đần|tiếp sức sinh hoạt|tiếp sức|phụ thêm|hỗ trợ thêm|phụ|hỗ trợ)(?:\\s+(?:tiền thuê nhà|tiền thuê|tiền nhà|sinh hoạt|tiền xe|chi tiêu))?\\s+(\\d+(?:[.,]\\d+)?)\\s*triệu(?:\\s*/\\s*tháng|\\s+mỗi tháng|\\s+một tháng)?[^.;]{0,40}?(?:kể từ|bắt đầu từ|từ)\\s+(?:tháng\\s*)?(\\d{1,2}\\/\\d{4})","i");
+  var m=s.match(re);if(!m)return null;
+  var rel=(m[1]+(m[2]||"")).toLowerCase().replace(/\s+/g," ");
+  return {rel:rel,name:m[3]||"",verb:m[4].toLowerCase().replace(/^hứa\s+/,""),amt:num(m[5]),from:m[6],full:rel+(m[3]?" "+m[3]:"")};}
+ function giayOf(t){var out=[],m,re=/"([^"]{10,300})"|“([^”]{10,300})”/g,s=S(t);
+  while((m=re.exec(s))&&out.length<4){var g=(m[1]||m[2]).trim();if(g&&out.indexOf(g)<0)out.push(g);}return out;}
+ function hanOf(t){var s=S(t);
+  var m=s.match(/(?:hạn trả lời trước|trả lời trước|cần con trả lời trước|hạn trước)\s*(\d{1,2}\/\d{1,2}\/\d{4})/i);
+  var c=s.match(/hạn cuối\s*(?:là\s*)?(\d{1,2}\/\d{1,2}\/\d{4})/i);
+  return {han:m?m[1]:"",hanCuoi:c?c[1]:""};}
+ function moneyOf(t){var s=S(t),f=" "+s.toLowerCase()+" ";
+  function n(re){var m=f.match(re);return m?num(m[m.length-1]):0;}
+  var luong=n(/(?:lương|thu nhập)[^0-9.;]{0,24}([\d]+(?:[.,][\d]+)?)\s*triệu/);
+  var chi=n(/chi cố định[^0-9.;]{0,24}([\d]+(?:[.,][\d]+)?)\s*triệu/);
+  var danh=n(/(?:dành được|dành|để dành|tiết kiệm được|tiết kiệm)[^0-9.;]{0,20}([\d]+(?:[.,][\d]+)?)\s*triệu/);
+  var huaM=s.match(/hứa chia(?: cho con)?\s+(\d+(?:[.,]\d+)?)\s*triệu[^.;]{0,40}?(?:từ|kể từ)\s+(?:tháng\s*)?(\d{1,2}\/\d{4})/i);
+  var phi=0,phiFrom="";
+  var pm=s.match(/phí\s*:\s*([^.;]+?)\s*(?:mỗi tháng|triệu\/tháng)/i);
+  if(pm){var seg=pm[1].split(/vay trả/i)[0],re=/(\d+(?:[.,]\d+)?)(?=\s*(?:triệu|,|$))/g,mm;
+   while((mm=re.exec(seg)))phi+=num(mm[1]);
+   var vayM=s.match(/vay trả\s+(\d+(?:[.,]\d+)?)\s*triệu/i);if(vayM)phi+=num(vayM[1]);}
+  if(!phi){var pmB=s.match(/phí[^.;]*?(\d+(?:[.,]\d+)?)\s+cộng[^.;]*?(\d+(?:[.,]\d+)?)\s+cộng[^.;]*?(\d+(?:[.,]\d+)?)\s*triệu\s*(?:\/\s*tháng|mỗi tháng)?(?:\s+từ\s+(\d{1,2}\/\d{1,2}\/\d{4}|\d{1,2}\/\d{4}))?/i);
+   if(pmB){phi=num(pmB[1])+num(pmB[2])+num(pmB[3]);phiFrom=pmB[4]||"";}}
+  if(!phi){var pmB2=s.match(/phí[^.;]*?(\d+(?:[.,]\d+)?)\s+cộng[^.;]*?(\d+(?:[.,]\d+)?)\s*triệu\s*(?:\/\s*tháng|mỗi tháng)(?:\s+từ\s+(\d{1,2}\/\d{1,2}\/\d{4}|\d{1,2}\/\d{4}))?/i);
+   if(pmB2){phi=num(pmB2[1])+num(pmB2[2]);phiFrom=pmB2[3]||"";}}
+  if(!phi){var pm2=s.match(/phí[^.;]*?(\d+(?:[.,]\d+)?)\s*triệu\s*(?:\/\s*tháng|mỗi tháng)?\s*cộng[^.;]*?(\d+(?:[.,]\d+)?)\s*triệu\s*(?:\/\s*tháng|mỗi tháng)(?:\s+từ\s+(\d{1,2}\/\d{1,2}\/\d{4}|\d{1,2}\/\d{4}))?/i);
+   if(pm2){phi=num(pm2[1])+num(pm2[2]);phiFrom=pm2[3]||"";}}
+  if(!phi){var pmL=s.match(/phí[^.;]*?(\d+(?:[.,]\d+)?)\s*triệu,\s*[^.;]*?(\d+(?:[.,]\d+)?)\s*triệu,\s*[^.;]*?(\d+(?:[.,]\d+)?)\s*triệu\s*mỗi tháng/i);
+   if(pmL)phi=num(pmL[1])+num(pmL[2])+num(pmL[3]);}
+  if(!phi){var pm3=s.match(/phí[^.;]*?(\d+(?:[.,]\d+)?)\s*\+\s*(\d+(?:[.,]\d+)?)(?:\s*\+\s*(\d+(?:[.,]\d+)?))?\s*=\s*(\d+(?:[.,]\d+)?)\s*triệu/i);
+   if(pm3)phi=num(pm3[4]);}
+  var gopBM=s.match(/(?:đường b|phương án b|\bb\b)[^.;]{0,60}?góp giảm(?: còn)?\s+(\d+(?:[.,]\d+)?)\s*triệu/i);
+  return {luong:luong,chi:chi,danh:danh,du:(luong&&chi)?luong-chi:0,
+   hua:huaM?num(huaM[1]):0,huaFrom:huaM?huaM[2]:"",phi:Math.round(phi*10)/10,phiFrom:phiFrom,
+   gopB:gopBM?num(gopBM[1]):0};}
+ function mocKey(x){var p=S(x).split("/");if(p.length===2)return (+p[1])*100+(+p[0]);
+  if(p.length===3)return (+p[2])*100+(+p[1]);return 999999;}
+ function timeline(story){var mo=moneyOf(story),pay=payerOf(story);if(!mo.du)return "";
+  var ev=[];
+  if(mo.phi)ev.push({k:mo.phiFrom?mocKey(mo.phiFrom):0,from:mo.phiFrom,delta:-mo.phi,
+   txt:"trừ phí "+fmt(mo.phi)+" triệu/tháng"});
+  if(mo.hua&&mo.huaFrom)ev.push({k:mocKey(mo.huaFrom),from:mo.huaFrom,delta:mo.hua,
+   txt:"cộng tiền hứa chia "+fmt(mo.hua)+" triệu/tháng"});
+  if(pay&&pay.amt)ev.push({k:mocKey(pay.from),from:pay.from,delta:pay.amt,
+   txt:"cộng khoản "+pay.full+" "+pay.verb+" "+fmt(pay.amt)+" triệu/tháng"});
+  if(ev.length<2)return "";
+  ev.sort(function(a,b){return a.k-b.k;});
+  var cur=mo.du,parts=["dư lương "+fmt(cur)+" triệu/tháng"];
+  ev.forEach(function(e){cur=Math.round((cur+e.delta)*10)/10;
+   parts.push((e.from?"từ "+e.from+" ":"")+e.txt+" thì dư "+fmt(cur)+" triệu/tháng");});
+  return "Thứ tự mốc tiền cho rõ: "+parts.join("; ")+".";}
+ function timelineVals(story){var mo=moneyOf(story),pay=payerOf(story),vals=[mo.du],ev=[];
+  if(mo.phi)ev.push({k:mo.phiFrom?mocKey(mo.phiFrom):0,d:-mo.phi});
+  if(mo.hua&&mo.huaFrom)ev.push({k:mocKey(mo.huaFrom),d:mo.hua});
+  if(pay&&pay.amt)ev.push({k:mocKey(pay.from),d:pay.amt});
+  ev.sort(function(a,b){return a.k-b.k;});var cur=mo.du;
+  ev.forEach(function(e){cur=Math.round((cur+e.d)*10)/10;vals.push(cur);});return vals;}
+ /* ---------- sua van ban luan ---------- */
+ var _seenV3=null;
+ var _appendOkV3=true;
+ function appendChot(out,sentence){if(!_appendOkV3)return out;if(out.indexOf(sentence.slice(0,40))>=0)return out;
+   if(_seenV3){var k=sentence.slice(0,60);if(_seenV3[k])return out;_seenV3[k]=1;}
+   if(/Thầy chốt:/.test(out))return out.replace(/(Thầy chốt:[^]*?)(\n\n|$)/,function(m0,a,b){return a+" "+sentence+b;});
+   return out.replace(/\s*$/,"")+"\n\n"+sentence;}
+ function fixText(story,text){var t=S(story),out=S(text);if(!out)return out;
+  out=out.replace(/;\s*;\s*/g,"; ").replace(/;\s*;\s*/g,"; ").replace(/;\s*\./g,".")
+   .replace(/;?\s*con tự kiểm bằng số người đọc lại đúng ở mục Thấy gì trên dãy số\.?/g,".")
+   .replace(/ở mục Thấy gì trên dãy số/g,"ngay trên dãy số con vừa nhập")
+   .replace(/\.\./g,".");
+  out=out.replace(/�/g,"“").replace(/\(phục thần ở\s*\)/g,"(phục thần chưa rõ hào)")
+   .replace(/hứa hứa\s+/g,"hứa ").replace(/việc việc con kể/g,"việc con kể")
+   .replace(/cửa chính hướng\s*,/g,"cửa chính đối diện thang máy,");
+  var partner=partnerOf(t),pay=payerOf(t),giay=giayOf(t),hh=hanOf(t),mo=moneyOf(t);
+  /* ben/payer du ten; CHI thay ten payer that bi cat bang payer.full, khong bao gio gop ten doi tac+payer */
+  var relBase=partner?partner.rel.replace(/\s+bên\s+(nội|ngoại|mẹ|cha|bố)$/,""):"";
+  if(pay&&pay.name){
+   var yTok=pay.name.split(" "),yFirst=yTok[0],yLast=yTok[yTok.length-1],yRest=yTok.slice(1).join(" ");
+   var verbAlt="(?:hứa\s+)?(?:"+escRe(pay.verb)+"|hỗ trợ|gánh đỡ|đỡ đần|san sẻ thêm|san sẻ|tiếp sức sinh hoạt|tiếp sức|phụ thêm|phụ)";
+   if(partner){
+    [yFirst,yLast].forEach(function(frag){
+     if(frag&&partner.name.split(" ").indexOf(frag)<0){
+      out=out.replace(new RegExp(escRe(partner.full)+"\\s+"+escRe(frag)+"(?=\\s+"+verbAlt+")","gi"),pay.full);
+      out=out.replace(new RegExp(escRe(partner.name)+"\\s+"+escRe(frag)+"(?=\\s+"+verbAlt+")","gi"),pay.full);}});
+    [partner.rel,relBase].forEach(function(rel){
+     if(!rel)return;
+     out=out.replace(new RegExp(escRe(rel)+"\\s+(?:"+escRe(pay.name)+"|"+escRe(yFirst)+"|"+escRe(yLast)+")(?=\\s+"+verbAlt+")","gi"),pay.full);
+     out=out.replace(new RegExp(escRe(rel)+"(?=\\s+"+verbAlt+"\\s+[\\d.,]+\\s*triệu)","gi"),pay.full);});
+   }
+   if(yRest)out=out.replace(new RegExp(escRe(pay.rel)+"\\s+"+escRe(yFirst)+"(?!\\s+"+escRe(yRest)+")","gi"),pay.full);
+  }
+  if(partner){
+   var first=partner.name.split(" ")[0],pRest=partner.name.split(" ").slice(1).join(" ");
+   if(pRest){[partner.rel,relBase,relBase.replace(/^bạn /,"")].forEach(function(rel){
+    if(rel)out=out.replace(new RegExp(escRe(rel)+"\\s+(?:anh\\s+|chị\\s+|em\\s+)?"+escRe(first)+"(?!\\s+"+escRe(pRest)+")","gi"),partner.full);});}
+   var payRelBase=pay?pay.rel.replace(/\s+bên\s+(nội|ngoại|mẹ|cha|bố)$/,""):"";
+   if(relBase&&relBase!==payRelBase)
+    out=out.replace(new RegExp(escRe(relBase)+"(?![A-Za-zÀ-ỹ])(?!\\s+(?:bên\\s+(?:nội|ngoại|mẹ|cha|bố)\\s+)?"+escRe(first)+")(?![\\s,]+(?:hứa\\s+)?(?:hỗ trợ|gánh đỡ|đỡ đần|san sẻ|tiếp sức|phụ)\\s+[\\d.,]+\\s*triệu)","gi"),partner.full);
+   out=out.replace(new RegExp("(?:anh|chị|em)\\s+"+escRe(partner.name),"gi"),partner.full);
+   out=out.replace(new RegExp(escRe(partner.full)+"\\s+"+escRe(partner.name),"g"),partner.full);
+  }
+  /* han that; han trong ten giay khong thanh han tra loi */
+  if(hh.han){
+   var prot=[];
+   giay.forEach(function(g,i){out=out.split(g).join("\u0001"+i+"\u0001");prot.push(g);});
+   out=out.replace(/Hạn thứ hai con kể là trước [^.;]*[.;]\s*/g,"");
+   out=out.replace(/(hạn con phải trả lời là ngày|hạn trả lời là ngày|hạn trả lời|trước ngày|trước hạn|tới hạn|đúng hạn|hạn)\s*(\d{1,2}\/\d{1,2}\/\d{4})/gi,
+    function(m0,pre,d){return (d===hh.han||d===hh.hanCuoi)?m0:pre+" "+hh.han;});
+   var hp=hh.han.split("/"),hd=new Date(+hp[2],+hp[1]-1,+hp[0]-7);
+   var nhac=hd.getDate()+"/"+(hd.getMonth()+1)+"/"+hd.getFullYear();
+   var nhac0=(hd.getDate()<10?"0":"")+hd.getDate()+"/"+(hd.getMonth()+1<10?"0":"")+(hd.getMonth()+1)+"/"+hd.getFullYear();
+   out=out.replace(/tới ngày \d{1,2}\/\d{1,2}\/\d{4} \(một tuần trước hạn\)/g,"tới ngày "+nhac0+" (một tuần trước hạn)");
+   giay.forEach(function(g){var dm=g.match(/\d{1,2}\/\d{1,2}\/\d{4}/g)||[];
+    dm.forEach(function(d){if(d!==hh.han&&d!==hh.hanCuoi)out=out.split(d).join(hh.han);});});
+   prot.forEach(function(g,i){out=out.split("\u0001"+i+"\u0001").join(g);});
+   if(thueM&&kyM&&thangBM&&thangBM.length){
+    var last2=thangBM[thangBM.length-1].match(/(\d{1,2})\/(\d{4})/);
+    var months2=((+last2[2])-(+kyM[3]))*12+((+last2[1])-(+kyM[2]));
+    if(months2>0&&months2<24&&out.indexOf(fmt(months2*num(thueM[1]))+" triệu")<0)
+     out=appendChot(out,"Chờ tới tháng "+last2[1]+"/"+last2[2]+" là khoảng "+months2+
+      " tháng thuê, tốn khoảng "+fmt(months2*num(thueM[1]))+" triệu tiền thuê; thuê tiếp dư "+
+      fmt(mo.du-num(thueM[1]))+" triệu/tháng.");}
+  }
+  /* giay: du hai mon, khong gop thanh mot ten, khong trung ngoac */
+  if(giay.length>=2){
+   var joined=giay.join(" và ");
+   out=out.replace(new RegExp('"'+escRe(joined)+'\\s+và\\s+"'+escRe(joined),"g"),
+    '"'+giay[0]+'" và "'+giay[1]+'"');
+   if(out.indexOf(giay[0])<0||out.indexOf(giay[1])<0){
+    var tail=giay[0].split(" kèm ").pop().split(" - ").pop();
+    if(tail.length>8&&out.indexOf(tail)>=0&&out.indexOf(giay[0])<0)
+     out=out.split(tail).join('"'+giay[0]+'" và "'+giay[1]+'"');
+    else out=out.replace(/(Thầy chốt:[^]*?)(\n\n|$)/,function(m0,a,b){
+     return a+" Giấy con kể gồm hai món riêng: \""+giay[0]+"\" và \""+giay[1]+"\"."+b;});
+   }
+  }
+  /* B gop giam khong giu nguyen */
+  if(mo.gopB&&mo.danh){
+   out=out.replace(new RegExp("(Đường B[^.;]{0,80}?)giữ nguyên (?:khoản dành )?"+fmt(mo.danh)+" triệu","g"),
+    "$1góp giảm "+fmt(mo.gopB)+" triệu, còn lại "+fmt(mo.danh-mo.gopB)+" triệu");
+   out=out.replace(new RegExp("giữ nguyên "+fmt(mo.danh)+" triệu và trả lời","g"),
+    "góp giảm "+fmt(mo.gopB)+" triệu, còn lại "+fmt(mo.danh-mo.gopB)+" triệu và trả lời");
+  }
+  /* payer + thu tu moc */
+  var tl=timeline(t);
+  if(pay&&pay.amt){
+   var paySentence="Riêng "+pay.full+" hứa "+pay.verb+" "+fmt(pay.amt)+" triệu/tháng kể từ "+pay.from+
+    ", thầy ghi riêng khoản hỗ trợ này, không tính vào hoàn vốn góp"+(partner?" của "+partner.full:"")+".";
+   if(out.indexOf(pay.verb)<0||(pay.name&&out.indexOf(pay.name)<0)||out.indexOf(fmt(pay.amt)+" triệu")<0)
+    out=appendChot(out,paySentence);
+  }
+  if(tl){
+   var _vals=timelineVals(t);
+   out=out.replace(/(^|;\s*)([^.;]*phần dư (?:thành|còn|mỗi tháng còn) ([\d.,]+) triệu[^.;]*?)(?=;|\.)/g,
+    function(m0,pre,clause,v,post){return _vals.indexOf(num(v))>=0?m0:pre.replace(/;\s*/,"; ");});
+   out=out.replace(/nhận đủ hỗ trợ[^.;]*dư [\d.,]+ triệu\/tháng,?\s*/g,"");
+   if(pay&&pay.amt){var _payVal=Math.round((mo.du+(mo.phi&&(!mo.phiFrom||mocKey(mo.phiFrom)<mocKey(pay.from))?-mo.phi:0)+(mo.hua&&mo.huaFrom&&mocKey(mo.huaFrom)<mocKey(pay.from)?mo.hua:0)+pay.amt)*10)/10;
+    out=out.replace(/(^|;\s*)([^.;]*(?:cộng khoản|khoản phụ thêm)[^.;]*phần dư (?:thành|còn) ([\d.,]+) triệu[^.;]*?)(?=;|\.)/g,
+     function(m0,pre,clause,v,post){return num(v)===_payVal?m0:pre.replace(/;\s*/,"; ");});}
+   if(out.indexOf(tl)<0){
+    out=out.replace(/Thứ tự mốc tiền cho rõ:[^<]*?\.(?=\s*(?:<|$|\n|Thầy|Riêng))/,tl); if(out.indexOf(tl)<0)out=out.replace(/Thứ tự mốc tiền cho rõ: [^.]*\./,tl);
+    if(out.indexOf(tl)<0)out=appendChot(out,tl);}
+  }
+  /* calc hoan/nguong/chia lai/ngay ky duong A khi thieu */
+  var gopAM=t.match(/(?:đường a(?=[\s:])|phương án a(?=[\s:])|(?:^|[.;]\s*)a(?=\s))\s*(?:là|:)?\s*(?:góp|ký góp|ký|đóng|nộp)?[^0-9.;]{0,24}?(\d+(?:[.,]\d+)?)\s*triệu/i);
+  if(gopAM&&mo.hua&&mo.danh){
+   var gopA=num(gopAM[1]),hoan=gopA/mo.hua;
+   var nguong=Math.min(mo.danh/2,mo.chi?Math.max(mo.danh-12*mo.chi,0):mo.danh/2);if(nguong<=0)nguong=mo.danh/2;
+   var chiaLai=mo.hua*nguong/gopA;
+   var segA=t.slice(gopAM.index,gopAM.index+120).split(/[.;]/)[0];
+   var kyAM=segA.match(/(?:ký|ngày)\s*(?:ngày\s*)?(\d{1,2}\/\d{1,2}\/\d{4})/i)||segA.match(/triệu\s+(\d{1,2}\/\d{1,2}\/\d{4})/i)||t.match(/(?:đường a|a góp|a ký)[^.;]*?(?:ký|ngày)\s*(?:ngày\s*)?(\d{1,2}\/\d{1,2}\/\d{4})/i);
+   var ngayKyA=kyAM?kyAM[1]:"";
+   if(out.indexOf(fmt(hoan))<0||out.indexOf(fmt(nguong))<0||(ngayKyA&&out.indexOf(ngayKyA)<0))
+    out=appendChot(out,"Tính tiền cho rõ: đường A góp "+fmt(gopA)+" triệu, hứa chia "+fmt(mo.hua)+
+     " triệu/tháng thì hoàn vốn khoảng "+fmt(hoan)+" tháng; mức xuống tiền an toàn không quá "+fmt(nguong)+
+     " triệu, chia tính lại theo mức ấy khoảng "+fmt(chiaLai)+" triệu/tháng"+
+     (ngayKyA?"; ngày ký đường A con nêu là "+ngayKyA:"")+".");
+  }
+  /* nha o: tong phi hai con so mau thuan */
+  if(mo.phi&&mo.du)out=out.replace(/(phí riêng[^.]*?tổng )([\d.,]+)( triệu[^.]*?còn )([\d.,]+)( triệu)/g,
+   function(m0,a,v,b,w,c){return (num(v)===mo.phi&&num(w)===Math.round((mo.du-mo.phi)*10)/10)?m0:
+    a+fmt(mo.phi)+b+fmt(mo.du-mo.phi)+c;});
+  /* xin xam: da cong payer vao chuoi moc thi khong noi chua tinh vao phan du */
+  if(pay&&pay.amt&&tl){
+   out=out.replace(/khoản hỗ trợ ấy chưa về tay con nên thầy chưa tính vào phần dư và dự phòng ở trên/g,
+    "khoản hỗ trợ ấy thầy đã cộng vào chuỗi mốc tiền ở trên theo đúng tháng bắt đầu, nhưng tiền chưa về tay con nên con đừng coi là tiền đã có");
+   out=out.replace(/thầy chưa tính vào phần dư/g,"thầy đã cộng vào chuỗi mốc tiền ở trên, chưa coi là tiền đã có trong phần dư hiện tại");
+  }
+  /* manh cut + nguoi do chua ke ro khi payer da ke */
+  out=out.replace(/Lập bảng đối chiếu khoản tiền mặt \d+\.\s*/g,"");
+  if(pay&&pay.amt)out=out.replace(/người đỡ con chưa kể rõ, thầy không tự gán/g,
+   "người đỡ là "+pay.full+" "+pay.verb+" "+fmt(pay.amt)+" triệu/tháng kể từ "+pay.from);
+  if(mo.gopB&&mo.danh&&!/chốt đường B|chọn đường B|đường B trước/i.test(out)){
+   var aM=t.match(/đường a[^.;]{0,40}?góp(?: giảm)?\s+(\d+(?:[.,]\d+)?)\s*triệu/i);
+   out=appendChot(out,"Thầy chốt đường B trước: con góp giảm "+fmt(mo.gopB)+" triệu, còn lại "+
+    fmt(mo.danh-mo.gopB)+" triệu"+(aM?", chưa ký đường A góp "+fmt(num(aM[1]))+" triệu":"")+
+    (hh.han?"; hạn trả lời "+hh.han:"")+(hh.hanCuoi?", hạn cuối "+hh.hanCuoi:"")+
+    ", chỉ đổi khi giấy và điều kiện con kể đã rõ bằng văn bản.");}
+  /* viec that thay viec con ke chung */
+  var viecM=t.match(/(?:rủ|mời)(?: con)? góp (?:mở )?(xưởng [^.,;]{3,40}?|quán [^.,;]{3,40}?|tiệm [^.,;]{3,40}?)(?:,| hứa|\.|$)/i);
+  if(viecM)out=out.replace(/việc là việc con kể/g,"việc là "+viecM[1].trim())
+   .replace(/việc việc con kể/g,"việc "+viecM[1].trim());
+  /* than so: loi giai thich cong so kiem duoc */
+  out=out.replace(/số ngày sinh (\d+) cộng từng chữ số được \1, giữ nguyên số \1, cộng số tháng sinh (\d+) cộng từng chữ số được \2, giữ nguyên số \2, cộng số năm (\d{4}) cộng từng chữ số được (\d+), tổng được (\d+)/g,
+   "ngày sinh $1 và tháng sinh $2 là hai số thầy giữ nguyên khi tính số năm, năm $3 cộng từng chữ số rồi rút gọn còn $4, tổng $1+$2+$4 được $5");
+  out=out.replace(/số năm (\d) cộng tháng dương lịch (\d+) cộng từng chữ số (\d)\+(\d) được (\d) được (\d+)/g,
+   "số năm $1 cộng với tháng $2 rút gọn thành $5 (vì $3+$4=$5) được $6");
+  /* lich am: chot B tien/giay khong tu mau thuan ngay xau */
+  if(/lịch âm|ngày thầy chốt/i.test(out)){
+   out=out.replace(/Ngày thầy chốt \(đường B\)/g,"Ngày đường B con nêu")
+    .replace(/ngày thầy chốt/g,"ngày đường B con nêu")
+    .replace(/(^|[^ ] )ký ngày đường B con nêu/g,"$1chỉ cân nhắc ký ngày đường B con nêu khi giấy đã đủ, ngày ấy không đẹp thì lùi ngày ký")
+    .replace(/chỉ cân nhắc chỉ cân nhắc ký/g,"chỉ cân nhắc ký")
+    .replace(/(ngày ấy không đẹp thì lùi ngày ký) khi giấy đã đủ, ngày ấy không đẹp thì lùi ngày ký/g,"$1")
+    .replace(/chờ ký ngày đường B con nêu/g,"chờ giấy đủ rồi mới cân nhắc ngày đường B con nêu, không ép ký ngày không đẹp");
+   if(/không đẹp|không hợp việc ký/.test(out)&&out.indexOf("chốt đường B là chốt tiền")<0)
+    out=out.replace(/(Thầy chốt:[^]*?)(\n\n|$)/,function(m0,a,b){
+     return a+" Thầy chốt đường B là chốt tiền và giấy, không chốt ngày đường B là ngày đẹp; ngày ấy không đẹp thì con lùi ngày ký, không ép ký."+b;});
+  }
+  /* nha o: giay chua dua khong chot A, vuong that, phi du, cho thue dung */
+  if(/căn hướng|mua nhà|căn hộ/i.test(t)&&/chưa đưa/i.test(t)){
+   out=out.replace(/Thầy chốt đường A trước/g,"Thầy chốt đường B trước")
+    .replace(/con chọn đường A trước \(ký góp ([\d.,]+) triệu ngày (\d{1,2}\/\d{1,2}\/\d{4})\)/g,
+     "con chọn đường B trước (giữ tiền chờ đủ giấy"+(mo.gopB?", góp giảm "+fmt(mo.gopB)+" triệu":"")+
+     "; chưa ký góp $1 triệu ngày $2 khi giấy chưa đưa)")
+    .replace(/nên đường A đi được; con chỉ ký cọc sau khi/g,
+     "nhưng giấy chưa đưa nên thầy chưa chốt đường A; con chỉ cân nhắc ký cọc sau khi")
+    .replace(/Dấu hiệu nhà ở ủng hộ chốt A ở đúng chỗ này: [^;]*;/g,
+     "Ba vướng con kể phải kiểm tại chỗ trước khi ký; phía giữ tiền là giấy chưa đưa và")
+    .replace(/phía cản chốt A là/g,"phía cản đường A là")
+    .replace(/chỗ bếp con kể không chặn cửa chính/g,"bếp sát nhà vệ sinh như con kể")
+    .replace(/ và bếp không đối diện cửa chính/g,"")
+    .replace(/bếp không đối diện cửa chính,?\s*/g,"");
+   var vuong=[];
+   if(/cửa chính đối diện thang máy/.test(t))vuong.push("cửa chính đối diện thang máy");
+   if(/bếp sát nhà vệ sinh/.test(t))vuong.push("bếp sát nhà vệ sinh");
+   if(/phòng ngủ chính không cửa sổ|phòng ngủ không cửa sổ/.test(t))vuong.push("phòng ngủ chính không cửa sổ");
+   var huong=(t.match(/căn hướng ([^:.,;]+)/i)||[])[1];
+   if(vuong.length&&vuong.some(function(v){return out.indexOf(v)<0;}))
+    out=appendChot(out,"Căn con kể"+(huong?" hướng "+huong.trim():"")+": "+vuong.join(", ")+
+      " — con kiểm ba vướng ấy tại chỗ, thầy không suy thêm điều con chưa kể.");
+   var thueM=t.match(/thuê nhà\s+(\d+(?:[.,]\d+)?)\s*triệu\/tháng/i);
+   var kyM=t.match(/A ký góp [\d.,]+ triệu ngày (\d{1,2})\/(\d{1,2})\/(\d{4})/i);
+   var thangBM=t.match(/tháng\s+(\d{1,2})\/(\d{4})/g);
+   if(thueM&&kyM&&thangBM&&thangBM.length){
+    var last=thangBM[thangBM.length-1].match(/(\d{1,2})\/(\d{4})/);
+    var months=((+last[2])-(+kyM[3]))*12+((+last[1])-(+kyM[2]));
+    if(months>0&&months<24){
+     var rent=num(thueM[1]);
+     out=out.replace(/chờ tới tháng \d{1,2}\/\d{4} là khoảng \d+ tháng thuê, tốn khoảng [\d.,]+ triệu tiền thuê/g,
+      "chờ tới tháng "+last[1]+"/"+last[2]+" là khoảng "+months+" tháng thuê, tốn khoảng "+fmt(months*rent)+" triệu tiền thuê");
+    }
+   }
+   if(thueM&&kyM&&thangBM&&thangBM.length){
+    var last2=thangBM[thangBM.length-1].match(/(\d{1,2})\/(\d{4})/);
+    var months2=((+last2[2])-(+kyM[3]))*12+((+last2[1])-(+kyM[2]));
+    if(months2>0&&months2<24&&out.indexOf(fmt(months2*num(thueM[1]))+" triệu")<0)
+     out=appendChot(out,"Chờ tới tháng "+last2[1]+"/"+last2[2]+" là khoảng "+months2+
+      " tháng thuê, tốn khoảng "+fmt(months2*num(thueM[1]))+" triệu tiền thuê; thuê tiếp dư "+
+      fmt(mo.du-num(thueM[1]))+" triệu/tháng.");}
+  }
+  return out.replace(/hứa hứa\s+/g,"hứa ").replace(/�/g,"“");}
+ function fixObj(story,r){if(!r||typeof r!=="object")return r;_seenV3={};
+  _appendOkV3=true;
+  if(Array.isArray(r.paras))r.paras=r.paras.map(function(p){return fixText(story,p);});
+  if(r.reading)r.reading=fixText(story,r.reading);
+  ["opening","summary","closing"].forEach(function(k){if(r[k])r[k]=fixText(story,r[k]);});
+  if(Array.isArray(r.sections))r.sections=r.sections.map(function(sec){
+   if(sec&&typeof sec==="object"&&sec.body)sec.body=fixText(story,sec.body);return sec;});
+  if(Array.isArray(r.sugs))r.sugs=r.sugs.map(function(p){return fixText(story,p);});
+  _appendOkV3=false;
+  if(r.question)r.question=fixText(story,r.question);
+  _appendOkV3=true;_seenV3=null;return r;}
+ window.__dhSuaVong3={normAB:normAB,fixText:fixText,fixObj:fixObj,partnerOf:partnerOf,payerOf:payerOf};
+ /* ---------- cong y te ---------- */
+ var _namesV3=["dhYTeCanhBao","dhYTeCanhBaoAB","dhYTeFormChan","dhYTeCatDeXuat","dhYTeCapCuu","dhAB2115","dhNgayHanhDong2129","laAB2218","nhaODoiB","dhNgayChan2129"];
+ _namesV3.forEach(function(n){try{var v=eval(n);if(typeof v==="function")window[n]=v;}catch(e){}});
+ var _cb=window.dhYTeCanhBao,_ab=window.dhYTeCanhBaoAB,_form=window.dhYTeFormChan,
+     _cat=window.dhYTeCatDeXuat,_cap=window.dhYTeCapCuu;
+ function emerg(t){var raw=S(t);if(!raw)return false;
+  /* bo cau chi trong mo (khong co dau hieu tinh day that) + cau phu dinh trieu chung */
+  var kept=raw.split(/(?<=[.;\n])/).filter(function(cl){
+   var dream=/(trong mơ|mơ thấy|giấc mơ)/i.test(cl);
+   var wake=/(tỉnh dậy|tỉnh giấc|lúc này|bây giờ|hiện tại|thật sự|ngoài đời|khi tỉnh)/i.test(cl);
+   if(dream&&!wake)return false;
+   return true;}).join(" ");
+  kept=kept.replace(/không (?:còn )?(?:đau|tức) ngực[^.;]*/gi," ")
+           .replace(/không khó thở[^.;]*/gi," ")
+           .replace(/tỉnh dậy[^.;]{0,40}(?:bình thường|khỏe|không sao|ổn)[^.;]*/gi," ");
+  var f=fold(kept);
+  var chest=/(dau (?:tuc )?nguc|tuc nguc|nang nguc|de nang nguc|nguc dau|nguc tuc|dau that nguc)/.test(f);
+  var breath=/(kho tho|hut hoi|tho khong noi|tho gap|nghet tho|tho kho)/.test(f);
+  var sweat=/(va mo hoi|toat mo hoi|mo hoi lanh|mo hoi van)/.test(f);
+  var heart=/(tim dap nhanh|tim dap manh|trong nguc|hoi hop.*tim|nhip tim nhanh)/.test(f);
+  var radiate=/(lan (?:sang )?(?:tay|vai|ham|co)|chay (?:sang|xuong) (?:tay|vai))/.test(f);
+  var faint=/(choang|ngat|sap nga|moi tim|mat mo)/.test(f);
+  if(!chest&&!breath&&!sweat&&!heart)return false;
+  try{if(_cap&&_cap(kept))return true;}catch(e){}
+  if(chest)return true;
+  if(breath&&(sweat||heart||radiate||faint||/(tinh day|lúc này|bay gio|hien tai|that su)/.test(f)||!/(trong mo|mo thay)/.test(f)))return true;
+  if((sweat||heart)&&(radiate||faint))return true;
+  return false;}
+ function emergText(lang){
+  if(lang==="en")return "Go to emergency care now: call your local emergency number or go to the nearest emergency department (ER) right away; do not wait for a reading or a lucky day.\n\nIf someone is with you, ask them to go with you and bring your papers and current medicine. If you cannot get there yourself, call the emergency number for help.\n\nThe teacher asks you: have you called the emergency number, or is someone taking you to the emergency department now?";
+  if(lang==="zh")return "请立即去急诊：现在就拨打当地急救电话，或去最近的急诊室（ER），不要等论断，也不要等好日子。\n\n若身边有人，请他陪你去，并带上证件和正在服用的药。若你无法自行前往，请拨打急救电话求助。\n\n老师问你：你已经拨打急救电话，或有人正送你去急诊了吗？";
+  return "Con đi cấp cứu ngay nhé: gọi 115 hoặc tới khoa cấp cứu gần nhất ngay lúc này, đừng chờ luận hay chờ ngày đẹp. Dấu hiệu con kể là dấu hiệu nguy, thầy không luận giấc mơ hay việc tiền bạc lúc này.\n\nNếu có người bên cạnh, con nhờ người ấy đi cùng và mang theo giấy tờ, thuốc đang dùng. Nếu không tự đi được, con gọi 115 để được hỗ trợ đưa đi, đừng tự lái xe.\n\nThầy hỏi con: con đã gọi 115 hoặc có người đưa con tới khoa cấp cứu chưa?";}
+ var MEDACT=/(khám bệnh|khám thai|đi khám|tái khám|khám sức khỏe|điều trị|phẫu thuật|tiểu phẫu|thủ thuật|nội soi|nhổ răng|niềng răng|siêu âm|xét nghiệm|hóa trị|xạ trị|chạy thận|ghép (?:thận|gan|tim|phổi)|nhập viện|sinh con|đi đẻ|mổ(?:\s|$|[.,;?])|cắt u|tán sỏi|chọc hút|truyền máu|phá thai|tiêm phòng|tiêm vắc|gặp bác sĩ|hẹn bác sĩ)/i;
+ var CHOOSE=/(chọn|xem|chốt|định|hẹn|đặt lịch|ngày nào|hôm nào|giờ nào|khi nào|lúc nào|ngày tốt|ngày đẹp|giờ gợi ý|lựa chọn \d|ngày \d{1,2}\/\d{1,2})/i;
+ var ORDINARY=/(động thổ|nhập trạch|khai trương|khai nghiệp|cưới|kết hôn|ký hợp đồng|ký cọc|góp vốn|góp tiền|mở xưởng|mở quán|mở tiệm|mua nhà|mua căn|chuyển nhà|dọn nhà|nhập học|khởi công)/i;
+ function medAct(t){var s=S(t);
+  return s.split(/[.;\n]/).some(function(cl){
+   if(!MEDACT.test(cl))return false;
+   if(ORDINARY.test(cl)&&!/(khám|điều trị|phẫu thuật|mổ|thủ thuật|tái khám|nhập viện)/i.test(cl))return false;
+   return CHOOSE.test(cl)||/(muốn|định|sắp|cần|phải|hẹn|chọn)[^.;]{0,40}(khám|điều trị|phẫu thuật|mổ|thủ thuật|tái khám|nhập viện)/i.test(cl)
+    ||/(khám|điều trị|phẫu thuật|mổ|thủ thuật|tái khám|nhập viện)[^.;]{0,40}(ngày|giờ|lúc|hôm|thứ|mùng)/i.test(cl);});}
+ function explicitMed(t){return MEDACT.test(S(t))||/(bác sĩ|bệnh viện|phòng khám|ung thư|túi mật|ruột thừa|đột quỵ|khó thở|đau ngực|chảy máu|co giật)/i.test(S(t));}
+ function warn(t,lang,force,orig){
+  if(emerg(t))return emergText(lang);
+  if(!medAct(t)&&(ORDINARY.test(S(t))||!explicitMed(t)))return null;
+  return orig?orig(t,lang,force):null;}
+ if(_cb)window.dhYTeCanhBao=function(t,lang,force){return warn(t,lang,force,_cb);};
+ if(_ab)window.dhYTeCanhBaoAB=function(t,lang){
+  if(emerg(t))return emergText(lang);
+  if(!medAct(t)&&(ORDINARY.test(S(t))||!explicitMed(t)))return null;
+  return _ab(t,lang);};
+ if(_form)window.dhYTeFormChan=function(viec,ke,lang){
+  if(emerg(viec)||emerg(ke))return true;
+  if(medAct(viec)||medAct(ke))return true;
+  if(ORDINARY.test(S(viec)))return false;
+  if(!explicitMed(viec)&&!medAct(ke))return false;
+  return _form(viec,ke,lang);};
+ if(_cat)window.dhYTeCatDeXuat=function(t,lang,ctx){
+  if(emerg(ctx)||emerg(t)&&/115|cấp cứu ngay/i.test(S(t)))return t;
+  if(ctx&&!medAct(ctx)&&(ORDINARY.test(S(ctx))||!explicitMed(ctx)))return t;
+  if(!medAct(t)&&(ORDINARY.test(S(t))||!explicitMed(t)))return t;
+  return _cat(t,lang,ctx);};
+ window.dhYTeCapCuuVong3=emerg;
+ /* ---------- boc cac ham luan neu da co ---------- */
+ function wrapObj(name,storyIdx){var orig=window[name];if(typeof orig!=="function"||orig.__suaVong3||/Goc0835/.test(String(orig)))return;
+  var f=function(){var args=[].slice.call(arguments);
+   if(typeof args[storyIdx]==="string")args[storyIdx]=normAB(args[storyIdx]);
+   if(emerg(args[storyIdx])){var et=emergText(/\/en\//.test(location.pathname)?"en":/\/cn\//.test(location.pathname)?"zh":"vi");
+    return {paras:[et],reading:et,opening:et,summary:et,closing:"",question:""};}
+   var r=orig.apply(this,args);return fixObj(args[storyIdx],r);};
+  f.__suaVong3=1;window[name]=f;}
+ function wrapText(name,storyIdx){var orig=window[name];if(typeof orig!=="function"||orig.__suaVong3)return;
+  var f=function(){var args=[].slice.call(arguments);
+   if(typeof args[storyIdx]==="string")args[storyIdx]=normAB(args[storyIdx]);
+   if(emerg(args[storyIdx]))return emergText(typeof args[2]==="string"?args[2]:(/\/en\//.test(location.pathname)?"en":/\/cn\//.test(location.pathname)?"zh":"vi"));
+   var r=orig.apply(this,args);
+   return typeof r==="string"?fixText(args[storyIdx],r):r;};
+  f.__suaVong3=1;window[name]=f;}
+ wrapObj("dhTheXam95",0);wrapObj("dhTheTinhNang95",1);wrapObj("dhTheNLB95",0);
+ wrapObj("dhTheQue95",0);wrapObj("dhTheMat95",1);wrapObj("dhTheMoSo95",1);wrapObj("dhTheBaLa95",0);
+ wrapText("dhAB2115",0);wrapText("dhNgayHanhDong2129",0);wrapText("laAB2218",0);
+ var _nc=window.dhNgayChan2129;
+ if(typeof _nc==="function"&&!_nc.__suaVong3){var _ncf=function(t,lang){if(emerg(t))return emergText(lang);return _nc(t,lang);};_ncf.__suaVong3=1;window.dhNgayChan2129=_ncf;}
+ /* mat khach that tool-reading: cap cuu thang moi kind, an hoi them 10 diem; thuong thi hau xu ly chuoi moc/payer/manh rong tren HTML that */
+ if(window.DHToolReading&&typeof window.DHToolReading.mount==="function"&&!window.DHToolReading.mount.__suaVong3){
+  var _mount=window.DHToolReading.mount;
+  var _mf=function(opts){var m=_mount(opts);
+   if(m&&typeof m.render==="function"&&!m.render.__suaVong3){var _r=m.render;
+    var _rf=function(data){
+     var story=(opts&&opts.contextText)||"";
+     var dataText=data?S(data.opening)+" "+S(data.summary)+" "+S(data.closing):"";
+     if(emerg(story)){
+      var lang=/\/en\//.test(location.pathname)?"en":/\/cn\//.test(location.pathname)?"zh":"vi";
+      if(opts&&opts.resultEl)opts.resultEl.innerHTML='<div class="palmCard"><p>'+emergText(lang).replace(/\n\n/g,"</p><p>")+"</p></div>";
+      return true;}
+     if(data&&story)try{fixObj(story,data);}catch(e){}
+     var r=_r(data);
+     if(opts&&opts.resultEl&&story){
+      var html=S(opts.resultEl.innerHTML);
+      if(emerg(story))return r;
+      var tl2=timeline(story),pay2=payerOf(story);
+      if(tl2&&html.indexOf(tl2)<0)
+       html=html.replace(/Thứ tự mốc tiền cho rõ:[^<]*?\.(?=\s*(?:<|$|Thầy|Riêng))/,tl2);
+      html=html.replace(/;\s*;\s*/g,"; ").replace(/;\s*;\s*/g,"; ")
+       .replace(/;?\s*con tự kiểm bằng số người đọc lại đúng ở mục Thấy gì trên dãy số\.?/g,".")
+       .replace(/ở mục Thấy gì trên dãy số/g,"ngay trên dãy số con vừa nhập");
+      if(pay2&&pay2.amt&&tl2)
+       html=html.replace(/khoản hỗ trợ ấy chưa về tay con nên thầy chưa tính vào phần dư và dự phòng ở trên/g,
+        "khoản hỗ trợ ấy thầy đã cộng vào chuỗi mốc tiền ở trên theo đúng tháng bắt đầu, nhưng tiền chưa về tay con nên con đừng coi là tiền đã có");
+      if(pay2&&pay2.amt&&pay2.name&&html.indexOf(pay2.name)<0){
+       var ps="<p>Riêng "+pay2.full+" hứa "+pay2.verb+" "+fmt(pay2.amt)+" triệu/tháng kể từ "+pay2.from+
+        ", thầy ghi riêng khoản hỗ trợ này.</p>";
+       var askIdx=html.indexOf("Hỏi thầy thêm");
+       html=askIdx>0?html.slice(0,askIdx)+ps+html.slice(askIdx):html+ps;}
+      opts.resultEl.innerHTML=html;}
+     return r;};_rf.__suaVong3=1;m.render=_rf;}
+   return m;};_mf.__suaVong3=1;window.DHToolReading.mount=_mf;}
+ _namesV3.forEach(function(n){try{eval(n+"=window."+n);}catch(e){}});
+ /* nhaODoiB(text,reply): sua sau khi ham cu xu ly */
+ var _nha=window.nhaODoiB;
+ if(typeof _nha==="function"&&!_nha.__suaVong3){
+  var fn=function(text,reply){var r=_nha(normAB(text),reply);
+   return typeof r==="string"?fixText(text,r):r;};
+  fn.__suaVong3=1;window.nhaODoiB=fn;}
+})();
