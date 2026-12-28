@@ -144,6 +144,7 @@ tbody tr:nth-child(even){background:#fffdf7}
       <input id="account" name="account" type="text" autocomplete="username" maxlength="254" autocapitalize="none" autocorrect="off" spellcheck="false" inputmode="email" required>
       <label for="password">Mật khẩu</label>
       <input id="password" name="password" type="password" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" required>
+      <p style="margin-top:10px"><button type="button" id="btnShowPw" class="primary" style="min-height:48px" aria-pressed="false">Hiện mật khẩu để kiểm tra</button></p>
       <p style="margin-top:18px"><button type="submit" class="primary">Đăng nhập</button></p>
     </form>
   </section>
@@ -177,7 +178,7 @@ tbody tr:nth-child(even){background:#fffdf7}
     </div>
 
     <div id="reportBody"></div>
-    <p class="version no-print">Bản admin0919</p>
+    <p class="version no-print">Bản admin0812</p>
   </main>
 </div>
 
@@ -310,18 +311,22 @@ function maskEmail(s) {
 }
 
 /* ---------- Goi API + xu ly loi tieng Viet ---------- */
-function apiErrorMessage(status, context) {
+function apiErrorMessage(status, context, code) { /* dangNhap0812 */
   if (context === "report") {
     if (status === 401) return "Phiên đăng nhập đã hết hạn ạ. Thầy đăng nhập lại để xem số liệu nhé.";
     return "Số liệu chưa tải được lúc này ạ. Thầy bấm Thử lại giúp em nhé.";
   }
-  if (status === 401 || status === 403) return "Tài khoản hoặc mật khẩu chưa đúng ạ.";
+  if (code === "admin_not_verified") return "Mật khẩu đúng nhưng tài khoản quản trị chưa xác minh email nên chưa vào được ạ. Thầy báo em kiểm tra giúp nhé.";
+  if (status === 401) return "Tài khoản hoặc mật khẩu chưa đúng ạ. Thầy bấm Hiện mật khẩu để kiểm tra lại từng ký tự nhé.";
+  if (status === 403) return "Tài khoản này không có quyền quản trị ạ.";
+  if (status === 429) return "Thử sai nhiều lần nên hệ thống tạm khóa đăng nhập khoảng 15 phút ạ. Thầy chờ ít phút rồi thử lại nhé.";
+  if (status >= 500) return "Máy chủ đang trục trặc ạ. Thầy thử lại sau ít phút nhé.";
   return "Chưa đăng nhập được lúc này ạ. Thầy thử lại sau ít phút nhé.";
 }
 function networkMessage(context) {
   return context === "report"
     ? "Số liệu chưa tải được lúc này ạ. Thầy bấm Thử lại giúp em nhé."
-    : "Chưa đăng nhập được lúc này ạ. Thầy thử lại sau ít phút nhé.";
+    : "Chưa nối được tới máy chủ ạ. Thầy kiểm tra mạng rồi bấm Đăng nhập lại nhé.";
 }
 function timeoutMessage() {
   return "Số liệu tải quá lâu (hơn 15 giây) ạ. Thầy bấm Thử lại giúp em nhé, hoặc chọn khoảng ngày ngắn hơn.";
@@ -358,7 +363,7 @@ function tokenFrom(json, names) {
 }
 function openAdminSession(body, bearer) {
   return postJson("/admin/session", body, bearer).then(function (r) {
-    if (!r.ok) throw { status: r.status };
+    if (!r.ok) throw { status: r.status, code: r.json && r.json.error };
     var t = tokenFrom(r.json, ["adminToken", "token", "sessionToken", "accessToken"]);
     if (!t) throw { status: 0, msg: "Chưa đăng nhập được lúc này ạ. Vui lòng thử lại sau ít phút." };
     setAdminToken(t);
@@ -368,7 +373,7 @@ function openAdminSession(body, bearer) {
 function loginWithAccount(email, password) {
   email = String(email || "").trim().toLowerCase();
   return postJson("/auth/login", { email: email, password: password }).then(function (r) {
-    if (!r.ok) throw { status: r.status };
+    if (!r.ok) throw { status: r.status, code: r.json && r.json.error };
     var t = tokenFrom(r.json, ["token", "accessToken", "sessionToken", "jwt"]);
     if (!t) throw { status: 0, msg: "Chưa đăng nhập được lúc này ạ. Vui lòng thử lại sau ít phút." };
     return openAdminSession({}, t);
@@ -867,7 +872,7 @@ function handleLoginError(err) {
   else if (err && err.msg) showStatus("warn", err.msg);
   else if (err && err.status) showStatus(
     err.status === 404 || err.status === 501 || err.status === 503 ? "warn" : "err",
-    apiErrorMessage(err.status, "login"));
+    apiErrorMessage(err.status, "login", err.code));
   else showStatus("warn", networkMessage());
 }
 function cleanOldCache() {
@@ -923,6 +928,12 @@ function init() {
     $(id).addEventListener("change", function () {
       document.querySelectorAll("[data-preset]").forEach(function (b) { b.setAttribute("aria-pressed", "false"); });
     });
+  });
+  $("btnShowPw").addEventListener("click", function () { /* dangNhap0812 */
+    var pw = $("password"), show = pw.type === "password";
+    pw.type = show ? "text" : "password";
+    this.textContent = show ? "Ẩn mật khẩu" : "Hiện mật khẩu để kiểm tra";
+    this.setAttribute("aria-pressed", show ? "true" : "false");
   });
   $("btnLoad").addEventListener("click", loadReport);
   $("btnRetry").addEventListener("click", loadReport);
