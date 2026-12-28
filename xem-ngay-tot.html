@@ -194,7 +194,8 @@ if(am){var _p1512=am.split("/"),_k1512=dhAm1512(+_p1512[0],+_p1512[1],+_p1512[2]
   +(han?" Hạn bắt buộc phải xong trước "+vn(han)+".":(khongHan?" Con không có hạn bắt buộc.":""))
   +(tranh?" Con cần tránh: "+tranh+".":"")+(nam?" Năm sinh của người chính: "+nam+".":"")
   +(huong?" Hướng cửa chính: "+huong+".":"")+(ke?" Việc con đang cân nhắc: "+ke:"");/*khachThuLuan2118*/
- var q="Thầy xem ngày giúp con ạ. "+basis /*kiemKhach2132: nhap khach thay chi la loi ke thuong, chi dan noi bo nam o worker*/
+ var _am2118=_kt1709.ds.slice(0,31).map(function(s){var p=s.split("-");var l=dhSolar2Lunar1512(+p[2],+p[1],+p[0]);return vn(s)+" là ngày "+l.d+"/"+l.m+" âm lịch"+(l.leap?" nhuận":"");}).join("; ");/*khachThuLuan2118chonNgay2812*/
+ var q="Thầy xem ngày giúp con ạ. "+basis+" Ngày âm lịch tương ứng từng ngày khả thi: "+_am2118+"."+" Thầy đối chiếu giúp con năm sinh của người chính, hướng cửa, ngày giờ con cần tránh và hạn bắt buộc con đã ghi; tính giúp con số tiền của hai lựa chọn A và B con kể, nhắc đủ tên người liên quan và giấy tờ con chưa đưa, rồi chốt một ngày chính và một ngày dự phòng kèm giờ gợi ý buổi sáng giúp con ạ." /*kiemKhach2132: nhap khach thay chi la loi ke thuong, chi dan noi bo nam o worker*/
   +" Danh sách ngày khả thi đã lọc theo khoảng con làm được"+(han?" và hạn bắt buộc":"")+": "+(_kt1709.n<=31?_ds1709:("từ "+vn(tu)+" đến "+_cuoi1709+", gồm "+_kt1709.n+" ngày liên tiếp"))+". Thầy chỉ chọn ngày trong danh sách này giúp con, không tự tính lại khoảng khác và không đề xuất ngày ngoài danh sách, kể cả ngày dự phòng."+(_soNgay1512===1?" Danh sách chỉ có đúng một ngày là "+vn(tu)+", thầy xem đúng ngày duy nhất đó kèm lý do và giờ gợi ý giúp con, không thêm ngày dự phòng nào khác nhé.":" Thầy cho con hai lựa chọn ngày trong danh sách trên, mỗi lựa chọn kèm lý do và giờ gợi ý, rồi chốt giúp con một ngày nên chọn nhất và một ngày dự phòng, cả hai đều nằm trong danh sách trên nhé.")+(han?(_soNgay1512===1?" Ngày đó phải trước hạn bắt buộc "+vn(han)+" giúp con nhé.":" Cả hai lựa chọn đều phải trước hạn bắt buộc "+vn(han)+" giúp con nhé."):"");/*kiemKhach1559*/
  return {basis:basis,q:q};
 }
@@ -258,7 +259,7 @@ toggleNgay();
   }catch(e){}
 })();
 </script><script>/*dhtlAuthBtn*/try{if(localStorage.getItem("dhtl_session")){var b=document.getElementById("authBtn");var a=JSON.parse(localStorage.getItem("dhtl_account")||"null");if(b)b.textContent=a&&a.email?("Tài khoản của con · "+a.email):"Tài khoản của con";}}catch(e){}</script><script src="ui.js?v=20261227videoXacMinhTieng0809" data-base="" defer></script><!--loaiTiengAnh0543: trang Viet khong tai i18n-->
-<script src="assets/dh-motion.js?v=20261223tarotDiem1121Boi" defer data-dh-gsap-lazy></script><!--seoTocDoConLai1123: share.js nap luoi boi ui.js khi co slot--><script src="dai-tu.js?v=20261228suaVong17" defer></script><script src="pwa.js?v=20261223kiemKhach1223-0423" defer></script><!--kiemKhach0138: gia mo dau Luot dau mien phi tron ho cong cu--><!--amDuong2136 o ngay hien that cham truc tiep--><!--kiemKhach0359--><script>/*queSong1826*/
+<script src="assets/dh-motion.js?v=20261223tarotDiem1121Boi" defer data-dh-gsap-lazy></script><!--seoTocDoConLai1123: share.js nap luoi boi ui.js khi co slot--><script src="dai-tu.js?v=20261228xa2038chiTay2058nhanTuong2118chonNgay2138lichAm" defer></script><script src="pwa.js?v=20261223kiemKhach1223-0423" defer></script><!--kiemKhach0138: gia mo dau Luot dau mien phi tron ho cong cu--><!--amDuong2136 o ngay hien that cham truc tiep--><!--kiemKhach0359--><script>/*queSong1826*/
 (function(){
 "use strict";
 var hero=document.querySelector("[data-que-song='1826']");if(!hero)return;

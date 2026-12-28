@@ -11434,7 +11434,7 @@ function dhCardNLB95Html(r){
    if(like13&&out.indexOf(like13[1].trim())<0)out=appendChot(out,"Điều bé thích con kể là "+like13[1].trim()+"; trong học thử con nhìn bé có còn thích "+like13[1].trim()+" khi ở chỗ đông không.");
   }
   if(/lịch âm|ngày đường B con nêu/i.test(out)){
-   out=out.replace(/Ngày thầy chốt có (\d+) giờ tốt ban ngày/g,"Ngày đường A nghiêng hơn có $1 giờ tốt ban ngày; ngày đường B đã bị lớp tránh việc lớn chặn nên giờ tốt không cứu ngày B để ký");
+   out=out.replace(/Ngày thầy chốt có (\d+) giờ tốt ban ngày/g,"Ngày đường A nghiêng hơn có $1 giờ tốt ban ngày");/*khachThuLuan2138lichAm2812*/
    if(/Giấy có|giấy có|đã đưa/i.test(t)&&giay.length){
     out=out.replace(/đưa đủ (?:cả hai )?giấy/g,"đối chiếu giấy đã có").replace(/Con cần xem đủ giấy/g,"Con đối chiếu giấy đã có").replace(/nhắn đủ giấy/g,"đối chiếu giấy đã có");}
   }
@@ -11997,7 +11997,7 @@ function dhCardNLB95Html(r){
    if(like13&&out.indexOf(like13[1].trim())<0)out=appendChot(out,"Điều bé thích con kể là "+like13[1].trim()+"; trong học thử con nhìn bé có còn thích "+like13[1].trim()+" khi ở chỗ đông không.");
   }
   if(/lịch âm|ngày đường B con nêu/i.test(out)){
-   out=out.replace(/Ngày thầy chốt có (\d+) giờ tốt ban ngày/g,"Ngày đường A nghiêng hơn có $1 giờ tốt ban ngày; ngày đường B đã bị lớp tránh việc lớn chặn nên giờ tốt không cứu ngày B để ký");
+   out=out.replace(/Ngày thầy chốt có (\d+) giờ tốt ban ngày/g,"Ngày đường A nghiêng hơn có $1 giờ tốt ban ngày");/*khachThuLuan2138lichAm2812*/
    if(/Giấy có|giấy có|đã đưa/i.test(t)&&giay.length){
     out=out.replace(/đưa đủ (?:cả hai )?giấy/g,"đối chiếu giấy đã có").replace(/Con cần xem đủ giấy/g,"Con đối chiếu giấy đã có").replace(/nhắn đủ giấy/g,"đối chiếu giấy đã có");}
   }
@@ -12560,7 +12560,7 @@ function dhCardNLB95Html(r){
    if(like13&&out.indexOf(like13[1].trim())<0)out=appendChot(out,"Điều bé thích con kể là "+like13[1].trim()+"; trong học thử con nhìn bé có còn thích "+like13[1].trim()+" khi ở chỗ đông không.");
   }
   if(/lịch âm|ngày đường B con nêu/i.test(out)){
-   out=out.replace(/Ngày thầy chốt có (\d+) giờ tốt ban ngày/g,"Ngày đường A nghiêng hơn có $1 giờ tốt ban ngày; ngày đường B đã bị lớp tránh việc lớn chặn nên giờ tốt không cứu ngày B để ký");
+   out=out.replace(/Ngày thầy chốt có (\d+) giờ tốt ban ngày/g,"Ngày đường A nghiêng hơn có $1 giờ tốt ban ngày");/*khachThuLuan2138lichAm2812*/
    if(/Giấy có|giấy có|đã đưa/i.test(t)&&giay.length){
     out=out.replace(/đưa đủ (?:cả hai )?giấy/g,"đối chiếu giấy đã có").replace(/Con cần xem đủ giấy/g,"Con đối chiếu giấy đã có").replace(/nhắn đủ giấy/g,"đối chiếu giấy đã có");}
   }
