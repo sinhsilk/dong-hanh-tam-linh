@@ -7040,7 +7040,7 @@ function renderAll(ds,ctx){ /* khachThuLuan1900 */ ctx=ctx||{subject:"self",labe
  out.innerHTML=dich1458(html);/*kiemKhach1222-1458*/
  dhBoTri1857(out);/*tuViBoTri1857*/
  var slot1902=document.getElementById("lsAskSlot1902");if(slot1902&&askBtn)slot1902.appendChild(askBtn); /*tuViThuTu1902*/
- dhLoTrinh0957(ds,ctx,scored); /*tuViLoTrinh0957*/
+ /*tuViLoTrinh0957 KHOA TAM P0 tien 10:38 28/12/2026: nut xuat tra phi tam khoa, khong goi dhLoTrinh0957 cho toi khi sua 3 ca tien + Checker >=4,5/5 0 MAJOR*/
  /*kiemKhach0434: phu luc bam la mo/thu that, chu trang thai doi theo*/
  /*kiemKhach0434e: phu luc hien san*/
  out.querySelectorAll("#lsMoLaSo1902 .lsCell[data-palace]").forEach(function(btn){
