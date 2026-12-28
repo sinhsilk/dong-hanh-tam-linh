@@ -13614,3 +13614,27 @@ if(/(cung gay|stiff neck|脖子僵硬)/.test(_fv)&&/(sot cao|high fever|高烧)/
    if(typeof la==="function"&&typeof t==="string"&&typeof sc==="string"&&!la(sc)&&!la(t))return t;
    return fn(t,l,sc);};});
 })();
+
+/*khachThuLuan0458tarot2912: tom tat toi/tu thang dung chieu khach ke*/
+;(function(){
+ if(typeof window==="undefined")return;
+ function fix(story,t){if(typeof t!=="string"||!story)return t;
+  return t.replace(/tới tháng (\d{1,2}\/\d{4})/g,function(m,my){
+   var tu=new RegExp("từ\\s+"+my.replace("/","\\/")).test(story);
+   var toi=new RegExp("tới\\s+"+my.replace("/","\\/")).test(story);
+   return (tu&&!toi)?"từ tháng "+my:m;});}
+ function fixObj(story,r){if(!r||typeof r!=="object")return r;
+  ["opening","summary","closing","question"].forEach(function(k){if(r[k])r[k]=fix(story,r[k]);});
+  if(Array.isArray(r.paras))r.paras=r.paras.map(function(p){return fix(story,p);});
+  if(Array.isArray(r.sections))r.sections.forEach(function(s){if(s&&s.body)s.body=fix(story,s.body);});
+  return r;}
+ var sv=window.__dhSuaVong15;
+ if(sv&&typeof sv.fixObj==="function"&&!sv.fixObj.__kh0458){var of=sv.fixObj;
+  sv.fixObj=function(story,r){return fixObj(story,of(story,r));};sv.fixObj.__kh0458=1;}
+ var dh=window.DHToolReading;
+ if(dh&&typeof dh.mount==="function"&&!dh.mount.__kh0458){var om=dh.mount;
+  dh.mount=function(opts){var m=om(opts);if(m&&typeof m.render==="function"&&!m.render.__kh0458){
+   var or=m.render;m.render=function(data){try{fixObj((opts&&opts.contextText)||"",data);}catch(e){}return or(data);};
+   m.render.__kh0458=1;}return m;};dh.mount.__kh0458=1;}
+ window.__kh0458Fix={fix:fix,fixObj:fixObj};
+})();
