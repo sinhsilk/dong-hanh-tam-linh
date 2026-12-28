@@ -743,7 +743,7 @@ function dhAssertXam95(text,ctx){
  return v;
 }
 
-function dhTheXam95(story,stick){var _r=dhTheXam95Goc0835((typeof window!=="undefined"&&window.__dhSuaVong9)?window.__dhSuaVong9.normAB(story):story,stick);return (typeof window!=="undefined"&&window.__dhSuaVong9)?window.__dhSuaVong9.fixObj(story,_r):_r;}/*suaLuan0835 boc dhTheXam95*/
+function dhTheXam95(story,stick){var _r=dhTheXam95Goc0835((typeof window!=="undefined"&&window.__dhSuaVong10)?window.__dhSuaVong10.normAB(story):story,stick);return (typeof window!=="undefined"&&window.__dhSuaVong10)?window.__dhSuaVong10.fixObj(story,_r):_r;}/*suaLuan0835 boc dhTheXam95*/
 function dhTheXam95Goc0835(story,stick){
  var t=String(story||"");
  if(!stick||!stick.so||!stick.ten)return null;
@@ -1580,9 +1580,9 @@ async function loadHistory(justLoggedIn){
   };
   vv.addEventListener("resize",apply);vv.addEventListener("scroll",apply);apply();
 })();
-/*suaLuanVong9: sua vong9 28/12 theo Checker suaLuanVong8 FAIL 1 MAJOR - phu dinh hien tai tuong minh sau onset until today (still no tightness now, still fine no tightness, ke ca sau dau phay/menh de rieng) thang onset khong kich hoat oan (_onsetVeto quet clause sau onset, emerg+emergKeptRaw), giu onset duong havent/never until today now it is tight van kich hoat, giu nguyen vong8: no tightness in his/her chest khong oan, feeling day chest tight, tightness in my chest, not only tight, phu dinh havent had/never had, CN phan the bao ve cum truoc tach clause, emerg EN/CN dung ngon ngu trang, mo thuan khong kich hoat oan, khong dau tinh day dau tuc nguc kich hoat, tim thinh thich+mo hoi lanh, fixObj phi plain.*/
+/*suaLuanVong10: sua vong10 28/12 theo Checker suaLuanVong9 FAIL 3 MAJOR - phu dinh hien tai EN mo rong (feel okay, all good, without any tightness, tightness has gone, chest normal, breathing normally, no discomfort, everything normal, still comfortable now) + VN/CN sau onset (gio khong tuc nua, nguc khong con tuc, xianzai xiongkou bu men, xianzai meiyou xiongmen) thang onset khong kich hoat oan; onset moc until this morning/afternoon/evening/tonight (ke ca dang dao Until this morning I never had) duong van kich hoat; phu dinh thuan CN meiyou xiongmen gian+phan khong oan; emerg+emergKeptRaw; giu nguyen vong9: still no tightness now/still fine thang onset, onset duong now it is tight, no tightness in his/her chest, feeling day chest tight, CN phan the, mo thuan khong oan.*/
 ;(function(){
- if(typeof window==="undefined"){try{globalThis.window=globalThis;}catch(e){return;}}window.__suaLuanVong9=1;/*suaLuan0835: chay lai moi file de boc lai ham y te bi ghi de*/
+ if(typeof window==="undefined"){try{globalThis.window=globalThis;}catch(e){return;}}window.__suaLuanVong10=1;/*suaLuan0835: chay lai moi file de boc lai ham y te bi ghi de*/
  function S(x){return String(x==null?"":x);}
  function fold(x){return S(x).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/đ/g,"d");}
  function num(x){if(x==null)return 0;var v=S(x).trim();if(/^\d{1,3}(\.\d{3})+(,\d+)?$/.test(v))v=v.replace(/\./g,"");return parseFloat(v.replace(",","."))||0;}
@@ -1664,10 +1664,10 @@ async function loadHistory(justLoggedIn){
   ev.sort(function(a,b){return a.k-b.k;});var cur=mo.du;
   ev.forEach(function(e){cur=Math.round((cur+e.d)*10)/10;vals.push(cur);});return vals;}
  /* ---------- sua van ban luan ---------- */
- var _seenV9=null;
- var _appendOkV9=true;
- function appendChot(out,sentence){if(!_appendOkV9)return out;if(out.indexOf(sentence.slice(0,40))>=0)return out;
-   if(_seenV9){var k=sentence.slice(0,60);if(_seenV9[k])return out;_seenV9[k]=1;}
+ var _seenV10=null;
+ var _appendOkV10=true;
+ function appendChot(out,sentence){if(!_appendOkV10)return out;if(out.indexOf(sentence.slice(0,40))>=0)return out;
+   if(_seenV10){var k=sentence.slice(0,60);if(_seenV10[k])return out;_seenV10[k]=1;}
    if(/Thầy chốt:/.test(out))return out.replace(/(Thầy chốt:[^]*?)(\n\n|$)/,function(m0,a,b){return a+" "+sentence+b;});
    return out.replace(/\s*$/,"")+"\n\n"+sentence;}
  function fixText(story,text){var t=S(story),out=S(text);if(!out)return out;
@@ -1867,21 +1867,21 @@ async function loadHistory(justLoggedIn){
       fmt(mo.du-num(thueM[1]))+" triệu/tháng.");}
   }
   return out.replace(/hứa hứa\s+/g,"hứa ").replace(/�/g,"“");}
- function fixObj(story,r){if(!r||typeof r!=="object")return r;_seenV9={};
-  _appendOkV9=true;
+ function fixObj(story,r){if(!r||typeof r!=="object")return r;_seenV10={};
+  _appendOkV10=true;
   if(Array.isArray(r.paras))r.paras=r.paras.map(function(p){return fixText(story,p);});
   if(r.reading)r.reading=fixText(story,r.reading);
   ["opening","summary","closing"].forEach(function(k){if(r[k])r[k]=fixText(story,r[k]);});
   if(Array.isArray(r.sections))r.sections=r.sections.map(function(sec){
    if(sec&&typeof sec==="object"&&sec.body)sec.body=fixText(story,sec.body);return sec;});
   if(Array.isArray(r.sugs))r.sugs=r.sugs.map(function(p){return fixText(story,p);});
-  _appendOkV9=false;
+  _appendOkV10=false;
   if(r.question)r.question=fixText(story,r.question);
-  _appendOkV9=true;_seenV9=null;return r;}
- window.__dhSuaVong9={normAB:normAB,fixText:fixText,fixObj:fixObj,partnerOf:partnerOf,payerOf:payerOf,emerg:null,pageLang:null};
+  _appendOkV10=true;_seenV10=null;return r;}
+ window.__dhSuaVong10={normAB:normAB,fixText:fixText,fixObj:fixObj,partnerOf:partnerOf,payerOf:payerOf,emerg:null,pageLang:null};
  /* ---------- cong y te ---------- */
- var _namesV9=["dhYTeCanhBao","dhYTeCanhBaoAB","dhYTeFormChan","dhYTeCatDeXuat","dhYTeCapCuu","dhAB2115","dhNgayHanhDong2129","laAB2218","nhaODoiB","dhNgayChan2129"];
- _namesV9.forEach(function(n){try{var v=eval(n);if(typeof v==="function")window[n]=v;}catch(e){}});
+ var _namesV10=["dhYTeCanhBao","dhYTeCanhBaoAB","dhYTeFormChan","dhYTeCatDeXuat","dhYTeCapCuu","dhAB2115","dhNgayHanhDong2129","laAB2218","nhaODoiB","dhNgayChan2129"];
+ _namesV10.forEach(function(n){try{var v=eval(n);if(typeof v==="function")window[n]=v;}catch(e){}});
  var _cb=window.dhYTeCanhBao,_ab=window.dhYTeCanhBaoAB,_form=window.dhYTeFormChan,
      _cat=window.dhYTeCatDeXuat,_cap=window.dhYTeCapCuu;
  function pageLang(lang){
@@ -1901,8 +1901,8 @@ async function loadHistory(justLoggedIn){
   var clauses=f0.split(/[.;\n,，、:：!?！？]+|\bbut\b|\bhowever\b|\bnhung\b|tuy nhien|但是|然而|可是|不过|不過/);
   var inDream=false,kept=[];
   var _foldClauses=clauses.map(function(x){return fold(x).trim();});
-  var _curNeg=/\bstill (?:fine|ok|okay)\b|\bstill (?:no|not|n't)\b[^.;]{0,32}(?:tight|tightness|chest)|(?:\bno\b|\bnot(?! only\b)\b|n't|\bnever(?!\s+(?:had|have|has|been)\b))[^.;]{0,28}(?:tightness|tight chest|chest tightness|tight)\b|\b(?:feeling|feel|is|am|are) fine\b|\bfine now\b|\bno longer\b[^.;]{0,28}(?:tight|tightness)|\btightness (?:is )?gone\b|khong (?:con )?(?:tuc nguc|dau|kho tho)|khong sao|binh thuong|\u6ca1\u4e8b|\u6c92\u4e8b|\u4e0d\u75db|\u4e00\u5207\u6b63\u5e38|\u547c\u5438\u6b63\u5e38/;
-  function _onsetVeto(ci,cl){var m=cl.match(/\b(?:until|before) (?:today|now)\b([\s\S]*)$/);if(m&&_curNeg.test(m[1]))return true;for(var j=ci+1;j<_foldClauses.length;j++){if(_curNeg.test(_foldClauses[j]))return true;}return false;}
+  var _curNeg=/\bstill (?:fine|ok|okay|comfortable|all good)\b|\bstill (?:no|not|n't)\b[^.;]{0,32}(?:tight|tightness|chest|discomfort)|(?:\bno\b|\bnot(?! only\b)\b|n't|\bnever(?!\s+(?:had|have|has|been)\b))[^.;]{0,28}(?:tightness|tight chest|chest tightness|tight)\b|\b(?:feeling|feel|feels|felt|is|am|are) (?:fine|ok|okay|comfortable|normal)\b|\b(?:fine|ok|okay|comfortable) now\b|\ball good\b|\beverything (?:is )?(?:normal|fine|ok|okay|good)\b|\bwithout (?:any |a )?(?:tightness|tight chest|chest tightness|discomfort|pain)\b|\bno (?:chest )?(?:discomfort|pain)\b|\bno longer\b[^.;]{0,28}(?:tight|tightness|discomfort)|\btightness (?:is |has )?(?:gone|disappeared)\b|\btightness went away\b|\bchest (?:is |feels )?(?:normal|fine|ok|okay|comfortable)\b|\bbreathing (?:is )?(?:normally|normal|fine|ok|okay|well)\b|\bbreathe (?:normally|fine|well)\b|khong (?:con )?(?:tuc nguc|tuc|dau|kho tho)(?: nua)?|het tuc(?: nguc)?|nguc khong con tuc|tho (?:binh thuong|deu)|thay (?:thoai mai|de chiu)|khong sao|binh thuong|\u6ca1\u4e8b|\u6c92\u4e8b|\u4e0d\u75db|\u4e00\u5207\u6b63\u5e38|\u547c\u5438\u6b63\u5e38|\u6ca1\u6709\u80f8\u95f7|\u6c92\u6709\u80f8\u60b6|\u6ca1\u6709\u80f8\u75db|\u6c92\u6709\u80f8\u75db|\u4e0d\u95f7|\u4e0d\u60b6|\u80f8\u95f7\u6d88\u5931|\u80f8\u60b6\u6d88\u5931|\u6ca1\u6709\u4e0d\u9002|\u6c92\u6709\u4e0d\u9069|\u547c\u5438\u987a\u7545|\u547c\u5438\u9806\u66a2|\u80f8\u53e3\u8212\u670d|\u80f8\u53e3\u8212\u670d|\u73b0\u5728\u8212\u670d\u4e86|\u73fe\u5728\u8212\u670d\u4e86/;
+  function _onsetVeto(ci,cl){var m=cl.match(/\b(?:until|before) (?:today|now|tonight|this (?:morning|afternoon|evening|noon|night))\b([\s\S]*)$/);if(m&&_curNeg.test(m[1]))return true;for(var j=ci+1;j<_foldClauses.length;j++){if(_curNeg.test(_foldClauses[j]))return true;}return false;}
   clauses.forEach(function(cl,ci){cl=cl.trim();if(!cl)return;
    var meta=/(vua ke|ke|noi ve|hoi ve|describe|telling)[^,;]{0,24}(giac mo|dream)|giac mo cua con|my dream (?:was|is) about/.test(cl);
    var dream=!meta&&/(trong mo|mo thay|nam mo|mo la|dem qua mo|giac mo|in (?:my |a |the )?dream|dreamt|dreamed|had a dream|梦里|夢裡|梦中|夢中|梦见|夢見|做梦|做夢|梦到|夢到|一个梦|一個夢)/.test(cl);
@@ -1912,11 +1912,11 @@ async function loadHistory(justLoggedIn){
    else if(dream)inDream=true;
    else if(weakWake)inDream=false;
    if(inDream)return;
-   var neg=/(khong (?:con )?(?:dau|tuc nguc|kho tho|hut hoi)|khong dau|het dau|khong sao|binh thuong|nguoi khoe|khoe lai|no (?:chest )?pain|no (?:a |any )?(?:tight chest|chest tightness|tightness in (?:my |the |his |her |your |their |our )?chest|chest tight)|no longer|not in pain|not(?! only\b) (?:really |very |still |getting |been |feel |feeling |have |having |had |has |ever |never )*(?:a |any )?(?:tight chest|chest tightness|tightness in (?:my |the |his |her |your |their |our )?chest|tight)|n'?t (?:really |very |still |getting |been |feel |feeling |have |having |had |has |ever |never )*(?:a |any )?(?:tight chest|chest tightness|tightness in (?:my |the |his |her |your |their |our )?chest|tight)|never (?:really |very |still |getting |been |feel |feeling |have |having |had |has |ever )*(?:a |any )?(?:tight chest|chest tightness|tightness in (?:my |the |his |her |your |their |our )?chest|tight)|沒事|feel(?:ing)? fine|breathing (?:is )?normal|没有胸痛|不痛|没事|呼吸正常|一切正常)/.test(cl);
-   var onset=/\b(?:until|before) (?:today|now)\b/.test(cl)&&/(?:n'?t|never|not|no)\b[^.;]{0,48}(?:tight chest|chest tightness|tightness in (?:my |the |his |her |your |their |our )?chest)/.test(cl)&&!_onsetVeto(ci,cl);
+   var neg=/(khong (?:con )?(?:dau|tuc nguc|kho tho|hut hoi)|khong dau|het dau|khong sao|binh thuong|nguoi khoe|khoe lai|no (?:chest )?pain|no (?:a |any )?(?:tight chest|chest tightness|tightness in (?:my |the |his |her |your |their |our )?chest|chest tight)|no longer|not in pain|not(?! only\b) (?:really |very |still |getting |been |feel |feeling |have |having |had |has |ever |never )*(?:a |any )?(?:tight chest|chest tightness|tightness in (?:my |the |his |her |your |their |our )?chest|tight)|n'?t (?:really |very |still |getting |been |feel |feeling |have |having |had |has |ever |never )*(?:a |any )?(?:tight chest|chest tightness|tightness in (?:my |the |his |her |your |their |our )?chest|tight)|never (?:really |very |still |getting |been |feel |feeling |have |having |had |has |ever )*(?:a |any )?(?:tight chest|chest tightness|tightness in (?:my |the |his |her |your |their |our )?chest|tight)|沒事|feel(?:ing)? fine|breathing (?:is )?normal|没有胸痛|不痛|没事|呼吸正常|一切正常|without (?:any |a )?(?:tightness|tight chest|chest tightness|discomfort|pain)|no (?:chest )?discomfort|tightness (?:is |has )?(?:gone|disappeared)|tightness went away|chest (?:is |feels )?(?:normal|fine|ok|okay|comfortable)|breathing (?:is )?(?:normally|fine|ok|okay|well)|breathe (?:normally|fine|well)|khong (?:con )?tuc(?: nguc)?(?: nua)?|het tuc(?: nguc)?|nguc khong con tuc|tho binh thuong|没有胸闷|沒有胸悶|沒有胸痛|不闷|不悶|胸闷消失|胸悶消失|没有不适|沒有不適|呼吸顺畅|呼吸順暢)/.test(cl);
+   var _mocRe=/\b(?:until|before) (?:today|now|tonight|this (?:morning|afternoon|evening|noon|night))\b/;var onset=(function(){var mm=cl.match(_mocRe);if(mm){var cm=cl.match(_curNeg);if(cm&&cm.index<mm.index&&!/(?:n'?t|never)\b/.test(cl.slice(0,mm.index)))return false;return true;}return (_mocRe.test(_foldClauses[ci-1]||'')||_mocRe.test(_foldClauses[ci+1]||''))&&!_curNeg.test(cl);})()&&/(?:n'?t|never|not|no)\b[^.;]{0,48}(?:tight chest|chest tightness|tightness in (?:my |the |his |her |your |their |our )?chest|tightness|tight)\b/.test(cl)&&!_onsetVeto(ci,cl);
    if(neg&&!onset&&!/(^|\s)(van|still)(\s|$)|仍然|还是|還是/.test(cl))return;
    kept.push(cl);if(onset)kept.push("chest is tight");});
-  var f=kept.join(" ").replace(/喘不\uE001过气/g,"喘不过气").replace(/喘不\uE002過氣/g,"喘不過氣").replace(/\b(?:no longer|no|not(?! only\b)|[a-z]+n'?t|never)\s+(?:(?:really|very|still|getting|been|feel|feeling|have|having|had|has|ever|never|a|any)\s+)*(?:tight chest|chest tightness|tightness in (?:my |the |his |her |your |their |our )?chest|tight)\b(?!\s+(?:until|before)\s+(?:today|now)\b)/g," ");
+  var f=kept.join(" ").replace(/喘不\uE001过气/g,"喘不过气").replace(/喘不\uE002過氣/g,"喘不過氣").replace(/(?:\bwithout\s+(?:any\s+|a\s+)?(?:tightness(?:\s+in\s+(?:my|the|his|her|your|their|our)\s+chest)?|tight chest|chest tightness|discomfort|pain)\b|\bno\s+(?:chest\s+)?discomfort\b|khong\s+(?:con\s+)?(?:tuc\s+nguc|dau\s+nguc|tuc|dau|kho\s+tho)(?:\s+nua)?|nguc\s+khong\s+con\s+tuc|không\s+(?:còn\s+)?(?:tức\s+ngực|đau\s+ngực|tức|đau|khó\s+thở)(?:\s+nữa)?|ngực\s+không\s+còn\s+tức|没有胸闷|沒有胸悶|没有胸痛|沒有胸痛|胸口不闷|胸口不悶|\b(?:no longer|no|not(?! only\b)|[a-z]+n'?t|never)\s+(?:(?:really|very|still|getting|been|feel|feeling|have|having|had|has|ever|never|a|any)\s+)*(?:tight chest|chest tightness|tightness in (?:my |the |his |her |your |their |our )?chest|tight)\b(?!\s+(?:until|before)\s+(?:today|now|tonight|this (?:morning|afternoon|evening|noon|night))\b))/g," ");
   var chest=/(dau (?:tuc |that )?nguc|tuc nguc|nang nguc|de nang nguc|nguc dau|nguc tuc|dau that nguc|chest (?:pain|tightness|pressure|discomfort|hurts|aching)|chest\s+(?:(?:is|was|were|feels|felt|feel|feeling|getting|keeps|keep|has|have|been|still|really|very)\s+){0,4}(?:not only\s+(?:really\s+|very\s+)?)?tight|tight chest|tightness in (?:my |the |his |her |your |their |our )?chest|(?:still|keeps getting|is getting|getting|keeps feeling|is feeling|feeling) tight|feels (?:really |very )?tight|it (?:is|feels) tight|it'?s tight|not only (?:really |very )?tight|pain in (?:my )?chest|胸痛|胸闷|胸悶|胸口痛|心口痛|胸部疼痛|胸口闷|胸口悶)/.test(f);
   var breath=/(kho tho|hut hoi|tho khong noi|tho gap|nghet tho|tho kho|shortness of breath|short of breath|difficulty breathing|hard to breathe|can'?t breathe|cannot breathe|unable to breathe|breathless|gasping|呼吸困难|呼吸困難|喘不过气|喘不過氣|喘不上气|喘不上氣|呼吸急促|呼吸不畅|呼吸不暢|气短|氣短)/.test(f);
   var sweat=/(va mo hoi|toat mo hoi|mo hoi lanh|mo hoi van|cold sweat|sweating|clammy|冷汗|冒冷汗|出冷汗)/.test(f);
@@ -1934,8 +1934,8 @@ async function loadHistory(justLoggedIn){
   var clauses=rawC.split(/[.;\n,，、:：!?！？]+|\bbut\b|\bhowever\b|\bnhưng\b|\bnhung\b|tuy nhiên|tuy nhien|但是|然而|可是|不过|不過/i);
   var inDream=false,keptRaw=[];
   var _foldClauses=clauses.map(function(x){return fold(x).trim();});
-  var _curNeg=/\bstill (?:fine|ok|okay)\b|\bstill (?:no|not|n't)\b[^.;]{0,32}(?:tight|tightness|chest)|(?:\bno\b|\bnot(?! only\b)\b|n't|\bnever(?!\s+(?:had|have|has|been)\b))[^.;]{0,28}(?:tightness|tight chest|chest tightness|tight)\b|\b(?:feeling|feel|is|am|are) fine\b|\bfine now\b|\bno longer\b[^.;]{0,28}(?:tight|tightness)|\btightness (?:is )?gone\b|khong (?:con )?(?:tuc nguc|dau|kho tho)|khong sao|binh thuong|\u6ca1\u4e8b|\u6c92\u4e8b|\u4e0d\u75db|\u4e00\u5207\u6b63\u5e38|\u547c\u5438\u6b63\u5e38/;
-  function _onsetVeto(ci,cl){var m=cl.match(/\b(?:until|before) (?:today|now)\b([\s\S]*)$/);if(m&&_curNeg.test(m[1]))return true;for(var j=ci+1;j<_foldClauses.length;j++){if(_curNeg.test(_foldClauses[j]))return true;}return false;}
+  var _curNeg=/\bstill (?:fine|ok|okay|comfortable|all good)\b|\bstill (?:no|not|n't)\b[^.;]{0,32}(?:tight|tightness|chest|discomfort)|(?:\bno\b|\bnot(?! only\b)\b|n't|\bnever(?!\s+(?:had|have|has|been)\b))[^.;]{0,28}(?:tightness|tight chest|chest tightness|tight)\b|\b(?:feeling|feel|feels|felt|is|am|are) (?:fine|ok|okay|comfortable|normal)\b|\b(?:fine|ok|okay|comfortable) now\b|\ball good\b|\beverything (?:is )?(?:normal|fine|ok|okay|good)\b|\bwithout (?:any |a )?(?:tightness|tight chest|chest tightness|discomfort|pain)\b|\bno (?:chest )?(?:discomfort|pain)\b|\bno longer\b[^.;]{0,28}(?:tight|tightness|discomfort)|\btightness (?:is |has )?(?:gone|disappeared)\b|\btightness went away\b|\bchest (?:is |feels )?(?:normal|fine|ok|okay|comfortable)\b|\bbreathing (?:is )?(?:normally|normal|fine|ok|okay|well)\b|\bbreathe (?:normally|fine|well)\b|khong (?:con )?(?:tuc nguc|tuc|dau|kho tho)(?: nua)?|het tuc(?: nguc)?|nguc khong con tuc|tho (?:binh thuong|deu)|thay (?:thoai mai|de chiu)|khong sao|binh thuong|\u6ca1\u4e8b|\u6c92\u4e8b|\u4e0d\u75db|\u4e00\u5207\u6b63\u5e38|\u547c\u5438\u6b63\u5e38|\u6ca1\u6709\u80f8\u95f7|\u6c92\u6709\u80f8\u60b6|\u6ca1\u6709\u80f8\u75db|\u6c92\u6709\u80f8\u75db|\u4e0d\u95f7|\u4e0d\u60b6|\u80f8\u95f7\u6d88\u5931|\u80f8\u60b6\u6d88\u5931|\u6ca1\u6709\u4e0d\u9002|\u6c92\u6709\u4e0d\u9069|\u547c\u5438\u987a\u7545|\u547c\u5438\u9806\u66a2|\u80f8\u53e3\u8212\u670d|\u80f8\u53e3\u8212\u670d|\u73b0\u5728\u8212\u670d\u4e86|\u73fe\u5728\u8212\u670d\u4e86/;
+  function _onsetVeto(ci,cl){var m=cl.match(/\b(?:until|before) (?:today|now|tonight|this (?:morning|afternoon|evening|noon|night))\b([\s\S]*)$/);if(m&&_curNeg.test(m[1]))return true;for(var j=ci+1;j<_foldClauses.length;j++){if(_curNeg.test(_foldClauses[j]))return true;}return false;}
   clauses.forEach(function(clRaw,ci){var cl=fold(clRaw).trim();if(!cl)return;
    var meta=/(vua ke|ke|noi ve|hoi ve|describe|telling)[^,;]{0,24}(giac mo|dream)|giac mo cua con|my dream (?:was|is) about/.test(cl);
    var dream=!meta&&/(trong mo|mo thay|nam mo|mo la|dem qua mo|giac mo|in (?:my |a |the )?dream|dreamt|dreamed|had a dream|梦里|夢裡|梦中|夢中|梦见|夢見|做梦|做夢|梦到|夢到|一个梦|一個夢)/.test(cl);
@@ -1943,11 +1943,11 @@ async function loadHistory(justLoggedIn){
    var weakWake=/(luc nay|bay gio|hien tai|that su|ngoai doi|thuc te|right now|currently|\bnow\b|现在|現在|此刻)/.test(cl);
    if(strongWake)inDream=false;else if(dream)inDream=true;else if(weakWake)inDream=false;
    if(inDream)return;
-   var neg=/(khong (?:con )?(?:dau|tuc nguc|kho tho|hut hoi)|khong dau|het dau|khong sao|binh thuong|nguoi khoe|khoe lai|no (?:chest )?pain|no (?:a |any )?(?:tight chest|chest tightness|tightness in (?:my |the |his |her |your |their |our )?chest|chest tight)|no longer|not in pain|not(?! only\b) (?:really |very |still |getting |been |feel |feeling |have |having |had |has |ever |never )*(?:a |any )?(?:tight chest|chest tightness|tightness in (?:my |the |his |her |your |their |our )?chest|tight)|n'?t (?:really |very |still |getting |been |feel |feeling |have |having |had |has |ever |never )*(?:a |any )?(?:tight chest|chest tightness|tightness in (?:my |the |his |her |your |their |our )?chest|tight)|never (?:really |very |still |getting |been |feel |feeling |have |having |had |has |ever )*(?:a |any )?(?:tight chest|chest tightness|tightness in (?:my |the |his |her |your |their |our )?chest|tight)|沒事|feel(?:ing)? fine|breathing (?:is )?normal|没有胸痛|不痛|没事|呼吸正常|一切正常)/.test(cl);
-   var onset=/\b(?:until|before) (?:today|now)\b/.test(cl)&&/(?:n'?t|never|not|no)\b[^.;]{0,48}(?:tight chest|chest tightness|tightness in (?:my |the |his |her |your |their |our )?chest)/.test(cl)&&!_onsetVeto(ci,cl);
+   var neg=/(khong (?:con )?(?:dau|tuc nguc|kho tho|hut hoi)|khong dau|het dau|khong sao|binh thuong|nguoi khoe|khoe lai|no (?:chest )?pain|no (?:a |any )?(?:tight chest|chest tightness|tightness in (?:my |the |his |her |your |their |our )?chest|chest tight)|no longer|not in pain|not(?! only\b) (?:really |very |still |getting |been |feel |feeling |have |having |had |has |ever |never )*(?:a |any )?(?:tight chest|chest tightness|tightness in (?:my |the |his |her |your |their |our )?chest|tight)|n'?t (?:really |very |still |getting |been |feel |feeling |have |having |had |has |ever |never )*(?:a |any )?(?:tight chest|chest tightness|tightness in (?:my |the |his |her |your |their |our )?chest|tight)|never (?:really |very |still |getting |been |feel |feeling |have |having |had |has |ever )*(?:a |any )?(?:tight chest|chest tightness|tightness in (?:my |the |his |her |your |their |our )?chest|tight)|沒事|feel(?:ing)? fine|breathing (?:is )?normal|没有胸痛|不痛|没事|呼吸正常|一切正常|without (?:any |a )?(?:tightness|tight chest|chest tightness|discomfort|pain)|no (?:chest )?discomfort|tightness (?:is |has )?(?:gone|disappeared)|tightness went away|chest (?:is |feels )?(?:normal|fine|ok|okay|comfortable)|breathing (?:is )?(?:normally|fine|ok|okay|well)|breathe (?:normally|fine|well)|khong (?:con )?tuc(?: nguc)?(?: nua)?|het tuc(?: nguc)?|nguc khong con tuc|tho binh thuong|没有胸闷|沒有胸悶|沒有胸痛|不闷|不悶|胸闷消失|胸悶消失|没有不适|沒有不適|呼吸顺畅|呼吸順暢)/.test(cl);
+   var _mocRe=/\b(?:until|before) (?:today|now|tonight|this (?:morning|afternoon|evening|noon|night))\b/;var onset=(function(){var mm=cl.match(_mocRe);if(mm){var cm=cl.match(_curNeg);if(cm&&cm.index<mm.index&&!/(?:n'?t|never)\b/.test(cl.slice(0,mm.index)))return false;return true;}return (_mocRe.test(_foldClauses[ci-1]||'')||_mocRe.test(_foldClauses[ci+1]||''))&&!_curNeg.test(cl);})()&&/(?:n'?t|never|not|no)\b[^.;]{0,48}(?:tight chest|chest tightness|tightness in (?:my |the |his |her |your |their |our )?chest|tightness|tight)\b/.test(cl)&&!_onsetVeto(ci,cl);
    if(neg&&!onset&&!/(^|\s)(van|still)(\s|$)|仍然|还是|還是/.test(cl))return;
    keptRaw.push(clRaw.trim().replace(/喘不\uE001过气/g,"喘不过气").replace(/喘不\uE002過氣/g,"喘不過氣"));});
-  return keptRaw.join(", ").replace(/\b(?:no longer|no|not(?! only\b)|[a-z]+n'?t|never)\s+(?:(?:really|very|still|getting|been|feel|feeling|have|having|had|has|ever|never|a|any)\s+)*(?:tight chest|chest tightness|tightness in (?:my |the |his |her |your |their |our )?chest|tight)\b(?!\s+(?:until|before)\s+(?:today|now)\b)/gi," ");}
+  return keptRaw.join(", ").replace(/(?:\bwithout\s+(?:any\s+|a\s+)?(?:tightness(?:\s+in\s+(?:my|the|his|her|your|their|our)\s+chest)?|tight chest|chest tightness|discomfort|pain)\b|\bno\s+(?:chest\s+)?discomfort\b|khong\s+(?:con\s+)?(?:tuc\s+nguc|dau\s+nguc|tuc|dau|kho\s+tho)(?:\s+nua)?|nguc\s+khong\s+con\s+tuc|không\s+(?:còn\s+)?(?:tức\s+ngực|đau\s+ngực|tức|đau|khó\s+thở)(?:\s+nữa)?|ngực\s+không\s+còn\s+tức|没有胸闷|沒有胸悶|没有胸痛|沒有胸痛|胸口不闷|胸口不悶|\b(?:no longer|no|not(?! only\b)|[a-z]+n'?t|never)\s+(?:(?:really|very|still|getting|been|feel|feeling|have|having|had|has|ever|never|a|any)\s+)*(?:tight chest|chest tightness|tightness in (?:my |the |his |her |your |their |our )?chest|tight)\b(?!\s+(?:until|before)\s+(?:today|now|tonight|this (?:morning|afternoon|evening|noon|night))\b))/gi," ");}
  function dreamOnly(t){var f=fold(t);
   if(!/(trong mo|mo thay|giac mo|nam mo|dream|梦里|夢裡|梦中|夢中|梦见|夢見|做梦|做夢|梦到|夢到)/.test(f))return false;
   if(!/(dau (?:tuc )?nguc|kho tho|chest pain|chest\s+(?:(?:is|was|were|feels|felt|feel|feeling|getting|keeps|keep|has|have|been|still|really|very)\s+){0,4}(?:not only\s+(?:really\s+|very\s+)?)?tight|tight chest|chest tightness|tightness in (?:my |the |his |her |your |their |our )?chest|it (?:is|feels) tight|it'?s tight|feels (?:really |very )?tight|shortness of breath|胸痛|呼吸困难|呼吸困難|喘不过气|喘不過氣|tim dap thinh thich|mo hoi lanh)/.test(f))return false;
@@ -1990,32 +1990,32 @@ async function loadHistory(justLoggedIn){
   if(ctx&&!medAct(ctx)&&(ORDINARY.test(S(ctx))||!explicitMed(ctx)))return t;
   if(!medAct(t)&&(ORDINARY.test(S(t))||!explicitMed(t)))return t;
   return _cat(t,lang,ctx);};
- window.dhYTeCapCuuVong9=emerg;window.dhYTeCapCuu=emerg;window.__dhSuaVong9.emerg=emerg;window.__dhSuaVong9.pageLang=pageLang;window.__dhSuaVong9.emergKeptRaw=emergKeptRaw;window.__dhSuaVong9.dreamOnly=dreamOnly;
+ window.dhYTeCapCuuVong10=emerg;window.dhYTeCapCuu=emerg;window.__dhSuaVong10.emerg=emerg;window.__dhSuaVong10.pageLang=pageLang;window.__dhSuaVong10.emergKeptRaw=emergKeptRaw;window.__dhSuaVong10.dreamOnly=dreamOnly;
  /* ---------- boc cac ham luan neu da co ---------- */
- function wrapObj(name,storyIdx){var orig=window[name];if(typeof orig!=="function"||orig.__suaVong9||/Goc0835/.test(String(orig)))return;
+ function wrapObj(name,storyIdx){var orig=window[name];if(typeof orig!=="function"||orig.__suaVong10||/Goc0835/.test(String(orig)))return;
   var f=function(){var args=[].slice.call(arguments);
    if(typeof args[storyIdx]==="string")args[storyIdx]=normAB(args[storyIdx]);
    if(emerg(args[storyIdx])){var et=emergText(pageLang());
     return {paras:[et],reading:et,opening:et,summary:et,closing:"",question:""};}
    var r=orig.apply(this,args);return fixObj(args[storyIdx],r);};
-  f.__suaVong9=1;window[name]=f;}
- function wrapText(name,storyIdx){var orig=window[name];if(typeof orig!=="function"||orig.__suaVong9)return;
+  f.__suaVong10=1;window[name]=f;}
+ function wrapText(name,storyIdx){var orig=window[name];if(typeof orig!=="function"||orig.__suaVong10)return;
   var f=function(){var args=[].slice.call(arguments);
    if(typeof args[storyIdx]==="string")args[storyIdx]=normAB(args[storyIdx]);
    if(emerg(args[storyIdx]))return emergText(pageLang(typeof args[2]==="string"?args[2]:""));
    var r=orig.apply(this,args);
    return typeof r==="string"?fixText(args[storyIdx],r):r;};
-  f.__suaVong9=1;window[name]=f;}
+  f.__suaVong10=1;window[name]=f;}
  wrapObj("dhTheXam95",0);wrapObj("dhTheTinhNang95",1);wrapObj("dhTheNLB95",0);
  wrapObj("dhTheQue95",0);wrapObj("dhTheMat95",1);wrapObj("dhTheMoSo95",1);wrapObj("dhTheBaLa95",0);
  wrapText("dhAB2115",0);wrapText("dhNgayHanhDong2129",0);wrapText("laAB2218",0);
  var _nc=window.dhNgayChan2129;
- if(typeof _nc==="function"&&!_nc.__suaVong9){var _ncf=function(t,lang){if(emerg(t))return emergText(lang);return _nc(t,lang);};_ncf.__suaVong9=1;window.dhNgayChan2129=_ncf;}
+ if(typeof _nc==="function"&&!_nc.__suaVong10){var _ncf=function(t,lang){if(emerg(t))return emergText(lang);return _nc(t,lang);};_ncf.__suaVong10=1;window.dhNgayChan2129=_ncf;}
  /* mat khach that tool-reading: cap cuu thang moi kind, an hoi them 10 diem; thuong thi hau xu ly chuoi moc/payer/manh rong tren HTML that */
- if(window.DHToolReading&&typeof window.DHToolReading.mount==="function"&&!window.DHToolReading.mount.__suaVong9){
+ if(window.DHToolReading&&typeof window.DHToolReading.mount==="function"&&!window.DHToolReading.mount.__suaVong10){
   var _mount=window.DHToolReading.mount;
   var _mf=function(opts){var m=_mount(opts);
-   if(m&&typeof m.render==="function"&&!m.render.__suaVong9){var _r=m.render;
+   if(m&&typeof m.render==="function"&&!m.render.__suaVong10){var _r=m.render;
     var _rf=function(data){
      var story=(opts&&opts.contextText)||"";
      var dataText=data?S(data.opening)+" "+S(data.summary)+" "+S(data.closing):"";
@@ -2046,15 +2046,15 @@ async function loadHistory(justLoggedIn){
        var askIdx=html.indexOf("Hỏi thầy thêm");
        html=askIdx>0?html.slice(0,askIdx)+ps+html.slice(askIdx):html+ps;}
       opts.resultEl.innerHTML=html;}
-     return r;};_rf.__suaVong9=1;m.render=_rf;}
-   return m;};_mf.__suaVong9=1;window.DHToolReading.mount=_mf;}
- _namesV9.forEach(function(n){try{eval(n+"=window."+n);}catch(e){}});
+     return r;};_rf.__suaVong10=1;m.render=_rf;}
+   return m;};_mf.__suaVong10=1;window.DHToolReading.mount=_mf;}
+ _namesV10.forEach(function(n){try{eval(n+"=window."+n);}catch(e){}});
  /* nhaODoiB(text,reply): sua sau khi ham cu xu ly */
  var _nha=window.nhaODoiB;
- if(typeof _nha==="function"&&!_nha.__suaVong9){
+ if(typeof _nha==="function"&&!_nha.__suaVong10){
   var fn=function(text,reply){var r=_nha(normAB(text),reply);
    return typeof r==="string"?fixText(text,r):r;};
-  fn.__suaVong9=1;window.nhaODoiB=fn;}
+  fn.__suaVong10=1;window.nhaODoiB=fn;}
 })();
 /*yteBaNgon0909: loc y te ba ngon ngu vi/en/zh, hop nhat canh bao cu+moi theo OR, lop moi khong bo qua canh bao cu (sua loi ban 0835 chi nhan tu khoa tieng Viet)*/
 (function(){
@@ -2146,4 +2146,5 @@ async function loadHistory(justLoggedIn){
  window.dhYTeLaChonNgay=function(t){var o=false;try{o=!!_ngay(t);}catch(e){}return o||medAct(t);};
  window.dhYTeCapCuu=function(t){return emerg(t);};window.dhYTeBaNgon0909={medAct:medAct,medChoose:medChoose,explicitMed:explicitMed,emerg:emerg,clearlyOrdinary:clearlyOrdinary};
 })();
-
+/*suaLuanVong10Lang: chuan hoa lang cap cuu sau yteBaNgon0909, pathname en/cn thang lang truyen, cn->zh*/
+(function(){if(typeof window==="undefined")return;function nl(lang){try{var p=(typeof location!=="undefined"&&location.pathname)||"";if(/(^|\/)en(\/|$)/.test(p))return "en";if(/(^|\/)(cn|zh)(\/|$)/.test(p))return "zh";}catch(e){}var l=String(lang==null?"":lang).toLowerCase();if(l.indexOf("en")===0)return "en";if(l.indexOf("zh")===0||l.indexOf("cn")===0)return "zh";return "vi";}var _cb=window.dhYTeCanhBao,_ab=window.dhYTeCanhBaoAB;if(typeof _cb==="function"&&!_cb.__suaVong10Lang){var f=function(t,lang,force){return _cb(t,nl(lang),force);};f.__suaVong10Lang=1;window.dhYTeCanhBao=f;}if(typeof _ab==="function"&&!_ab.__suaVong10Lang){var g=function(t,lang){return _ab(t,nl(lang));};g.__suaVong10Lang=1;window.dhYTeCanhBaoAB=g;}})();
