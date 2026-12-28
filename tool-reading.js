@@ -13578,3 +13578,30 @@ if(/(cung gay|stiff neck|脖子僵硬)/.test(_fv)&&/(sot cao|high fever|高烧)/
      return r;};_rf.__suaVong17Yte=1;m.render=_rf;}
    return m;};_mf.__suaVong17Yte=1;window.DHToolReading.mount=_mf;}
 })();
+
+/*khachThuLuan2258khau: xuat/nhap khau + chu ky khach/hop dong/don hang khong phai y te; chi go cum kinh doanh khoi ban sao nhan dien, y te that con lai van chan*/
+;(function(){
+ if(typeof window==="undefined")return;
+ function S(t){var s=String(t||"").normalize("NFC");
+  s=s.replace(/(?:xuất|xuat|nhập|nhap)\s+(?:khẩu|khau)(?:\s+(?:có|co))?(?=\s|$|[.,;!?:)\]"'])/gi," bizvi ");
+  s=s.replace(/(?:khẩu|khau)\s+(?:có|co)\s+(?:chữ|chu)\s+(?:ký|ky)(?:\s+(?:(?:khách|khach)(?:\s+(?:hàng|hang))?|(?:hợp|hop)\s+(?:đồng|dong)|(?:đơn|don)\s+(?:hàng|hang)|(?:bên|ben)\s+(?:mua|bán|ban|nhận|nhan|giao)))?/gi," bizvi ");
+  s=s.replace(/(?:chữ|chu)\s+(?:ký|ky)\s+(?:(?:khách|khach)(?:\s+(?:hàng|hang))?|(?:hợp|hop)\s+(?:đồng|dong)|(?:đơn|don)\s+(?:hàng|hang)|(?:bên|ben)\s+(?:mua|bán|ban|nhận|nhan|giao))/gi," bizvi ");
+  s=s.replace(/(?:ký|ky)\s+(?:(?:hợp|hop)\s+(?:đồng|dong)|(?:đơn|don)\s+(?:hàng|hang))/gi," bizvi ");
+  s=s.replace(/khẩu\s+có(?=[\s.,;!?:)\]"']|$)/gi," bizvi ");
+  s=s.replace(/(?:sổ|so)\s+(?:đơn|don)\s+(?:hàng|hang)/gi," bizvi ");
+  return s;}
+ function SS(x){return typeof x==="string"?S(x):x;}
+ function W(name,make){var fn=window[name];
+  if(typeof fn!=="function"||fn.__kh2258)return;
+  var w=make(fn);w.__kh2258=1;window[name]=w;}
+ W("dhYTeStripBusiness",function(fn){return function(t){return typeof t==="string"?S(fn(t)):fn(t);};});
+ W("dhYTeLaYTe",function(fn){return function(t){return fn(SS(t));};});
+ W("dhYTeFormChan",function(fn){return function(v,k,l){return fn(SS(v),SS(k),l);};});
+ W("dhYTeCapCuu",function(fn){return function(t){return fn(SS(t));};});
+ W("dhYTeCanhBao",function(fn){return function(t,l,f){return fn(SS(t),l,f);};});
+ W("dhYTeCanhBaoAB",function(fn){return function(t,l){return fn(SS(t),l);};});
+ W("dhYTeCatDeXuat",function(fn){return function(t,l,c){
+   var sc=SS(c),la=window.dhYTeLaYTe;
+   if(typeof la==="function"&&typeof t==="string"&&typeof sc==="string"&&!la(sc)&&!la(t))return t;
+   return fn(t,l,sc);};});
+})();
