@@ -7496,6 +7496,8 @@ vi:{btn:"Xuất lộ trình cuộc đời · 10 điểm lần đầu, tải lạ
  confirm1:"Xuất lộ trình cuộc đời cho lá này: lần đầu hết 10 điểm.",
  confirmBal:" Điểm hiện tại của con là ",confirmAfter:", nếu trừ 10 điểm thì còn khoảng ",
  confirmFree:" Nếu tài khoản này đã xuất đúng lá này rồi thì lần này là 0 điểm, thầy không trừ thêm.",
+ oldConfirm:"Sổ điểm của tài khoản này có một lượt xuất lộ trình ở bản cũ mà thầy chưa gắn được với lá nào. Nếu lượt đó là đúng lá này thì bấm OK để tải 0 điểm, thầy không trừ thêm. Nếu đó là lá khác, bấm Hủy để thầy tính lần đầu của lá này là 10 điểm.",
+ uncertainConfirm:"Thầy chưa đối soát trọn lịch sử điểm cũ của tài khoản này. Nếu con đã từng trả 10 điểm xuất đúng lá này ở bản cũ thì bấm OK để tải 0 điểm. Nếu chưa từng, bấm Hủy để thầy tính lần đầu là 10 điểm.",
  login:"Con đăng nhập giúp thầy trước nhé, để điểm trừ đúng vào tài khoản của con và lần sau tải lại lá này không trừ nữa.",
  loginBtn:"Đăng nhập / Đăng ký",insufficient:"Điểm của con chưa đủ 10 điểm cho lần xuất đầu của lá này. Con nạp thêm hoặc nhận điểm miễn phí rồi quay lại nhé; lượt này máy chủ chưa trừ điểm nào.",
  failBuild:"Thầy chưa dựng được file nên chưa gọi trừ điểm của con. Con thử lại giúp thầy nhé.",
@@ -7526,6 +7528,8 @@ en:{btn:"Export my life roadmap · 10 points first time, re-downloads of this ch
  confirm1:"Exporting the life roadmap for this chart: 10 points the first time.",
  confirmBal:" Your current balance is ",confirmAfter:" points; if 10 points are charged, about ",
  confirmFree:" If this account has already exported this chart, this time is free and nothing more is charged.",
+ oldConfirm:"This account ledger has a life-roadmap export from the old version that cannot be matched to a chart yet. If that export was this exact chart, press OK to download free with no extra charge. If it was a different chart, press Cancel so this chart first export is charged 10 points.",
+ uncertainConfirm:"The old points history of this account could not be fully reconciled. If you already paid 10 points to export this exact chart in the old version, press OK to download free. If not, press Cancel so the first export is charged 10 points.",
  login:"Please sign in first, so the points go to your account and later re-downloads of this chart stay free.",
  loginBtn:"Sign in / Register",insufficient:"You do not have 10 points yet for the first export of this chart. Please top up or earn free points and come back; the server has not charged anything for this attempt.",
  failBuild:"The file could not be built, so no charge was requested. Please try again.",
@@ -7556,6 +7560,8 @@ zh:{btn:"导出人生路线图 · 首次10点，同一命盘再次下载免费",
  confirm1:"导出这张命盘的人生路线图：首次需10点。",
  confirmBal:" 你现有",confirmAfter:"点，若扣10点约剩",
  confirmFree:" 若这个账户已导出过这张命盘，这次免费，不会再扣。",
+ oldConfirm:"这个账户账本里有一笔旧版人生路线图导出，尚无法对应到哪张命盘。若那笔正是这张命盘，请按确定免费下载，不会再扣。若是另一张命盘，请按取消，这张命盘首次导出扣10点。",
+ uncertainConfirm:"这个账户的旧点数记录未能完整对账。若你曾在旧版为这张命盘付过10点，请按确定免费下载。若没有，请按取消，首次导出扣10点。",
  login:"请先登录，这样点数记在你的账户，之后再次下载这张命盘免费。",
  loginBtn:"登录 / 注册",insufficient:"你的点数还不够首次导出的10点。请充值或领取免费点后再来；这次服务器尚未扣任何点。",
  failBuild:"文件未能生成，所以没有请求扣点。请再试一次。",
@@ -7629,6 +7635,93 @@ function ltTxRef0957(email,ds){
 function ltRefFor0957(acctKey,chartKey){ /* tuong thich test cu: tat dinh, khong luu local */
  var h="";for(var i=0;i<4;i++)h+=ltHash0957("tuvi-lo-trinh-v2|"+acctKey+"|"+chartKey+"|"+i+"|"+h).slice(0,8);
  return "tuvi-lo-trinh-"+h;
+}
+
+/* Chuyen phien ban 11:08 28/12/2026: ban cu dung ma ngau nhien luu tren may
+   (dhtl_lo_trinh_refs theo hash tai khoan+la), ban moi dung ma tat dinh.
+   Doi soat history truoc khi tru: ma moi, ma cu gan dung la tren may nay,
+   lien ket ma moi->ma cu da ghi, moi dinh dang ref/reason lo trinh.
+   Ma cu mo coi (khong gan duoc la, vd doi may) hoac history bi cat 100 dong:
+   hoi khach xac nhan dung la da tra ban cu chua, khong tru mu. */
+function ltOldStore0957(){
+ var store=ltLsGet0957("dhtl_lo_trinh_refs",null);
+ if(!store||typeof store!=="object")store={v:2,byAcct:{}};
+ if(!store.byAcct)store.byAcct={};
+ if(!store.links)store.links={};
+ if(!Array.isArray(store.declined))store.declined=[];
+ return store;
+}
+function ltIsLoTrinhRow0957(h){
+ if(!h||typeof h.ref!=="string")return false;
+ var delta=typeof h.delta==="number"?h.delta:parseFloat(h.delta);
+ if(!(delta<=-10))return false;
+ var reason=String(h.reason||"");
+ if(/credit|refund|topup|order|checkin/i.test(reason))return false;
+ return /tuvi[-_]?lo[-_]?trinh/i.test(h.ref)
+  ||((reason==="spend"||/lo[-_ ]?trinh|roadmap/i.test(reason))
+   &&/lo[-_]?trinh|life[-_]?roadmap|roadmap/i.test(h.ref));
+}
+function ltReconcile0957(rows,sess,ds,ref){
+ var store=ltOldStore0957(),chartKey=ltChartKey0957(ds);
+ var mine=store.byAcct[sess.acctKey]||{};
+ var oldLocal=mine[chartKey]||null;
+ var linked=store.links[ref]||null;
+ var refs={};rows.forEach(function(h){if(h&&h.ref)refs[h.ref]=h;});
+ if(refs[ref]&&ltIsLoTrinhRow0957(refs[ref]))return {state:"already",oldRef:ref};
+ if(linked&&linked!=="attested-old"&&refs[linked]&&ltIsLoTrinhRow0957(refs[linked]))
+  return {state:"already",oldRef:linked};
+ if(oldLocal&&oldLocal!==ref&&refs[oldLocal]&&ltIsLoTrinhRow0957(refs[oldLocal]))
+  return {state:"already",oldRef:oldLocal};
+ if(linked==="attested-old"&&ltPaidFlag0957(sess.acctKey,ref))
+  return {state:"already",oldRef:linked};
+ if(ltPaidFlag0957(sess.acctKey,ref)&&linked)
+  return {state:"already",oldRef:linked};
+ var mapped={};
+ Object.keys(store.byAcct).forEach(function(a){
+  var m=store.byAcct[a]||{};Object.keys(m).forEach(function(k){mapped[m[k]]=1;});});
+ Object.keys(store.links).forEach(function(k){mapped[store.links[k]]=1;mapped[k]=1;});
+ var orphans=rows.filter(function(h){
+  return ltIsLoTrinhRow0957(h)&&h.ref!==ref&&!mapped[h.ref]
+   &&store.declined.indexOf(sess.acctKey+"|"+h.ref)<0;
+ }).map(function(h){return h.ref;});
+ if(orphans.length)return {state:"orphan",orphans:orphans,maybeTruncated:ltMaybeTruncated0957(rows)};
+ if(ltMaybeTruncated0957(rows)&&!ltAttestedCount0957(sess))return {state:"uncertain"};
+ return {state:"new"};
+}
+
+function ltMaybeTruncated0957(rows){
+ if(rows.length<100)return false;
+ var oldest=rows[rows.length-1],t=oldest&&Date.parse(oldest.created||"");
+ if(isNaN(t))return true;
+ /* ban cu song ~03:20-03:38 UTC 28/12/2026; dong cu nhat truoc moc nay
+    thi 100 dong da bao phu cua so ban cu, khong con nghi ngo */
+ return t>Date.parse("2026-12-28T03:20:00Z");
+}
+function ltAttestedCount0957(sess){
+ var store=ltOldStore0957();
+ return (store.attested&&store.attested[sess.acctKey])||0;
+}
+function ltMarkAttested0957(sess){
+ var store=ltOldStore0957();
+ if(!store.attested)store.attested={};
+ store.attested[sess.acctKey]=(store.attested[sess.acctKey]||0)+1;
+ ltLsSet0957("dhtl_lo_trinh_refs",store);
+}
+function ltLinkOld0957(sess,ds,ref,oldRef){
+ var store=ltOldStore0957();
+ if(store.links[ref]&&store.links[ref]!==oldRef)return; /* khong ghi de lien ket cu */
+ store.links[ref]=oldRef||"attested-old";
+ var keys=Object.keys(store.links);while(keys.length>500)delete store.links[keys.shift()];
+ ltLsSet0957("dhtl_lo_trinh_refs",store);
+}
+function ltDeclineOrphans0957(sess,orphans){
+ if(!orphans||!orphans.length)return;
+ var store=ltOldStore0957();
+ orphans.forEach(function(o){
+  var k=sess.acctKey+"|"+o;
+  if(store.declined.indexOf(k)<0)store.declined.push(k);});
+ store.declined=store.declined.slice(-500);
+ ltLsSet0957("dhtl_lo_trinh_refs",store);
 }
 function ltSession0957(){
  var token="",email="";
@@ -7963,11 +8056,32 @@ function ltDoExport0957(kind,ds,d,ui){
     var rows=hist.data&&hist.data.history;
     if(!hist.ok||!Array.isArray(rows)){
      setMsg(T.failBeforeCharge);return {state:"error-before-charge",ref:ref};}
-    var already=rows.some(function(h){return h&&h.ref===ref&&h.reason==="spend";});
-    if(already){
+    var rec=ltReconcile0957(rows,sess,ds,ref);
+    if(rec.state==="already"){
      ltClearPending0957(ref,sess.email);
+     ltLinkOld0957(sess,ds,ref,rec.oldRef);
      ltMarkPaid0957(sess.email,sess.acctKey,ref,balanceBefore);
      return deliver(blob,0,balanceBefore,balanceBefore);}
+    var declinedOrphans=null;
+    if(rec.state==="orphan"||rec.state==="uncertain"){
+     if(confirmFn(rec.state==="orphan"?T.oldConfirm:T.uncertainConfirm)){
+      if(!ltSameSession0957(sess))return sessionChanged();
+      ltClearPending0957(ref,sess.email);
+      if(rec.state==="uncertain")ltMarkAttested0957(sess);
+      ltLinkOld0957(sess,ds,ref,rec.orphans?rec.orphans[0]:"attested-old");
+      ltMarkPaid0957(sess.email,sess.acctKey,ref,balanceBefore);
+      return deliver(blob,0,balanceBefore,balanceBefore);}
+     declinedOrphans=rec.orphans||null;
+     ltDeclineOrphans0957(sess,declinedOrphans);
+     if(!ltSameSession0957(sess))return sessionChanged();
+     if(rec.state==="orphan"&&rec.maybeTruncated&&!ltAttestedCount0957(sess)
+        &&confirmFn(T.uncertainConfirm)){
+      if(!ltSameSession0957(sess))return sessionChanged();
+      ltClearPending0957(ref,sess.email);
+      ltMarkAttested0957(sess);
+      ltLinkOld0957(sess,ds,ref,"attested-old");
+      ltMarkPaid0957(sess.email,sess.acctKey,ref,balanceBefore);
+      return deliver(blob,0,balanceBefore,balanceBefore);}}
     if(balanceBefore<10){setMsg(T.insufficient);
      return {state:"insufficient",ref:ref,balanceBefore:balanceBefore};}
     var q=T.confirm1+T.confirmBal+balanceBefore+T.confirmAfter+(balanceBefore-10)+"."+T.confirmFree;
@@ -7980,6 +8094,8 @@ function ltDoExport0957(kind,ds,d,ui){
      var dd=res.data||{};
      if(res.ok&&dd.ok!==false){
       ltClearPending0957(ref,sess.email);
+      ltDeclineOrphans0957(sess,declinedOrphans);
+      ltLinkOld0957(sess,ds,ref,ref);
       var after=(typeof dd.balance==="number")?dd.balance:null;
       var finish=function(balanceAfter){
        var charged=null;
