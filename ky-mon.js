@@ -531,9 +531,10 @@ function dhParse95KyTu(story){
   :thieuDu?"Tiền còn lại sau khi xuống tiền chưa đủ mười hai tháng "+tenChi+", nhà con chưa có đệm an toàn để mạo hiểm, nên thầy giữ con ở đường B."
   :hoanDai?"Số hứa "+huaNhan+" quá nhỏ so với khoản con bỏ ra, tiền của con nằm lâu mới hoàn vốn, phần rủi ro dồn về phía con, nên thầy giữ con ở đường B."
   :"Số con kể chưa đủ chắc để xuống tiền lúc này, con giữ tiền và chờ phần ghi điều đã hứa rõ hơn, nên thầy giữ con ở đường B.";
+ var _trich0529=(typeof globalThis!=="undefined"&&globalThis.dhExtractShared)?globalThis.dhExtractShared.extract(matter):null;if(_trich0529){if(_trich0529.counterpart&&/[A-ZÀ-Ỹ]/.test(_trich0529.counterpart))ben=_trich0529.counterpart;else if(ben==="phía bên kia"&&!_trich0529.counterpart)ben="phần giấy tờ con tự ghi rõ";if(_trich0529.selfName)ten=_trich0529.selfName;try{echo=echo.split("phía bên kia").join(ben);tinh=tinh.split("phía bên kia").join(ben);lyDo=lyDo.split("phía bên kia").join(ben);}catch(e){}}/*dhTrichChung0529v2 trich doc that, lang tu noi dung*/
  var p1="Thầy chốt: con chọn đường "+chot+" trước"+(defChot?" ("+defChot+")":"")+". "+echo+tinh+" "+lyDo
-  +" Người quyết là con, thầy chốt theo đúng số con kể.";
- return {story:t,matter:matter,chot:chot,ten:ten,tuoi:tuoi,ben:ben,han:han,moc:moc,viec:viec,giay:giay,giayTxt:giayTxt,
+  +" Người quyết là con, thầy chốt theo đúng số con kể."+((typeof _trich0529!=="undefined"&&_trich0529&&typeof globalThis!=="undefined"&&globalThis.dhExtractShared)?(" "+globalThis.dhExtractShared.note(_trich0529,_trich0529.lang)):"");/*dhTrichChung0529v2*/
+ return {story:t,matter:matter,chot:chot,ten:ten,trichChung:(typeof _trich0529!=="undefined"?_trich0529:null)/*dhTrichChung0529v2*/,tuoi:tuoi,ben:ben,han:han,moc:moc,viec:viec,giay:giay,giayTxt:giayTxt,
   danh:danh,gop:gop,luong:luong,chi:chi,tenChi:tenChi,hua:hua,huaNhan:huaNhan,huaKyTxt:huaKyTxt,huaThangEq:huaThangEq,huaMotLanDu:huaMotLanDu,batDau:batDau,conLai:conLai,tyLe:tyLe,
   thangDu:thangDu,hoanVon:hoanVon,muc:mucAnToan,quaNua:quaNua,defA:defA,defB:defB,gopB:_gopB1458,ngayNhac:ngayNhac,/*khachThuLuan1458kyMon*/
   baMuc:baMuc,baMucMoi:baMucMoi,huaMoi:huaMoi,p1:p1,fmt:fmt,
@@ -804,3 +805,45 @@ if(typeof module!=='undefined')module.exports=root.KyMon;
 })(typeof window!=='undefined'?window:globalThis);
 
 /*khachThuLuan0158kyMon*/
+
+/*dhTrichChung0529v2: noi extractor chung vao ban HEAD - guard hua gia dinh/hoi/
+  tu choi/phu dinh/loi nguoi thu ba khong thanh cam ket that; trichChung doc that
+  qua ghi chu trang thai; khong nguoi thu hai thi khong bia phia ben kia.*/
+(function(){try{
+ if(typeof globalThis==="undefined"||!globalThis.dhExtractShared)return;
+ var X=globalThis.dhExtractShared;
+ function amtMatch(c,a){if(a==null)return false;var vs=[a,a*100,a/100];return vs.some(function(v){return (c.amountTrieu!=null&&Math.abs(c.amountTrieu-v)<0.001)||(c.amount!=null&&Math.abs(c.amount-v)<0.001);});}
+ if(typeof dhHuaTra1314==="function"&&!dhHuaTra1314.__trich0529){
+  var _hua=dhHuaTra1314;
+  var wrapped=function(text){var r=_hua(text);if(!r)return r;
+   try{var ex=X.extract(String(text||""));
+    if(ex.commitments.length&&!ex.factCommitments.some(function(c){return amtMatch(c,r.amount);})
+       &&ex.commitments.some(function(c){return !c.fact&&amtMatch(c,r.amount);}))return null;
+   }catch(e){}
+   return r;};
+  wrapped.__trich0529=1;dhHuaTra1314=wrapped;
+  try{globalThis.dhHuaTra1314=wrapped;}catch(e){}
+ }
+ function noteHtml(text){try{var ex=X.extract(String(text||""));var n=X.note(ex,ex.lang);
+  return {ex:ex,html:n?("<p>"+n.replace(/&/g,"&amp;").replace(/</g,"&lt;")+"</p>"):""};}catch(e){return {ex:null,html:""};}}
+ function cleanBen(html,ex){if(!ex||typeof html!=="string")return html;
+  if(ex.counterpart&&/[A-ZÀ-Ỹ\u4e00-\u9fff]/.test(ex.counterpart)&&ex.counterpart.length>1){
+   html=html.split("phía bên kia").join(ex.counterpart).split("the other side").join(ex.counterpart).split("对方").join(ex.counterpart);
+  }else if(!ex.counterpart){
+   html=html.split("phía bên kia").join("phần giấy tờ con tự ghi rõ")
+            .split("the other side").join("the written conditions")
+            .split("对方").join("文书条件");
+  }
+  return html;}
+ [["keHtml2158"],["keChoCon2218"],["keHtmlLang1443"],["keChoConLang1443"]].forEach(function(pair){
+  var name=pair[0];
+  try{var fn=eval(name);if(typeof fn!=="function"||fn.__trich0529)return;
+   var w=function(text,arg){var r=fn(text,arg);if(!r||typeof r!=="string")return r;
+    var nh=noteHtml(text);r=cleanBen(r,nh.ex);
+    if(nh.html&&r.indexOf(nh.html.slice(3,40))<0)r+=nh.html;
+    return r;};
+   w.__trich0529=1;eval(name+"=w");try{globalThis[name]=w;}catch(e){}
+  }catch(e){}
+ });
+ globalThis.dhTrichNote0529=function(text){return noteHtml(text).html;};
+}catch(e){}})();

@@ -1191,10 +1191,11 @@ function dhParse95Que(story){
   :hoanDai?"Số hứa "+huaNhan+" quá nhỏ so với khoản con bỏ ra, tiền của con nằm lâu mới hoàn vốn, phần rủi ro dồn về phía con, nên thầy giữ con ở đường B."
   :"Số con kể chưa đủ chắc để xuống tiền lúc này, con giữ tiền và chờ phần ghi điều đã hứa rõ hơn, nên thầy giữ con ở đường B.";
  if(typeof _dt0910!=="undefined"&&_dt0910&&_dt0910.traGopTxt&&tinh.indexOf("chi định kỳ")<0)tinh+=" "+_dt0910.traGopTxt;/*traGopTinhDoi1018*/if(typeof _dt0910!=="undefined"&&_dt0910&&_dt0910.gopTxt&&tinh.indexOf("cộng dồn")<0)tinh+=" "+_dt0910.gopTxt;/*tuViDongTienChung0910 neu cong don*/
+ var _trich0529=(typeof globalThis!=="undefined"&&globalThis.dhExtractShared)?globalThis.dhExtractShared.extract(matter):null;if(_trich0529){if(_trich0529.counterpart&&/[A-ZÀ-Ỹ]/.test(_trich0529.counterpart))ben=_trich0529.counterpart;else if(ben==="phía bên kia"&&!_trich0529.counterpart)ben="phần giấy tờ con tự ghi rõ";if(_trich0529.selfName)ten=_trich0529.selfName;try{echo=echo.split("phía bên kia").join(ben);tinh=tinh.split("phía bên kia").join(ben);lyDo=lyDo.split("phía bên kia").join(ben);}catch(e){}}/*dhTrichChung0529v2 trich doc that, lang tu noi dung*/
  var p1="Thầy chốt: con chọn đường "+chot+" trước"+(defChot?" ("+defChot+")":"")+". "+echo+tinh+" "+lyDo
-  +" Người quyết là con, thầy chốt theo đúng số con kể.";
+  +" Người quyết là con, thầy chốt theo đúng số con kể."+((typeof _trich0529!=="undefined"&&_trich0529&&typeof globalThis!=="undefined"&&globalThis.dhExtractShared)?(" "+globalThis.dhExtractShared.note(_trich0529,_trich0529.lang)):"");/*dhTrichChung0529v2*/
  if(_hanSauKy0758)p1+=" Thầy cảnh rõ: hạn trả lời "+han+" nằm sau ngày ký đường A "+_hanSauKy0758+", nên giấy và điều kiện phải rõ trước ngày ký "+_hanSauKy0758+"; chờ tới hạn trả lời mới kiểm là đã qua ngày ký.";/*khachThuLuan0758kinhDich*/
- return {story:t,matter:matter,chot:chot,ten:ten,tuoi:tuoi,ben:ben,han:han,moc:moc,viec:viec,giay:giay,giayTxt:giayTxt,
+ return {story:t,matter:matter,chot:chot,ten:ten,trichChung:(typeof _trich0529!=="undefined"?_trich0529:null)/*dhTrichChung0529v2*/,tuoi:tuoi,ben:ben,han:han,moc:moc,viec:viec,giay:giay,giayTxt:giayTxt,
   danh:danh,gop:gop,dt0910:(typeof _dt0910!=="undefined"?_dt0910:null),/*tuViDongTienChung0910*/luong:luong,chi:chi,tenChi:tenChi,hua:hua,huaNhan:huaNhan,batDau:batDau,conLai:conLai,tyLe:tyLe,
   thangDu:thangDu,hoanVon:hoanVon,huaKy:huaKy,huaThieu:huaThieu,huaPeriod:_hv1418?_hv1418.hp.period:null,muc:mucAnToan,quaNua:quaNua,defA:defA,defB:defB,ngayNhac:ngayNhac,hanHieu:(_hanSauKy0758||han),
   baMuc:baMuc,baMucMoi:baMucMoi,bGop0738:_bGop0738,hanCuoi0738:_hanCuoi0738,huaMoi:huaMoi,p1:p1,fmt:fmt,
@@ -1767,7 +1768,7 @@ form.addEventListener("submit",function(e){
 
 <!--loaiTiengAnh0543: trang Viet khong tai i18n-->
 <script src="assets/dh-motion.js?v=20261223tarotDiem1121Boi" defer data-dh-gsap-lazy></script><!--seoTocDoConLai1123: share.js nap luoi boi ui.js khi co slot-->
-<script src="dai-tu.js?v=20261229khau2258v2" defer></script><script>/*kiemKhach0033xoa: khach go tiep thi loi bao cu xoa ngay*/(function(){["qText","qNum1","qNum2"].forEach(function(id){var e=document.getElementById(id);if(e)e.addEventListener("input",function(){e.style.removeProperty("border");e.removeAttribute("aria-invalid");/*kiemKhach0851*/var q=document.getElementById("qErr");if(q)q.textContent="";var n=document.getElementById("queNote");if(n&&/Con kể|Con ghi|Con nghĩ/.test(n.textContent))n.textContent="";});});})();</script><!--fixToanBo2121--><a class="dh-nap-trong" href="diem#nap-diem">Nạp điểm</a><!--fixToanBo2121--><!--lienHoaEngine20261224-->
+<script src="dh-extract.js?v=20261229trichV2"></script><!--dhTrichChung0529v2--><script src="dai-tu.js?v=20261229trichV2" defer></script><script>/*kiemKhach0033xoa: khach go tiep thi loi bao cu xoa ngay*/(function(){["qText","qNum1","qNum2"].forEach(function(id){var e=document.getElementById(id);if(e)e.addEventListener("input",function(){e.style.removeProperty("border");e.removeAttribute("aria-invalid");/*kiemKhach0851*/var q=document.getElementById("qErr");if(q)q.textContent="";var n=document.getElementById("queNote");if(n&&/Con kể|Con ghi|Con nghĩ/.test(n.textContent))n.textContent="";});});})();</script><!--fixToanBo2121--><a class="dh-nap-trong" href="diem#nap-diem">Nạp điểm</a><!--fixToanBo2121--><!--lienHoaEngine20261224-->
 <style>/*lienHoaEngine20261224: bang can cu mobile cuon ngang, chu>=16, cham>=48*/
 .lhBang,.lhLuan{font-size:16px;line-height:1.6;margin:18px 0}
 .lhBang h3,.lhLuan h3{font-size:20px;line-height:1.4;margin:0 0 8px}
