@@ -25,9 +25,9 @@ details{background:#fff!important;border:1px solid #e5d9b8;border-radius:14px;pa
 <body data-funnel-page="xem-bien-so-xe"><a class="skip" href="#main">解读您的越南车牌</a>
 <header><nav><a href="../cn/">首页</a><a href="../cn/xem-que">占卜</a><a href="../cn/hoi-thay">询问</a><a href="../cn/diem">点数</a></nav></header>
 <main id="main"><h1>解读您的越南车牌</h1><p>越南5位数字车牌写作<strong>3位数字 + 圆点 + 2位数字</strong>：汽车牌如 <strong>51A-123.45</strong>，摩托车牌如 <strong>59-X1 123.45</strong>。这个圆点只是分隔数字组、方便朗读，不是小数点。输入时有无圆点、横线或空格都可以，我们会改写成正确的带点形式。</p>
-<section class="card"><form id="plateForm" method="get" action="#plateResult" onsubmit="return false"><!--chanKhach1335-->
+<section class="card"><form id="plateForm" method="post" action="#plateResult" onsubmit="return false"><!--kiemKhach1703plateGet2812--><!--chanKhach1335-->
 <label for="plateInput">您的车牌号</label>
-<input id="plateInput" name="plate" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="51A-123.45 或 004.02" aria-describedby="plateErr">
+<input id="plateInput" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="51A-123.45 或 004.02" aria-describedby="plateErr">
 <p class="note" id="plateHint00402">尚未提供省份代码或系列也没关系：只输入4–5位数字串即可，例如 <strong>004.02</strong> 或 1234，我们先只论这一串数字，并标明尚未提供的部分。</p>
 <p class="err" id="plateErr" aria-live="polite"></p>
 <button class="btn" type="submit">解读这个车牌 · 免费</button></form>

@@ -25,9 +25,9 @@ details{background:#fff!important;border:1px solid #e5d9b8;border-radius:14px;pa
 <body data-funnel-page="xem-bien-so-xe"><a class="skip" href="#main">Xem biển số xe của con</a>
 <header><nav><a href="">Trang chủ</a><a href="xem-que">Xem quẻ</a><a href="hoi-thay">Hỏi thầy</a><a href="diem">Điểm</a></nav></header>
 <main id="main"><h1>Xem biển số xe của con</h1><p>Biển số Việt Nam dãy 5 số viết <strong>3 số + dấu chấm + 2 số</strong>, ví dụ ô tô <strong>51A-123.45</strong>, xe máy <strong>59-X1 123.45</strong>. Dấu chấm này chỉ để tách nhóm cho dễ đọc, không phải dấu thập phân. Con nhập có chấm hay không chấm, có gạch hay khoảng trắng đều được, thầy viết lại đúng dạng có dấu chấm cho con.</p>
-<section class="card"><form id="plateForm" method="get" action="#plateResult" onsubmit="return false"><!--chanKhach1335-->
+<section class="card"><form id="plateForm" method="post" action="#plateResult" onsubmit="return false"><!--kiemKhach1703plateGet2812--><!--chanKhach1335-->
 <label for="plateInput">Biển số xe của con</label>
-<input id="plateInput" name="plate" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="51A-123.45 hoặc 004.02" aria-describedby="plateErr">
+<input id="plateInput" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="51A-123.45 hoặc 004.02" aria-describedby="plateErr">
 <p class="note" id="plateHint00402">Chưa có mã tỉnh hoặc sê-ri cũng không sao: con nhập riêng dãy 4–5 số, ví dụ <strong>004.02</strong> hoặc 1234, thầy luận riêng dãy số và ghi rõ phần chưa có.</p>
 <p class="err" id="plateErr" aria-live="polite"></p>
 <button class="btn" type="submit">Xem biển số này · Miễn phí</button></form>
