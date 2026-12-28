@@ -9846,6 +9846,8 @@ function dhCardNLB95Html(r){
     var w=String(story||"");
     if(dhYTeDaCoCanhBao(text))return dhYTeCatDeXuat(text,"vi");/*yteFailClosed2128v8: canh bao khong bi ghi de*/
     var _yte7=dhYTeCanhBaoAB(w,"vi");if(_yte7)return _yte7;/*yteFailClosed2128v8*/
+    /*khachThuLuan0158chonNgayTot: nhan A/B tran + phuong an A/B -> Duong A/B, khong nhan doi khi da co Duong*/
+    w=w.replace(/(^|[\s.;,:])(ph\u01b0\u01a1ng \u00e1n\s+)?([AB])(?=\s*:?\s+(?:g\u00f3p|k\u00fd|ch\u1edd|gi\u1eef|\u0111i|ch\u1ecdn|mua|thu\u00ea|m\u1edf|\u0111\u1eb7t|b\u00e1n|vay)(?=[\s:,.]|$))/gi,function(m,p1,p2,ab,off,str){if(/\u0111\u01b0\u1eddng\s*$/i.test(str.slice(Math.max(0,off-8),off)))return m;return p1+"\u0110\u01b0\u1eddng "+ab.toUpperCase();});
     var _nc7=dhNgayChan2129(w,"vi");if(_nc7)return _nc7;/*yteFailClosed2128v8: ngay khong ton tai hoi lai*/
     var _thieu1418=dhHoiThayThieu1418(w,"vi");if(_thieu1418)return _thieu1418; /*hoanVon1418: thieu ky/ai tra/mot lan mot phan chi hoi bo sung, cam quay cong thuc cu moi thang*/
     if(!cleanOnly&&/đường\s*a/i.test(w)&&/đường\s*b/i.test(w)
