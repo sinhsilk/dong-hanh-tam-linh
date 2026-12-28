@@ -7040,6 +7040,7 @@ function renderAll(ds,ctx){ /* khachThuLuan1900 */ ctx=ctx||{subject:"self",labe
  out.innerHTML=dich1458(html);/*kiemKhach1222-1458*/
  dhBoTri1857(out);/*tuViBoTri1857*/
  var slot1902=document.getElementById("lsAskSlot1902");if(slot1902&&askBtn)slot1902.appendChild(askBtn); /*tuViThuTu1902*/
+ dhLoTrinh0957(ds,ctx,scored); /*tuViLoTrinh0957*/
  /*kiemKhach0434: phu luc bam la mo/thu that, chu trang thai doi theo*/
  /*kiemKhach0434e: phu luc hien san*/
  out.querySelectorAll("#lsMoLaSo1902 .lsCell[data-palace]").forEach(function(btn){
@@ -7462,6 +7463,554 @@ if(form){
 })();
 shareBox(false);/*kiemKhach0434*/
 /*kiemKhach2058: ho so sinh tu nap gan phien luc tai; doi/dang xuat tai khoan o tab khac thi an ngay sinh + la so tu nap cua nguoi truoc, tai ho so tai khoan hien tai; khach da tu ghi thi giu nguyen*/
+/*tuViLoTrinh0957: Xuat lo trinh cuoc doi mot trang (anh doc 1080x3600 + PDF A4),
+  dung tren may khach tu du lieu la that, khong gui anh/PDF/ngay sinh dang ro len may chu.
+  Mac dinh khong in ten/ngay sinh day du. Ledger-first: dung file thanh cong truoc,
+  kiem dang nhap + so du that (/me), xac nhan gia, roi POST /wallet/spend {points:10, ref}.
+  Ref la ma NGAU NHIEN theo (tai khoan, la, may/trinh duyet nay) luu local, khong suy ra
+  duoc ngay sinh tu ref trong log vi; tai lai cung la cung tai khoan tren cung may 0 diem
+  (server idempotent theo ref), doi may/xoa du lieu trinh duyet thi tinh lan dau tren may do
+  va loi tren trang noi ro dieu nay. Co "da tra" nam trong dhtl_account theo hash tai khoan
+  nen dang xuat (clearSession xoa dhtl_account) la xoa co; ref giu lai theo hash tai khoan
+  de dang nhap lai cung tai khoan tren may nay van tai lai 0 diem. Loi bao tru diem dua tren
+  so du truoc-sau (hoac truong charged/duplicate neu server tra), khong dua co may.
+  Timeout/mat mang sau khi da goi tru: khong khang dinh chua tru, xep ref vao
+  dhtl_pending_spends (queueSpend cua account.js) de doi soat, bam lai cung ref khong tru hai lan.
+  Tre <18 an tinh cam/tien/cong viec moi mat ban xuat: diem, plain dai van, ten cung o
+  dai van/nam/tieu han/Than cu (anDiem1528). Chu khong cat im lang: ltWrap0957 nem loi
+  khi vuot so dong cho phep, ltDraw0957 nem loi khi vuot khung. Timeline la khung hien thi,
+  khong suy tuoi tho; ban do tham khao, khong hua chac, suc khoe khong chan doan.
+  Marker: tuViLoTrinh0957-20261228*/
+function ltAllText0957(){return {
+vi:{btn:"Xuất lộ trình cuộc đời · 10 điểm lần đầu trên máy này, tải lại cùng lá 0 điểm",
+ title:"Lộ trình cuộc đời",brand:"ĐỒNG HÀNH TÂM LINH · TỬ VI",
+ sub:"Một trang này là bản đồ tham khảo để nhìn nhịp đời, không phải lời hứa chắc về số phận.",
+ menh:"Mệnh tại ",than:"Thân cư ",cuc:"Cục ",ageNow:"Tuổi âm lịch nay khoảng ",
+ stages:"Đường đời theo đại vận",stageNow:"chặng con đang ở",stageNote:"Khung tuổi chỉ để nhìn nhịp từng chặng, không phải tuổi thọ.",
+ domains:"Sáu mặt đời sống",domainNote:"Điểm là thang tham khảo trong lá số để so phần thuận – phần cần chăm, không phải xác suất thành công. Sức khoẻ chỉ là dấu cần chăm nhịp sống, không chẩn đoán bệnh.",
+ years:"Ba năm gần nhất",tieuVan:"tiểu hạn rơi vào ",
+ bright:"Điểm sáng",caution:"Thận trọng",todo:"Việc nên làm",
+ open:"MỞ",steady:"GIỮ NHỊP",care:"CHĂM NỀN",later:"Để sau",
+ dlImg:"Tải ảnh dọc",dlPdf:"Tải PDF A4 một trang",preview:"Xem trước một trang của con",
+ paidNote:"Lần xuất đầu của lá này trên máy/trình duyệt này là 10 điểm; tải lại đúng lá này bằng cùng tài khoản trên máy này là 0 điểm. Ảnh và PDF dựng ngay trên máy của con; khi trừ điểm, máy chủ chỉ nhận một mã tham chiếu ngẫu nhiên của lá trên máy này cùng số điểm, không nhận ảnh, PDF hay ngày sinh dạng rõ. Đổi máy, đổi trình duyệt hoặc xoá dữ liệu trình duyệt thì lá có thể được tính là lần xuất đầu trên máy đó.",
+ confirm1:"Xuất lộ trình cuộc đời cho lá này trên máy này: lần đầu hết 10 điểm.",
+ confirmBal:" Điểm hiện tại của con là ",confirmAfter:", nếu trừ 10 điểm thì còn khoảng ",
+ confirmFree:" Nếu tài khoản này đã xuất đúng lá này trên máy này rồi thì lần này là 0 điểm, thầy không trừ thêm.",
+ login:"Con đăng nhập giúp thầy trước nhé, để điểm trừ đúng vào tài khoản của con và lần sau tải lại lá này trên máy này không trừ nữa.",
+ loginBtn:"Đăng nhập / Đăng ký",insufficient:"Điểm của con chưa đủ 10 điểm cho lần xuất đầu của lá này trên máy này. Con nạp thêm hoặc nhận điểm miễn phí rồi quay lại nhé; lượt này máy chủ chưa trừ điểm nào.",
+ failBuild:"Thầy chưa dựng được file nên chưa gọi trừ điểm của con. Con thử lại giúp thầy nhé.",
+ failBeforeCharge:"Thầy chưa kết nối được để kiểm tra điểm nên chưa trừ điểm của con. Con thử lại giúp thầy nhé.",
+ failAmbiguous:"Mạng vừa gián đoạn nên thầy chưa rõ lượt này đã trừ điểm hay chưa. Con bấm tải lại đúng lá này bằng cùng tài khoản trên máy này giúp thầy nhé: thầy dùng lại cùng mã tham chiếu và đã xếp lượt này để đối soát, nên không trừ hai lần; file sẽ tải khi máy chủ xác nhận.",
+ sessionChanged:"Tài khoản vừa thay đổi giữa lúc xuất nên thầy dừng lượt này để không trừ nhầm người. Con kiểm tra đúng tài khoản rồi bấm lại giúp thầy nhé; nếu lượt trước đã trừ cho tài khoản cũ, tải lại cùng lá bằng tài khoản đó trên máy này sẽ không trừ thêm.",
+ done10:"Đã xuất xong và trừ 10 điểm cho lần đầu của lá này trên máy này. Tải lại cùng lá bằng cùng tài khoản trên máy này sau đó là 0 điểm con nhé.",
+ done0:"Đã xuất xong. Lá này tài khoản của con đã xuất trên máy này rồi nên lần này không trừ điểm.",
+ doneUnknown:"Đã xuất xong. Điểm hiện tại của con là {bal}; con xem lịch sử điểm giúp thầy để biết lượt này đã trừ bao nhiêu nhé.",
+ doneUnknownNoBal:"Đã xuất xong. Con xem lịch sử điểm giúp thầy để biết lượt này đã trừ bao nhiêu nhé.",
+ youngNote:"Bé còn nhỏ nên thầy không xếp hạng tình cảm, tiền bạc và công việc cho bé.",
+ foot:"lll.vn · Bản đồ tham khảo, quyết định vẫn thuộc về con. Không in tên và ngày sinh đầy đủ trên bản này.",
+ dom:{work:"Công việc",money:"Tiền bạc",love:"Tình cảm",health:"Sức khoẻ",family:"Gia đình",travel:"Đi xa",self:"Nền của bé",parents:"Cha mẹ, người chăm sóc",siblings:"Anh chị em, bạn cùng lứa"}},
+en:{btn:"Export my life roadmap · 10 points first time on this device, re-downloads of this chart free",
+ title:"Life roadmap",brand:"DONG HANH TAM LINH · TU VI",
+ sub:"This one page is a reference map for the rhythm of a life, not a promise about fate.",
+ menh:"Self palace in ",than:"Body palace in ",cuc:"Element bureau ",ageNow:"Lunar age now about ",
+ stages:"Life path by ten-year stages",stageNow:"your current stage",stageNote:"Age ranges only show the rhythm of each stage; they are not a lifespan.",
+ domains:"Six areas of life",domainNote:"Scores are a reference scale inside the chart, comparing smoother areas with areas needing care; not a probability of success. Health is only a reminder to care for your rhythm, never a diagnosis.",
+ years:"The next three years",tieuVan:"minor luck falls in ",
+ bright:"Bright spots",caution:"Take care",todo:"Worth doing",
+ open:"OPEN",steady:"STEADY",care:"BUILD BASE",later:"Later",
+ dlImg:"Download tall image",dlPdf:"Download one-page A4 PDF",preview:"Preview of your one page",
+ paidNote:"The first export of this chart on this device/browser is 10 points; re-downloading this same chart with the same account on this device is free. The image and PDF are built on your device; when points are charged, the server receives only a random reference code for this chart on this device and the points, not your image, PDF or birth date in plain form. On another device/browser, or after clearing browser data, the chart may count as a first export there.",
+ confirm1:"Exporting the life roadmap for this chart on this device: 10 points the first time.",
+ confirmBal:" Your current balance is ",confirmAfter:" points; if 10 points are charged, about ",
+ confirmFree:" If this account has already exported this chart on this device, this time is free and nothing more is charged.",
+ login:"Please sign in first, so the points go to your account and later re-downloads of this chart on this device stay free.",
+ loginBtn:"Sign in / Register",insufficient:"You do not have 10 points yet for the first export of this chart on this device. Please top up or earn free points and come back; the server has not charged anything for this attempt.",
+ failBuild:"The file could not be built, so no charge was requested. Please try again.",
+ failBeforeCharge:"The points balance could not be checked, so nothing has been charged. Please try again.",
+ failAmbiguous:"The connection dropped, so it is not yet clear whether this attempt was charged. Please download this same chart again with the same account on this device: the same reference code is reused and this attempt has been queued for reconciliation, so you will not be charged twice; the file downloads once the server confirms.",
+ sessionChanged:"The account changed during the export, so this attempt was stopped to avoid charging the wrong person. Please check the account and try again; if the earlier attempt charged the previous account, re-downloading this chart with that account on this device will not charge again.",
+ done10:"Exported, and 10 points charged for the first export of this chart on this device. Re-downloads of the same chart with the same account on this device are free.",
+ done0:"Exported. This account had already exported this chart on this device, so this time was free.",
+ doneUnknown:"Exported. Your current balance is {bal} points; please check your points history to see what this attempt charged.",
+ doneUnknownNoBal:"Exported. Please check your points history to see what this attempt charged.",
+ youngNote:"Your child is still young, so love, money and career are not ranked for your child.",
+ foot:"lll.vn · A reference map; decisions remain yours. No name or full birth date is printed on this page.",
+ dom:{work:"Career",money:"Money",love:"Love",health:"Health",family:"Family",travel:"Travel",self:"Child's foundation",parents:"Parents and carers",siblings:"Siblings and peers"}},
+zh:{btn:"导出人生路线图 · 本设备首次10点，同一命盘再次下载免费",
+ title:"人生路线图",brand:"同行心灵 · 紫微",
+ sub:"这一页是看人生节奏的参考地图，不是命运的保证。",
+ menh:"命宫在",than:"身宫在",cuc:"局数 ",ageNow:"今虚岁约",
+ stages:"大运人生路",stageNow:"你正在这一运",stageNote:"年龄段只看每一运的节奏，不是寿命。",
+ domains:"人生六面",domainNote:"分数是命盘内的参考尺度，比较顺与需留意之处；不是成功概率。健康只是提醒照顾生活节奏，绝非诊断。",
+ years:"近三年",tieuVan:"小限落在",
+ bright:"亮点",caution:"留意",todo:"值得做",
+ open:"开",steady:"稳",care:"打基础",later:"以后再看",
+ dlImg:"下载竖版图片",dlPdf:"下载一页A4 PDF",preview:"你的一页预览",
+ paidNote:"这张命盘在本设备/浏览器首次导出10点，之后用同一账户在本设备再次下载同一命盘免费。图片和PDF在你的设备上生成；扣点时服务器只收到这张命盘在本设备的一个随机参考码和点数，不会收到你的图片、PDF或明文出生日期。换设备、换浏览器或清除浏览器数据后，这张命盘在那边可能按首次导出计算。",
+ confirm1:"在本设备导出这张命盘的人生路线图：首次需10点。",
+ confirmBal:" 你现有",confirmAfter:"点，若扣10点约剩",
+ confirmFree:" 若这个账户已在本设备导出过这张命盘，这次免费，不会再扣。",
+ login:"请先登录，这样点数记在你的账户，之后在本设备再次下载这张命盘免费。",
+ loginBtn:"登录 / 注册",insufficient:"你的点数还不够本设备首次导出的10点。请充值或领取免费点后再来；这次服务器尚未扣任何点。",
+ failBuild:"文件未能生成，所以没有请求扣点。请再试一次。",
+ failBeforeCharge:"未能连接核对点数，所以尚未扣点。请再试一次。",
+ failAmbiguous:"网络刚中断，还不清楚这次是否已扣点。请用同一账户在本设备再次下载同一命盘：会复用同一个参考码，这次也已排入对账，所以不会扣两次；服务器确认后文件就会下载。",
+ sessionChanged:"导出途中账户发生了变化，为避免扣错人已停止这次。请核对账户后再试；若上次已扣了旧账户的点，用那个账户在本设备再次下载同一命盘不会再扣。",
+ done10:"已导出，并扣除这张命盘在本设备首次导出的10点。之后用同一账户在本设备再次下载同一命盘免费。",
+ done0:"已导出。这个账户已在本设备导出过这张命盘，这次免费。",
+ doneUnknown:"已导出。你现有{bal}点；请查看点数记录，确认这次扣了多少。",
+ doneUnknownNoBal:"已导出。请查看点数记录，确认这次扣了多少。",
+ youngNote:"孩子还小，所以不为孩子排感情、金钱和事业。",
+ foot:"lll.vn · 参考地图，决定仍在你。本页不印姓名和完整出生日期。",
+ dom:{work:"事业",money:"金钱",love:"感情",health:"健康",family:"家庭",travel:"出行",self:"孩子的基础",parents:"父母与照顾者",siblings:"兄弟姐妹与同伴"}}
+}}
+var LT0957=null; /* khoi tao luoi: render dong bo tu nap truoc khi module chay van co chu */
+function ltT0957(){if(!LT0957)LT0957=ltAllText0957()[LG2232]||ltAllText0957().vi;return LT0957}
+function ltAdviceMap0957(){return {
+en:{"Quan Lộc":"Work goes well with a clear role and clear paperwork; do not carry everything alone.",
+"Tài Bạch":"Money grows from steady work, not luck. Keep a separate reserve.",
+"Phu Thê":"A bond lasts when needs are spoken plainly and tempers are given room.",
+"Tật Ách":"Care for sleep and daily rhythm; if tiredness lasts, see a doctor.",
+"Phúc Đức":"A calm heart makes work clearer; rest and stay close to family.",
+"Thiên Di":"New people and chances come from outside; choose companions carefully.",
+"Mệnh":"A steady daily routine helps your child most: sleep, meals and play at clear times.",
+"Phụ Mẫu":"Your child leans on parents and carers; listen and hold your child every day.",
+"Huynh Đệ":"Playing with siblings and peers teaches sharing and taking turns."},
+zh:{"Quan Lộc":"角色清楚、文件明白时事业顺，不要一人扛全部。",
+"Tài Bạch":"钱来自稳定的工作而非运气，留一份单独的储备。",
+"Phu Thê":"需求说清、火气时互相让一步，感情才长久。",
+"Tật Ách":"照顾睡眠与日常节奏，疲倦持续请看医生。",
+"Phúc Đức":"心安则事明，多休息、多亲近家人。",
+"Thiên Di":"新人和机会多来自外面，慎选同行者。",
+"Mệnh":"规律的日常最帮孩子：睡眠、吃饭、玩耍时间清楚。",
+"Phụ Mẫu":"孩子依靠父母与照顾者，每天听孩子说话、抱抱孩子。",
+"Huynh Đệ":"与兄弟姐妹和同伴玩耍，学会分享与轮流。"}}}
+function ltChiMap0957(){return {en:{"Tý":"Zi","Sửu":"Chou","Dần":"Yin","Mão":"Mao","Thìn":"Chen","Tỵ":"Si","Ngọ":"Wu","Mùi":"Wei","Thân":"Shen","Dậu":"You","Tuất":"Xu","Hợi":"Hai"},
+ zh:{"Tý":"子","Sửu":"丑","Dần":"寅","Mão":"卯","Thìn":"辰","Tỵ":"巳","Ngọ":"午","Mùi":"未","Thân":"申","Dậu":"酉","Tuất":"戌","Hợi":"亥"}}}
+function ltElMap0957(){return {en:{"Kim":"Metal","Mộc":"Wood","Thuỷ":"Water","Hoả":"Fire","Thổ":"Earth"},
+ zh:{"Kim":"金","Mộc":"木","Thuỷ":"水","Hoả":"火","Thổ":"土"}}}
+function ltStarMap0957(){return {en:{"Tử Vi":"Zi Wei","Thiên Cơ":"Tian Ji","Thái Dương":"Tai Yang","Vũ Khúc":"Wu Qu","Thiên Đồng":"Tian Tong","Liêm Trinh":"Lian Zhen","Thiên Phủ":"Tian Fu","Thái Âm":"Tai Yin","Tham Lang":"Tan Lang","Cự Môn":"Ju Men","Thiên Tướng":"Tian Xiang","Thiên Lương":"Tian Liang","Thất Sát":"Qi Sha","Phá Quân":"Po Jun"},
+ zh:{"Tử Vi":"紫微","Thiên Cơ":"天机","Thái Dương":"太阳","Vũ Khúc":"武曲","Thiên Đồng":"天同","Liêm Trinh":"廉贞","Thiên Phủ":"天府","Thái Âm":"太阴","Tham Lang":"贪狼","Cự Môn":"巨门","Thiên Tướng":"天相","Thiên Lương":"天梁","Thất Sát":"七杀","Phá Quân":"破军"}}}
+function ltLoc0957(mapFn,v){var map=mapFn();return (map[LG2232]&&map[LG2232][v])||v||""}
+function ltHash0957(s){var h1=0x811c9dc5,h2=0x01000193;for(var i=0;i<s.length;i++){var c=s.charCodeAt(i);h1^=c;h1=Math.imul(h1,0x01000193)>>>0;h2=Math.imul(h2^c,0x85ebca6b)>>>0;h2^=h2>>>13}return ("0000000"+h1.toString(16)).slice(-8)+("0000000"+h2.toString(16)).slice(-8)}
+/* chartKey chi luu tren may de tim ref ngau nhien cua la, KHONG gui len may chu */
+function ltChartKey0957(ds){var lb=ds.lunarBirth||{};return ltHash0957([lb.day,lb.month,lb.year,lb.leap?1:0,ds.profile&&ds.profile.hourChi,ds.profile&&ds.profile.gender||"",ds.chart&&ds.chart.menhChi,ds.chart&&ds.chart.cuc].join("|"))}
+function ltAcctKey0957(email){return "acct-"+ltHash0957(String(email||"").trim().toLowerCase())}
+function ltRandomRef0957(){
+ try{if(typeof crypto!=="undefined"&&crypto.getRandomValues){var a=new Uint8Array(16);crypto.getRandomValues(a);
+  var h="";for(var i=0;i<a.length;i++)h+=("0"+a[i].toString(16)).slice(-2);return "tuvi-lo-trinh-"+h;}}catch(e){}
+ return "tuvi-lo-trinh-"+ltHash0957(Date.now()+"|"+Math.random()+"|"+Math.random())+ltHash0957(Math.random()+"|"+Date.now()+"|"+Math.random());
+}
+function ltLsGet0957(k,fb){try{var v=localStorage.getItem(k);return v==null?fb:JSON.parse(v)}catch(e){return fb}}
+function ltLsSet0957(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+/* ref ngau nhien theo (hash tai khoan, la) tren may nay; tai khoan B cung may co ref khac */
+function ltRefFor0957(acctKey,chartKey){
+ var store=ltLsGet0957("dhtl_lo_trinh_refs",null);
+ if(!store||store.v!==2||!store.byAcct)store={v:2,byAcct:{}};
+ if(!store.byAcct[acctKey])store.byAcct[acctKey]={};
+ var mine=store.byAcct[acctKey];
+ if(!mine[chartKey]){mine[chartKey]=ltRandomRef0957();
+  var keys=Object.keys(mine);while(keys.length>500){delete mine[keys.shift()];}
+  ltLsSet0957("dhtl_lo_trinh_refs",store);}
+ return mine[chartKey];
+}
+function ltSession0957(){
+ var token="",email="";
+ try{token=localStorage.getItem("dhtl_session")||""}catch(e){}
+ var acc=ltLsGet0957("dhtl_account",{})||{};
+ email=typeof acc.email==="string"?acc.email:"";
+ return {token:token,email:email,acctKey:email?ltAcctKey0957(email):""};
+}
+/* co da tra nam trong dhtl_account: dang xuat xoa ca object nen co mat theo;
+   chi dung khi email + hash tai khoan khop phien hien tai */
+function ltPaidFlag0957(acctKey,ref){
+ var acc=ltLsGet0957("dhtl_account",{})||{};
+ var p=acc.loTrinhPaid0957;
+ return !!(p&&p.acct===acctKey&&Array.isArray(p.refs)&&p.refs.indexOf(ref)>=0);
+}
+function ltMarkPaid0957(email,acctKey,ref,balanceAfter){
+ var acc=ltLsGet0957("dhtl_account",{})||{};
+ if(!acc||acc.email!==email)return false; /* phien da doi: khong ghi co/so du sang tai khoan moi */
+ var p=(acc.loTrinhPaid0957&&acc.loTrinhPaid0957.acct===acctKey)?acc.loTrinhPaid0957:{acct:acctKey,refs:[]};
+ if(p.refs.indexOf(ref)<0)p.refs.push(ref);
+ p.refs=p.refs.slice(-500);acc.loTrinhPaid0957=p;
+ if(typeof balanceAfter==="number")acc.points=balanceAfter;
+ ltLsSet0957("dhtl_account",acc);
+ try{if(typeof window!=="undefined"&&typeof window.renderPoints==="function")window.renderPoints();}catch(e){}
+ return true;
+}
+function ltPurgePaid0957(){
+ var acc=ltLsGet0957("dhtl_account",null);
+ if(acc&&acc.loTrinhPaid0957){delete acc.loTrinhPaid0957;ltLsSet0957("dhtl_account",acc);}
+ try{localStorage.removeItem("dhtl_lo_trinh_paid");}catch(e){} /* khoa co chung ban cu, chua tung live */
+}
+/* doi soat nhu queueSpend cua account.js: cung khoa dhtl_pending_spends, {points,ref,email} */
+function ltQueuePending0957(ref,email){
+ var q=ltLsGet0957("dhtl_pending_spends",[]);
+ if(!Array.isArray(q))q=[];
+ if(!q.some(function(x){return x&&x.ref===ref&&x.email===email}))q.push({points:10,ref:ref,email:email});
+ ltLsSet0957("dhtl_pending_spends",q);
+}
+function ltClearPending0957(ref,email){
+ var q=ltLsGet0957("dhtl_pending_spends",[]);
+ if(!Array.isArray(q))return;
+ ltLsSet0957("dhtl_pending_spends",q.filter(function(x){return !(x&&x.ref===ref&&x.email===email)}));
+}
+function ltPal0957(fc,name){return fc.palaces.find(function(p){return p.name===name})}
+function ltHiddenYoung0957(young,name){return !!(young&&name&&HIDDEN_FOR_CHILD.indexOf(name)>=0)}
+function ltBuild0957(ds,ctx,scored){
+ var fc=ds.fullChart,young=!!(ctx&&ctx.young),T=ltT0957();
+ var menh=ltPal0957(fc,"Mệnh"),than=fc.palaces.find(function(p){return p.isThan});
+ var pool=fc.palaces.slice().sort(function(a,b){return scored[b.name]-scored[a.name]});
+ if(young)pool=pool.filter(function(p){return HIDDEN_FOR_CHILD.indexOf(p.name)<0});
+ var curAge=ds.chart.lunarAge,curIdx=fc.daiVans.findIndex(function(d){return curAge>=d.fromAge&&curAge<=d.toAge});
+ if(curIdx<0)curIdx=curAge<fc.daiVans[0].fromAge?0:fc.daiVans.length-1;
+ var start=Math.max(0,Math.min(curIdx-3,fc.daiVans.length-8));
+ var stages=fc.daiVans.slice(start,start+8).map(function(d,i){
+  var pl=fc.palaces.find(function(p){return p.chi===d.chi});
+  var hide=ltHiddenYoung0957(young,pl&&pl.name);
+  return {from:d.fromAge,to:d.toAge,now:(start+i)===curIdx,
+   palace:hide?"":(pl?pl.name:""),palaceLabel:hide?T.later:(pl?palName2232(pl.name):""),
+   plain:hide?"":(d.plain||""),
+   stars:pl&&pl.mainStars?pl.mainStars.map(function(s){return ltLoc0957(ltStarMap0957,s.name||s)}).join(", "):"",
+   score:pl&&!hide?scored[pl.name]:null};});
+ var domDefs=young?[["self","Mệnh"],["family","Phúc Đức"],["health","Tật Ách"],["travel","Thiên Di"],["parents","Phụ Mẫu"],["siblings","Huynh Đệ"]]
+  :[["work","Quan Lộc"],["money","Tài Bạch"],["love","Phu Thê"],["health","Tật Ách"],["family","Phúc Đức"],["travel","Thiên Di"]];
+ var domains=domDefs.map(function(dd){var pl=ltPal0957(fc,dd[1]);
+  var adv=LG2232==="vi"?(young?(CHILD_ADVICE[dd[1]]||ADVICE[dd[1]]):ADVICE[dd[1]]):(ltAdviceMap0957()[LG2232]||{})[dd[1]];
+  return {key:dd[0],palace:dd[1],score:pl?scored[pl.name]:null,advice:adv||""};});
+ var years=[0,1,2].map(function(o){
+  var chi=(CHI.indexOf(fc.luuNien.chiName)+o)%12;
+  var pl=fc.palaces.find(function(p){return p.chi===chi});
+  var a=ds.chart.lunarAge+o,st=[10,7,4,1,10,7,4,1,10,7,4,1][((ds.pillars.raw.year.chi%12)+12)%12];
+  var tchi=ds.profile.gender==="nu"?(((st-(a-1))%12)+12)%12:((st+a-1)%12);
+  var tpl=fc.palaces.find(function(p){return p.chi===tchi});
+  var hide=ltHiddenYoung0957(young,pl&&pl.name),thide=ltHiddenYoung0957(young,tpl&&tpl.name);
+  return {year:fc.luuNien.lunarYear+o,
+   palace:hide?"":(pl?pl.name:""),palaceLabel:hide?T.later:(pl?palName2232(pl.name):""),
+   plain:hide?"":(o===0?(fc.luuNien.plain||""):(pl?pl.plain||"":"")),
+   score:pl&&!hide?scored[pl.name]:null,
+   tieuVan:thide?"":(tpl?tpl.name:""),tieuVanLabel:thide?T.later:(tpl?palName2232(tpl.name):"")};});
+ var top=pool.slice(0,3),bot=pool.slice(-3).reverse();
+ var thanHide=ltHiddenYoung0957(young,than&&than.name);
+ return {young:young,napAm:(B&&B.napAmName)?B.napAmName(ds.pillars.raw.year):"",
+  menhChiName:menh?ltLoc0957(ltChiMap0957,menh.chiName):"",
+  thanName:thanHide?"":(than?than.name:""),thanLabel:thanHide?"":(than?palName2232(than.name):""),
+  cuc:ds.chart.cuc,cucEl:ltLoc0957(ltElMap0957,ds.chart.cucEl||""),
+  lunarAge:curAge,stages:stages,domains:domains,years:years,
+  bright:top.map(function(p){return palName2232(p.name)+" "+scored[p.name]+"/10"}),
+  caution:bot.map(function(p){return palName2232(p.name)+" "+scored[p.name]+"/10"}),
+  todo:domains.slice().sort(function(a,b){return (b.score||0)-(a.score||0)}).slice(0,3).map(function(d){return d.advice})};
+}
+function ltWrapLines0957(g,text,maxW){
+ var s=String(text||""),lines=[];
+ if(!s)return lines;
+ if(LG2232==="zh"){var line="";for(var i=0;i<s.length;i++){
+   if(g.measureText(line+s[i]).width>maxW&&line){lines.push(line);line=s[i]}else line+=s[i]}
+  if(line)lines.push(line);return lines;}
+ var cur="";
+ s.split(/\s+/).forEach(function(w){
+  while(g.measureText(w).width>maxW&&w.length>1){ /* tu don qua dai: cat theo ky tu, khong tran khung */
+   if(cur){lines.push(cur);cur="";}
+   var lo=1,hi=w.length;
+   while(lo<hi){var mid=Math.ceil((lo+hi)/2);
+    if(g.measureText(w.slice(0,mid)).width<=maxW)lo=mid;else hi=mid-1;}
+   lines.push(w.slice(0,lo));w=w.slice(lo);}
+  var t=cur?cur+" "+w:w;
+  if(g.measureText(t).width>maxW&&cur){lines.push(cur);cur=w}else cur=t;});
+ if(cur)lines.push(cur);
+ return lines;
+}
+/* khong cat im lang: vuot maxLines thi nem loi de khong xuat file thieu chu */
+function ltWrap0957(g,text,x,y,maxW,lh,maxLines){
+ var lines=ltWrapLines0957(g,text,maxW);
+ if(maxLines&&lines.length>maxLines)
+  throw new Error("lt-text-overflow:"+lines.length+">"+maxLines+":"+String(text||"").slice(0,40));
+ lines.forEach(function(l,i){g.fillText(l,x,y+i*lh)});
+ return {y:y+lines.length*lh,lines:lines.length};
+}
+function ltDraw0957(g,W,H,d){
+ var ux=W/1080,tall=H>2400;
+ var u=tall?ux*0.95:H/1900; /* font theo be ngang; A4 vua mot trang 1900 don vi */
+ var k=(H/1900)/u;if(k<1)k=1; /* gian doc cho anh 1080x3600 */
+ function vy(n){return n*u*k}
+ var m=56*ux,y=vy(40),T=ltT0957();
+ g.fillStyle="#f7ecd2";g.fillRect(0,0,W,H);
+ g.strokeStyle="#b98b45";g.lineWidth=3*ux;g.strokeRect(24*ux,24*ux,W-48*ux,H-48*ux);
+ g.fillStyle="#8a2f1d";g.font="800 "+(22*u)+"px sans-serif";g.fillText(T.brand,m,y);y+=vy(34);
+ g.fillStyle="#173f32";g.font="800 "+(54*u)+"px serif";g.fillText(T.title,m,y);y+=vy(36);
+ g.font="700 "+(25*u)+"px sans-serif";g.fillStyle="#24352d";
+ var head=(d.napAm?d.napAm+" \u00b7 ":"")+T.menh+d.menhChiName
+  +(d.thanLabel?" \u00b7 "+T.than+d.thanLabel:"")
+  +" \u00b7 "+T.cuc+d.cuc+(d.cucEl?" ("+d.cucEl+")":"")+" \u00b7 "+T.ageNow+d.lunarAge;
+ y=ltWrap0957(g,head,m,y,W-2*m,vy(30),3).y+vy(2);
+ g.font=(23*u)+"px sans-serif";
+ y=ltWrap0957(g,T.sub+(d.young?" "+T.youngNote:""),m,y,W-2*m,vy(28),3).y+vy(10);
+ var hh=vy(52);g.save();g.beginPath();g.rect(m,y,W-2*m,hh);g.clip();
+ var grad=g.createLinearGradient(0,y,0,y+hh);grad.addColorStop(0,"#bfe0dc");grad.addColorStop(1,"#f5d99a");
+ g.fillStyle=grad;g.fillRect(m,y,W-2*m,hh);
+ g.fillStyle="#f4c95d";g.beginPath();g.arc(W-m-110*ux,y+hh*0.32,34*ux,0,7);g.fill();
+ g.fillStyle="rgba(111,151,126,.8)";g.beginPath();g.moveTo(m,y+hh);
+ [[.14,.45],[.26,.8],[.4,.3],[.55,.85],[.7,.4],[.85,.8],[1,.55]].forEach(function(p){g.lineTo(m+p[0]*(W-2*m),y+p[1]*hh)});
+ g.lineTo(W-m,y+hh);g.closePath();g.fill();
+ g.strokeStyle="#8a2f1d";g.lineWidth=6*ux;g.setLineDash([14*ux,10*ux]);g.beginPath();
+ g.moveTo(m,y+hh*.92);g.bezierCurveTo(W*.3,y+hh*.55,W*.55,y+hh*1.05,W-m,y+hh*.6);g.stroke();g.setLineDash([]);
+ g.restore();y+=hh+vy(18);
+ function h2(t){g.fillStyle="#173f32";g.font="800 "+(30*u)+"px sans-serif";g.fillText(t,m,y);y+=vy(12);
+  g.strokeStyle="#d8bd82";g.lineWidth=2*ux;g.beginPath();g.moveTo(m,y);g.lineTo(W-m,y);g.stroke();y+=vy(28)}
+ h2(T.stages);
+ d.stages.forEach(function(s){
+  g.font="800 "+(25*u)+"px sans-serif";
+  var line=s.palaceLabel+(s.stars?" \u00b7 "+s.stars:"")+(s.now?" \u2014 "+T.stageNow:"");
+  var lineLines=ltWrapLines0957(g,line,W-2*m-330*ux);
+  if(lineLines.length>2)throw new Error("lt-text-overflow:stage:"+line.slice(0,40));
+  var plainLines=[];
+  if(LG2232==="vi"&&s.plain){g.font=(22*u)+"px sans-serif";
+   plainLines=ltWrapLines0957(g,s.plain,W-2*m-180*ux);
+   if(plainLines.length>2)throw new Error("lt-text-overflow:plain:"+s.plain.slice(0,40));}
+  var contentH=(lineLines.length-1)*vy(30)+(plainLines.length?vy(28)+(plainLines.length-1)*vy(26):0);
+  var rowH=Math.max(vy(50),contentH+vy(26));
+  if(s.now){g.fillStyle="#e7f0df";g.fillRect(m-12*ux,y-vy(28),W-2*m+24*ux,rowH-vy(4))}
+  g.fillStyle="#8a2f1d";g.font="900 "+(26*u)+"px sans-serif";g.fillText(s.from+"\u2013"+s.to,m,y);
+  g.fillStyle="#24352d";g.font="800 "+(25*u)+"px sans-serif";
+  lineLines.forEach(function(l,i){g.fillText(l,m+150*ux,y+i*vy(30))});
+  var tag=s.score==null?"":(s.score>=8?T.open:s.score>=6?T.steady:T.care);
+  if(tag){g.font="800 "+(22*u)+"px sans-serif";g.fillStyle=s.score>=8?"#24563d":s.score>=6?"#6d5312":"#7c2d1d";
+   g.fillText(tag+" "+s.score+"/10",W-m-175*ux,y)}
+  if(plainLines.length){g.fillStyle="#4a3b28";g.font=(22*u)+"px sans-serif";
+   plainLines.forEach(function(l,i){g.fillText(l,m+150*ux,y+(lineLines.length-1)*vy(30)+vy(28)+i*vy(26))});}
+  y+=rowH;});
+ g.fillStyle="#5b4b32";g.font="italic "+(21*u)+"px sans-serif";
+ y=ltWrap0957(g,T.stageNote,m,y,W-2*m,vy(25),2).y+vy(14);
+ h2(T.domains);
+ var colW=(W-2*m-24*ux)/2;
+ g.font=(20*u)+"px sans-serif";
+ var domLines=d.domains.map(function(dom){
+  var ls=ltWrapLines0957(g,dom.advice,colW-36*ux);
+  if(ls.length>4)throw new Error("lt-text-overflow:advice:"+dom.advice.slice(0,40));
+  return ls;});
+ for(var r=0;r<3;r++){
+  var nMax=Math.max(domLines[r*2].length,domLines[r*2+1].length,1);
+  var boxH=vy(80)+(nMax-1)*vy(24);
+  for(var c=0;c<2;c++){var dom=d.domains[r*2+c],x=m+c*(colW+24*ux),yy=y;
+   g.fillStyle="#fffdf7";g.strokeStyle="#e0c996";g.lineWidth=2*ux;
+   g.beginPath();g.rect(x,yy-vy(26),colW,boxH);g.fill();g.stroke();
+   g.fillStyle="#24352d";g.font="800 "+(25*u)+"px sans-serif";g.fillText(T.dom[dom.key],x+18*ux,yy);
+   if(dom.score!=null){g.fillStyle="#8a2f1d";g.font="900 "+(25*u)+"px sans-serif";
+    g.fillText(dom.score+"/10",x+colW-92*ux,yy);
+    g.fillStyle="#eadfc7";g.fillRect(x+18*ux,yy+vy(10),colW-36*ux,9*ux);
+    g.fillStyle="#5b8c72";g.fillRect(x+18*ux,yy+vy(10),(colW-36*ux)*dom.score/10,9*ux);}
+   g.fillStyle="#4a3b28";g.font=(20*u)+"px sans-serif";
+   domLines[r*2+c].forEach(function(l,i){g.fillText(l,x+18*ux,yy+vy(42)+i*vy(24))});}
+  y+=boxH+vy(12);}
+ y+=vy(2);
+ g.fillStyle="#5b4b32";g.font="italic "+(20*u)+"px sans-serif";
+ y=ltWrap0957(g,T.domainNote,m,y,W-2*m,vy(25),3).y+vy(14);
+ h2(T.years);
+ var yW=(W-2*m-2*20*ux)/3;
+ g.font=(22*u)+"px sans-serif";
+ var yearLines=d.years.map(function(yr){
+  var t=yr.palaceLabel+(yr.score!=null?" "+yr.score+"/10":"")+" \u00b7 "+T.tieuVan+yr.tieuVanLabel;
+  var ls=ltWrapLines0957(g,t,yW-36*ux);
+  if(ls.length>3)throw new Error("lt-text-overflow:year:"+t.slice(0,40));
+  return ls;});
+ var yMax=Math.max.apply(null,yearLines.map(function(ls){return ls.length}).concat([1]));
+ var yH=vy(80)+(yMax-1)*vy(27);
+ d.years.forEach(function(yr,i){var x=m+i*(yW+20*ux);
+  g.fillStyle="#173f32";g.beginPath();g.rect(x,y-vy(30),yW,yH);g.fill();
+  g.fillStyle="#fff";g.font="800 "+(29*u)+"px sans-serif";g.fillText(String(yr.year),x+18*ux,y+vy(4));
+  g.font=(22*u)+"px sans-serif";
+  yearLines[i].forEach(function(l,j){g.fillText(l,x+18*ux,y+vy(36)+j*vy(27))});});
+ y=y-vy(30)+yH+vy(24);
+ var cols=[[T.bright,d.bright],[T.caution,d.caution]];
+ var cW=(W-2*m-20*ux)/2,colEnd=y;
+ cols.forEach(function(col,i){var x=m+i*(cW+20*ux),yy=y;
+  g.fillStyle="#173f32";g.font="800 "+(27*u)+"px sans-serif";g.fillText(col[0],x,yy);yy+=vy(30);
+  g.fillStyle="#24352d";g.font=(21*u)+"px sans-serif";
+  col[1].forEach(function(it){yy=ltWrap0957(g,"\u2022 "+it,x,yy,cW,vy(25),2).y+vy(5)});
+  if(yy>colEnd)colEnd=yy;});
+ y=colEnd+vy(8);
+ g.fillStyle="#173f32";g.font="800 "+(27*u)+"px sans-serif";g.fillText(T.todo,m,y);y+=vy(30);
+ g.fillStyle="#24352d";g.font=(21*u)+"px sans-serif";
+ d.todo.forEach(function(it){y=ltWrap0957(g,"\u2022 "+it,m,y,W-2*m,vy(25),3).y+vy(6)});
+ y+=vy(8);
+ g.fillStyle="#5b4b32";g.font=(20*u)+"px sans-serif";
+ y=ltWrap0957(g,T.foot,m,y,W-2*m,vy(25),3).y;
+ if(y>H-vy(28))throw new Error("lt-frame-overflow:"+Math.round(y)+">"+H);
+ return y;
+}
+function ltPdf0957(jpegBytes,imgW,imgH){
+ function enc(s){var a=new Uint8Array(s.length);for(var i=0;i<s.length;i++)a[i]=s.charCodeAt(i)&255;return a}
+ var parts=[],offsets=[],len=0;
+ function push(b){parts.push(b);len+=b.length}
+ function obj(n,body){offsets[n]=len;push(enc(n+" 0 obj\n"));if(typeof body==="string")push(enc(body));else body.forEach(push);push(enc("\nendobj\n"))}
+ push(enc("%PDF-1.4\n"));
+ obj(1,"<< /Type /Catalog /Pages 2 0 R >>");
+ obj(2,"<< /Type /Pages /Kids [3 0 R] /Count 1 >>");
+ obj(3,"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /XObject << /Im1 4 0 R >> >> /Contents 5 0 R >>");
+ obj(4,[enc("<< /Type /XObject /Subtype /Image /Width "+imgW+" /Height "+imgH+" /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length "+jpegBytes.length+" >>\nstream\n"),jpegBytes,enc("\nendstream")]);
+ var content="q 595.28 0 0 841.89 0 0 cm /Im1 Do Q";
+ obj(5,"<< /Length "+content.length+" >>\nstream\n"+content+"\nendstream");
+ var xref=len;
+ var x="xref\n0 6\n0000000000 65535 f \n";
+ for(var i=1;i<=5;i++)x+=("0000000000"+offsets[i]).slice(-10)+" 00000 n \n";
+ x+="trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n"+xref+"\n%%EOF";
+ push(enc(x));
+ var out=new Uint8Array(len),p=0;parts.forEach(function(b){out.set(b,p);p+=b.length});
+ return out;
+}
+function ltCanvasBlob0957(W,H,d,type,quality){
+ return new Promise(function(resolve,reject){
+  try{var cv=document.createElement("canvas");cv.width=W;cv.height=H;
+   var g=cv.getContext("2d");if(!g)throw new Error("no-ctx");
+   ltDraw0957(g,W,H,d);
+   if(cv.toBlob)cv.toBlob(function(b){b?resolve(b):reject(new Error("blob"))},type,quality);
+   else{var url=cv.toDataURL(type,quality);var bin=atob(url.split(",")[1]);var a=new Uint8Array(bin.length);
+    for(var i=0;i<bin.length;i++)a[i]=bin.charCodeAt(i);resolve(new Blob([a],{type:type}))}
+  }catch(e){reject(e)}});
+}
+function ltDownload0957(blob,name){
+ var url=URL.createObjectURL(blob),a=document.createElement("a");
+ a.href=url;a.download=name;document.body.appendChild(a);a.click();
+ setTimeout(function(){URL.revokeObjectURL(url);a.remove()},4000);
+}
+function ltFetchJson0957(url,token,body,timeoutMs){
+ var ctl=(typeof AbortController!=="undefined")?new AbortController():null;
+ var timer=ctl?setTimeout(function(){ctl.abort()},timeoutMs||20000):null;
+ var opt={method:body?"POST":"GET",signal:ctl?ctl.signal:undefined,
+  headers:{"Content-Type":"application/json",Authorization:"Bearer "+token}};
+ if(body)opt.body=JSON.stringify(body);
+ return fetch(url,opt).then(function(r){
+  return r.json().catch(function(){return null}).then(function(dd){
+   if(timer)clearTimeout(timer);
+   return {status:r.status,ok:!!r.ok,data:dd};});
+ },function(err){if(timer)clearTimeout(timer);throw err;});
+}
+function ltSameSession0957(sess){
+ var now=ltSession0957();
+ return now.token===sess.token&&now.email===sess.email;
+}
+/* Luong xuat: dung file -> dang nhap -> so du that -> xac nhan (neu chua co co da tra
+   cua dung tai khoan) -> tru diem -> bao theo so that tru. ui tiem duoc de test. */
+function ltDoExport0957(kind,ds,d,ui){
+ ui=ui||{};
+ var T=ltT0957();
+ var setMsg=ui.setMsg||function(){},setHtml=ui.setHtml||setMsg;
+ var confirmFn=ui.confirmFn||function(q){return window.confirm(q)};
+ var downloadFn=ui.downloadFn||ltDownload0957;
+ var buildFn=ui.buildFn||function(){
+  return (kind==="img")?ltCanvasBlob0957(1080,3600,d,"image/png")
+   :ltCanvasBlob0957(1240,1754,d,"image/jpeg",0.92).then(function(jb){
+     return jb.arrayBuffer().then(function(ab){
+      return new Blob([ltPdf0957(new Uint8Array(ab),1240,1754)],{type:"application/pdf"});});});};
+ function loginMsg(){
+  var pre=LG2232==="en"?"/en/":LG2232==="zh"?"/cn/":"/";
+  setHtml(esc(T.login)+" <a href=\""+pre+"tai-khoan.html\">"+esc(T.loginBtn)+"</a>");
+  return {state:"login"};}
+ return Promise.resolve().then(buildFn).then(function(blob){
+  var sess=ltSession0957();
+  if(!sess.token||!sess.email)return loginMsg();
+  var ref=ltRefFor0957(sess.acctKey,ltChartKey0957(ds));
+  var paidFlag=ltPaidFlag0957(sess.acctKey,ref);
+  return ltFetchJson0957("https://api.lll.vn/me",sess.token,null,15000).then(function(me){
+   if(!ltSameSession0957(sess)){setMsg(T.sessionChanged);return {state:"session-changed",ref:ref};}
+   if(me.status===401)return loginMsg();
+   var user=me.data&&me.data.user;
+   if(!me.ok||!user||typeof user.email!=="string"||typeof user.points!=="number"){
+    setMsg(T.failBeforeCharge);return {state:"error-before-charge",ref:ref};}
+   if(user.email.trim().toLowerCase()!==sess.email.trim().toLowerCase()){
+    setMsg(T.sessionChanged);return {state:"session-changed",ref:ref};}
+   var balanceBefore=user.points;
+   if(!paidFlag){
+    var q=T.confirm1+T.confirmBal+balanceBefore+T.confirmAfter+Math.max(0,balanceBefore-10)+"."+T.confirmFree;
+    if(!confirmFn(q))return {state:"cancelled",ref:ref,balanceBefore:balanceBefore};}
+   return ltFetchJson0957("https://api.lll.vn/wallet/spend",sess.token,{points:10,ref:ref},20000)
+   .then(function(res){
+    var dd=res.data||{};
+    if(res.ok&&dd.ok!==false){
+     ltClearPending0957(ref,sess.email);
+     var after=(typeof dd.balance==="number")?dd.balance:null;
+     var finish=function(balanceAfter){
+      var charged=null;
+      if(dd.charged===true||dd.charged===10)charged=10;
+      else if(dd.charged===false||dd.charged===0||dd.duplicate===true)charged=0;
+      else if(typeof balanceAfter==="number"){
+       var delta=balanceBefore-balanceAfter;
+       if(delta===10)charged=10;else if(delta===0)charged=0;}
+      if(!ltSameSession0957(sess)){setMsg(T.sessionChanged);
+       return {state:"session-changed",ref:ref,charged:charged,balanceBefore:balanceBefore,balanceAfter:balanceAfter};}
+      ltMarkPaid0957(sess.email,sess.acctKey,ref,balanceAfter);
+      downloadFn(blob,kind==="img"?"lo-trinh-cuoc-doi.png":"lo-trinh-cuoc-doi-a4.pdf");
+      setMsg(charged===10?T.done10:charged===0?T.done0
+       :(typeof balanceAfter==="number"?T.doneUnknown.replace("{bal}",balanceAfter):T.doneUnknownNoBal));
+      return {state:"ok",ref:ref,charged:charged,balanceBefore:balanceBefore,balanceAfter:balanceAfter};};
+     if(after!==null)return finish(after);
+     return ltFetchJson0957("https://api.lll.vn/me",sess.token,null,15000)
+      .then(function(me2){var u2=me2.data&&me2.data.user;
+       return finish(u2&&typeof u2.points==="number"?u2.points:null);})
+      .catch(function(){return finish(null);});
+    }
+    if(dd.error==="insufficient"){ltClearPending0957(ref,sess.email);
+     setMsg(T.insufficient);return {state:"insufficient",ref:ref,balanceBefore:balanceBefore};}
+    if(res.status===401){ltQueuePending0957(ref,sess.email);return loginMsg();}
+    /* loi may chu khong ro da tru hay chua: doi soat, khong khang dinh chua tru */
+    ltQueuePending0957(ref,sess.email);
+    setMsg(T.failAmbiguous);return {state:"ambiguous",ref:ref,balanceBefore:balanceBefore};
+   },function(){
+    /* timeout/mat mang sau khi da goi tru: co the da tru, xep hang doi soat cung ref */
+    ltQueuePending0957(ref,sess.email);
+    if(!ltSameSession0957(sess)){setMsg(T.sessionChanged);return {state:"session-changed",ref:ref};}
+    setMsg(T.failAmbiguous);return {state:"ambiguous",ref:ref,balanceBefore:balanceBefore};
+   });
+  },function(){
+   /* chua goi tru diem: khang dinh chua tru la dung */
+   setMsg(T.failBeforeCharge);return {state:"error-before-charge",ref:ref};});
+ }).catch(function(){
+  setMsg(T.failBuild);return {state:"build-error"};});
+}
+function dhLoTrinh0957(ds,ctx,scored){
+ try{
+  var slot=document.getElementById("lsAskSlot1902");if(!slot||document.getElementById("lsLoTrinh0957"))return;
+  var T=ltT0957(),d=ltBuild0957(ds,ctx,scored);
+  try{localStorage.removeItem("dhtl_lo_trinh_paid");}catch(e){}
+  if(!ltSession0957().token)ltPurgePaid0957(); /* da dang xuat: co da tra khong con dung duoc */
+  try{
+   if(typeof window!=="undefined"&&window.addEventListener&&!window.__lt0957Storage){
+    window.__lt0957Storage=true;
+    window.addEventListener("storage",function(e){
+     if(e&&(e.key==="dhtl_session"||e.key===null)&&!ltSession0957().token)ltPurgePaid0957();});}
+  }catch(e){}
+  var sec=document.createElement("section");sec.id="lsLoTrinh0957";
+  sec.setAttribute("aria-label",T.title);
+  sec.innerHTML="<button type=\"button\" id=\"lsLoTrinhBtn0957\" style=\"display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;padding:14px 16px;border-radius:14px;border:2px solid #8a6d1f;background:#fff7e0;color:#2b2118;font:inherit;font-size:17px;font-weight:800;cursor:pointer\">"+esc(T.btn)+"</button>"
+   +"<div id=\"lsLoTrinhBox0957\" hidden style=\"margin-top:14px\">"
+   +"<p style=\"margin:0 0 10px\"><b>"+esc(T.preview)+"</b></p>"
+   +"<canvas id=\"lsLoTrinhCv0957\" width=\"794\" height=\"1123\" style=\"width:100%;height:auto;border:1px solid #d8bd82;border-radius:12px;background:#f7ecd2\" role=\"img\" aria-label=\""+esc(T.title)+"\"></canvas>"
+   +"<p style=\"margin:10px 0\">"+esc(T.paidNote)+"</p>"
+   +"<div style=\"display:grid;grid-template-columns:1fr 1fr;gap:10px\">"
+   +"<button type=\"button\" id=\"lsLoTrinhImg0957\" style=\"min-height:54px;padding:12px;border-radius:12px;border:0;background:#8a6d1f;color:#fff;font:inherit;font-size:16px;font-weight:800;cursor:pointer\">"+esc(T.dlImg)+"</button>"
+   +"<button type=\"button\" id=\"lsLoTrinhPdf0957\" style=\"min-height:54px;padding:12px;border-radius:12px;border:2px solid #8a6d1f;background:#fff;color:#2b2118;font:inherit;font-size:16px;font-weight:800;cursor:pointer\">"+esc(T.dlPdf)+"</button></div>"
+   +"<p id=\"lsLoTrinhMsg0957\" aria-live=\"polite\" style=\"margin:10px 0 0;font-weight:700\"></p></div>";
+  slot.appendChild(sec);
+  var box=sec.querySelector("#lsLoTrinhBox0957"),msg=sec.querySelector("#lsLoTrinhMsg0957");
+  var busy=false;
+  sec.querySelector("#lsLoTrinhBtn0957").addEventListener("click",function(){
+   box.hidden=!box.hidden;
+   if(!box.hidden){var cv=sec.querySelector("#lsLoTrinhCv0957");
+    try{ltDraw0957(cv.getContext("2d"),794,1123,d)}catch(e){msg.textContent=T.failBuild}
+    box.scrollIntoView({block:"start"});}});
+  function doExport(kind){
+   if(busy)return;busy=true;msg.textContent="";
+   ltDoExport0957(kind,ds,d,{
+    setMsg:function(t){msg.textContent=t},
+    setHtml:function(h){msg.innerHTML=h}
+   }).then(function(){busy=false;},function(){busy=false;msg.textContent=T.failAmbiguous;});
+  }
+  sec.querySelector("#lsLoTrinhImg0957").addEventListener("click",function(){doExport("img")});
+  sec.querySelector("#lsLoTrinhPdf0957").addEventListener("click",function(){doExport("pdf")});
+ }catch(e){}
+}
+
 var auto2058=null,sess2058="";try{sess2058=localStorage.getItem("dhtl_session")||""}catch(e){}
 function curSess2058(){try{return localStorage.getItem("dhtl_session")||""}catch(e){return ""}}
 function clearAuto2058(){if(!form)return;filling=true;
