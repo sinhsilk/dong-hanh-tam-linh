@@ -1366,6 +1366,33 @@ function bindAskMore(){var a=$('askMore');if(!a)return;a.addEventListener('click
   if(JSON.parse(sessionStorage.getItem('dhtl_draft_hoi')||'{}').q!==draft)throw new Error('luu hong');
  }catch(e){ev.preventDefault();var m=$('askMsg');m.textContent=S.draftfail;m.style.display='block';}});}
 
+
+function lhNgaySai1916(q){/*lhNgayVon1916 chan ngay khong ton tai moi lich lien quan*/
+ if(!q)return '';
+ function dim(m,y){return [31,((y%4===0&&y%100!==0)||y%400===0)?29:28,31,30,31,30,31,31,30,31,30,31][m-1];}
+ function bad(d,m,y,raw){if(m<1||m>12||d<1)return raw;var mx=(m===2&&!y)?29:dim(m,y||2027);return d>mx?raw:'';}
+ var s=String(q),m,re=/(?<!\d)(\d{4})[\/-](\d{1,2})[\/-](\d{1,2})(?!\d)/g;
+ while((m=re.exec(s))!==null){var r2=bad(+m[3],+m[2],+m[1],m[0]);if(r2)return r2;}
+ s=s.replace(/(?<!\d)\d{4}[\/-]\d{1,2}[\/-]\d{1,2}(?!\d)/g,' ');
+ re=/(?<!\d)(\d{1,2})[\/.\-](\d{1,2}|\d{4})(?:[\/.\-](\d{4}))?(?!\d)/g;
+ while((m=re.exec(s))!==null){var raw=m[0],r='';
+  if(m[2].length===4&&!m[3]){if(+m[1]<1||+m[1]>12)r=raw;}
+  else if(LANG==='en'&&+m[1]<=12&&+m[2]>12)r=bad(+m[2],+m[1],m[3]?+m[3]:0,raw);
+  else r=bad(+m[1],+m[2],m[3]?+m[3]:0,raw);
+  if(r)return r;}
+ var mon={january:1,february:2,march:3,april:4,may:5,june:6,july:7,august:8,september:9,october:10,november:11,december:12,jan:1,feb:2,mar:3,apr:4,jun:6,jul:7,aug:8,sep:9,sept:9,oct:10,nov:11,dec:12};
+ re=/\b(january|february|march|april|may|june|july|august|september|october|november|december|jan|feb|mar|apr|jun|jul|aug|sep|sept|oct|nov|dec)\.?\s+(\d{1,2})(?:st|nd|rd|th)?,?\s+(\d{4})\b/gi;
+ while((m=re.exec(s))!==null){var r3=bad(+m[2],mon[m[1].toLowerCase()],+m[3],m[0]);if(r3)return r3;}
+ re=/\b(\d{1,2})(?:st|nd|rd|th)?\s+(january|february|march|april|may|june|july|august|september|october|november|december|jan|feb|mar|apr|jun|jul|aug|sep|sept|oct|nov|dec)\.?\s+(\d{4})\b/gi;
+ while((m=re.exec(s))!==null){var r5=bad(+m[1],mon[m[2].toLowerCase()],+m[3],m[0]);if(r5)return r5;}
+ re=/(?:(\d{4})年)?(\d{1,2})月(\d{1,2})日/g;
+ while((m=re.exec(s))!==null){var r4=bad(+m[3],+m[2],m[1]?+m[1]:0,m[0]);if(r4)return r4;}
+ return '';}
+function lhNgayMsg1916(raw){/*lhNgayVon1916*/
+ if(LANG==='en')return 'The date '+raw+' does not exist. Please correct that date and cast again; nothing was sent and no points were charged.';
+ if(LANG==='cn')return '日期 '+raw+' 不存在。请改对这个日期再起卦；尚未发送，也没有扣点。';
+ return 'Ngày '+raw+' không tồn tại. Con sửa lại đúng ngày rồi lập quẻ nhé; thầy chưa gửi đi và chưa trừ điểm của con.';}
+
 function bindDeep(){var box=$('lhDeepBox');if(!box||!lastBang)return;
  box.querySelectorAll('[data-lh-topic]').forEach(function(b){
   b.addEventListener('click',function(){lhTopic=b.getAttribute('data-lh-topic');
@@ -1407,6 +1434,9 @@ $('lap').addEventListener('click',function(){
  setCrisis(false);
  var qok=LANG==='cn'?q.replace(/\s/g,'').length>=6:q.split(/\s+/).filter(Boolean).length>=4;
  if(!qok){showErr('viecMsg',S.errq,'viec');return;}
+ var _ns1916='';try{if(window.dhNgayChan2129)_ns1916=window.dhNgayChan2129(q,LANG==='cn'?'zh':LANG)||'';}catch(e){}/*lhNgayVon1916*/
+ if(!_ns1916){var _bad1916=lhNgaySai1916(q);if(_bad1916)_ns1916=lhNgayMsg1916(_bad1916);}
+ if(_ns1916){showErr('viecMsg',_ns1916,'viec');return;}
  $('viecMsg').style.display='none';
  var bang=null,html='',summary='';
  if(mode==='don'){
