@@ -9,7 +9,16 @@ globalThis.dhSoTien1813=function(raw,unit){/*tienChuanHoa1813: mot bo chuan hoa 
 /*yteChecker5_2313: thay khop/hut thai/dinh chi thai/may tao nhip/thong tim/trong rang/filler/sinh thiet/choc oi/truyen dich/doi thuoc/nha si/tam soat/MRI en/zh + cap cuu dau nguc/chay mau/kho tho/ngat/co giat/di vien ER + cat thuan nhat/nghieng/uu tien + hoan doi bao cao hai chieu + thu sai/ngay qua*/
 /*yteChecker6_2330: cong khach AB + hoi thoi gian bat ky + thuoc/CT/Xquang/cat chi/gay me/kich sinh/bom tinh trung/lay trung/ruot thua/tui mat/thoat vi/van tim/nong mach/binh vien/bac sy en/zh + cap cuu dot quy/ngo doc/ran/dien/duoi/thai ra mau/sot cung co/dau bung cung phu dinh theo trieu chung + cat moi de xuat ngay sau canh bao + bao cao khac nam/2 hanh dong/phieu xet nghiem/sinh con/2yue31hao/thu tat HTML/ngay am*/
 function dhYTeFold(t){return String(t||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d");}
-function dhYTeStripBusiness(t){return String(t||"")
+/*khachThuLuan2258v2closure: strip kinh doanh trong closure dhYTeStripBusiness, keHtml2158 goi noi bo cung qua; khau co tran khong go fail-closed*/
+function dhKh2258v2Strip(t){var s=String(t||"").normalize("NFC");
+ s=s.replace(/(?:xuất|xuat|nhập|nhap)\s+(?:khẩu|khau)(?:\s+(?:có|co))?(?=\s|$|[.,;!?:)\]"'\/…}-])/gi," bizvi ");
+ s=s.replace(/(?:khẩu|khau)\s+(?:có|co)\s+(?:chữ|chu)\s+(?:ký|ky)(?:\s+(?:(?:khách|khach)(?:\s+(?:hàng|hang))?|(?:hợp|hop)\s+(?:đồng|dong)|(?:đơn|don)\s+(?:hàng|hang)|(?:bên|ben)\s+(?:mua|bán|ban|nhận|nhan|giao)))?/gi," bizvi ");
+ s=s.replace(/(?:chữ|chu)\s+(?:ký|ky)\s+(?:(?:khách|khach)(?:\s+(?:hàng|hang))?|(?:hợp|hop)\s+(?:đồng|dong)|(?:đơn|don)\s+(?:hàng|hang)|(?:bên|ben)\s+(?:mua|bán|ban|nhận|nhan|giao))/gi," bizvi ");
+ s=s.replace(/(?:ký|ky)\s+(?:(?:hợp|hop)\s+(?:đồng|dong)|(?:đơn|don)\s+(?:hàng|hang))/gi," bizvi ");
+ s=s.replace(/khẩu\s+có(?=[\s.,;!?:)\]"'\/…}-]|$)/gi," bizvi ");
+ s=s.replace(/(?:sổ|so)\s+(?:đơn|don)\s+(?:hàng|hang)/gi," bizvi ");
+ return s;}
+function dhYTeStripBusiness(t){t=dhKh2258v2Strip(t);return String(t||"")
  .replace(/Danh sách chỉ có đúng một ngày là [^.]*\./g,"")/*khachThuLuan0458chonNgayTot: cau noi bo danh sach 1 ngay, y te that noi khac van chan*/
  .replace(/(^|[\s.,;:!?()"'])mợ(\s+họ)?(?=\s+(?:[A-ZÀ-Ỹ]|hứa|của|nói|cho|gửi|đưa|bảo|dặn|giúp|phụ|hỗ trợ))/gi,"$1người thân")/*khachThuLuan2158chonNgayTot: mo ho hang khong phai mo phau thuat*/
  .replace(/(^|\s)[Mm]o\s+ho(?=\s+[A-Z][a-z]+\s+[A-Z][a-z]+\s+hua\s+ho\s+tro)/g,"$1nguoi than")/*khachThuLuan2158chonNgayTot*/
