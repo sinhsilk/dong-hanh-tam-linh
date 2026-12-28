@@ -34,7 +34,45 @@ function pickWeek(cards,weekKey,birth){
   });
   return out;
 }
+/*timBaiTy0833: tuoi/thang/nam neo tieu de nguyen dau, Ty khac Ty, chua co bai bao ro khong tra bai gan*/
+var BV_ZOD0833=['tý','sửu','dần','mão','thìn','tỵ','ngọ','mùi','thân','dậu','tuất','hợi'];
+var bvIntentLast0833=null;
+function bvIntent0833(q){
+ var raw=String(q||'').toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+ var zod=null,zodNorm=null,month=null,years=[];
+ var zn=BV_ZOD0833.map(function(z){return norm(z)});
+ raw.forEach(function(w,i){
+  if(!zod&&BV_ZOD0833.indexOf(w)>-1)zod=w;
+  if(!zod&&!zodNorm&&(raw[i-1]==='tuổi'||raw[i-1]==='tuoi')&&w===norm(w)&&zn.indexOf(w)>-1)zodNorm=w;
+  if((w==='tháng'||w==='thang')&&raw[i+1]&&/^\d{1,2}$/.test(raw[i+1])){var m=parseInt(raw[i+1],10);if(m>=1&&m<=12)month=m}
+  if(/^(19|20)\d{2}$/.test(w)&&years.indexOf(w)<0)years.push(w);
+ });
+ var hasTuoi=raw.indexOf('tuổi')>-1||raw.indexOf('tuoi')>-1;
+ if(!((hasTuoi&&(zod||zodNorm))||month!==null||(hasTuoi&&years.length)))return null;
+ var rest=raw.filter(function(w){return ['tuổi','tuoi','tháng','thang','năm','nam'].indexOf(w)<0&&w!==zod&&w!==zodNorm&&!(month!==null&&/^\d{1,2}$/.test(w)&&parseInt(w,10)===month)&&years.indexOf(w)<0});
+ return {zod:zod,zodNorm:zodNorm,month:month,years:years,rest:rest};
+}
+function bvStruct0833(it,c){
+ var title=String(c.a||'').toLowerCase();
+ var tw=' '+title.replace(/[^\p{L}\p{N}]+/gu,' ')+' ';
+ var ntw=' '+norm(title).replace(/[^a-z0-9]+/g,' ')+' ';
+ if(it.zod&&tw.indexOf(' '+it.zod+' ')<0)return false;
+ if(it.zodNorm&&ntw.indexOf(' '+it.zodNorm+' ')<0)return false;
+ if(it.month!==null&&tw.indexOf(' tháng '+it.month+' ')<0&&ntw.indexOf(' thang '+it.month+' ')<0)return false;
+ for(var i=0;i<it.years.length;i++)if(tw.indexOf(' '+it.years[i]+' ')<0)return false;
+ var all=' '+norm(c.a+' '+c.x+' '+c.t).replace(/[^a-z0-9]+/g,' ')+' ';
+ return it.rest.every(function(w){return all.indexOf(' '+norm(w)+' ')>-1});
+}
+function bvLabel0833(it){
+ var p=[];
+ if(it.zod)p.push('tuổi '+it.zod.charAt(0).toUpperCase()+it.zod.slice(1));
+ else if(it.zodNorm)p.push('tuổi '+BV_ZOD0833.filter(function(z){return norm(z)===it.zodNorm}).map(function(z){return z.charAt(0).toUpperCase()+z.slice(1)}).join('/'));
+ if(it.month!==null)p.push('tháng '+it.month);
+ if(it.years.length)p.push('năm '+it.years.join(', '));
+ return p.join(' ');
+}
 function searchCards(cards,q,topic,nha){
+  var _it0833=bvIntent0833(q);bvIntentLast0833=_it0833;
   var nq=norm(q).split(/[^a-z0-9]+/).filter(Boolean);
   var nhaRe=null;
   if(nha!==null&&nha!==undefined){
@@ -45,6 +83,7 @@ function searchCards(cards,q,topic,nha){
   cards.forEach(function(c,i){
     if(topic&&topic!=='Tất cả'&&canon(c.t)!==canon(topic))return;
     if(nhaRe&&!nhaRe.test(c.h))return;
+    if(_it0833&&!bvStruct0833(_it0833,c))return;
     if(nq.length){
       var ti=norm(c.a),all=ti+' '+norm(c.x)+' '+norm(c.t);
       var sc=0;
@@ -89,6 +128,7 @@ function render(){
       +(results.length>shown.length?' Đang hiện '+shown.length+' bài đầu.':'')
     :'';
   emptyEl.style.display=results.length?'none':'block';
+  if(!results&&bvIntentLast0833){var _p=emptyEl.querySelector('p');if(_p)_p.textContent='Thầy chưa có bài về '+bvLabel0833(bvIntentLast0833)+' trong kho bài viết. Thầy không lấy bài tuổi khác hay tháng khác thay vào. Con thử đổi con giáp, tháng hoặc năm nhé.'}
   moreEl.style.display=results.length>shown.length?'block':'none';
   if(results.length>shown.length)moreEl.textContent='Xem thêm bài (còn '+(results.length-shown.length)+' bài)';
 }
