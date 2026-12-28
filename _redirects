@@ -16,3 +16,6 @@
 # cfPages1138: Pages khong ho tro domain-level redirect trong _redirects
 # (www -> apex phai bang zone Redirect Rule tao TRUOC khi gan www,
 # xem checklist muc 5/8; khong ghi o day).
+# seoGopCung2324: hub cung hoang dao, slash/html ve clean
+/cung-hoang-dao/ /cung-hoang-dao 301
+/cung-hoang-dao.html /cung-hoang-dao 301
