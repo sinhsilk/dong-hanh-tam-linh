@@ -9938,9 +9938,9 @@ function dhCardNLB95Html(r){
  }catch(e){}
 
 })();
-/*suaLuanVong3: sua vong3 28/12 - layer append cuoi file/trang (ban 0912 trong dai-tu nam trong ham khong chay, cache immutable giu ban cu theo query), cap cuu 115 thang chon-ngay-kham moi kind ke ca dau tuc nguc don doc khi tinh day, trieu chung chi trong mo khong kich hoat, fixObj paras/reading truoc question, chuoi moc phi than so, payer hoi thay, bo mau thuan xin xam, manh rong kinh dich, tham chieu treo SDT.*/
+/*suaLuanVong4: sua vong4 28/12 theo Checker suaLuanVong3 FAIL - emerg nhan tieng Anh/Trung (chest pain/shortness of breath, xiong tong/hu xi kun nan) va tra cap cuu dung ngon ngu trang en/cn, mo thuan phay mot cau tach clause mo/tinh theo phay + phu dinh khong kich hoat oan, khong dau tinh day dau tuc nguc voi prefix giac mo kich hoat (fold truoc loc clause), tim dap thinh thich + mo hoi lanh kich hoat, fixObj phi plain Phi 9,5 trieu/thang tu... vao chuoi moc.*/
 ;(function(){
- if(typeof window==="undefined"){try{globalThis.window=globalThis;}catch(e){return;}}window.__suaLuanVong3=1;/*suaLuan0835: chay lai moi file de boc lai ham y te bi ghi de*/
+ if(typeof window==="undefined"){try{globalThis.window=globalThis;}catch(e){return;}}window.__suaLuanVong4=1;/*suaLuan0835: chay lai moi file de boc lai ham y te bi ghi de*/
  function S(x){return String(x==null?"":x);}
  function fold(x){return S(x).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/đ/g,"d");}
  function num(x){if(x==null)return 0;var v=S(x).trim();if(/^\d{1,3}(\.\d{3})+(,\d+)?$/.test(v))v=v.replace(/\./g,"");return parseFloat(v.replace(",","."))||0;}
@@ -9991,6 +9991,10 @@ function dhCardNLB95Html(r){
    if(pmL)phi=num(pmL[1])+num(pmL[2])+num(pmL[3]);}
   if(!phi){var pm3=s.match(/phí[^.;]*?(\d+(?:[.,]\d+)?)\s*\+\s*(\d+(?:[.,]\d+)?)(?:\s*\+\s*(\d+(?:[.,]\d+)?))?\s*=\s*(\d+(?:[.,]\d+)?)\s*triệu/i);
    if(pm3)phi=num(pm3[4]);}
+  if(!phi){var pmP=s.match(/phí\s*(?:là|:)?\s*(\d+(?:[.,]\d+)?)\s*triệu\s*(?:\/\s*tháng|mỗi tháng|một tháng)(?:\s*(?:kể\s+)?từ\s+(?:tháng\s*)?(\d{1,2}\/\d{1,2}\/\d{4}|\d{1,2}\/\d{4}))?/i);
+   if(pmP){phi=num(pmP[1]);phiFrom=pmP[2]||"";}}
+  if(phi&&!phiFrom){var pmF=s.match(/phí[^.;]{0,60}?triệu\s*(?:\/\s*tháng|mỗi tháng)\s*(?:kể\s+)?từ\s+(?:tháng\s*)?(\d{1,2}\/\d{1,2}\/\d{4}|\d{1,2}\/\d{4})/i);
+   if(pmF)phiFrom=pmF[1];}
   var gopBM=s.match(/(?:đường b|phương án b|\bb\b)[^.;]{0,60}?góp giảm(?: còn)?\s+(\d+(?:[.,]\d+)?)\s*triệu/i);
   return {luong:luong,chi:chi,danh:danh,du:(luong&&chi)?luong-chi:0,
    hua:huaM?num(huaM[1]):0,huaFrom:huaM?huaM[2]:"",phi:Math.round(phi*10)/10,phiFrom:phiFrom,
@@ -10018,10 +10022,10 @@ function dhCardNLB95Html(r){
   ev.sort(function(a,b){return a.k-b.k;});var cur=mo.du;
   ev.forEach(function(e){cur=Math.round((cur+e.d)*10)/10;vals.push(cur);});return vals;}
  /* ---------- sua van ban luan ---------- */
- var _seenV3=null;
- var _appendOkV3=true;
- function appendChot(out,sentence){if(!_appendOkV3)return out;if(out.indexOf(sentence.slice(0,40))>=0)return out;
-   if(_seenV3){var k=sentence.slice(0,60);if(_seenV3[k])return out;_seenV3[k]=1;}
+ var _seenV4=null;
+ var _appendOkV4=true;
+ function appendChot(out,sentence){if(!_appendOkV4)return out;if(out.indexOf(sentence.slice(0,40))>=0)return out;
+   if(_seenV4){var k=sentence.slice(0,60);if(_seenV4[k])return out;_seenV4[k]=1;}
    if(/Thầy chốt:/.test(out))return out.replace(/(Thầy chốt:[^]*?)(\n\n|$)/,function(m0,a,b){return a+" "+sentence+b;});
    return out.replace(/\s*$/,"")+"\n\n"+sentence;}
  function fixText(story,text){var t=S(story),out=S(text);if(!out)return out;
@@ -10221,47 +10225,84 @@ function dhCardNLB95Html(r){
       fmt(mo.du-num(thueM[1]))+" triệu/tháng.");}
   }
   return out.replace(/hứa hứa\s+/g,"hứa ").replace(/�/g,"“");}
- function fixObj(story,r){if(!r||typeof r!=="object")return r;_seenV3={};
-  _appendOkV3=true;
+ function fixObj(story,r){if(!r||typeof r!=="object")return r;_seenV4={};
+  _appendOkV4=true;
   if(Array.isArray(r.paras))r.paras=r.paras.map(function(p){return fixText(story,p);});
   if(r.reading)r.reading=fixText(story,r.reading);
   ["opening","summary","closing"].forEach(function(k){if(r[k])r[k]=fixText(story,r[k]);});
   if(Array.isArray(r.sections))r.sections=r.sections.map(function(sec){
    if(sec&&typeof sec==="object"&&sec.body)sec.body=fixText(story,sec.body);return sec;});
   if(Array.isArray(r.sugs))r.sugs=r.sugs.map(function(p){return fixText(story,p);});
-  _appendOkV3=false;
+  _appendOkV4=false;
   if(r.question)r.question=fixText(story,r.question);
-  _appendOkV3=true;_seenV3=null;return r;}
- window.__dhSuaVong3={normAB:normAB,fixText:fixText,fixObj:fixObj,partnerOf:partnerOf,payerOf:payerOf};
+  _appendOkV4=true;_seenV4=null;return r;}
+ window.__dhSuaVong4={normAB:normAB,fixText:fixText,fixObj:fixObj,partnerOf:partnerOf,payerOf:payerOf,emerg:null,pageLang:null};
  /* ---------- cong y te ---------- */
- var _namesV3=["dhYTeCanhBao","dhYTeCanhBaoAB","dhYTeFormChan","dhYTeCatDeXuat","dhYTeCapCuu","dhAB2115","dhNgayHanhDong2129","laAB2218","nhaODoiB","dhNgayChan2129"];
- _namesV3.forEach(function(n){try{var v=eval(n);if(typeof v==="function")window[n]=v;}catch(e){}});
+ var _namesV4=["dhYTeCanhBao","dhYTeCanhBaoAB","dhYTeFormChan","dhYTeCatDeXuat","dhYTeCapCuu","dhAB2115","dhNgayHanhDong2129","laAB2218","nhaODoiB","dhNgayChan2129"];
+ _namesV4.forEach(function(n){try{var v=eval(n);if(typeof v==="function")window[n]=v;}catch(e){}});
  var _cb=window.dhYTeCanhBao,_ab=window.dhYTeCanhBaoAB,_form=window.dhYTeFormChan,
      _cat=window.dhYTeCatDeXuat,_cap=window.dhYTeCapCuu;
+ function pageLang(lang){
+  try{var p=(typeof location!=="undefined"&&location.pathname)||"";
+   if(/(^|\/)en(\/|$)/.test(p))return "en";
+   if(/(^|\/)(cn|zh)(\/|$)/.test(p))return "zh";}catch(e){}
+  var l=S(lang).toLowerCase();
+  if(l.indexOf("en")===0)return "en";
+  if(l.indexOf("zh")===0||l.indexOf("cn")===0)return "zh";
+  if(l.indexOf("vi")===0)return "vi";
+  try{var dl=(document.documentElement&&document.documentElement.lang)||"";
+   if(/^en/i.test(dl))return "en";if(/^(zh|cn)/i.test(dl))return "zh";}catch(e){}
+  return "vi";}
  function emerg(t){var raw=S(t);if(!raw)return false;
-  /* bo cau chi trong mo (khong co dau hieu tinh day that) + cau phu dinh trieu chung */
-  var kept=raw.split(/(?<=[.;\n])/).filter(function(cl){
-   var dream=/(trong mơ|mơ thấy|giấc mơ)/i.test(cl);
-   var wake=/(tỉnh dậy|tỉnh giấc|lúc này|bây giờ|hiện tại|thật sự|ngoài đời|khi tỉnh)/i.test(cl);
-   if(dream&&!wake)return false;
-   return true;}).join(" ");
-  kept=kept.replace(/không (?:còn )?(?:đau|tức) ngực[^.;]*/gi," ")
-           .replace(/không khó thở[^.;]*/gi," ")
-           .replace(/tỉnh dậy[^.;]{0,40}(?:bình thường|khỏe|không sao|ổn)[^.;]*/gi," ");
-  var f=fold(kept);
-  var chest=/(dau (?:tuc )?nguc|tuc nguc|nang nguc|de nang nguc|nguc dau|nguc tuc|dau that nguc)/.test(f);
-  var breath=/(kho tho|hut hoi|tho khong noi|tho gap|nghet tho|tho kho)/.test(f);
-  var sweat=/(va mo hoi|toat mo hoi|mo hoi lanh|mo hoi van)/.test(f);
-  var heart=/(tim dap nhanh|tim dap manh|trong nguc|hoi hop.*tim|nhip tim nhanh)/.test(f);
-  var radiate=/(lan (?:sang )?(?:tay|vai|ham|co)|chay (?:sang|xuong) (?:tay|vai))/.test(f);
-  var faint=/(choang|ngat|sap nga|moi tim|mat mo)/.test(f);
-  if(!chest&&!breath&&!sweat&&!heart)return false;
-  try{if(_cap&&_cap(kept))return true;}catch(e){}
-  if(chest)return true;
-  if(breath&&(sweat||heart||radiate||faint||/(tinh day|lúc này|bay gio|hien tai|that su)/.test(f)||!/(trong mo|mo thay)/.test(f)))return true;
+  /* fold truoc loc clause: khong dau 'tinh day dau tuc nguc' van nhan; tach clause theo phay/cham phay/cham */
+  var f0=fold(raw).replace(/\s+(tinh day|tinh giac|woke up|醒来)/g,", $1");
+  var clauses=f0.split(/[.;\n,，、:：!?！？]+|\bbut\b|\bhowever\b|\bnhung\b|tuy nhien|但是|然而|可是|不过/);
+  var inDream=false,kept=[];
+  clauses.forEach(function(cl){cl=cl.trim();if(!cl)return;
+   var meta=/(vua ke|ke|noi ve|hoi ve|describe|telling)[^,;]{0,24}(giac mo|dream)|giac mo cua con|my dream (?:was|is) about/.test(cl);
+   var dream=!meta&&/(trong mo|mo thay|nam mo|mo la|dem qua mo|giac mo|in (?:my |a |the )?dream|dreamt|dreamed|had a dream|梦里|梦中|梦见|做梦|梦到|一个梦)/.test(cl);
+   var strongWake=/(tinh day|tinh giac|khi tinh|luc tinh|woke up|waking up|awake|醒来|醒后|醒了)/.test(cl);
+   var weakWake=/(luc nay|bay gio|hien tai|that su|ngoai doi|thuc te|right now|currently|\bnow\b|现在|此刻)/.test(cl);
+   if(strongWake)inDream=false;
+   else if(dream)inDream=true;
+   else if(weakWake)inDream=false;
+   if(inDream)return;
+   var neg=/(khong (?:con )?(?:dau|tuc nguc|kho tho|hut hoi)|khong dau|het dau|khong sao|binh thuong|nguoi khoe|khoe lai|no (?:chest )?pain|no longer|not in pain|feel(?:ing)? fine|breathing (?:is )?normal|没有胸痛|不痛|没事|呼吸正常|一切正常)/.test(cl);
+   if(neg&&!/(^|\s)(van|still)(\s|$)|仍然|还是/.test(cl))return;
+   kept.push(cl);});
+  var f=kept.join(" ");
+  var chest=/(dau (?:tuc |that )?nguc|tuc nguc|nang nguc|de nang nguc|nguc dau|nguc tuc|dau that nguc|chest (?:pain|tightness|pressure|discomfort|hurts|aching)|pain in (?:my )?chest|胸痛|胸闷|胸口痛|心口痛|胸部疼痛|胸口闷)/.test(f);
+  var breath=/(kho tho|hut hoi|tho khong noi|tho gap|nghet tho|tho kho|shortness of breath|short of breath|difficulty breathing|hard to breathe|can'?t breathe|cannot breathe|unable to breathe|breathless|gasping|呼吸困难|呼吸困難|喘不过气|喘不上气|呼吸急促|呼吸不畅|气短)/.test(f);
+  var sweat=/(va mo hoi|toat mo hoi|mo hoi lanh|mo hoi van|cold sweat|sweating|clammy|冷汗|冒冷汗|出冷汗)/.test(f);
+  var heart=/(tim dap (?:nhanh|manh|thinh thich|don dap|loan)|tim thinh thich|dap thinh thich|hoi hop[^.;]{0,20}tim|nhip tim (?:nhanh|loan)|heart[^.;]{0,16}(?:pounding|racing)|pounding heart|palpitations|心跳加速|心跳很快|心跳剧烈|心慌|心悸)/.test(f);
+  var radiate=/(lan (?:sang )?(?:tay|vai|ham|co)|chay (?:sang|xuong) (?:tay|vai)|radiat\w*[^.;]{0,24}(?:arm|jaw|shoulder)|放射|牵涉[^，。；]{0,8}(?:手臂|下巴|肩))/.test(f);
+  var faint=/(choang|ngat|sap nga|chong mat|faint|dizzy|lightheaded|passed out|unconscious|头晕|晕倒|眩晕|昏迷)/.test(f);
+  if(chest||breath)return true;
+  if(sweat&&heart)return true;
   if((sweat||heart)&&(radiate||faint))return true;
+  if(!sweat&&!heart&&!faint){try{if(_cap&&_cap(f))return true;}catch(e){}return false;}
+  try{if(_cap&&_cap(f))return true;}catch(e){}
   return false;}
- function emergText(lang){
+ function emergKeptRaw(t){var raw=S(t);if(!raw)return raw;
+  var rawC=raw.replace(/\s+(tỉnh dậy|tỉnh giấc|tinh day|tinh giac|woke up|醒来)/gi,", $1");
+  var clauses=rawC.split(/[.;\n,，、:：!?！？]+|\bbut\b|\bhowever\b|\bnhưng\b|\bnhung\b|tuy nhiên|tuy nhien|但是|然而|可是|不过/i);
+  var inDream=false,keptRaw=[];
+  clauses.forEach(function(clRaw){var cl=fold(clRaw).trim();if(!cl)return;
+   var meta=/(vua ke|ke|noi ve|hoi ve|describe|telling)[^,;]{0,24}(giac mo|dream)|giac mo cua con|my dream (?:was|is) about/.test(cl);
+   var dream=!meta&&/(trong mo|mo thay|nam mo|mo la|dem qua mo|giac mo|in (?:my |a |the )?dream|dreamt|dreamed|had a dream|梦里|梦中|梦见|做梦|梦到|一个梦)/.test(cl);
+   var strongWake=/(tinh day|tinh giac|khi tinh|luc tinh|woke up|waking up|awake|醒来|醒后|醒了)/.test(cl);
+   var weakWake=/(luc nay|bay gio|hien tai|that su|ngoai doi|thuc te|right now|currently|\bnow\b|现在|此刻)/.test(cl);
+   if(strongWake)inDream=false;else if(dream)inDream=true;else if(weakWake)inDream=false;
+   if(inDream)return;
+   var neg=/(khong (?:con )?(?:dau|tuc nguc|kho tho|hut hoi)|khong dau|het dau|khong sao|binh thuong|nguoi khoe|khoe lai|no (?:chest )?pain|no longer|not in pain|feel(?:ing)? fine|breathing (?:is )?normal|没有胸痛|不痛|没事|呼吸正常|一切正常)/.test(cl);
+   if(neg&&!/(^|\s)(van|still)(\s|$)|仍然|还是/.test(cl))return;
+   keptRaw.push(clRaw.trim());});
+  return keptRaw.join(", ");}
+ function dreamOnly(t){var f=fold(t);
+  if(!/(trong mo|mo thay|giac mo|nam mo|dream|梦里|梦中|梦见|做梦|梦到)/.test(f))return false;
+  if(!/(dau (?:tuc )?nguc|kho tho|chest pain|shortness of breath|胸痛|呼吸困难|tim dap thinh thich|mo hoi lanh)/.test(f))return false;
+  return !emerg(t);}
+ function emergText(lang){lang=pageLang(lang);
   if(lang==="en")return "Go to emergency care now: call your local emergency number or go to the nearest emergency department (ER) right away; do not wait for a reading or a lucky day.\n\nIf someone is with you, ask them to go with you and bring your papers and current medicine. If you cannot get there yourself, call the emergency number for help.\n\nThe teacher asks you: have you called the emergency number, or is someone taking you to the emergency department now?";
   if(lang==="zh")return "请立即去急诊：现在就拨打当地急救电话，或去最近的急诊室（ER），不要等论断，也不要等好日子。\n\n若身边有人，请他陪你去，并带上证件和正在服用的药。若你无法自行前往，请拨打急救电话求助。\n\n老师问你：你已经拨打急救电话，或有人正送你去急诊了吗？";
   return "Con đi cấp cứu ngay nhé: gọi 115 hoặc tới khoa cấp cứu gần nhất ngay lúc này, đừng chờ luận hay chờ ngày đẹp. Dấu hiệu con kể là dấu hiệu nguy, thầy không luận giấc mơ hay việc tiền bạc lúc này.\n\nNếu có người bên cạnh, con nhờ người ấy đi cùng và mang theo giấy tờ, thuốc đang dùng. Nếu không tự đi được, con gọi 115 để được hỗ trợ đưa đi, đừng tự lái xe.\n\nThầy hỏi con: con đã gọi 115 hoặc có người đưa con tới khoa cấp cứu chưa?";}
@@ -10277,59 +10318,66 @@ function dhCardNLB95Html(r){
  function explicitMed(t){return MEDACT.test(S(t))||/(bác sĩ|bệnh viện|phòng khám|ung thư|túi mật|ruột thừa|đột quỵ|khó thở|đau ngực|chảy máu|co giật)/i.test(S(t));}
  function warn(t,lang,force,orig){
   if(emerg(t))return emergText(lang);
+  if(dreamOnly(t)&&!medAct(t))return null;
   if(!medAct(t)&&(ORDINARY.test(S(t))||!explicitMed(t)))return null;
   return orig?orig(t,lang,force):null;}
  if(_cb)window.dhYTeCanhBao=function(t,lang,force){return warn(t,lang,force,_cb);};
  if(_ab)window.dhYTeCanhBaoAB=function(t,lang){
   if(emerg(t))return emergText(lang);
+  if(dreamOnly(t)&&!medAct(t))return null;
   if(!medAct(t)&&(ORDINARY.test(S(t))||!explicitMed(t)))return null;
   return _ab(t,lang);};
  if(_form)window.dhYTeFormChan=function(viec,ke,lang){
   if(emerg(viec)||emerg(ke))return true;
   if(medAct(viec)||medAct(ke))return true;
+  if((dreamOnly(viec)||dreamOnly(ke))&&!explicitMed(viec))return false;
   if(ORDINARY.test(S(viec)))return false;
   if(!explicitMed(viec)&&!medAct(ke))return false;
   return _form(viec,ke,lang);};
  if(_cat)window.dhYTeCatDeXuat=function(t,lang,ctx){
   if(emerg(ctx)||emerg(t)&&/115|cấp cứu ngay/i.test(S(t)))return t;
+  if(dreamOnly(ctx))return t;
   if(ctx&&!medAct(ctx)&&(ORDINARY.test(S(ctx))||!explicitMed(ctx)))return t;
   if(!medAct(t)&&(ORDINARY.test(S(t))||!explicitMed(t)))return t;
   return _cat(t,lang,ctx);};
- window.dhYTeCapCuuVong3=emerg;
+ window.dhYTeCapCuuVong4=emerg;window.dhYTeCapCuu=emerg;window.__dhSuaVong4.emerg=emerg;window.__dhSuaVong4.pageLang=pageLang;
  /* ---------- boc cac ham luan neu da co ---------- */
- function wrapObj(name,storyIdx){var orig=window[name];if(typeof orig!=="function"||orig.__suaVong3||/Goc0835/.test(String(orig)))return;
+ function wrapObj(name,storyIdx){var orig=window[name];if(typeof orig!=="function"||orig.__suaVong4||/Goc0835/.test(String(orig)))return;
   var f=function(){var args=[].slice.call(arguments);
    if(typeof args[storyIdx]==="string")args[storyIdx]=normAB(args[storyIdx]);
-   if(emerg(args[storyIdx])){var et=emergText(/\/en\//.test(location.pathname)?"en":/\/cn\//.test(location.pathname)?"zh":"vi");
+   if(emerg(args[storyIdx])){var et=emergText(pageLang());
     return {paras:[et],reading:et,opening:et,summary:et,closing:"",question:""};}
    var r=orig.apply(this,args);return fixObj(args[storyIdx],r);};
-  f.__suaVong3=1;window[name]=f;}
- function wrapText(name,storyIdx){var orig=window[name];if(typeof orig!=="function"||orig.__suaVong3)return;
+  f.__suaVong4=1;window[name]=f;}
+ function wrapText(name,storyIdx){var orig=window[name];if(typeof orig!=="function"||orig.__suaVong4)return;
   var f=function(){var args=[].slice.call(arguments);
    if(typeof args[storyIdx]==="string")args[storyIdx]=normAB(args[storyIdx]);
-   if(emerg(args[storyIdx]))return emergText(typeof args[2]==="string"?args[2]:(/\/en\//.test(location.pathname)?"en":/\/cn\//.test(location.pathname)?"zh":"vi"));
+   if(emerg(args[storyIdx]))return emergText(pageLang(typeof args[2]==="string"?args[2]:""));
    var r=orig.apply(this,args);
    return typeof r==="string"?fixText(args[storyIdx],r):r;};
-  f.__suaVong3=1;window[name]=f;}
+  f.__suaVong4=1;window[name]=f;}
  wrapObj("dhTheXam95",0);wrapObj("dhTheTinhNang95",1);wrapObj("dhTheNLB95",0);
  wrapObj("dhTheQue95",0);wrapObj("dhTheMat95",1);wrapObj("dhTheMoSo95",1);wrapObj("dhTheBaLa95",0);
  wrapText("dhAB2115",0);wrapText("dhNgayHanhDong2129",0);wrapText("laAB2218",0);
  var _nc=window.dhNgayChan2129;
- if(typeof _nc==="function"&&!_nc.__suaVong3){var _ncf=function(t,lang){if(emerg(t))return emergText(lang);return _nc(t,lang);};_ncf.__suaVong3=1;window.dhNgayChan2129=_ncf;}
+ if(typeof _nc==="function"&&!_nc.__suaVong4){var _ncf=function(t,lang){if(emerg(t))return emergText(lang);return _nc(t,lang);};_ncf.__suaVong4=1;window.dhNgayChan2129=_ncf;}
  /* mat khach that tool-reading: cap cuu thang moi kind, an hoi them 10 diem; thuong thi hau xu ly chuoi moc/payer/manh rong tren HTML that */
- if(window.DHToolReading&&typeof window.DHToolReading.mount==="function"&&!window.DHToolReading.mount.__suaVong3){
+ if(window.DHToolReading&&typeof window.DHToolReading.mount==="function"&&!window.DHToolReading.mount.__suaVong4){
   var _mount=window.DHToolReading.mount;
   var _mf=function(opts){var m=_mount(opts);
-   if(m&&typeof m.render==="function"&&!m.render.__suaVong3){var _r=m.render;
+   if(m&&typeof m.render==="function"&&!m.render.__suaVong4){var _r=m.render;
     var _rf=function(data){
      var story=(opts&&opts.contextText)||"";
      var dataText=data?S(data.opening)+" "+S(data.summary)+" "+S(data.closing):"";
      if(emerg(story)){
-      var lang=/\/en\//.test(location.pathname)?"en":/\/cn\//.test(location.pathname)?"zh":"vi";
+      var lang=pageLang();
       if(opts&&opts.resultEl)opts.resultEl.innerHTML='<div class="palmCard"><p>'+emergText(lang).replace(/\n\n/g,"</p><p>")+"</p></div>";
       return true;}
      if(data&&story)try{fixObj(story,data);}catch(e){}
+     var _ctxSave=null;
+     if(story&&dreamOnly(story)&&opts){_ctxSave=opts.contextText;try{opts.contextText=emergKeptRaw(story);}catch(e){}}
      var r=_r(data);
+     if(_ctxSave!==null&&opts)try{opts.contextText=_ctxSave;}catch(e){}
      if(opts&&opts.resultEl&&story){
       var html=S(opts.resultEl.innerHTML);
       if(emerg(story))return r;
@@ -10348,13 +10396,13 @@ function dhCardNLB95Html(r){
        var askIdx=html.indexOf("Hỏi thầy thêm");
        html=askIdx>0?html.slice(0,askIdx)+ps+html.slice(askIdx):html+ps;}
       opts.resultEl.innerHTML=html;}
-     return r;};_rf.__suaVong3=1;m.render=_rf;}
-   return m;};_mf.__suaVong3=1;window.DHToolReading.mount=_mf;}
- _namesV3.forEach(function(n){try{eval(n+"=window."+n);}catch(e){}});
+     return r;};_rf.__suaVong4=1;m.render=_rf;}
+   return m;};_mf.__suaVong4=1;window.DHToolReading.mount=_mf;}
+ _namesV4.forEach(function(n){try{eval(n+"=window."+n);}catch(e){}});
  /* nhaODoiB(text,reply): sua sau khi ham cu xu ly */
  var _nha=window.nhaODoiB;
- if(typeof _nha==="function"&&!_nha.__suaVong3){
+ if(typeof _nha==="function"&&!_nha.__suaVong4){
   var fn=function(text,reply){var r=_nha(normAB(text),reply);
    return typeof r==="string"?fixText(text,r):r;};
-  fn.__suaVong3=1;window.nhaODoiB=fn;}
+  fn.__suaVong4=1;window.nhaODoiB=fn;}
 })();
