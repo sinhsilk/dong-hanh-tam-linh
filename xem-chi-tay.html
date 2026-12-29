@@ -1001,7 +1001,7 @@ try{
 <script src="ui.js?v=20261227audioLuong1854" data-base="" defer></script>
 
 <!--loaiTiengAnh0543: trang Viet khong tai i18n-->
-<script src="assets/dh-motion.js?v=20261223tarotDiem1121Boi" defer data-dh-gsap-lazy></script><!--seoTocDoConLai1123: share.js nap luoi boi ui.js khi co slot--><script src="dh-extract.js?v=20261229trichV2"></script><!--dhTrichChung0529v2--><script src="dai-tu.js?v=20261229ngayTranhKhoang1121" defer></script><script>/*kiemKhach0248: loi nhac chi tay cap nhat theo buoc con thieu that*/
+<script src="assets/dh-motion.js?v=20261223tarotDiem1121Boi" defer data-dh-gsap-lazy></script><!--seoTocDoConLai1123: share.js nap luoi boi ui.js khi co slot--><script src="dh-extract.js?v=20261229trichV2"></script><!--dhTrichChung0529v2--><script src="dai-tu.js?v=20261229ngayChonTranh1146" defer></script><script>/*kiemKhach0248: loi nhac chi tay cap nhat theo buoc con thieu that*/
 (function(){var need=document.getElementById("palmNeed"),go=document.getElementById("palmGo"),f=document.getElementById("palmFile");if(!need||!go)return;
 function capNhat(){/*khachThuLuan1138*/var coAnh=f&&f.files&&f.files.length&&go.dataset.imgReady1637==="1",msg=document.getElementById("palmMsg"),ban=msg&&/Thầy đang bận xem cho nhiều người/.test(msg.textContent||"");need.textContent=ban&&coAnh?"Ảnh của con vẫn sẵn sàng rồi, thầy đang bận xem cho nhiều người. Con chờ hết giây trên nút rồi bấm xem lại giúp thầy nhé, chưa trừ điểm đâu.":coAnh?"Ảnh của con sẵn sàng rồi. Con bấm nút xem ngay trên dòng này giúp thầy nhé.":"Con chỉ cần chọn ảnh bàn tay giúp thầy nhé, xong nút xem ngay trên dòng này sẽ mở cho con bấm. Hai ô tay và nam hay nữ con trả lời thêm nếu muốn, không bắt buộc.";}
 new MutationObserver(capNhat).observe(go,{attributes:true,attributeFilter:["disabled","aria-disabled"]});
@@ -1063,19 +1063,54 @@ function dhHuaDaHuy1036(text,index){
   return false;
  }catch(e){return false;}
 }
-function dhNgayTranhClauses1036(text,explicit){
+function dhNgayTranhClauses1036(text,explicit,chooseOnly1146){
+ /*ngayChonTranh11462912: tach y tranh/chon - tranh 7/4 nhung chon 8/4 giu 8/4 vi/en/zh*/
  var t=String(text||"").toLowerCase();
+ t=t.replace(/\s*(?:nhưng|nhung|tuy nhiên|tuy nhien|but|however|但是|但|不过|可是)\s*/g,", ");
  t=t.replace(/(không cần phải tránh|không cần tránh|không phải tránh|không tránh|chẳng cần tránh|đừng tránh|khong can tranh|khong tranh|dung tranh|no need to avoid|do not need to avoid|don't need to avoid|not avoiding|don’t avoid|dont avoid|do not avoid|don't avoid|need not avoid|不用避开|无需避开|不要避开|不必避开|不需要避开|没必要避开)[^,;.。；，、：]*/g," ");
  t=t.replace(/(không bận|khong ban|not busy|没空的不是|不是没空)[^,;.。；，、：]*/g," ");
- if(explicit)return t;
- var parts=t.split(/[,;.。；，、：\n]+/),out=[];
- var marker=/(tránh|tranh|đừng chọn|dung chon|không chọn|khong chon|không lấy|khong lay|kiêng|kieng|né|ne ngày|bận|ban ngày|không rảnh|khong ranh|công tác|cong tac|không làm được|khong lam duoc|đi vắng|di vang|vắng mặt|avoid|do not choose|don't choose|do not pick|don't pick|not on|busy|unavailable|away|traveling|travelling|on a trip|避开|不要选|别选|不能选|忌|没空|有事|出差|不在)/;
- for(var i=0;i<parts.length;i++)if(marker.test(parts[i]))out.push(parts[i]);
+ var _avoid1146=/(tránh|tranh|đừng chọn|dung chon|không chọn|khong chon|không lấy|khong lay|không muốn chọn|khong muon chon|chẳng chọn|kiêng|kieng|né|ne ngày|bận|ban ngày|không rảnh|khong ranh|công tác|cong tac|không làm được|khong lam duoc|đi vắng|di vang|vắng mặt|thay vì|thay vi|không muốn|khong muon|avoid|do not choose|don't choose|do not pick|don't pick|not choose|not pick|never choose|never pick|not on|do not want|don't want|busy|unavailable|away|traveling|travelling|on a trip|instead of|避开|不要选|不要|不想|别选|不能选|不想选|不选|忌|没空|有事|出差|不在|而不是)/g;
+ var _choose1146=/(chọn|chon|ưu tiên|uu tien|muốn lấy|muon lay|muốn chọn|muon chon|lấy ngày|lay ngay|thích ngày|thich ngay|lấy(?=\s*(?:ngày\s*)?\d)|lay(?=\s*(?:ngay\s*)?\d)|choose|pick|prefer|go with|settle on|book|take|want|选择|选定|就选|就定|定在|想选|优先|想要|选)/g;
+ var _negBefore1146=function(s,idx){
+  var before=s.slice(Math.max(0,idx-14),idx);
+  return /(không|khong|đừng|dung|chẳng|chang)(\s+(muốn|muon|định|dinh|hề|he))?\s*$/.test(before)||/(do not|don't|dont|not|never|no)(\s+(want|wish))?(\s+to)?\s*$/.test(before)||/(不要|别|不能|不想|不)\s*$/.test(before);
+ };
+ var parts=t.split(/[,;.。；，、：\n]+/),out=[],seenAvoid1146=false;
+ for(var i=0;i<parts.length;i++){
+  var part=parts[i];
+  /* split contrast conjunctions into sub-clauses, keep both sides */
+  var subs=[part];
+  for(var j=0;j<subs.length;j++){
+   var seg=subs[j]; if(!seg.trim())continue;
+   var marks=[],mm;
+   _avoid1146.lastIndex=0;
+   while((mm=_avoid1146.exec(seg))!==null)marks.push({i:mm.index,k:"a"});
+   _choose1146.lastIndex=0;
+   while((mm=_choose1146.exec(seg))!==null){
+    if(_negBefore1146(seg,mm.index))continue;
+    /* zh single 选 inside 不要选/别选/不能选/不想选 already avoid; neg check covers */
+    marks.push({i:mm.index,k:"c"});
+   }
+   if(!marks.length){ if(explicit&&!chooseOnly1146)out.push(seg); if(explicit)seenAvoid1146=true; continue; }
+   marks.sort(function(x,y){return x.i-y.i;});
+   /* preamble before first marker belongs to that marker's clause
+      (e.g. "7/4 ban", "8/4 chon") */
+   var kept=[];
+   for(var q=0;q<marks.length;q++){
+    var from=(q===0?0:marks[q].i);
+    var to=(q+1<marks.length?marks[q+1].i:seg.length);
+    if(marks[q].k==="a"){if(!chooseOnly1146)kept.push(seg.slice(from,to));seenAvoid1146=true;}
+    else if(chooseOnly1146&&seenAvoid1146)kept.push(seg.slice(from,to));
+   }
+   if(kept.length)out.push(kept.join(" "));
+  }
+ }
  return out.join(", ");
 }
-function dhNgayTranh1036(avoidText,keText,iso,lunar){
+function dhNgayTranh1036(avoidText,keText,iso,lunar,_skipChon1146){
  try{
-  var t=dhNgayTranhClauses1036(avoidText,true)+" , "+dhNgayTranhClauses1036(keText,false);
+  if(!_skipChon1146){var _chon1146=dhNgayTranhClauses1036(String(avoidText||"")+" , "+String(keText||""),true,true);if(_chon1146.trim()&&dhNgayTranh1036(_chon1146,"",iso,lunar,true))return false;}/*ngayChonTranh11462912 chon cu the sau tranh thang*/
+  var t=_skipChon1146?String(avoidText||"").toLowerCase():dhNgayTranhClauses1036(avoidText,true)+" , "+dhNgayTranhClauses1036(keText,false);
   if(!t.trim())return false;
   var p=String(iso||"").split("-");if(p.length!==3)return false;
   var y=+p[0],mo=+p[1],d=+p[2],wd=new Date(Date.UTC(y,mo-1,d)).getUTCDay();
