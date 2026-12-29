@@ -785,8 +785,17 @@ function renderQuality(data) {
     notes.push("Lịch sử trước khi gắn đo lường chưa được đo: các chỉ số truy cập, khách duy nhất, phiên và lượt luận chỉ tính từ khi hệ thống đo bắt đầu chạy. Trang không bịa số cho thời gian chưa đo.");
     notes.push("Thành viên, đơn nạp và điểm lấy từ sổ hệ thống; nếu một ô hiện dấu — nghĩa là máy chủ chưa trả chỉ số đó trong kỳ này.");
   }
-  return '<h2>Ghi chú chất lượng dữ liệu</h2><div class="card"><ul style="margin:0;padding-left:22px">'
-    + notes.map(function (n) { return "<li>" + esc(n) + "</li>"; }).join("") + "</ul></div>";
+  /* admin1828: ghi chu gon, tieng Viet co dau; chi tiet ky thuat gap lai */
+  var tomTat = [
+    "Số truy cập và lượt luận chỉ tính từ khi gắn đo lường. Trước đó chưa đo, nên trang không suy đoán số cũ.",
+    "Chỗ nào thiếu dữ liệu thì hiện 0 hoặc dấu —, không bịa số.",
+    "Email trong báo cáo đã che một phần. Thông tin máy và mạng chỉ lưu dạng mã một chiều, không đọc ngược được."
+  ];
+  return '<h2>Ghi chú về số liệu</h2><div class="card"><ul style="margin:0;padding-left:22px">'
+    + tomTat.map(function (n) { return "<li>" + esc(n) + "</li>"; }).join("") + "</ul>"
+    + '<details style="margin-top:12px"><summary style="min-height:48px;display:flex;align-items:center;cursor:pointer;font-weight:700">▸ Xem chi tiết cách đếm</summary>'
+    + '<ul style="margin:8px 0 0;padding-left:22px">'
+    + notes.map(function (n) { return "<li>" + esc(n) + "</li>"; }).join("") + "</ul></details></div>";
 }
 function render() {
   var data = state.data || {};
