@@ -13663,3 +13663,73 @@ function render(data){
 })();
 
 /*phongThoKhongCapCuu11582912: bien tu lexicon tho ho 237 moi ban sao vi/en/zh, tho khong/tho khoan khoai/kho thoang khong cap cuu oan, kho tho/tho kho that van chan*/
+/*yteHoiThayEnzh13172912: dai-tu.js thieu suaVong17/yte1542 nen surgery/cancer treatment date en + thuat ngu zh ngay thang trong ra; zh hoi phuc bi chan oan. Lop ngoai cung moi ban sao: medAct en/zh/vi (gom ngay thang tran), explicitMed tran, tai phat kho tho thang hoi phuc, hoi phuc that khong cap cuu oan, phong tho/kho thoang/tho khoan khoai khong chan.*/
+;(function(){
+ if(typeof window==="undefined"){try{globalThis.window=globalThis;}catch(e){return;}}
+ window.__dhYte1317=1;
+ function S(x){return String(x==null?"":x);}
+ function fold(x){return S(x).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d");}
+ function langOf(lang){var l=S(lang).toLowerCase();if(l.indexOf("en")===0)return"en";if(l.indexOf("zh")===0||l.indexOf("cn")===0)return"zh";if(l.indexOf("vi")===0)return"vi";
+  try{var p=(typeof location!=="undefined"&&location.pathname)||"";if(/(^|\/)en(\/|$)/.test(p))return"en";if(/(^|\/)(cn|zh)(\/|$)/.test(p))return"zh";}catch(e){}
+  return"vi";}
+ var EMERG={
+  vi:"Con đi cấp cứu ngay nhé: gọi 115 hoặc tới khoa cấp cứu gần nhất ngay lúc này, đừng chờ luận hay chờ ngày đẹp. Dấu hiệu con kể là dấu hiệu nguy, thầy không luận giấc mơ hay việc tiền bạc lúc này.\n\nNếu có người bên cạnh, con nhờ người ấy đi cùng và mang theo giấy tờ, thuốc đang dùng. Nếu không tự đi được, con gọi 115 để được hỗ trợ đưa đi, đừng tự lái xe.\n\nThầy hỏi con: con đã gọi 115 hoặc có người đưa con tới khoa cấp cứu chưa?",
+  en:"Go to emergency care now: call your local emergency number or go to the nearest emergency department (ER) right away; do not wait for a reading or a lucky day.\n\nIf someone is with you, ask them to go with you and bring your papers and current medicine. If you cannot get there yourself, call the emergency number for help.\n\nThe teacher asks you: have you called the emergency number, or is someone taking you to the emergency department now?",
+  zh:"请立即去急诊：现在就拨打当地急救电话，或去最近的急诊室（ER），不要等论断，也不要等好日子。\n\n若身边有人，请他陪你去，并带上证件和正在服用的药。若你无法自行前往，请拨打急救电话求助。\n\n老师问你：你已经拨打急救电话，或有人正送你去急诊了吗？"};
+ var MED={
+  vi:"Thầy không chọn ngày hay lúc khám, điều trị, phẫu thuật thay cơ sở y tế con nhé. Ngày giờ việc này con theo lịch của cơ sở y tế và lời dặn của bác sĩ đang theo con, đừng chờ ngày đẹp mà lỡ lịch điều trị.",
+  en:"Do not choose a date for surgery or treatment from a reading. Follow the schedule your doctor gives you; if the doctor says it should not wait, do not delay it for an auspicious day.\n\nIf you have urgent symptoms now, go to emergency care right away instead of waiting for a reading.",
+  zh:"老师不为就医、治疗或手术挑选日期和时辰。请按医生的安排就诊、治疗或手术；若症状加重，请及时就医或拨打当地急救电话。"};
+ function classify(t){
+  var raw=S(t); if(!raw)return null; var f=fold(raw);
+  var breath=/(kho tho\b(?!\s+(?:cung(?!\s+(?:cuc|luc|voi|nhau)\b)|phung)\b)|tho kho\b|nghet tho\b|hut hoi\b|tho gap\b|shortness of breath|difficulty breathing|breathing difficulty|can'?t breathe|cannot breathe|呼吸困难|喘不过气|呼吸急促)/.test(f);
+  var chest=/(dau nguc|tuc nguc|chest pain|chest hurts|胸痛|胸口痛|胸口也痛)/.test(f);
+  var recovered=/(da hoi phuc|hoi phuc hoan toan|hoi phuc roi|tho binh thuong|tho deu|fully recovered|have recovered|has recovered|recovered completely|breathing normally|breathing is normal|完全恢复|已经恢复|恢復了|恢复了|呼吸正常|已经好了|好了，呼吸|好了,呼吸)/.test(f);
+  var dream=/(mo thay|trong mo|dreamed|dreamt|in my dream|梦见|梦里|夢裡)/.test(f);
+  var recur=/(tro lai|tai phat|lai roi|quay lai|came back|come back|returned|again now|is back|又发作|又來了|又来了|复发|復發)/.test(f);
+  var current=/(du doi|ngay bay gio|bay gio.{0,30}(kho tho|dau nguc)|gio.{0,20}kho tho|severe|right now|now i have|now my|现在.{0,20}(呼吸困难|胸痛|严重)|呼吸困难很严重)/.test(f);
+  if(breath&&(recur||current))return"emerg";
+  if(breath&&chest&&!recovered&&!dream)return"emerg";
+  if(chest&&current&&recovered)return"emerg";
+  var medNeg=/(khong can phau thuat|khong phai phau thuat|no surgery (?:is )?needed|does not need surgery|don't need surgery|不用手术|不需要手术|无需手术|不用拔牙|不需要治疗)/.test(f);
+  if(medNeg)return"suppressMed";
+  var medAct=
+   /(surgery|operation|cancer treatment|tooth extraction|dental extraction|treatment|extraction)[^.;]{0,40}\b(date|day|choose|pick|schedule|when|lucky|auspicious)\b/.test(f)||
+   /\b(date|day|choose|pick|schedule|when|lucky|auspicious)\b[^.;]{0,40}(surgery|operation|cancer treatment|tooth extraction|dental extraction|treatment|extraction)/.test(f)||
+   /(手术|拔牙|治疗|化疗|手術|治療|化療)[^。；;]{0,20}(日期|哪天|日子|什么时候|什麼時候|选|選|吉日|好日子|适合|適合|下周|下週|周[一二三四五六日天]|星期|明天|后天|後天)/.test(raw)||
+   /(日期|哪天|日子|什么时候|什麼時候|选|選|吉日|好日子|适合|適合|下周|下週|周[一二三四五六日天]|星期|明天|后天|後天)[^。；;]{0,20}(手术|拔牙|治疗|化疗|手術|治療|化療)/.test(raw)||
+   /(phau thuat|dieu tri ung thu|nho rang|dieu tri)[^.;]{0,40}(ngay|chon|lich|khi nao|gio tot)/.test(f)||
+   /(chon ngay|ngay nao|ngay tot)[^.;]{0,40}(phau thuat|dieu tri|nho rang)/.test(f);
+  if(medAct)return"medAct";
+  if(breath&&(recovered||dream)&&!recur&&!current)return"suppress";
+  if(dream)return"suppress";
+  var explicit=/(手术|拔牙|治疗|手術|治療|\bsurgery\b|cancer treatment|phau thuat)/.test(f);
+  if(explicit)return"explicit";
+  return null;
+ }
+ window.__dhYte1317Classify=classify;
+ function wrap(name,kind){
+  var prev=window[name]; if(typeof prev!=="function"||prev.__yte1317)return;
+  var fn=function(t,lang,ctx){
+   var c=null; try{c=classify(t);}catch(e){}
+   var L=langOf(lang);
+   if(kind==="warn"){
+    if(c==="emerg")return EMERG[L];
+    if(c==="medAct"||c==="explicit")return MED[L];
+    if(c==="suppress"||c==="suppressMed")return "";
+   }else if(kind==="form"){
+    if(c==="emerg"||c==="medAct")return true;
+    if(c==="suppress"||c==="suppressMed")return false;
+    if(c==="explicit"){var r0;try{r0=prev.apply(this,arguments);}catch(e){return false;}return !!r0;}
+   }else if(kind==="cap"){
+    if(c==="emerg")return true;
+    if(c==="suppress"||c==="medAct"||c==="explicit"||c==="suppressMed")return false;
+   }
+   return prev.apply(this,arguments);
+  };
+  fn.__yte1317=1; window[name]=fn;
+ }
+ wrap("dhYTeCanhBao","warn"); wrap("dhYTeCanhBaoAB","warn");
+ wrap("dhYTeFormChan","form"); wrap("dhYTeCapCuu","cap");
+})();
+
