@@ -12016,3 +12016,12 @@ function dhCardNLB95Html(r){
  wrap("dhYTeFormChan","form"); wrap("dhYTeCapCuu","cap");
 })();
 
+/*raSoat2141: da khoi/da xong thi khong chan oan - chi mo khi khong con viec y te sap toi*/
+(function(){try{if(window.__raSoat2141Khoi)return;window.__raSoat2141Khoi=1;
+var PAST=/(đã\s*(mổ|phẫu thuật|điều trị|khám|nhập viện|ra viện|khỏi|hồi phục|xong)|mổ\s*xong|phẫu thuật\s*xong|điều trị\s*xong|đã\s*khỏi|khỏi\s*rồi|already\s*(had|finished|completed|recovered)|had\s+surgery|recovered|recovery\s+is\s+done|已经|做完手术|手术后|康复了|治好了|出院了)/i;
+var FUTURE=/(sắp|sẽ\s*(mổ|phẫu thuật|điều trị|khám|nhập viện)|nên\s*(mổ|phẫu thuật|điều trị|khám|chọn ngày)|chọn ngày|ngày nào|khi nào|tái khám|hẹn\s*(khám|mổ|phẫu thuật)|should\s+i|which day|when should|next\s+(tuesday|monday|wednesday|thursday|friday|saturday|sunday|week|month)|follow[- ]?up|upcoming|scheduled|应该|哪天|什么时候|下周|下个月|复查|预约)/i;
+function pastOnly(t){var s=String(t||'');return PAST.test(s)&&!FUTURE.test(s);}
+var _f=window.dhYTeFormChan;if(typeof _f==='function')window.dhYTeFormChan=function(viec,ke,lang){if(pastOnly(viec)&&!FUTURE.test(String(ke||'')))return false;return _f(viec,ke,lang);};
+var _a=window.dhYTeCanhBaoAB;if(typeof _a==='function')window.dhYTeCanhBaoAB=function(t,lang){if(pastOnly(t))return null;return _a(t,lang);};
+var _c=window.dhYTeCanhBao;if(typeof _c==='function')window.dhYTeCanhBao=function(t,lang,force){if(pastOnly(t))return null;return _c(t,lang,force);};
+}catch(e){}})();

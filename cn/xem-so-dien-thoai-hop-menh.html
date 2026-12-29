@@ -555,7 +555,7 @@ var comboBusy=false;
 function esc1632(x){return String(x==null?"":x).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}/*kiemKhach1632: loi may chu escape truoc khi chen HTML*/
 function sdtStore(k){try{var v=JSON.parse(localStorage.getItem(k)||"{}");return (v&&typeof v==="object"&&!Array.isArray(v))?v:{}}catch(e){return{}}}/*kiemKhach1519*/
 function sdtSave(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
-function sdtRef(d){var m=sdtStore("dhtl_sdt_ref");if(typeof m[d]!=="string"||!m[d]){/*kiemKhach1519*/m[d]="sdt-"+Date.now().toString(36)+"-"+Math.floor(Math.random()*1e9).toString(36);sdtSave("dhtl_sdt_ref",m)}return m[d]}
+function sdtRef(d){var m=sdtStore("dhtl_sdt_ref");var _o2141="";try{_o2141=(typeof sdtOwner2039==="function"&&sdtOwner2039())||"";}catch(e){}d=_o2141+"|"+d;/*raSoat2141: ref gan chu tai khoan, khong dung cheo*/if(typeof m[d]!=="string"||!m[d]){/*kiemKhach1519*/m[d]="sdt-"+Date.now().toString(36)+"-"+Math.floor(Math.random()*1e9).toString(36);sdtSave("dhtl_sdt_ref",m)}return m[d]}
 function sdtMask(d){return d.slice(0,3)+"\u2022\u2022\u2022"+d.slice(-3)}
 function sdtTok2039(){try{return localStorage.getItem("dhtl_session")||null}catch(e){return null}}/*kiemKhach2039: chup phien luc xac nhan/mo*/
 function sdtOwner2039(){try{var a=JSON.parse(localStorage.getItem("dhtl_account")||"null");return a&&typeof a.email==="string"?a.email:null}catch(e){return null}}/*kiemKhach2039: bai da mo tren may chi cua dung tai khoan*/

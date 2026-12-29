@@ -275,9 +275,9 @@
   }
 
   /* ---------- trừ điểm ví server (idempotent theo ref) ---------- */
-  function queueSpend(points, ref) {
+  function queueSpend(points, ref, email2141) {
     var q = lsGet(PENDING_KEY, []);
-    var em=(profile()||{}).email||''; if (!q.some(function (x) { return x.ref === ref; })) q.push({ points: points, ref: ref, email: em });
+    var em=email2141||(profile()||{}).email||''; if (!q.some(function (x) { return x.ref === ref; })) q.push({ points: points, ref: ref, email: em });
     lsSet(PENDING_KEY, q);
   }
   function spendServer(points) {
@@ -295,14 +295,14 @@
           return false;
         }
         /* Mất mạng: giữ ref này để gửi lại sau, server không trừ hai lần. */
-        queueSpend(points, ref);
+        queueSpend(points, ref, (profile()||{}).email||'');/*raSoat2141: hang doi gan dung tai khoan luc tru*/
         return true;
       });
   }
   function flushPendingSpends() {
     var tok1836 = (session() || {}).token || null; /*kiemKhach1836: chup phien luc bat dau gui luot cho*/
     var q = lsGet(PENDING_KEY, []);
-    var em=(profile()||{}).email||''; q=q.filter(function(x){return !x.email||x.email===em});
+    var em=(profile()||{}).email||''; q=q.filter(function(x){return x.email&&x.email===em});/*raSoat2141: muc khong chu khong tru cheo tai khoan*/
     if (!q.length || !isLoggedIn()) return Promise.resolve();
     var chain = Promise.resolve();
     q.slice().forEach(function (item) {
@@ -889,9 +889,9 @@
           msg.style.color = ''; msg.textContent = L.making;
           try {
             var pend = null; try { pend = JSON.parse(localStorage.getItem('dhtl_pay_pending') || 'null'); } catch (e) {}
-            var token = (pend && String(pend.amount) === String(amount) && pend.token && (pend.email || '') === email)
+            var token = (pend && String(pend.amount) === String(amount) && pend.token && (pend.email || '') === email && pend.ts && (Date.now()-pend.ts)<86400000)/*raSoat2141: don nap cu qua 24h khong dung lai token*/
               ? pend.token : (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random());
-            try { localStorage.setItem('dhtl_pay_pending', JSON.stringify({ amount: String(amount), token: token, email: email })); } catch (e) {}
+            try { localStorage.setItem('dhtl_pay_pending', JSON.stringify({ amount: String(amount), token: token, email: email, ts: Date.now() })); } catch (e) {}
             var o = await api('/order', { method: 'POST', body: { amount: String(amount), token: token } });
             if (tok2020() !== t) throw new Error('doi tai khoan');
             if (!o || !o.ok || typeof o.code !== 'string' || !o.code) throw new Error('order');
@@ -1162,24 +1162,24 @@
     })();
     (function () {
       var CARDS = [
-        ['laso', 'Lá số trọn đời của con', 'Cần đủ giờ sinh, nơi sinh, giới tính'],
-        ['daivan', 'Đại vận mười năm của con', 'Cần đủ giờ sinh, nơi sinh, giới tính'],
-        ['nam', 'Thời vận năm nay của con', 'Theo tuổi và mệnh của con'],
-        ['thang', 'Thời vận tháng này của con', 'Nhịp việc trong tháng này'],
-        ['homnay', 'Hôm nay: màu sắc và giờ tốt', 'Màu hợp mệnh, giờ tốt hôm nay'],
-        ['congviec', 'Công việc năm nay của con', 'Hướng việc làm năm nay'],
-        ['tinhduyen', 'Tình duyên năm nay của con', 'Duyên và người hợp với con'],
-        ['tienbac', 'Tiền bạc năm nay của con', 'Giữ tiền và mở rộng năm nay'],
-        ['nguoihop', 'Người hợp tuổi với con', 'Tuổi hợp làm ăn, đồng hành']];
+        ['laso',80, 'Lá số trọn đời của con', 'Cần đủ giờ sinh, nơi sinh, giới tính'],
+        ['daivan',50, 'Đại vận mười năm của con', 'Cần đủ giờ sinh, nơi sinh, giới tính'],
+        ['nam',30, 'Thời vận năm nay của con', 'Theo tuổi và mệnh của con'],
+        ['thang',20, 'Thời vận tháng này của con', 'Nhịp việc trong tháng này'],
+        ['homnay',10, 'Hôm nay: màu sắc và giờ tốt', 'Màu hợp mệnh, giờ tốt hôm nay'],
+        ['congviec',30, 'Công việc năm nay của con', 'Hướng việc làm năm nay'],
+        ['tinhduyen',30, 'Tình duyên năm nay của con', 'Duyên và người hợp với con'],
+        ['tienbac',30, 'Tiền bạc năm nay của con', 'Giữ tiền và mở rộng năm nay'],
+        ['nguoihop',20, 'Người hợp tuổi với con', 'Tuổi hợp làm ăn, đồng hành']];
       var box = document.getElementById('khoThe'), msg = document.getElementById('khoTheMsg');
       var unlocked = {};
       function render() {
         box.innerHTML = CARDS.map(function (c) {
           var u = unlocked[c[0]];
           return '<div class="tk-card' + (u ? ' wide' : '') + '">' +
-            '<b>' + esc(c[1]) + '</b><div class="note">' + esc(c[2]) + '</div>' +
+            '<b>' + esc(c[2]) + '</b><div class="note">' + esc(c[3]) + '</div>' +
             (u ? '<p class="tk-open">' + esc(u.content) + '</p><p class="note">Thẻ đã mở, con đọc lại không trừ thêm điểm.</p>'
-               : '<button type="button" class="btn" data-card="' + c[0] + '">Mở thẻ · 10 điểm</button>') +
+               : '<button type="button" class="btn" data-card="' + c[0] + '" data-price="' + c[1] + '">Mở thẻ · ' + c[1] + ' điểm</button>') +
             '</div>';
         }).join('');
         box.querySelectorAll('[data-card]').forEach(function (btn) {
@@ -1205,7 +1205,7 @@
               })
               .catch(function (err) {
                 if (!sameTok2020(tk2020)) return; /*kiemKhach2020*/
-                btn.disabled = false; btn.textContent = 'Mở thẻ · 10 điểm';
+                btn.disabled = false; btn.textContent = 'Mở thẻ · ' + (btn.getAttribute('data-price') || 10) + ' điểm';/*raSoat2141 gia the goc*/
                 msg.style.color = '#8c2f22';
                 msg.textContent = ((err && err.data && err.data.message) || errMsg(err && err.code)) +
                   (err && err.data && err.data.charged === 0 ? ' Chưa trừ điểm của con đâu.'

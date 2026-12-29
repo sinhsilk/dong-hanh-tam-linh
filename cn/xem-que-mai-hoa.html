@@ -145,7 +145,7 @@ section.card:has(>[data-dh-share]){background:transparent!important;border:0!imp
 <button type="button" id="sampleBtn" aria-expanded="false" aria-controls="samplePanel" onclick="var p=document.getElementById('samplePanel');var o=p.hidden;p.hidden=!o;this.setAttribute('aria-expanded',String(o));this.textContent=o?'收起样本报告 · 不扣点':'查看样本报告 · 不扣点'/*kiemKhach1222-0923*/" style="display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;margin:14px 0;padding:12px 16px;border-radius:12px;border:2px solid #c9a45c;background:#fff7e0;color:#2b2118;font:inherit;font-size:18px;font-weight:800;cursor:pointer">看样本报告 · 不扣点</button>
 <section id="samplePanel" hidden aria-label="样本报告（简版）" style="background:#fffdf6;border:1.5px solid #cbbd8f;border-radius:14px;padding:16px 18px;margin:0 0 18px;color:#2b2118;line-height:1.65;font-size:17px;text-align:left"><h2 style="margin:0 0 8px;font-size:22px">样本报告（简版）— 需要尽快决定的事</h2><p><i>这是样本，让你先看老师怎么写，不是你的结果。看样本不扣点。正式版依据你自己的情况，比样本更长、更细。</i></p><p><b>样本问题：</b> “我该不该接受这份新工作？”</p><p><b>直接建议：</b> 这件事今天先不要点头。顺处在你的手艺，要留意的是附带条件还不清楚。</p><p><b>为什么这样说：</b> 当前部分显示你想换工作节奏；等你弄清直属上司和试用期之后，接下来的部分会更顺。</p><p><b>你先做的事：</b> 用消息问清三件事：试用期工资、固定工作时间、第一个月带你的人。三个答案齐了，你再决定会更安心。</p></section>
 <div class="card">
-<form id="queForm" data-kind="Mai Hoa">
+<form method="post" id="queForm" data-kind="Mai Hoa">
 <label for="qText">你正在纠结什么？</label>
 <textarea id="qText" maxlength="1200" placeholder="说给老师听：什么事、涉及谁、什么时候必须决定、你在哪些选择之间犹豫。例如：老板邀我去新岗位，月薪1.8万元，本周末前答复，我犹豫留下还是走？" autocomplete="off" data-kk0143="1" enterkeyhint="enter" data-kk0343="1"></textarea><p class="note" id="qErr" aria-live="polite" style="color:#b3261e!important;font-weight:600"></p><div id="qCrisis2258" hidden role="alert" style="background:#3a1710;color:#f5efe4;border:1px solid #b3543f;border-radius:14px;padding:16px;margin:12px 0;font-size:18px;line-height:1.55"><strong>老师在这里陪你。</strong><br>如果你正在想伤害自己，请马上拨打急救电话，或打电话请一位亲人此刻来到你身边。你不用一个人扛。<br><a href="tel:115" style="display:inline-flex;align-items:center;min-height:56px;background:#f5efe4;color:#7c2415;font-weight:800;border-radius:999px;padding:12px 22px;margin-top:10px;text-decoration:none">拨打急救电话（越南 115）</a></div><!--kiemKhach2313--><p class="note">只写这件事需要的部分就好。不要在这里写密码、证件号码、详细地址或别人的号码。</p>
 <label for="qNum1">你刚想的两个数字是什么？</label>
@@ -2208,6 +2208,23 @@ try{localStorage.removeItem(KEY)}catch(e){}
 msgEl.textContent=L.cleared||"";render()});
 render();
 })();
-</script></body></html>
+</script><script>/*raSoat2141: cong y te truoc luu/gui - chan chon ngay kham/dieu tri/phau thuat, khong tru diem*/
+(function(){if(window.__raSoat2141Gate)return;window.__raSoat2141Gate=1;
+function lang(){var p=location.pathname;return p.indexOf('/en/')===0?'en':(p.indexOf('/cn/')===0?'zh':'vi');}
+function textOf(root){var s='';try{(root||document).querySelectorAll('textarea,input[type="text"],input:not([type])').forEach(function(el){if(el.value)s+=' '+el.value;});}catch(e){}return s.trim();}
+function block(e,root){var t=textOf(root);if(!t)return false;
+ var chan=false;try{chan=!!(window.dhYTeFormChan&&window.dhYTeFormChan(t,'',lang()));}catch(_){chan=false;}
+ if(!chan)return false;
+ e.preventDefault();e.stopPropagation();if(e.stopImmediatePropagation)e.stopImmediatePropagation();
+ var msg='';try{msg=window.dhYTeCanhBaoAB?window.dhYTeCanhBaoAB(t,lang()):'';}catch(_){}
+ if(!msg)msg=lang()==='en'?'The teacher does not choose a date for examination, treatment or surgery in place of the medical facility. Please follow your doctor and medical facility. Nothing was sent and no points were taken.':(lang()==='zh'?'老师不替医疗机构为你选就诊、治疗或手术的日期。请按医疗机构和主治医生的安排。内容没有发送，也没有扣点。':'Thầy không chọn ngày khám, điều trị hay phẫu thuật thay cơ sở y tế đâu con. Con theo đúng lịch của bác sĩ và cơ sở y tế nhé. Thầy chưa gửi gì và chưa trừ điểm của con đâu.');
+ var box=document.getElementById('raSoat2141YTe');
+ if(!box){box=document.createElement('div');box.id='raSoat2141YTe';box.setAttribute('role','alert');box.style.cssText='background:#fff3f0;color:#5b1a10;border:2px solid #B3261E;border-radius:14px;padding:16px;margin:14px auto;max-width:760px;font-size:17px;line-height:1.65';var m=document.querySelector('main')||document.body;m.insertBefore(box,m.firstChild);}
+ box.textContent=msg;box.hidden=false;try{box.scrollIntoView({behavior:'smooth',block:'center'});}catch(_){}
+ return true;}
+document.addEventListener('submit',function(e){block(e,e.target);},true);
+document.addEventListener('click',function(e){var b=e.target&&e.target.closest?e.target.closest('button'):null;if(!b)return;
+ if(!/palmSend|palmAskBtn|send/.test(b.id||''))return;block(e,document);},true);
+})();</script></body></html>
 
 <!--kiemKhach1448tel115Dong nut goi 115 >=56px-->
