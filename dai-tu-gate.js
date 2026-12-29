@@ -9970,7 +9970,7 @@ function dhCardNLB95Html(r){
   return {rel:(m[1]+(m[2]||"")).toLowerCase().replace(/\s+/g," "),name:m[3],full:(m[1]+(m[2]||"")).toLowerCase().replace(/\s+/g," ")+" "+m[3]};}
  function payerOf(t){var s=S(t);
   var re=new RegExp("("+REL+")(\\s+bên\\s+(?:nội|ngoại|mẹ|cha|bố|chồng|vợ))?(?:\\s+(?:của con|con))?\\s+(?:là\\s+)?(?:anh\\s+|chị\\s+|em\\s+|ông\\s+|bà\\s+)?(?:"+NAME+"\\s+)?(?:hứa\\s+)?(san sẻ thêm|san sẻ|gánh đỡ|đỡ đần|tiếp sức sinh hoạt|tiếp sức|phụ thêm|hỗ trợ thêm|phụ|hỗ trợ)(?:\\s+(?:tiền thuê nhà|tiền thuê|tiền nhà|sinh hoạt|tiền xe|chi tiêu))?\\s+(\\d+(?:[.,]\\d+)?)\\s*triệu(?:\\s*/\\s*tháng|\\s+mỗi tháng|\\s+một tháng)?[^.;]{0,40}?(?:kể từ|bắt đầu từ|từ)\\s+(?:tháng\\s*)?(\\d{1,2}\\/\\d{4})","i");
-  var m=s.match(re);if(!m)return null;
+  var reG0958=new RegExp(re.source,"gi"),m=null,mm0958;while((mm0958=reG0958.exec(s))){var truoc0958=s.slice(Math.max(0,mm0958.index-50),mm0958.index),sau0958=s.slice(mm0958.index+mm0958[0].length,mm0958.index+mm0958[0].length+180).split(/[.;]/)[0];if(/(?:không|chưa|chẳng|chả|từ chối)\s*$/i.test(truoc0958))continue;if(/(?:không|chưa|chẳng|từ chối|hủy|rút lại)/i.test(mm0958[0]))continue;if(/(?:hủy|rút lại|không[^.;]{0,40}nữa|thôi không)/i.test(sau0958))continue;m=mm0958;break;}if(!m)return null;/*khachThuLuan0958nhaOv3 guard phu dinh huy payer gate*/
   var rel=(m[1]+(m[2]||"")).toLowerCase().replace(/\s+/g," ");
   return {rel:rel,name:m[3]||"",verb:m[4].toLowerCase().replace(/^hứa\s+/,""),amt:num(m[5]),from:m[6],full:rel+(m[3]?" "+m[3]:"")};}
  function giayOf(t){var out=[],m,re=/"([^"]{10,300})"|“([^”]{10,300})”/g,s=S(t);
@@ -10596,7 +10596,7 @@ function dhCardNLB95Html(r){
   return {rel:(m[1]+(m[2]||"")).toLowerCase().replace(/\s+/g," "),name:m[3],full:(m[1]+(m[2]||"")).toLowerCase().replace(/\s+/g," ")+" "+m[3]};}
  function payerOf(t){var s=S(t);
   var re=new RegExp("("+REL+")(\\s+bên\\s+(?:nội|ngoại|mẹ|cha|bố|chồng|vợ))?(?:\\s+(?:của con|con))?\\s+(?:là\\s+)?(?:anh\\s+|chị\\s+|em\\s+|ông\\s+|bà\\s+)?(?:"+NAME+"\\s+)?(?:hứa\\s+)?(san sẻ thêm|san sẻ|gánh đỡ|đỡ đần|tiếp sức sinh hoạt|tiếp sức|phụ thêm|hỗ trợ thêm|phụ|hỗ trợ)(?:\\s+(?:tiền thuê nhà|tiền thuê|tiền nhà|sinh hoạt|tiền xe|chi tiêu))?\\s+(\\d+(?:[.,]\\d+)?)\\s*triệu(?:\\s*/\\s*tháng|\\s+mỗi tháng|\\s+một tháng)?[^.;]{0,40}?(?:kể từ|bắt đầu từ|từ)\\s+(?:tháng\\s*)?(\\d{1,2}\\/\\d{4})","i");
-  var m=s.match(re);if(!m)return null;
+  var reG0958=new RegExp(re.source,"gi"),m=null,mm0958;while((mm0958=reG0958.exec(s))){var truoc0958=s.slice(Math.max(0,mm0958.index-50),mm0958.index),sau0958=s.slice(mm0958.index+mm0958[0].length,mm0958.index+mm0958[0].length+180).split(/[.;]/)[0];if(/(?:không|chưa|chẳng|chả|từ chối)\s*$/i.test(truoc0958))continue;if(/(?:không|chưa|chẳng|từ chối|hủy|rút lại)/i.test(mm0958[0]))continue;if(/(?:hủy|rút lại|không[^.;]{0,40}nữa|thôi không)/i.test(sau0958))continue;m=mm0958;break;}if(!m)return null;/*khachThuLuan0958nhaOv3 guard phu dinh huy payer gate*/
   var rel=(m[1]+(m[2]||"")).toLowerCase().replace(/\s+/g," ");
   return {rel:rel,name:m[3]||"",verb:m[4].toLowerCase().replace(/^hứa\s+/,""),amt:num(m[5]),from:m[6],full:rel+(m[3]?" "+m[3]:"")};}
  function giayOf(t){var out=[],m,re=/"([^"]{10,300})"|“([^”]{10,300})”/g,s=S(t);
@@ -11159,7 +11159,7 @@ function dhCardNLB95Html(r){
   return {rel:(m[1]+(m[2]||"")).toLowerCase().replace(/\s+/g," "),name:m[3],full:(m[1]+(m[2]||"")).toLowerCase().replace(/\s+/g," ")+" "+m[3]};}
  function payerOf(t){var s=S(t);
   var re=new RegExp("("+REL+")(\\s+bên\\s+(?:nội|ngoại|mẹ|cha|bố|chồng|vợ))?(?:\\s+(?:của con|con))?\\s+(?:là\\s+)?(?:anh\\s+|chị\\s+|em\\s+|ông\\s+|bà\\s+)?(?:"+NAME+"\\s+)?(?:hứa\\s+)?(san sẻ thêm|san sẻ|gánh đỡ|đỡ đần|tiếp sức sinh hoạt|tiếp sức|phụ thêm|hỗ trợ thêm|phụ|hỗ trợ)(?:\\s+(?:tiền thuê nhà|tiền thuê|tiền nhà|sinh hoạt|tiền xe|chi tiêu))?\\s+(\\d+(?:[.,]\\d+)?)\\s*triệu(?:\\s*/\\s*tháng|\\s+mỗi tháng|\\s+một tháng)?[^.;]{0,40}?(?:kể từ|bắt đầu từ|từ)\\s+(?:tháng\\s*)?(\\d{1,2}\\/\\d{4})","i");
-  var m=s.match(re);if(!m)return null;
+  var reG0958=new RegExp(re.source,"gi"),m=null,mm0958;while((mm0958=reG0958.exec(s))){var truoc0958=s.slice(Math.max(0,mm0958.index-50),mm0958.index),sau0958=s.slice(mm0958.index+mm0958[0].length,mm0958.index+mm0958[0].length+180).split(/[.;]/)[0];if(/(?:không|chưa|chẳng|chả|từ chối)\s*$/i.test(truoc0958))continue;if(/(?:không|chưa|chẳng|từ chối|hủy|rút lại)/i.test(mm0958[0]))continue;if(/(?:hủy|rút lại|không[^.;]{0,40}nữa|thôi không)/i.test(sau0958))continue;m=mm0958;break;}if(!m)return null;/*khachThuLuan0958nhaOv3 guard phu dinh huy payer gate*/
   var rel=(m[1]+(m[2]||"")).toLowerCase().replace(/\s+/g," ");
   return {rel:rel,name:m[3]||"",verb:m[4].toLowerCase().replace(/^hứa\s+/,""),amt:num(m[5]),from:m[6],full:rel+(m[3]?" "+m[3]:"")};}
  function giayOf(t){var out=[],m,re=/"([^"]{10,300})"|“([^”]{10,300})”/g,s=S(t);
@@ -11722,7 +11722,7 @@ function dhCardNLB95Html(r){
   return {rel:(m[1]+(m[2]||"")).toLowerCase().replace(/\s+/g," "),name:m[3],full:(m[1]+(m[2]||"")).toLowerCase().replace(/\s+/g," ")+" "+m[3]};}
  function payerOf(t){var s=S(t);
   var re=new RegExp("("+REL+")(\\s+bên\\s+(?:nội|ngoại|mẹ|cha|bố|chồng|vợ))?(?:\\s+(?:của con|con))?\\s+(?:là\\s+)?(?:anh\\s+|chị\\s+|em\\s+|ông\\s+|bà\\s+)?(?:"+NAME+"\\s+)?(?:hứa\\s+)?(san sẻ thêm|san sẻ|gánh đỡ|đỡ đần|tiếp sức sinh hoạt|tiếp sức|phụ thêm|hỗ trợ thêm|phụ|hỗ trợ)(?:\\s+(?:tiền thuê nhà|tiền thuê|tiền nhà|sinh hoạt|tiền xe|chi tiêu))?\\s+(\\d+(?:[.,]\\d+)?)\\s*triệu(?:\\s*/\\s*tháng|\\s+mỗi tháng|\\s+một tháng)?[^.;]{0,40}?(?:kể từ|bắt đầu từ|từ)\\s+(?:tháng\\s*)?(\\d{1,2}\\/\\d{4})","i");
-  var m=s.match(re);if(!m)return null;
+  var reG0958=new RegExp(re.source,"gi"),m=null,mm0958;while((mm0958=reG0958.exec(s))){var truoc0958=s.slice(Math.max(0,mm0958.index-50),mm0958.index),sau0958=s.slice(mm0958.index+mm0958[0].length,mm0958.index+mm0958[0].length+180).split(/[.;]/)[0];if(/(?:không|chưa|chẳng|chả|từ chối)\s*$/i.test(truoc0958))continue;if(/(?:không|chưa|chẳng|từ chối|hủy|rút lại)/i.test(mm0958[0]))continue;if(/(?:hủy|rút lại|không[^.;]{0,40}nữa|thôi không)/i.test(sau0958))continue;m=mm0958;break;}if(!m)return null;/*khachThuLuan0958nhaOv3 guard phu dinh huy payer gate*/
   var rel=(m[1]+(m[2]||"")).toLowerCase().replace(/\s+/g," ");
   return {rel:rel,name:m[3]||"",verb:m[4].toLowerCase().replace(/^hứa\s+/,""),amt:num(m[5]),from:m[6],full:rel+(m[3]?" "+m[3]:"")};}
  function giayOf(t){var out=[],m,re=/"([^"]{10,300})"|“([^”]{10,300})”/g,s=S(t);
