@@ -27,11 +27,12 @@ details{background:#fff!important;border:1px solid #e5d9b8;border-radius:14px;pa
 <main id="main"><h1>Read your Vietnamese licence plate</h1><p>A Vietnamese plate with 5 digits is written <strong>3 digits + a dot + 2 digits</strong>: a car plate looks like <strong>51A-123.45</strong>, a motorbike plate like <strong>59-X1 123.45</strong>. The dot only separates the groups so the number is easy to read — it is not a decimal point. Type it with or without the dot, dashes or spaces; we rewrite it in the correct dotted form.</p>
 <section class="card"><form id="plateForm" method="post" action="#plateResult" onsubmit="return false"><!--kiemKhach1703plateGet2812--><!--chanKhach1335-->
 <label for="plateInput">Your licence plate</label>
+<p class="note">Private: the plate is worked out on your device only. It is not sent to a server and not stored. Sharing or asking further only carries a partly hidden plate.</p>
 <input id="plateInput" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="51A-123.45 or 004.02" aria-describedby="plateErr">
 <p class="note" id="plateHint00402">No province code or series yet? That is fine: enter just the 4–5 digit sequence, for example <strong>004.02</strong> or 1234, and we read the sequence alone, marking what is not provided yet.</p>
 <p class="err" id="plateErr" aria-live="polite"></p>
 <button class="btn" type="submit">Read this plate · Free</button></form>
-<p class="note">Private: the plate is worked out on your device only. It is not sent to a server and not stored. Sharing or asking further only carries a partly hidden plate.</p></section>
+</section>
 <section class="card" id="plateResult" aria-live="polite" hidden>
 <div class="plate" id="plateShown"></div><p class="note" id="plateKind"></p>
 <h2>How your plate is split</h2><table id="plateTable"></table>
@@ -179,7 +180,7 @@ var lastMasked="",lastText="";
 function paras(el,arr){el.innerHTML="";arr.forEach(function(t){var p=document.createElement("p");p.textContent=t;el.appendChild(p);});}
 document.getElementById("plateForm").addEventListener("submit",function(e){
  e.preventDefault();
- var r=parsePlate1240(document.getElementById("plateInput").value,window.__plateType1424||"");window.__plateType1424=null;
+ var r=parsePlate1240(document.getElementById("plateInput").value,window.__plateType1424||"");window.__plateType1424=null;window.__plateAutoToken2130=window.__plateAuto2130;window.__plateAuto2130=0;
  var err=document.getElementById("plateErr"),box=document.getElementById("plateResult");
  if(!r.ok){err.textContent=LBL.err;box.hidden=true;return;}
  if(r.ambiguous){/*bienSoAudit1931: dinh dang mo ho hoi o to/xe may*/
@@ -205,10 +206,10 @@ document.getElementById("plateForm").addEventListener("submit",function(e){
  lastMasked=r.masked;
  lastText=r.masked+"\n"+rd.strong.join("\n")+"\n"+rd.watch.join("\n")+"\n"+rd.now;
  document.getElementById("askMore").href="../en/hoi-thay?hoi="+encodeURIComponent(lastMasked+" ");
- if(window.__plateNoScroll2247){window.__plateNoScroll2247=null;}else{box.scrollIntoView({block:"start"});}/*bien00402x2247*/
+ var _auto2130=window.__plateAutoToken2130;window.__plateAutoToken2130=0;if(_auto2130){if(!window.__plateScrolled2130){window.__plateScrolled2130=1;box.scrollIntoView({block:"start",behavior:"smooth"});}}else{window.__plateScrolled2130=1;box.scrollIntoView({block:"start",behavior:"smooth"});}/*bienLienHoa2130*//*bien00402x2247*/
 });
 /*bien00402x2247 tu luan khi nhap dung day 4-5 so*/
-var _plateT2247=null;document.getElementById("plateInput").addEventListener("input",function(){clearTimeout(_plateT2247);var v=this.value;_plateT2247=setTimeout(function(){var r=parsePlate1240(v,"");if(r.ok&&!r.ambiguous){window.__plateNoScroll2247=1;document.getElementById("plateForm").dispatchEvent(new Event("submit",{cancelable:true}));}},450);});
+var _plateT2247=null;document.getElementById("plateInput").addEventListener("input",function(){clearTimeout(_plateT2247);var v=this.value;if(!v.trim()){window.__plateScrolled2130=0;window.__plateAuto2130=0;}_plateT2247=setTimeout(function(){var r=parsePlate1240(v,"");if(r.ok&&!r.ambiguous){window.__plateAuto2130=1;document.getElementById("plateForm").dispatchEvent(new Event("submit",{cancelable:true}));}},450);});
 document.getElementById("copyBtn").addEventListener("click",function(){
  var msg=document.getElementById("copyMsg");
  function done(){msg.textContent=LBL.copied;}

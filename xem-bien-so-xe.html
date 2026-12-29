@@ -27,13 +27,12 @@ details{background:#fff!important;border:1px solid #e5d9b8;border-radius:14px;pa
 <main id="main"><h1>Xem biển số xe của con</h1><p>Biển số Việt Nam dãy 5 số viết <strong>3 số + dấu chấm + 2 số</strong>, ví dụ ô tô <strong>51A-123.45</strong>, xe máy <strong>59-X1 123.45</strong>. Dấu chấm này chỉ để tách nhóm cho dễ đọc, không phải dấu thập phân. Con nhập có chấm hay không chấm, có gạch hay khoảng trắng đều được, thầy viết lại đúng dạng có dấu chấm cho con.</p>
 <section class="card"><form id="plateForm" method="post" action="#plateResult" onsubmit="return false"><!--kiemKhach1703plateGet2812--><!--chanKhach1335-->
 <label for="plateInput">Biển số xe của con</label>
+<p class="note">Riêng tư: biển số chỉ tính ngay trên máy của con, không gửi lên máy chủ, không lưu lại. Chia sẻ hay hỏi thầy thêm chỉ kèm biển đã che bớt.</p>
 <input id="plateInput" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="51A-123.45 hoặc 004.02" aria-describedby="plateErr">
 <p class="note" id="plateHint00402">Chưa có mã tỉnh hoặc sê-ri cũng không sao: con nhập riêng dãy 4–5 số, ví dụ <strong>004.02</strong> hoặc 1234, thầy luận riêng dãy số và ghi rõ phần chưa có.</p>
 <p class="err" id="plateErr" aria-live="polite"></p>
 <button class="btn" type="submit">Xem biển số này · Miễn phí</button></form>
-<section data-seoOpp20 id="bien-dau-gia-dinh-danh" aria-label="Biển số đấu giá khác biển định danh thường ở đâu: chi phí thật và khi nào không nên trả thêm" style="max-width:720px;margin:28px auto;padding:0 16px;line-height:1.75"><h2>Biển số đấu giá khác biển định danh thường ở đâu: chi phí thật và khi nào không nên trả thêm</h2><p><strong>Câu trả lời ngắn:</strong> biển định danh thường được cấp gắn với chủ xe khi đăng ký; biển đấu giá là biển đẹp được đưa ra đấu giá theo quy định, người trúng phải trả tiền trúng đấu giá ngoài các khoản lệ phí đăng ký thông thường. Khác biệt lớn nhất là chi phí và quyền chuyển nhượng kèm theo xe theo quy định hiện hành, không phải “số đẹp thì xe chạy tốt hơn”.</p>
-<h3>Chi phí thật gồm những gì?</h3><ul><li>Tiền trúng đấu giá nếu con đấu giá biển đẹp.</li><li>Lệ phí đăng ký, cấp biển và các khoản theo quy định tại thời điểm làm thủ tục.</li><li>Chi phí cơ hội: tiền dồn vào biển số là tiền không còn cho bảo hiểm, bảo dưỡng và dự phòng.</li></ul>
-<h3>Khi nào không nên trả thêm?</h3><p>Không nên trả thêm khi con phải vay, khi xe sắp bán trong thời gian ngắn, hoặc khi chưa kiểm tra rõ biển đó có chuyển nhượng được theo cách con nghĩ không. Trước khi đấu giá hoặc mua xe kèm biển, con đối chiếu quy định và hồ sơ tại cơ quan đăng ký xe hoặc cổng dịch vụ công. Phần luận số đẹp trên trang này là quan niệm dân gian, không gửi biển số của con đi đâu.</p></section><p class="note">Riêng tư: biển số chỉ tính ngay trên máy của con, không gửi lên máy chủ, không lưu lại. Chia sẻ hay hỏi thầy thêm chỉ kèm biển đã che bớt.</p></section>
+</section>
 <section class="card" id="plateResult" aria-live="polite" hidden>
 <div class="plate" id="plateShown"></div><p class="note" id="plateKind"></p>
 <h2>Thầy tách biển của con</h2><table id="plateTable"></table>
@@ -45,6 +44,9 @@ details{background:#fff!important;border:1px solid #e5d9b8;border-radius:14px;pa
 <a class="btn" id="askMore" href="hoi-thay">Hỏi thầy thêm về biển này · 10 điểm</a>
 <button class="btn btn2" type="button" id="copyBtn">Sao chép lời luận (biển đã che)</button>
 <p class="note" id="copyMsg" aria-live="polite"></p></section>
+<section data-seoOpp20 id="bien-dau-gia-dinh-danh" aria-label="Biển số đấu giá khác biển định danh thường ở đâu: chi phí thật và khi nào không nên trả thêm" style="max-width:720px;margin:28px auto;padding:0 16px;line-height:1.75"><h2>Biển số đấu giá khác biển định danh thường ở đâu: chi phí thật và khi nào không nên trả thêm</h2><p><strong>Câu trả lời ngắn:</strong> biển định danh thường được cấp gắn với chủ xe khi đăng ký; biển đấu giá là biển đẹp được đưa ra đấu giá theo quy định, người trúng phải trả tiền trúng đấu giá ngoài các khoản lệ phí đăng ký thông thường. Khác biệt lớn nhất là chi phí và quyền chuyển nhượng kèm theo xe theo quy định hiện hành, không phải “số đẹp thì xe chạy tốt hơn”.</p>
+<h3>Chi phí thật gồm những gì?</h3><ul><li>Tiền trúng đấu giá nếu con đấu giá biển đẹp.</li><li>Lệ phí đăng ký, cấp biển và các khoản theo quy định tại thời điểm làm thủ tục.</li><li>Chi phí cơ hội: tiền dồn vào biển số là tiền không còn cho bảo hiểm, bảo dưỡng và dự phòng.</li></ul>
+<h3>Khi nào không nên trả thêm?</h3><p>Không nên trả thêm khi con phải vay, khi xe sắp bán trong thời gian ngắn, hoặc khi chưa kiểm tra rõ biển đó có chuyển nhượng được theo cách con nghĩ không. Trước khi đấu giá hoặc mua xe kèm biển, con đối chiếu quy định và hồ sơ tại cơ quan đăng ký xe hoặc cổng dịch vụ công. Phần luận số đẹp trên trang này là quan niệm dân gian, không gửi biển số của con đi đâu.</p></section>
 <details><summary>Vì sao biển 5 số có dấu chấm?</summary><p>Quy định viết biển số Việt Nam tách dãy 5 số thành nhóm 3 số, dấu chấm, rồi 2 số để dễ đọc và tránh đọc nhầm, ví dụ 123.45. Dấu chấm không phải thập phân nên không đọc là một trăm hai mươi ba phẩy bốn mươi lăm.</p></details><details><summary>Nhập không có dấu chấm có sao không?</summary><p>Không sao. Con nhập 51A12345 hay 51a 123 45, thầy tự viết lại thành 51A-123.45.</p></details><details><summary>Xem ở đây có mất điểm không?</summary><p>Không. Phần luận trên trang này miễn phí và tính ngay trên máy của con. Chỉ khi con hỏi thầy thêm mới dùng 10 điểm.</p></details><details><summary>Biển số đẹp có chắc làm ăn thuận không?</summary><p>Thầy không hứa như vậy. Dãy số chỉ là một gợi ý để con thấy yên lòng và dễ nhớ; việc đi lại an toàn, giấy tờ đúng quy định và cách con làm ăn mới là phần quyết định. Con đừng mua bán biển số trái quy định vì lời luận này.</p></details>
 <section data-seoOpp1857 aria-label="Đọc biển số xe đúng quy định: biển định danh khi bán xe và sau sáp nhập" style="max-width:720px;margin:28px auto;padding:0 16px;line-height:1.75"><h2>Đọc biển số xe đúng quy định: biển định danh khi bán xe và sau sáp nhập</h2><p><strong>Câu trả lời ngắn:</strong> phần luận số đẹp ở trên là quan niệm dân gian; phần quy định thì khác: biển số 5 số hiện nay là biển định danh gắn với chủ xe, không đơn giản đi theo chiếc xe. Khi bán xe, chủ cũ thường phải làm thủ tục thu hồi biển; biển được giữ cho chủ xe 5 năm kể từ ngày thu hồi để cấp lại khi đăng ký xe khác, thay vì giao luôn cho người mua.</p>
 <h3>Bán xe thì biển định danh xử lý sao?</h3><p>Hai bên cần ghi rõ trong hồ sơ chuyển nhượng việc thu hồi đăng ký và biển số, rồi làm thủ tục tại cơ quan đăng ký xe theo hướng dẫn hiện hành. Biển trúng đấu giá có quy định chuyển nhượng riêng, khác biển cấp ngẫu nhiên. Trước khi giao dịch, con kiểm tra lại quy định và hồ sơ trên cổng dịch vụ công hoặc cơ quan đăng ký xe, vì thủ tục có thể thay đổi.</p>
@@ -183,7 +185,7 @@ var lastMasked="",lastText="";
 function paras(el,arr){el.innerHTML="";arr.forEach(function(t){var p=document.createElement("p");p.textContent=t;el.appendChild(p);});}
 document.getElementById("plateForm").addEventListener("submit",function(e){
  e.preventDefault();
- var r=parsePlate1240(document.getElementById("plateInput").value,window.__plateType1424||"");window.__plateType1424=null;
+ var r=parsePlate1240(document.getElementById("plateInput").value,window.__plateType1424||"");window.__plateType1424=null;window.__plateAutoToken2130=window.__plateAuto2130;window.__plateAuto2130=0;
  var err=document.getElementById("plateErr"),box=document.getElementById("plateResult");
  if(!r.ok){err.textContent=LBL.err;box.hidden=true;return;}
  if(r.ambiguous){/*bienSoAudit1931: dinh dang mo ho hoi o to/xe may*/
@@ -209,10 +211,10 @@ document.getElementById("plateForm").addEventListener("submit",function(e){
  lastMasked=r.masked;
  lastText=r.masked+"\n"+rd.strong.join("\n")+"\n"+rd.watch.join("\n")+"\n"+rd.now;
  document.getElementById("askMore").href="hoi-thay?hoi="+encodeURIComponent(lastMasked+" ");
- if(window.__plateNoScroll2247){window.__plateNoScroll2247=null;}else{box.scrollIntoView({block:"start"});}/*bien00402x2247*/
+ var _auto2130=window.__plateAutoToken2130;window.__plateAutoToken2130=0;if(_auto2130){if(!window.__plateScrolled2130){window.__plateScrolled2130=1;box.scrollIntoView({block:"start",behavior:"smooth"});}}else{window.__plateScrolled2130=1;box.scrollIntoView({block:"start",behavior:"smooth"});}/*bienLienHoa2130*//*bien00402x2247*/
 });
 /*bien00402x2247 tu luan khi nhap dung day 4-5 so*/
-var _plateT2247=null;document.getElementById("plateInput").addEventListener("input",function(){clearTimeout(_plateT2247);var v=this.value;_plateT2247=setTimeout(function(){var r=parsePlate1240(v,"");if(r.ok&&!r.ambiguous){window.__plateNoScroll2247=1;document.getElementById("plateForm").dispatchEvent(new Event("submit",{cancelable:true}));}},450);});
+var _plateT2247=null;document.getElementById("plateInput").addEventListener("input",function(){clearTimeout(_plateT2247);var v=this.value;if(!v.trim()){window.__plateScrolled2130=0;window.__plateAuto2130=0;}_plateT2247=setTimeout(function(){var r=parsePlate1240(v,"");if(r.ok&&!r.ambiguous){window.__plateAuto2130=1;document.getElementById("plateForm").dispatchEvent(new Event("submit",{cancelable:true}));}},450);});
 document.getElementById("copyBtn").addEventListener("click",function(){
  var msg=document.getElementById("copyMsg");
  function done(){msg.textContent=LBL.copied;}
