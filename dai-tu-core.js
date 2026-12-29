@@ -337,7 +337,7 @@ function crisis(t){var raw=String(t||"").toLowerCase();if(["kill myself"/*kiemKh
   "draw (?:a |my )?(?:full )?breath[^.;]{0,16}(?:hard|difficult|struggle)",
   "(?:every|each) breath is (?:still )?(?:a |such a )?struggle","breath(?:ing)? is (?:still )?(?:a |such a )?struggle",
   "struggl(?:e|ing) to breathe","breathing (?:is |has (?:become|turned) |turned |feels )?(?:difficult|painful|labou?red|hard|tight|shallow|rapid)",
-  "difficulty breathing","breathing difficulty","shortness of breath","short of breath","breathless(?:ness)?",
+  "difficulty breathing\\b","breathing difficulty\\b","shortness of breath\\b","short of breath\\b","breathless(?:ness)?",
   "running out of air","out of breath","gasping(?: for (?:air|breath))?","labou?red breathing",
   "can(?:not|'t) catch (?:my )?breath","breath(?:ing)?[^.;]{0,16}hurts","hurts to breathe",
   // EN chest
@@ -345,9 +345,9 @@ function crisis(t){var raw=String(t||"").toLowerCase();if(["kill myself"/*kiemKh
   "(?:heavy |crushing |tight )?pressure (?:in|across|on) (?:my |the )?chest",
   "tight chest","aching chest","chest tightness","tightness in (?:my|his|her|the) chest","chest feels (?:heavy|crushed|tight|squeezed)",
   // VI (fold)
-  "kho tho\\b","hut hoi","tho doc","tho (?:khong con |chang con )?gap(?: gap)?","co that nguc","nguc[^.;]{0,16}khong con nang","hit (?:vao|tho) (?:lai )?(?:kho khan|kho\\b|nang nhoc)",
+  "kho tho\\b(?!\\s+(?:cung(?!\\s+(?:cuc|luc|voi|nhau)\\b)|phung)\\b)","tho kho\\b","hut hoi\\b","tho doc\\b","tho (?:khong con |chang con )?gap(?: gap)?","co that nguc","nguc[^.;]{0,16}khong con nang","hit (?:vao|tho) (?:lai )?(?:kho khan\\b|kho\\b|nang nhoc\\b)",
   "hit vao kho\\b","nguc (?:con |van |lai )*(?:nang(?: triu)?|co that|dau|tuc|ep|nhoi|bop nghet|cham chich|that chat)","nguc[^.;]{0,16}nang triu",
-  "dau nguc","tuc nguc","ep nguc","nguc nang triu","tho kho khan","khong tho duoc","nghet tho",
+  "dau nguc\\b","tuc nguc\\b","ep nguc\\b","nguc nang triu\\b","tho kho khan\\b","khong tho duoc\\b","tho khong duoc\\b","nghet tho\\b",
   // ZH gian the + phon the
   "吸气[^。；;]{0,6}费力","吸氣[^。；;]{0,6}費力","喘得厉害","喘得厲害","呼吸困难","呼吸困難","喘不过气","喘不過氣",
   "胸痛","胸口[还還又]?痛","胸闷","胸悶","胸前发紧","胸前發緊","胸口[还還又]?刺痛","胸口[还還又]?发紧","胸口[还還又]?發緊","呼吸急","胸口又胀","胸口又脹",
@@ -500,3 +500,5 @@ function crisis(t){var raw=String(t||"").toLowerCase();if(["kill myself"/*kiemKh
 })();
 
 /*khachThuLuan0758chonNgayTot2912: tho kho/kho tho phai co bien tu, tranh tho khoang/kho thoang kich cap cuu oan*/
+
+/*phongThoKhongCapCuu11582912: bien tu lexicon tho ho 237 moi ban sao vi/en/zh, tho khong/tho khoan khoai/kho thoang khong cap cuu oan, kho tho/tho kho that van chan*/
