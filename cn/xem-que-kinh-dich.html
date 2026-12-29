@@ -339,7 +339,7 @@ function bangClient(){ /*kinhDichThuanKhon1510 lucHaoFallbackQt73ay: may chu ban
   rows:castVals.map(function(v,i){return {pos:i+1,yang:lines[i]===1,dong:(v===6||v===9)};})}});
 }
 function esc(s){return s.replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
-function dhNgayChan1114(q,lang){/*kinhDichNgay1114: dung chung bo kiem ngay, dai-tu.js?v=20261229trichV2""),m,re=/\b(\d{1,2})\/(\d{1,2})(?:\/(\d{4}))?\b/g;
+function dhNgayChan1114(q,lang){/*kinhDichNgay1114 kinhDichCuPhap06542912: dung chung bo kiem ngay*/var s=String(q||""),m,re=/\b(\d{1,2})\/(\d{1,2})(?:\/(\d{4}))?\b/g;
  var _extra1114=[];var _mon1114={january:1,february:2,march:3,april:4,may:5,june:6,july:7,august:8,september:9,october:10,november:11,december:12,jan:1,feb:2,mar:3,apr:4,jun:6,jul:7,aug:8,sep:9,sept:9,oct:10,nov:11,dec:12};
  var _reEn1114=/\b(january|february|march|april|may|june|july|august|september|october|november|december|jan|feb|mar|apr|jun|jul|aug|sept|sep|oct|nov|dec)\.?\s+(\d{1,2})(?:st|nd|rd|th)?(?:,?\s+(\d{4}))?\b/gi;
  while((m=_reEn1114.exec(s))!==null)_extra1114.push([m[0],+m[2],_mon1114[m[1].toLowerCase()],m[3]?+m[3]:null]);
