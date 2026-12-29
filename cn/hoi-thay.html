@@ -1027,7 +1027,7 @@ async function ask(text,isRetry,voice,autoRetried,fu){
     const btn=document.createElement("button");btn.className="retry";btn.type="button";btn.textContent="重试";
     btn.onclick=()=>{err.remove();window.__dhPend1858=null;if(input.value===text)input.value="";/*khachThuLuan1458*/ask(text,true,voice,false,fu);};
     err.appendChild(btn);window.__dhPend1858={text:text,err:err};/*matMangHoiThay1858*/
-    err.style.scrollMarginTop="16px";requestAnimationFrame(()=>err.scrollIntoView({behavior:"smooth",block:"start"}));setTimeout(()=>err.scrollIntoView({behavior:"smooth",block:"start"}),450);/*kiemKhach1238: loi bao ban/mang tu cuon vao mat khach*/
+    err.style.scrollMarginTop="16px";requestAnimationFrame(()=>err.scrollIntoView({behavior:"smooth",block:"start"}));/*raSoatTiep2912: cuon mot lan, bo cuon lap sau 450ms*//*kiemKhach1238: loi bao ban/mang tu cuon vao mat khach*/
     if(voice)talkFail("老师正忙着看很多人，还不能回答。");
     busy=false;return;
   }
@@ -1040,8 +1040,8 @@ async function ask(text,isRetry,voice,autoRetried,fu){
     addFollowupCard(ns.length===2?ns:null,null);}
   else if(fu){addFollowupCard(fu.queNums,fu);
     requestAnimationFrame(()=>replyEl.scrollIntoView({behavior:"smooth",block:"start"}));
-    setTimeout(()=>replyEl.scrollIntoView({behavior:"smooth",block:"start"}),450);}
-  else{/*kiemKhach0903: tra loi moi tu cuon vao mat khach, khong nam duoi o ke*/replyEl.style.scrollMarginTop="16px";requestAnimationFrame(()=>replyEl.scrollIntoView({behavior:"smooth",block:"start"}));setTimeout(()=>replyEl.scrollIntoView({behavior:"smooth",block:"start"}),450);}
+    /*raSoatTiep2912: cuon mot lan, bo cuon lap sau 450ms*/}
+  else{/*kiemKhach0903: tra loi moi tu cuon vao mat khach, khong nam duoi o ke*/replyEl.style.scrollMarginTop="16px";requestAnimationFrame(()=>replyEl.scrollIntoView({behavior:"smooth",block:"start"}));/*raSoatTiep2912: cuon mot lan, bo cuon lap sau 450ms*/}
   if(voice&&talkOn)setTalkStatus("老师正在回答你…");
   busy=false;
   lastSpoken=reply;try{$("replayBtn").style.display="block";}catch(e){}/*hoiThayMauDoc0554: web chi nhan tin, khong tu doc cau tra loi; nut Nghe chi chay khi khach chu dong bam*/

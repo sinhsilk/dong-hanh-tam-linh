@@ -261,3 +261,7 @@ input[type="date"]::-webkit-date-and-time-value{text-align:left}
 
 /*kiemKhach1222-1708: in ket qua khong menu day/dau trang/chia se de noi dung*/
 @media print{.dh-bottomnav,.dh-top,nav.bottom,[data-dh-share]{display:none!important}body{padding-bottom:0!important;background:#fff!important}}
+
+/*raSoatTiep2912: thanh chip sticky cao ~70-128px (xep 2 hang) che dau muc khi cuon toi; :where specificity 0 nen khong ghi de luat 172px san co o than so*/
+:where(body:not(.homeApp) [id]){scroll-margin-top:140px}
+:where(html:has(body:not(.homeApp))){scroll-padding-top:140px}
