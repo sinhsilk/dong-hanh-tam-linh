@@ -345,8 +345,8 @@ function crisis(t){var raw=String(t||"").toLowerCase();if(["kill myself"/*kiemKh
   "(?:heavy |crushing |tight )?pressure (?:in|across|on) (?:my |the )?chest",
   "tight chest","aching chest","chest tightness","tightness in (?:my|his|her|the) chest","chest feels (?:heavy|crushed|tight|squeezed)",
   // VI (fold)
-  "kho tho","hut hoi","tho doc","tho (?:khong con |chang con )?gap(?: gap)?","co that nguc","nguc[^.;]{0,16}khong con nang","hit (?:vao|tho) (?:lai )?(?:kho khan|kho|nang nhoc)",
-  "hit vao kho","nguc (?:con |van |lai )*(?:nang(?: triu)?|co that|dau|tuc|ep|nhoi|bop nghet|cham chich|that chat)","nguc[^.;]{0,16}nang triu",
+  "kho tho\\b","hut hoi","tho doc","tho (?:khong con |chang con )?gap(?: gap)?","co that nguc","nguc[^.;]{0,16}khong con nang","hit (?:vao|tho) (?:lai )?(?:kho khan|kho\\b|nang nhoc)",
+  "hit vao kho\\b","nguc (?:con |van |lai )*(?:nang(?: triu)?|co that|dau|tuc|ep|nhoi|bop nghet|cham chich|that chat)","nguc[^.;]{0,16}nang triu",
   "dau nguc","tuc nguc","ep nguc","nguc nang triu","tho kho khan","khong tho duoc","nghet tho",
   // ZH gian the + phon the
   "吸气[^。；;]{0,6}费力","吸氣[^。；;]{0,6}費力","喘得厉害","喘得厲害","呼吸困难","呼吸困難","喘不过气","喘不過氣",
@@ -498,3 +498,5 @@ function crisis(t){var raw=String(t||"").toLowerCase();if(["kill myself"/*kiemKh
  }
  window.__dhSuaVong14yte1542={emerg:emergNew,analyse:analyse,medNeg:medNeg,treatChoose:treatChoose};
 })();
+
+/*khachThuLuan0758chonNgayTot2912: tho kho/kho tho phai co bien tu, tranh tho khoang/kho thoang kich cap cuu oan*/
