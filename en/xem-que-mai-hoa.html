@@ -649,6 +649,128 @@ function dhDongTienChung0910(story,lang){/*tuViDongTienChung0910 traGopTinhDoi10
   khuyenGop:coSo?!amA0910:null,txt:txt0910,gopTxt:gopTxt0910,traGopTxt:traGopTxt1018};/*tuViDongTienChung0910 traGopTinhDoi1018*/
 }
 try{window.dhDongTienChung0910=dhDongTienChung0910;}catch(e){}/*tuViDongTienChung0910 dung chung qua cac IIFE*/
+/*ngayTranhHuyHua10362912: ngay khach yeu cau tranh bi loai cung khoi danh sach kha thi; loi ho tro da huy/rut khong con la khoan hua trong bo tinh cu*/
+function dhHuaDaHuy1036(text,index){
+ try{
+  var t=String(text||"").toLowerCase(),idx=(typeof index==="number"&&index>=0)?index:0;
+  var W=[
+   /(?<![a-zà-ỹ])(hủy|huỷ|huy)\s*(lời hứa|cam kết|hỗ trợ|phụ|gánh|chia|trả|khoản hứa|khoản hỗ trợ)?/g,
+   /(?<![a-zà-ỹ])(rút lại|rut lai|rút khỏi|rut khoi|rút lui|rut lui|đổi ý|doi y|nuốt lời|nuot loi|quay xe|lật kèo|lat keo|phủi tay|phui tay)/g,
+   /(?<![a-zà-ỹ])(thôi không|thoi khong|không còn|khong con|ngừng|ngung|chấm dứt|cham dut|dừng|dung|từ chối|tu choi)\s*(tiếp tục\s*)?(hỗ trợ|ho tro|phụ|phu|gánh|ganh|chia|trả|tra|đóng|dong|giúp|giup|chi trả|chi tra)?(\s*nữa|\s*nua)?/g,
+   /(?<![a-zà-ỹ])(không|khong)\s*(hỗ trợ|ho tro|phụ|phu|gánh|ganh|chia|trả|tra|đóng|dong)\s*(nữa|nua)/g,
+   /(?<![a-zà-ỹ])(nói|noi|nhắn|nhan|báo|bao)\s*(là\s*)?(không|khong)\s*(làm|lam|hỗ trợ|ho tro|phụ|phu|gánh|ganh)\s*(được\s*)?(nữa|nua)/g,
+   /\b(cancelled|canceled|cancels|cancel|withdrew|withdrawn|withdraws|withdraw|reneged|reneges|backed out|backs out|pulled out|pulls out|went back on|goes back on|changed (?:her|his|their) mind|changes (?:her|his|their) mind|called it quits|bailed|bails)\b/g,
+   /\b(no longer|stopped|stops|stop|will not|won't|wont|refused to continue|refuses to continue|refused to|refuses to|done)\s+(supporting|supports|support|paying|pays|pay|sharing|shares|share|covering|covers|cover|helping|helps|help)\b/g,
+   /(取消|撤回|收回|反悔|变卦|改口|食言|毁约|退出|不再|停止|拒绝继续|不分担了|不干了|不帮忙了)/g
+  ];
+  var reaffirm=/(hứa lại|cam kết lại|hứa tiếp|vẫn hứa|vẫn hỗ trợ|vẫn trả|vẫn chia|vẫn phụ|(nay|giờ|bây giờ)\s*(vẫn\s*)?(hứa|cam kết|trả|chia|hỗ trợ|phụ)|promised again|reaffirmed|still promises|still supports|still pays|still shares|now\s+(she\s+|he\s+|they\s+)?(promises|pays|supports|shares)|重新答应|再次承诺|仍然承诺|还是答应|现在答应|现在承诺|现在仍然|仍然每月还|仍然还|仍然支持|仍然分担)/g;
+  var reaffirms=[],m;
+  while((m=reaffirm.exec(t))!==null)reaffirms.push(m.index);
+  for(var wi=0;wi<W.length;wi++){
+   var re=W[wi];
+   while((m=re.exec(t))!==null){
+    var at=m.index,word=m[0],before=t.slice(Math.max(0,at-28),at),after=t.slice(at,at+70);
+    if(/(chưa từng|chua tung|chưa bao giờ|chua bao gio|chưa hề|chua he|không bao giờ|khong bao gio|chẳng bao giờ|chưa|chua|không|khong|chẳng|chang|never|has not|have not|had not|did not|does not|do not|hasn't|haven't|didn't|doesn't|don't|not|no)\s*(từng\s*|hề\s*|bao giờ\s*)?$/.test(before)&&!/không còn|khong con/.test(word))continue;
+    if(/(从未|从没|没有|未曾|不曾|还没|尚未|不会|不打算|不想)$/.test(before))continue;
+    if(/^(hủy|huỷ|huy|cancelled|canceled|cancel|withdrew|withdrawn|withdraw|changed (?:her|his|their) mind|backed out|pulled out|取消|退出)/.test(word)&&/(chuyến|chuyen|vé|ve máy bay|lịch hẹn|lich hen|đơn hàng|don hang|hợp đồng|hop dong|ngang|trip|ticket|booking|appointment|order|contract|flight|cash|money|holiday|vacation|plan|meeting|class|course|membership|subscription|group chat|机票|行程|预约|订单|酒店|合同|旅行|计划|会议|课程|会员|群聊|群|迟到)/.test(t.slice(at+word.length,at+word.length+26))&&!/(lời hứa|cam kết|hỗ trợ|promise|support|承诺|支持|分担)/.test(t.slice(at+word.length,at+word.length+26)))continue;
+    if(/^(不再|退出)$/.test(word)&&!/(支持|补贴|分担|承担|帮忙|还|分|安排|合作)/.test(t.slice(at+word.length,at+word.length+14)))continue;
+    if(/^(dừng|dung|stop|stopped|停止)/.test(word)&&!/(hỗ trợ|ho tro|phụ|phu|gánh|ganh|chia|trả|tra|đóng|dong|support|pay|shar|cover|help|支持|补贴|分担|承担)/.test(after))continue;
+    if(/^(từ chối|tu choi)/.test(word)&&!/(hỗ trợ|ho tro|phụ|phu|gánh|ganh|chia|trả|tra|tiếp tục|tiep tuc)/.test(after))continue;
+    if(/^huy\s*$/.test(word)&&!/(lời hứa|loi hua|cam kết|cam ket|hỗ trợ|ho tro|khoản|khoan)/.test(t.slice(at+word.length,at+word.length+22))&&!/(đã|da|vừa|vua|rồi|roi|sẽ|se)\s*$/.test(before))continue;
+    if(/^dung\s/.test(word)&&/nội\s*$/.test(before))continue;
+    var nearBefore=(at<idx&&idx-at<=70),afterCand=(at>=idx);
+    if(!nearBefore&&!afterCand)continue;
+    if(reaffirms.some(function(r){return r>at;}))continue;
+    return true;
+   }
+  }
+  return false;
+ }catch(e){return false;}
+}
+function dhNgayTranhClauses1036(text,explicit){
+ var t=String(text||"").toLowerCase();
+ t=t.replace(/(không cần tránh|không phải tránh|không tránh|chẳng cần tránh|khong can tranh|khong tranh|no need to avoid|do not need to avoid|don't need to avoid|not avoiding|不用避开|无需避开|不要避开|不必避开)[^,;.。；，、：]*/g," ");
+ t=t.replace(/(không bận|khong ban|not busy|没空的不是|不是没空)[^,;.。；，、：]*/g," ");
+ if(explicit)return t;
+ var parts=t.split(/[,;.。；，、：\n]+/),out=[];
+ var marker=/(tránh|tranh|đừng chọn|dung chon|không chọn|khong chon|không lấy|khong lay|kiêng|kieng|né|ne ngày|bận|ban ngày|không rảnh|khong ranh|công tác|cong tac|không làm được|khong lam duoc|đi vắng|di vang|vắng mặt|avoid|do not choose|don't choose|do not pick|don't pick|not on|busy|unavailable|away|traveling|travelling|on a trip|避开|不要选|别选|不能选|忌|没空|有事|出差|不在)/;
+ for(var i=0;i<parts.length;i++)if(marker.test(parts[i]))out.push(parts[i]);
+ return out.join(", ");
+}
+function dhNgayTranh1036(avoidText,keText,iso,lunar){
+ try{
+  var t=dhNgayTranhClauses1036(avoidText,true)+" , "+dhNgayTranhClauses1036(keText,false);
+  if(!t.trim())return false;
+  var p=String(iso||"").split("-");if(p.length!==3)return false;
+  var y=+p[0],mo=+p[1],d=+p[2],wd=new Date(Date.UTC(y,mo-1,d)).getUTCDay();
+  if(/(cuối tuần|cuoi tuan|weekend|周末)/.test(t)&&(wd===0||wd===6))return true;
+  var wdVi=[/(chủ nhật|chu nhat)/,/(thứ hai|thu hai|thứ 2|thu 2)/,/(thứ ba|thu ba|thứ 3|thu 3)/,/(thứ tư|thu tu|thứ 4|thu 4)/,/(thứ năm|thu nam|thứ 5|thu 5)/,/(thứ sáu|thu sau|thứ 6|thu 6)/,/(thứ bảy|thu bay|thứ 7|thu 7)/];
+  if(wdVi[wd].test(t))return true;
+  var wdEn=[/\bsundays?\b/,/\bmondays?\b/,/\btuesdays?\b/,/\bwednesdays?\b/,/\bthursdays?\b/,/\bfridays?\b/,/\bsaturdays?\b/];
+  if(/(weekdays|workdays|工作日|ngày thường|ngay thuong)/.test(t)&&wd>=1&&wd<=5)return true;
+  if(wdEn[wd].test(t))return true;
+  var wdZh=[/(周日|周天|星期日|星期天|礼拜日|礼拜天)/,/(周一|星期一|礼拜一)/,/(周二|星期二|礼拜二)/,/(周三|星期三|礼拜三)/,/(周四|星期四|礼拜四)/,/(周五|星期五|礼拜五)/,/(周六|星期六|礼拜六)/];
+  if(wdZh[wd].test(t))return true;
+  var rangeMap={"chủ nhật":0,"chu nhat":0,"thứ hai":1,"thu hai":1,"thứ ba":2,"thu ba":2,"thứ tư":3,"thu tu":3,"thứ năm":4,"thu nam":4,"thứ sáu":5,"thu sau":5,"thứ bảy":6,"thu bay":6,"thứ 2":1,"thu 2":1,"thứ 3":2,"thu 3":2,"thứ 4":3,"thu 4":3,"thứ 5":4,"thu 5":4,"thứ 6":5,"thu 6":5,"thứ 7":6,"thu 7":6,"sunday":0,"monday":1,"tuesday":2,"wednesday":3,"thursday":4,"friday":5,"saturday":6,"sun":0,"mon":1,"tue":2,"tues":2,"wed":3,"thu":4,"thur":4,"thurs":4,"fri":5,"sat":6,"周日":0,"周天":0,"周一":1,"周二":2,"周三":3,"周四":4,"周五":5,"周六":6,"星期日":0,"星期天":0,"星期一":1,"星期二":2,"星期三":3,"星期四":4,"星期五":5,"星期六":6,"礼拜日":0,"礼拜天":0,"礼拜一":1,"礼拜二":2,"礼拜三":3,"礼拜四":4,"礼拜五":5,"礼拜六":6};
+  var rangeAlt=Object.keys(rangeMap).sort(function(a,b){return b.length-a.length;}).join("|");
+  re=new RegExp("("+rangeAlt+")s?\\s*(đến|den|tới|toi|to|through|-|–|到|至)\\s*("+rangeAlt+")","g");
+  while((m=re.exec(t))!==null){var a1036=rangeMap[m[1]],b1036=rangeMap[m[3]];if(a1036!=null&&b1036!=null&&((a1036<=b1036&&wd>=a1036&&wd<=b1036)||(a1036>b1036&&(wd>=a1036||wd<=b1036))))return true;}
+  var m,re;
+  re=/(\d{4})-(\d{1,2})-(\d{1,2})/g;
+  while((m=re.exec(t))!==null)if(+m[1]===y&&+m[2]===mo&&+m[3]===d)return true;
+  re=/(?:ngày\s*)?(\d{1,2})\/(\d{1,2})(?:\/(\d{4}))?/g;
+  while((m=re.exec(t))!==null){
+   var seg=t.slice(Math.max(0,m.index-18),m.index+m[0].length+18);
+   if(/âm|am lich|lunar|农历/.test(seg))continue;
+   if(+m[1]===d&&+m[2]===mo&&(!m[3]||+m[3]===y))return true;
+   if(/(avoid|busy|unavailable|weekend|monday|tuesday|wednesday|thursday|friday|saturday|sunday)/.test(t)&&+m[1]===mo&&+m[2]===d&&(!m[3]||+m[3]===y))return true;
+  }
+  re=/ngày\s*(\d{1,2})\s*tháng\s*(\d{1,2})(?:\s*năm\s*(\d{4}))?/g;
+  while((m=re.exec(t))!==null)if(+m[1]===d&&+m[2]===mo&&(!m[3]||+m[3]===y))return true;
+  var months={january:1,february:2,march:3,april:4,may:5,june:6,july:7,august:8,september:9,october:10,november:11,december:12,jan:1,feb:2,mar:3,apr:4,jun:6,jul:7,aug:8,sep:9,sept:9,oct:10,nov:11,dec:12};
+  re=/\b(january|february|march|april|may|june|july|august|september|october|november|december|jan|feb|mar|apr|jun|jul|aug|sep|sept|oct|nov|dec)\.?\s+(\d{1,2})(?:st|nd|rd|th)?(?:,?\s*(\d{4}))?/g;
+  while((m=re.exec(t))!==null)if(months[m[1]]===mo&&+m[2]===d&&(!m[3]||+m[3]===y))return true;
+  re=/\b(\d{1,2})(?:st|nd|rd|th)?\s+(january|february|march|april|may|june|july|august|september|october|november|december|jan|feb|mar|apr|jun|jul|aug|sep|sept|oct|nov|dec)\.?(?:,?\s*(\d{4}))?/g;
+  while((m=re.exec(t))!==null)if(+m[1]===d&&months[m[2]]===mo&&(!m[3]||+m[3]===y))return true;
+  re=/(?:(\d{4})年)?(\d{1,2})月(\d{1,2})(?:日|号)/g;
+  while((m=re.exec(t))!==null){
+   var seg2=t.slice(Math.max(0,m.index-10),m.index);
+   if(/农历/.test(seg2))continue;
+   if(+m[2]===mo&&+m[3]===d&&(!m[1]||+m[1]===y))return true;
+  }
+  if(lunar&&lunar.d){
+   if(/(ngày rằm|ngay ram|rằm|ram)/.test(t)&&lunar.d===15)return true;
+   if(/(mùng một|mung mot)/.test(t)&&lunar.d===1)return true;
+   re=/农历\s*(正月|二月|三月|四月|五月|六月|七月|八月|九月|十月|冬月|腊月)?\s*(?:初)?(三十|二十[一二三四五六七八九]?|十[一二三四五六七八九]?|[一二三四五六七八九])(?:日|号)?/g;
+   var zhMonth={"正月":1,"二月":2,"三月":3,"四月":4,"五月":5,"六月":6,"七月":7,"八月":8,"九月":9,"十月":10,"冬月":11,"腊月":12};
+   var zhNum2={"一":1,"二":2,"三":3,"四":4,"五":5,"六":6,"七":7,"八":8,"九":9,"十":10,"十一":11,"十二":12,"十三":13,"十四":14,"十五":15,"十六":16,"十七":17,"十八":18,"十九":19,"二十":20,"二十一":21,"二十二":22,"二十三":23,"二十四":24,"二十五":25,"二十六":26,"二十七":27,"二十八":28,"二十九":29,"三十":30};
+   while((m=re.exec(t))!==null)if(zhNum2[m[2]]===lunar.d&&(!m[1]||zhMonth[m[1]]===lunar.m))return true;
+   re=/(?:mùng|mung|ngày|ngay)\s*(\d{1,2})\s*(?:âm|am lich|âm lịch)/g;
+   while((m=re.exec(t))!==null)if(+m[1]===lunar.d)return true;
+   re=/(\d{1,2})\/(\d{1,2})(?:\/(\d{4}))?\s*(?:âm|am lich|âm lịch)/g;
+   while((m=re.exec(t))!==null)if(+m[1]===lunar.d&&+m[2]===lunar.m)return true;
+   re=/lunar day\s*(\d{1,2})/g;
+   while((m=re.exec(t))!==null)if(+m[1]===lunar.d)return true;
+   re=/农历\s*(?:(\d{1,2})月)?(?:初)?(\d{1,2})日/g;
+   while((m=re.exec(t))!==null)if(+m[2]===lunar.d&&(!m[1]||+m[1]===lunar.m))return true;
+   var zhNum={"一":1,"二":2,"三":3,"四":4,"五":5,"六":6,"七":7,"八":8,"九":9,"十":10,"十一":11,"十二":12,"十三":13,"十四":14,"十五":15,"十六":16,"十七":17,"十八":18,"十九":19,"二十":20,"二十一":21,"二十二":22,"二十三":23,"二十四":24,"二十五":25,"二十六":26,"二十七":27,"二十八":28,"二十九":29,"三十":30};
+   re=/农历\s*(?:初)?(三十|二十[一二三四五六七八九]?|十[一二三四五六七八九]?|[一二三四五六七八九])日/g;
+   while((m=re.exec(t))!==null)if(zhNum[m[1]]===lunar.d)return true;
+  }
+  return false;
+ }catch(e){return false;}
+}
+function dhGioTranh1036(avoidText,keText){
+ var t=dhNgayTranhClauses1036(avoidText,true)+" , "+dhNgayTranhClauses1036(keText,false);
+ return {
+  morning:/(buổi sáng|sáng sớm|buoi sang|sang som|morning|mornings|上午|早上|清晨|(^|[\s,，;；])sáng(?=[\s,，;；.]|$))/.test(t),
+  afternoon:/(buổi chiều|buoi chieu|afternoon|afternoons|下午|(^|[\s,，;；])chiều(?=[\s,，;；.]|$))/.test(t),
+  evening:/(buổi tối|buoi toi|evening|evenings|晚上|傍晚|(^|[\s,，;；])tối(?=[\s,，;；.]|$))/.test(t),
+  night:/(ban đêm|buổi đêm|ban dem|buoi dem|night|nights|夜里|夜间|深夜|夜晚|(^|[\s,，;；])đêm(?=[\s,，;；.]|$))/.test(t)
+ };
+}
+try{window.dhHuaDaHuy1036=dhHuaDaHuy1036;window.dhNgayTranh1036=dhNgayTranh1036;window.dhGioTranh1036=dhGioTranh1036;}catch(_e1036){}
+
 function dhHuaTra1314(text){
  var t=" "+String(text||"").toLowerCase()+" ";
  var KY=[["once",/(một lần|1 lần|một lượt duy nhất|one-time|one time|\bonce\b|lump sum|一次性|一次)/],
@@ -742,8 +864,9 @@ function dhHuaTra1314(text){
  if(!cands.length){
   /* hua tra/chia co nhac tien ma khong doc duoc so ro (vd khoang 5-6 trieu, hua tra mot khoan) */
   var mm=t.match(/(hứa[^.;。；]{0,80}?(trả|chia|hoàn|gửi lại|chuyển lại|thanh toán)|promis\w*[^.;。；]{0,80}?\b(pay|share|repay|return|refund|reimburse|send back|give back|wire back|transfer back)\b|(承诺|答应)[^。；]{0,60}?(还|分|退|返|寄回|汇回|转回|补偿))[^.;。；]{0,40}?(triệu|tỷ|million|billion|万|亿)|(hứa|promis\w*|承诺|答应)[^.;。；]{0,30}?(triệu|tỷ|million|billion|万|亿)[^.;。；]{0,40}?(trả|chia|hoàn|pay|share|repay|return|还|分|退|返)/);
-  if(mm&&!/trả lời|reply|答复/.test(mm[0])&&!(/(deposit|押金|定金)/.test(t.slice(mm.index,mm.index+mm[0].length+28))&&!/(cho (con|tôi|mình)|to me|给我|还我|trả lại|hoàn|refund|return|pay back|back|reimburse|hand back|give back|退|返|交还|归还|退回|退给)/.test(mm[0]))&&!(/(góp|hùn|đầu tư|đặt cọc|thuê|mua|contribute|invest|buy|purchase|rent|lease|order|deposit|出资|投入|入股|买|租|订|押金|定金)/.test(mm[0])&&!/(trả|chia|hoàn|gửi lại|chuyển lại|thanh toán|pay|share|repay|return|refund|reimburse|send back|give back|wire back|transfer back|还|分|退|返|寄回|汇回|转回|补偿)/.test(mm[0]))&&!/(chia sẻ|hoàn thành|trả lời|share[^.;]{0,20}(premises|shop|space)|tiền thuê|tiền cọc|tiền điện|tiền lương|tiền hàng|nợ thẻ|nhà cung cấp|chủ nợ|ngân hàng|rent|bank|salaries|salary|supplier|taxes|credit card|share[^.;]{0,15}costs|房贷|银行|水电费|信用卡|con trả|i pay|我还|trả tiền|trả phí|chia chi phí|pay utilities|pay wages|share the expenses|还工资|还税款|cho người|to the|deposit)/.test(t.slice(mm.index,mm.index+mm[0].length+80))/*khachThuLuan1918*/&&payerOf(mm.index,true)!=="self")return{found:true,index:mm.index,amount:null,period:periodNear(mm.index,mm.index+mm[0].length,mm.index),label:"",monthlyEq:0,verb:/chia|share/.test(mm[0])?"chia":"trả",payer:"other",payerKnown:true,ambiguous:true,promise:true};
+  if(mm&&!dhHuaDaHuy1036(t,mm.index)&&!/trả lời|reply|答复/.test(mm[0])&&!(/(deposit|押金|定金)/.test(t.slice(mm.index,mm.index+mm[0].length+28))&&!/(cho (con|tôi|mình)|to me|给我|还我|trả lại|hoàn|refund|return|pay back|back|reimburse|hand back|give back|退|返|交还|归还|退回|退给)/.test(mm[0]))&&!(/(góp|hùn|đầu tư|đặt cọc|thuê|mua|contribute|invest|buy|purchase|rent|lease|order|deposit|出资|投入|入股|买|租|订|押金|定金)/.test(mm[0])&&!/(trả|chia|hoàn|gửi lại|chuyển lại|thanh toán|pay|share|repay|return|refund|reimburse|send back|give back|wire back|transfer back|还|分|退|返|寄回|汇回|转回|补偿)/.test(mm[0]))&&!/(chia sẻ|hoàn thành|trả lời|share[^.;]{0,20}(premises|shop|space)|tiền thuê|tiền cọc|tiền điện|tiền lương|tiền hàng|nợ thẻ|nhà cung cấp|chủ nợ|ngân hàng|rent|bank|salaries|salary|supplier|taxes|credit card|share[^.;]{0,15}costs|房贷|银行|水电费|信用卡|con trả|i pay|我还|trả tiền|trả phí|chia chi phí|pay utilities|pay wages|share the expenses|还工资|还税款|cho người|to the|deposit)/.test(t.slice(mm.index,mm.index+mm[0].length+80))/*khachThuLuan1918*/&&payerOf(mm.index,true)!=="self")return{found:true,index:mm.index,amount:null,period:periodNear(mm.index,mm.index+mm[0].length,mm.index),label:"",monthlyEq:0,verb:/chia|share/.test(mm[0])?"chia":"trả",payer:"other",payerKnown:true,ambiguous:true,promise:true};
   return null;}
+ cands=cands.filter(function(c){return !dhHuaDaHuy1036(t,c.index);});if(!cands.length)return null;/*ngayTranhHuyHua10362912*/
  cands.sort(function(a,b){return a.index-b.index;});
  return cands[0];
 }
@@ -1147,7 +1270,7 @@ form.addEventListener("submit",function(e){
 
 <!--enWorld-i18n--><script>(function(){var sc=document.createElement("script");sc.src="../i18n.js?v=20261226bumpQuery2612";document.body.appendChild(sc)})();</script>
 <script src="../assets/dh-motion.js?v=20261223tarotDiem1121Boi" defer data-dh-gsap-lazy></script><!--seoTocDoConLai1123: share.js nap luoi boi ui.js khi co slot-->
-<script src="../dh-extract.js?v=20261229trichV2"></script><!--dhTrichChung0529v2--><script src="../dai-tu.js?v=20261229trichV2" defer></script><script>/*kiemKhach0033xoa: khach go tiep thi loi bao cu xoa ngay*/(function(){["qText","qNum1","qNum2"].forEach(function(id){var e=document.getElementById(id);if(e)e.addEventListener("input",function(){e.style.removeProperty("border");e.removeAttribute("aria-invalid");/*kiemKhach0851*/var q=document.getElementById("qErr");if(q)q.textContent="";var n=document.getElementById("queNote");if(n&&/Please briefly|Please tell|Please add|Please toss|The first number|The second number/.test(n.textContent))n.textContent="";});});})();</script><!--fixToanBo2121--><a class="dh-nap-trong" href="/en/diem#nap-diem">Top up</a><!--fixToanBo2121--><!--kiemKhach1222-0529--><!--kiemKhach1222-0953--><!--kiemKhach1222-1348--><!--lienHoaEngine20261224-->
+<script src="../dh-extract.js?v=20261229trichV2"></script><!--dhTrichChung0529v2--><script src="../dai-tu.js?v=20261229ngayTranhHuyHua1036" defer></script><script>/*kiemKhach0033xoa: khach go tiep thi loi bao cu xoa ngay*/(function(){["qText","qNum1","qNum2"].forEach(function(id){var e=document.getElementById(id);if(e)e.addEventListener("input",function(){e.style.removeProperty("border");e.removeAttribute("aria-invalid");/*kiemKhach0851*/var q=document.getElementById("qErr");if(q)q.textContent="";var n=document.getElementById("queNote");if(n&&/Please briefly|Please tell|Please add|Please toss|The first number|The second number/.test(n.textContent))n.textContent="";});});})();</script><!--fixToanBo2121--><a class="dh-nap-trong" href="/en/diem#nap-diem">Top up</a><!--fixToanBo2121--><!--kiemKhach1222-0529--><!--kiemKhach1222-0953--><!--kiemKhach1222-1348--><!--lienHoaEngine20261224-->
 <style>/*lienHoaEngine20261224: bang can cu mobile cuon ngang, chu>=16, cham>=48*/
 .lhBang,.lhLuan{font-size:16px;line-height:1.6;margin:18px 0}
 .lhBang h3,.lhLuan h3{font-size:20px;line-height:1.4;margin:0 0 8px}
