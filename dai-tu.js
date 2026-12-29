@@ -10,16 +10,7 @@ globalThis.dhSoTien1813=function(raw,unit){/*tienChuanHoa1813: mot bo chuan hoa 
 /*yteChecker5_2313: thay khop/hut thai/dinh chi thai/may tao nhip/thong tim/trong rang/filler/sinh thiet/choc oi/truyen dich/doi thuoc/nha si/tam soat/MRI en/zh + cap cuu dau nguc/chay mau/kho tho/ngat/co giat/di vien ER + cat thuan nhat/nghieng/uu tien + hoan doi bao cao hai chieu + thu sai/ngay qua*/
 /*yteChecker6_2330: cong khach AB + hoi thoi gian bat ky + thuoc/CT/Xquang/cat chi/gay me/kich sinh/bom tinh trung/lay trung/ruot thua/tui mat/thoat vi/van tim/nong mach/binh vien/bac sy en/zh + cap cuu dot quy/ngo doc/ran/dien/duoi/thai ra mau/sot cung co/dau bung cung phu dinh theo trieu chung + cat moi de xuat ngay sau canh bao + bao cao khac nam/2 hanh dong/phieu xet nghiem/sinh con/2yue31hao/thu tat HTML/ngay am*/
 function dhYTeFold(t){return String(t||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d");}
-/*khachThuLuan2258v2closure: strip kinh doanh trong closure dhYTeStripBusiness, keHtml2158 goi noi bo cung qua; khau co tran khong go fail-closed*/
-function dhKh2258v2Strip(t){var s=String(t||"").normalize("NFC");
- s=s.replace(/(?:xuất|xuat|nhập|nhap)\s+(?:khẩu|khau)(?:\s+(?:có|co))?(?=\s|$|[.,;!?:)\]"'\/…}-])/gi," bizvi ");
- s=s.replace(/(?:khẩu|khau)\s+(?:có|co)\s+(?:chữ|chu)\s+(?:ký|ky)(?:\s+(?:(?:khách|khach)(?:\s+(?:hàng|hang))?|(?:hợp|hop)\s+(?:đồng|dong)|(?:đơn|don)\s+(?:hàng|hang)|(?:bên|ben)\s+(?:mua|bán|ban|nhận|nhan|giao)))?/gi," bizvi ");
- s=s.replace(/(?:chữ|chu)\s+(?:ký|ky)\s+(?:(?:khách|khach)(?:\s+(?:hàng|hang))?|(?:hợp|hop)\s+(?:đồng|dong)|(?:đơn|don)\s+(?:hàng|hang)|(?:bên|ben)\s+(?:mua|bán|ban|nhận|nhan|giao))/gi," bizvi ");
- s=s.replace(/(?:ký|ky)\s+(?:(?:hợp|hop)\s+(?:đồng|dong)|(?:đơn|don)\s+(?:hàng|hang))/gi," bizvi ");
- s=s.replace(/khẩu\s+có(?=[\s.,;!?:)\]"'\/…}-]|$)/gi," bizvi ");
- s=s.replace(/(?:sổ|so)\s+(?:đơn|don)\s+(?:hàng|hang)/gi," bizvi ");
- return s;}
-function dhYTeStripBusiness(t){t=dhKh2258v2Strip(t);t=String(t||"").replace(/\bm\u1ee3(?=[\s.,;!?]|$)/gi/*khachThuLuan1358doiChieu emit-guard*/,"movi").replace(/\bmo\s+(h\u1ecd|ru\u1ed9t|b\u00ean\s+(?:n\u1ed9i|ngo\u1ea1i))\b/gi,"movi $1");/*khachThuLuan1358doiChieu stripBusiness*/var _s1118=String(t||"");if(/m\u01a1/i.test(_s1118)&&!/m\u1ed5/i.test(_s1118))_s1118=_s1118.replace(/m\u01a1/gi,"movi");if(/soi\s+(xu\u1ed1ng|\u0111\u00e8n|s\u00e1ng|\u0111\u01b0\u1eddng)/i.test(_s1118)&&!/n\u1ed9i soi|soi\s+(ru\u1ed9t|d\u1ea1|\u0111\u1ea1i|b\u00e0ng|t\u1eed|h\u1ecdng|tai|m\u1eaft|m\u0169i|ph\u1ed5i|gan|th\u1eadn|tim|n\u00e3o|c\u1ed5)/i.test(_s1118))_s1118=_s1118.replace(/soi(?=\s+(xu\u1ed1ng|\u0111\u00e8n|s\u00e1ng|\u0111\u01b0\u1eddng))/gi,"soivi");if(/ch\u00eca kho\u00e1|ch\u00eca kh\u00f3a/i.test(_s1118)&&!/\bkhoa\b/i.test(_s1118.replace(/ch\u00eca kho\u00e1|ch\u00eca kh\u00f3a/gi,"")))_s1118=_s1118.replace(/kho\u00e1|kh\u00f3a/gi,"khoavi");if(/th\u1ea5y/i.test(_s1118)&&!/(^|\s)thay(\s|$)/i.test(_s1118))_s1118=_s1118.replace(/th\u1ea5y/gi,"thayvi");return _s1118/*khachThuLuan1118giacMo sanitize chung*/
+function dhYTeStripBusiness(t){t=String(t||"").replace(/\bm\u1ee3(?=[\s.,;!?]|$)/gi/*khachThuLuan1358doiChieu emit-guard*/,"movi").replace(/\bmo\s+(h\u1ecd|ru\u1ed9t|b\u00ean\s+(?:n\u1ed9i|ngo\u1ea1i))\b/gi,"movi $1");/*khachThuLuan1358doiChieu stripBusiness*/var _s1118=String(t||"");if(/m\u01a1/i.test(_s1118)&&!/m\u1ed5/i.test(_s1118))_s1118=_s1118.replace(/m\u01a1/gi,"movi");if(/soi\s+(xu\u1ed1ng|\u0111\u00e8n|s\u00e1ng|\u0111\u01b0\u1eddng)/i.test(_s1118)&&!/n\u1ed9i soi|soi\s+(ru\u1ed9t|d\u1ea1|\u0111\u1ea1i|b\u00e0ng|t\u1eed|h\u1ecdng|tai|m\u1eaft|m\u0169i|ph\u1ed5i|gan|th\u1eadn|tim|n\u00e3o|c\u1ed5)/i.test(_s1118))_s1118=_s1118.replace(/soi(?=\s+(xu\u1ed1ng|\u0111\u00e8n|s\u00e1ng|\u0111\u01b0\u1eddng))/gi,"soivi");if(/ch\u00eca kho\u00e1|ch\u00eca kh\u00f3a/i.test(_s1118)&&!/\bkhoa\b/i.test(_s1118.replace(/ch\u00eca kho\u00e1|ch\u00eca kh\u00f3a/gi,"")))_s1118=_s1118.replace(/kho\u00e1|kh\u00f3a/gi,"khoavi");if(/th\u1ea5y/i.test(_s1118)&&!/(^|\s)thay(\s|$)/i.test(_s1118))_s1118=_s1118.replace(/th\u1ea5y/gi,"thayvi");return _s1118/*khachThuLuan1118giacMo sanitize chung*/
  .replace(/m\u00e1y c\u1eaft/gi,"may catvi").replace(/c\u1eaft s\u1ee3i/gi,"catvi soi")/*khachThuLuan2158thanSoStrip*/
  .replace(/Danh sách chỉ có đúng một ngày là [^.]*\./g,"")/*khachThuLuan0458chonNgayTot: cau noi bo danh sach 1 ngay, y te that noi khac van chan*/
  .replace(/(^|[\s.,;:!?()"'])mợ(\s+họ)?(?=\s+(?:[A-ZÀ-Ỹ]|hứa|của|nói|cho|gửi|đưa|bảo|dặn|giúp|phụ|hỗ trợ))/gi,"$1người thân")/*khachThuLuan2158chonNgayTot: mo ho hang khong phai mo phau thuat*/
@@ -34,7 +25,7 @@ function dhYTeStripBusiness(t){t=dhKh2258v2Strip(t);t=String(t||"").replace(/\bm
 function dhYTeMedRe(){return /phẫu thuật|tiểu phẫu|chữa bệnh|khám bệnh|khám thai|đi khám|khám sức khỏe|gặp bác sĩ|hẹn bác sĩ|điều trị|thủ thuật|nội soi|hóa trị|xạ trị|sinh con|đi đẻ|nhập viện|tái khám|bệnh viện|nhổ răng|niềng răng|chuyển phôi|chạy thận|xét nghiệm|siêu âm|mổ đẻ|mổ lấy thai|cắt u|cắt bướu|bóc u|cắt khối u|cắt amidan|tán sỏi|stent|chọc hút|truyền máu|phá thai|thụ tinh (?:trong )?ống nghiệm|lọc máu|đặt vòng|triệt sản|cấp cứu|thay khớp|hút thai|đình chỉ thai(?: nghén)?|máy tạo nhịp|thông tim|trồng răng|cấy răng|filler|sinh thiết|chọc ối|truyền dịch|đổi thuốc|nha sĩ|tầm soát|cộng hưởng từ|thuốc(?!\s+(?:lá|trừ sâu|diệt cỏ|diệt chuột|pháo))|chụp\s*ct|ct\s*scan|chụp\s*x[-\s]?quang|x[-\s]?quang|xquang|cắt chỉ|gây mê|gây tê|kích sinh|kích trứng|kích thích buồng trứng|kích thích chuyển dạ|giục sinh|bơm tinh trùng|thụ tinh nhân tạo|lấy trứng|chọc hút trứng|trữ trứng|ruột thừa|túi mật|sỏi mật|thoát vị|van tim|thay van|nong mạch|nong động mạch|bịnh viện|bịnh|bác sỹ|bác sĩ|khám(?!\s*(?:phá|xét))|đột quỵ|tai biến mạch máu não|ngộ độc|rắn(?: độc)? cắn|điện giật|đuối nước|ngạt nước|sốt[^,;.!?]{0,14}cứng cổ|cứng cổ[^,;.!?]{0,14}sốt|đau bụng[^,;.!?]{0,12}cứng|bụng cứng|đau ngực|chảy máu|khó thở|ngất(?: xỉu)?|co giật|đi viện|ghép (thận|gan|tim|phổi|da|xương|tủy|giác mạc|tạng)|ca ghép|tiêm phòng|tiêm vắc|tiêm vac|tiêm chủng|tiêm thuốc|đi tiêm|mũi tiêm|(^|\s)mổ(\s|$|[.,!?])|\b(surgery|surgical|operation|operations|medical appointment|doctor'?s appointment|see (a|the) doctor|meet (a|the) doctor|doctor visit|hospital|clinic|health check|medical check|check-?up|prenatal (check|visit|appointment|care)|treatment|chemotherapy|radiation therapy|radiotherapy|endoscopy|medical procedure|give birth|childbirth|dialysis|ivf|embryo transfer|tooth extraction|dental extraction|ultrasound|blood test|lab test|cesarean|caesarean|c-section|tumou?r removal|tonsillectomy|remove (?:my |the )?tonsils|lithotripsy|stent(?: placement)?|needle aspiration|aspiration|blood transfusion|transfusion|abortion|terminate (?:the )?pregnancy|h[ae]modialysis|iud|intrauterine device|sterili[sz]ation|vasectomy|tubal ligation|emergency room|emergency care|joint replacement|knee replacement|hip replacement|suction abortion|vacuum aspiration|pacemaker|cardiac catheter\w*|heart catheter\w*|coronary angiograph\w*|dermal filler|filler injection|biopsy|amniocentesis|iv infusion|intravenous infusion|iv drip|change (?:my |the )?medication|switch (?:my |the )?medication|medication change|dentist|dental appointment|screening|mri|magnetic resonance imaging|ct scan|cat scan|x-?ray|stitch(?:es)? removal|remove (?:the )?stitch(?:es)?|an(?:ae|e)sthesia|an[ae]sthetic|induce labou?r|labou?r induction|ovarian stimulation|ovulation induction|insemination|intrauterine insemination|iui|egg retrieval|oocyte retrieval|appendectomy|appendicitis|appendix|gallbladder|cholecystectomy|hernia|heart valve|valve replacement|angioplasty|(?:take|taking|start|stop|change|switch|prescribed|my|the) (?:my |the )?medication|(?:take|taking|start|stop|change|switch) (?:my |the )?medicine|prescription|see (?:a|the|my) doctor|meet (?:a|the|my) doctor|visit (?:a|the|my) doctor|(?:had|having|has|suffered|a|the|my) (?:mini )?stroke|stroke (?:symptoms|signs|attack)|poison(?:ed|ing)?|snake bite|bitten by (?:a )?snake|electric shock|electrocut\w*|drowning|drowned|fever[^,.!?]{0,20}stiff neck|stiff neck[^,.!?]{0,20}fever|rigid abdomen|abdominal rigidity|chest pain|bleeding|h[ae]morrhage|shortness of breath|difficulty breathing|can\'?t breathe|faint(?:ed|ing)?|passed out|unconscious|seizure|convulsion\w*|emergency department|remove (a|the) tumou?r|transplant|grafting|vaccin\w*|injection|flu shot|braces|orthodont\w*|implant)\b|手术|手術|小手术|小手術|开刀|開刀|看病|就医|就醫|门诊|門診|体检|體檢|产检|產檢|见医生|見醫生|看医生|看醫生|治疗|治療|化疗|化療|放疗|放療|内镜|內鏡|胃镜|肠镜|生孩子|分娩|待产|住院|复诊|複診|医院|醫生|医生|透析|拔牙|剖腹产|剖腹產|试管婴儿|試管嬰兒|胚胎移植|超声|超聲|B超|验血|驗血|化验|化驗|切除肿瘤|切扁桃体|扁桃体切除|碎石|支架|穿刺抽吸|抽吸|穿刺|输血|人工流产|堕胎|打胎|血液透析|血透|上环|放环|宫内节育器|结扎|绝育|急诊|急救|关节置换|關節置換|膝关节置换|髋关节置换|吸宫|吸宮|负压吸引|终止妊娠|終止妊娠|起搏器|心导管|心脏导管|心臟導管|冠状动脉造影|玻尿酸|填充剂|填充劑|活检|活檢|活组织检查|羊水穿刺|羊膜穿刺|输液|輸液|静脉输液|打点滴|吊水|换药|換藥|牙医|牙醫|筛查|篩查|核磁共振|磁共振|吃药|服药|用药|药物|藥物|CT检查|CT檢查|拍CT|X光|拍片|拆线|拆線|麻醉|催产|催產|引产|引產|促排卵|人工授精|取卵|阑尾|闌尾|胆囊|膽囊|疝气|疝氣|心脏瓣膜|心臟瓣膜|瓣膜置换|血管成形|球囊扩张|醫院|中风|中風|脑卒中|腦卒中|中毒|蛇咬|被蛇咬|触电|觸電|电击|電擊|溺水|怀孕出血|懷孕出血|孕期出血|孕妇出血|发烧[^，。；]{0,10}(?:脖子僵硬|颈部僵硬)|(?:脖子僵硬|颈部僵硬)[^，。；]{0,10}发烧|肚子硬|腹部僵硬|胸痛|出血|流血|呼吸困难|呼吸困難|喘不过气|晕倒|暈倒|昏迷|失去意识|抽搐|痉挛|痙攣|切除腫瘤|肿瘤切除|腫瘤切除|切瘤|移植|打针|打針|注射|疫苗|接种|接種|牙齿矫正|牙齒矯正|矫正牙齿|矯正牙齒|牙套|种植牙|種植牙|种牙|植入/i;}
 function dhYTeLaYTe(t){var s=dhYTeStripBusiness(t);if(/m\u01a1/i.test(s)&&!/m\u1ed5/i.test(s))s=s.replace(/m\u01a1/gi,"movi");/*khachThuLuan1118giacMo mo giac mo khong phai mo phau thuat*/
  if(dhYTeMedRe().test(s))return true;
- return /phau thuat|tieu phau|chua benh|kham benh|kham thai|di kham|kham suc khoe|gap bac si|hen bac si|dieu tri|thu thuat|noi soi|hoa tri|xa tri|sinh con|di de|nhap vien|tai kham|benh vien|nho rang|nieng rang|\bnieng\b|chuyen phoi|chay than|xet nghiem|sieu am|mo de|mo lay thai|ca mo|di mo|mo ruot|mo bung|mo mat|mo tim|mo nao|mo than|mo gan|mo phoi|mo u\b|mo buou|cat u|cat buou|boc u|cat amidan|tan soi|stent|choc hut|truyen mau|pha thai|thu tinh (?:trong )?ong nghiem|ttton|tton|loc mau|dat vong|triet san|cap cuu|thay khop|hut thai|dinh chi thai|may tao nhip|thong tim|trong rang|cay rang|filler|sinh thiet|choc oi|truyen dich|doi thuoc|nha si|tam soat|cong huong tu|thuoc(?!\s+(?:la|tru sau|diet|phao))|chup\s*ct|ct\s*scan|chup\s*x[-\s]?quang|x[-\s]?quang|xquang|cat chi|gay me|gay te|kich sinh|kich trung|kich thich buong trung|kich thich chuyen da|giuc sinh|bom tinh trung|thu tinh nhan tao|lay trung|choc hut trung|tru trung|ruot thua|tui mat|soi mat|thoat vi|van tim|thay van|nong mach|nong dong mach|binh vien|bac sy|bac si|kham(?!\s*(?:pha|xet))|dot quy|tai bien mach mau nao|ngo doc|ran(?: doc)? can|dien giat|duoi nuoc|ngat nuoc|sot[^,;.!?]{0,14}cung co|cung co[^,;.!?]{0,14}sot|dau bung[^,;.!?]{0,12}cung|bung cung|dau nguc|chay mau|kho tho\b|\bngat\b|co giat|di vien|mri|ghep (than|gan|tim|phoi|da|xuong|tuy|giac mac|tang)|ca ghep|tiem phong|tiem vac|tiem chung|tiem thuoc|di tiem|mui tiem|(^|\s)mo(?!\s+(?:bep|xuong|quan|tiem|hang|cua hang|chi nhanh|co so|cong ty|nha hang|khach san|truong|lop|khoa hoc|tai khoan|the|may|nhac|bai|duong|cong))(\s|$|[.,!?])/.test(dhYTeFold(s));}
+ return /phau thuat|tieu phau|chua benh|kham benh|kham thai|di kham|kham suc khoe|gap bac si|hen bac si|dieu tri|thu thuat|noi soi|hoa tri|xa tri|sinh con|di de|nhap vien|tai kham|benh vien|nho rang|nieng rang|\bnieng\b|chuyen phoi|chay than|xet nghiem|sieu am|mo de|mo lay thai|ca mo|di mo|mo ruot|mo bung|mo mat|mo tim|mo nao|mo than|mo gan|mo phoi|mo u\b|mo buou|cat u|cat buou|boc u|cat amidan|tan soi|stent|choc hut|truyen mau|pha thai|thu tinh (?:trong )?ong nghiem|ttton|tton|loc mau|dat vong|triet san|cap cuu|thay khop|hut thai|dinh chi thai|may tao nhip|thong tim|trong rang|cay rang|filler|sinh thiet|choc oi|truyen dich|doi thuoc|nha si|tam soat|cong huong tu|thuoc(?!\s+(?:la|tru sau|diet|phao))|chup\s*ct|ct\s*scan|chup\s*x[-\s]?quang|x[-\s]?quang|xquang|cat chi|gay me|gay te|kich sinh|kich trung|kich thich buong trung|kich thich chuyen da|giuc sinh|bom tinh trung|thu tinh nhan tao|lay trung|choc hut trung|tru trung|ruot thua|tui mat|soi mat|thoat vi|van tim|thay van|nong mach|nong dong mach|binh vien|bac sy|bac si|kham(?!\s*(?:pha|xet))|dot quy|tai bien mach mau nao|ngo doc|ran(?: doc)? can|dien giat|duoi nuoc|ngat nuoc|sot[^,;.!?]{0,14}cung co|cung co[^,;.!?]{0,14}sot|dau bung[^,;.!?]{0,12}cung|bung cung|dau nguc|chay mau|kho tho|\bngat\b|co giat|di vien|mri|ghep (than|gan|tim|phoi|da|xuong|tuy|giac mac|tang)|ca ghep|tiem phong|tiem vac|tiem chung|tiem thuoc|di tiem|mui tiem|(^|\s)mo(?!\s+(?:bep|xuong|quan|tiem|hang|cua hang|chi nhanh|co so|cong ty|nha hang|khach san|truong|lop|khoa hoc|tai khoan|the|may|nhac|bai|duong|cong))(\s|$|[.,!?])/.test(dhYTeFold(s));}
 function dhYTeLaChonNgay(t){var s=String(t||"");
  if(/(chọn|xem|chốt|định|so)\s+(ngày|giờ|hôm)|ngày\s+(nào|tốt|đẹp|mấy)|hôm\s+(nào|mấy)|hôm\s+(tốt|đẹp)|thứ\s+mấy|giờ\s+nào|khi\s+nào|bao\s+giờ|tháng\s+nào|lúc\s+nào|buổi\s+nào|mùng\s+(mấy|nào)|lịch âm|âm lịch|(?:thứ\s+(?:hai|ba|tư|năm|sáu|bảy)|mùng\s+\d{1,2}|ngày\s+\d{1,2}|\d{1,2}(?:\/\d{1,2})?|buổi\s+(?:sáng|chiều|tối)|sáng|chiều|tối|hôm nay|ngày mai|tuần\s+(?:sau|tới|này)|tháng\s+(?:sau|tới|này))\s+hay\s+(?:là\s+)?(?:thứ\s+(?:hai|ba|tư|năm|sáu|bảy)|mùng\s+\d{1,2}|ngày\s+\d{1,2}|\d{1,2}(?:\/\d{1,2})?|buổi\s+(?:sáng|chiều|tối)|sáng|chiều|tối|hôm nay|ngày mai|tuần\s+(?:sau|tới|này)|tháng\s+(?:sau|tới|này))|tuần\s+(?:sau|tới)\s+(?:được không|có tốt|tốt không|đẹp không|ổn không|có nên|nên không|có được)|(?:có nên|nên)\s+[^,.!?]{0,24}tuần\s+(?:sau|tới)|đường\s*a[\s\S]{0,90}\d{1,2}\/\d{1,2}\/\d{4}[\s\S]{0,90}đường\s*b|\b(choose|pick|which day|what day|which date|what date|good day|best day|good date|best date|lucky day|auspicious|lunar|which weekday|what time)\b|\b(mon|tues|wednes|thurs|fri|satur|sun)day\s+or\b|\b(morning|afternoon|evening)\s+or\s+(morning|afternoon|evening)\b|\b(?:the\s+)?\d{1,2}(?:st|nd|rd|th)?\s+or\s+(?:the\s+)?\d{1,2}(?:st|nd|rd|th)?\b|\bnext week\b[^.!?]{0,14}\b(good|ok|okay|better|lucky)\b|\bnext week\s+or\b|\b(?:should|can|could)\b[^,.!?]{0,30}\bnext week\b|\bis next week\b|\bwhen\s+(should|is|do|can|would)\b|择日|選日|选日|哪天|哪一天|哪一日|吉日|农历|農曆|挑好日子|挑个好日子|挑個好日子|选好日子|選好日子|挑日子|好日子|几号|幾號|何时|何時|几月几日|幾月幾日|哪月|何日|几点|幾點|初几|初幾|(?:周[一二三四五六日天]|星期[一二三四五六日天]|上午|下午|晚上|下周|下週|下个月|下個月|\d{1,2}号|\d{1,2}號|\d{1,2}日)\s*还是\s*(?:周[一二三四五六日天]|星期[一二三四五六日天]|上午|下午|晚上|下周|下週|下个月|下個月|\d{1,2}号|\d{1,2}號|\d{1,2}日)|下(?:周|週|个月|個月)[^。？！]{0,10}(?:好吗|好嗎|可以吗|可以嗎|吉利吗|吉利嗎|合适吗|合適嗎)|什么时候[^。？！]{0,14}(好|合适|吉利|手术|手術|看病|治疗|治療|就医|就醫|住院|体检|體檢|分娩|去医院|去醫院|切扁桃体|碎石|支架|输血|人工流产|上环|结扎|急诊|急救|关节置换|吸宫|终止妊娠|起搏器|心导管|玻尿酸|活检|羊水穿刺|输液|换药|牙医|筛查|核磁共振)|(?:手术|手術|看病|治疗|治療|就医|就醫|住院|体检|體檢|分娩|切扁桃体|碎石|支架|输血|人工流产|上环|结扎|急诊|关节置换|吸宫|终止妊娠|起搏器|心导管|玻尿酸|活检|羊水穿刺|输液|换药|牙医|筛查|核磁共振)[^。？！]{0,14}什么时候/i.test(s))return true;
  if(/(thứ\s+(hai|ba|tư|năm|sáu|bảy)|chủ\s+nhật|\bT[2-7]\b|\bCN\b|mùng\s+(\d{1,2}|một|hai|ba|bốn|năm|sáu|bảy|tám|chín|mười)|ngày\s+(mai|mốt|kia)|hôm\s+(nay|mai)|sáng\s+(mai|nay)|chiều\s+(mai|nay)|tối\s+(nay|mai)|tuần\s+(sau|tới|này)|tháng\s+(sau|tới|này)|năm\s+sau|buổi\s+(sáng|chiều|tối)|được\s+không|có\s+được|ổn\s+không|tốt\s+không|đẹp\s+không|hợp\s+không|nên\s+không|có\s+nên|thầy\s+chốt|chốt\s+(giúp|luôn|đi)|(?:đường|phương\s+án|cách|lựa\s+chọn)\s*[ab]\b|\b[ab]\s+hay\s+[ab]\b|chọn\s+[ab]\b|\d{1,2}\s*\/\s*\d{1,2}|\b(tomorrow|today|tonight|next\s+(week|month|year)|monday|tuesday|wednesday|thursday|friday|saturday|sunday|morning|afternoon|evening)\b|\b(mon|tue|tues|wed|thu|thur|thurs|fri|sat|sun)(?![a-z])\.?|\b(is|would)\b[^,.!?]{0,24}\b(ok|okay|good|better|fine)\b|\bshould\s+i\b|\bcan\s+i\b|\b(option|path|plan)\s*[ab]\b|\b[ab]\s+or\s+[ab]\b|明天|后天|後天|今天|今晚|下周|下週|下个月|下個月|周[一二三四五六日天]|星期[一二三四五六日天]|初[一二三四五六七八九十]|上午|下午|晚上|可以吗|可以嗎|行吗|行嗎|好吗|好嗎|合适吗|合適嗎|[ab]\s*方案|方案\s*[ab]|选\s*[ab]|選\s*[ab])/i.test(s))return true;/*yteChecker6: thu/mung/ngay mai/duoc khong/A B*/
@@ -52,7 +43,7 @@ function dhYTeMedGoverned(c){
  if(_zhuang>=0&&dhYTeOtherEvent(c)){var _medIdx=dhYTeMedRe().exec(dhYTeStripBusiness(c));if(_medIdx&&_medIdx.index>_zhuang)return "avoid";}
  /*phu dinh truc tiep truoc viec y te: khong/chang/chua + (di/lam) + med; zh bu/mei/bushi + med; en not/no + med - "khong biet chon ngay mo" khong dinh*/
  if(/(không|chẳng|không phải|không còn|hết)\s+(phải\s+)?(đi\s+|làm\s+|bị\s+)?(phẫu thuật|tiểu phẫu|khám|điều trị|mổ|sinh con|nhập viện|nhổ răng|niềng răng|tiêm|cắt u|cắt amidan|tán sỏi|stent|chọc hút|truyền máu|phá thai|lọc máu|đặt vòng|triệt sản|ghép|chạy thận|chuyển phôi|xét nghiệm|siêu âm|implant|thay khớp|hút thai|đình chỉ thai|máy tạo nhịp|thông tim|trồng răng|filler|sinh thiết|chọc ối|truyền dịch|đổi thuốc|nha sĩ|tầm soát|mri|đau ngực|chảy máu|khó thở|ngất|co giật)/i.test(c))return "neg";
- if(/(khong|chang|khong phai|khong con|het)\s+(phai\s+)?(di\s+|lam\s+|bi\s+)?(phau thuat|tieu phau|kham|dieu tri|mo\b|sinh con|nhap vien|nho rang|nieng rang|tiem|cat u|cat amidan|tan soi|stent|choc hut|truyen mau|pha thai|loc mau|dat vong|triet san|ghep|chay than|chuyen phoi|xet nghiem|sieu am|implant|thay khop|hut thai|dinh chi thai|may tao nhip|thong tim|trong rang|filler|sinh thiet|choc oi|truyen dich|doi thuoc|nha si|tam soat|mri|dau nguc|chay mau|kho tho\b|ngat|co giat)/.test(f))return "neg";
+ if(/(khong|chang|khong phai|khong con|het)\s+(phai\s+)?(di\s+|lam\s+|bi\s+)?(phau thuat|tieu phau|kham|dieu tri|mo\b|sinh con|nhap vien|nho rang|nieng rang|tiem|cat u|cat amidan|tan soi|stent|choc hut|truyen mau|pha thai|loc mau|dat vong|triet san|ghep|chay than|chuyen phoi|xet nghiem|sieu am|implant|thay khop|hut thai|dinh chi thai|may tao nhip|thong tim|trong rang|filler|sinh thiet|choc oi|truyen dich|doi thuoc|nha si|tam soat|mri|dau nguc|chay mau|kho tho|ngat|co giat)/.test(f))return "neg";
  if(/(不做|没做|不打算|没打算|不是|并非|不用|不要|别|不|没|沒有|没有)\s*(做|去|打算)?\s*(手术|手術|看病|就医|就醫|治疗|治療|体检|體檢|住院|分娩|产检|產檢|透析|拔牙|剖腹产|剖腹產|移植|打针|打針|注射|疫苗|种植牙|種植牙|切扁桃体|碎石|支架|输血|人工流产|上环|结扎|急诊|关节置换|吸宫|终止妊娠|起搏器|心导管|玻尿酸|活检|羊水穿刺|输液|换药|牙医|筛查|核磁共振|胸痛|出血|呼吸困难|晕倒|抽搐)/.test(c))return "neg";
  if(/\b(not|no|never|won't|will not|don't|do not|isn't|aren't|is not|are not)\s+(having\s+|getting\s+|going\s+for\s+)?(surgery|an operation|the operation|treatment|a check-?up|dialysis|ivf|vaccination|an injection|braces|an implant|a transplant|a tonsillectomy|lithotripsy|a stent|a transfusion|an abortion|an iud|a vasectomy|a joint replacement|a knee replacement|a pacemaker|a biopsy|amniocentesis|an mri|a screening|the dentist|chest pain|bleeding|a seizure)\b/i.test(c))return "neg";
  var _sC6=dhYTeStripBusiness(c),_med06=dhYTeMedRe().exec(_sC6);
@@ -88,7 +79,7 @@ function dhYTeCapCuu(t){
  var s=dhYTeStripBusiness(String(t||""));
  var clauses=s.split(/[,;.!?\n，。；！？、]|\s+(?:nhưng|nhung|mà|ma|rồi|roi|sau đó|sau do|but|then)\s+|但是|可是|然而|不过/i).filter(function(c){return c.trim();});
  var sym=/(đau ngực|chảy máu|khó thở|ngất(?: xỉu)?|co giật|đột quỵ|tai biến mạch máu não|ngộ độc|rắn(?: độc)? cắn|điện giật|đuối nước|ngạt nước|(?:mang thai|thai)[^,;.!?，。；]{0,16}(?:ra máu|chảy máu)|(?:ra máu|chảy máu)[^,;.!?，。；]{0,16}(?:mang thai|thai)|sốt[^,;.!?，。；]{0,14}cứng cổ|cứng cổ[^,;.!?，。；]{0,14}sốt|đau bụng[^,;.!?，。；]{0,12}cứng|bụng cứng|đi cấp cứu|vào cấp cứu|khoa cấp cứu|đi viện\s*er\b|vào\s*er\b|\ber\b|chest pain|bleeding|h[ae]morrhage|shortness of breath|difficulty breathing|can'?t breathe|cannot breathe|unable to breathe|faint(?:ed|ing)?|passed out|unconscious|seizure|convulsion\w*|(?:had|having|has|suffered|a|the|my) (?:mini )?stroke|stroke (?:symptoms|signs|attack)|poison(?:ed|ing)?|snake bite|bitten by (?:a )?snake|electric shock|electrocut\w*|drowning|drowned|pregnan\w*[^,.!?]{0,20}bleeding|bleeding[^,.!?]{0,20}pregnan\w*|fever[^,.!?]{0,20}stiff neck|stiff neck[^,.!?]{0,20}fever|rigid abdomen|abdominal rigidity|emergency room|emergency department|go to (?:the )?er\b|胸痛|大出血|出血|流血|呼吸困难|呼吸困難|喘不过气|晕倒|暈倒|昏迷|失去意识|抽搐|痉挛|痙攣|中风|中風|脑卒中|腦卒中|中毒|蛇咬|被蛇咬|触电|觸電|电击|電擊|溺水|怀孕出血|懷孕出血|孕期出血|孕妇出血|发烧[^，。；]{0,10}(?:脖子僵硬|颈部僵硬)|(?:脖子僵硬|颈部僵硬)[^，。；]{0,10}发烧|肚子硬|腹部僵硬|去急诊|去急救|急诊室)/gi;
- var symFold=/(dau nguc|chay mau|kho tho\b|\bngat\b|co giat|dot quy|tai bien mach mau nao|ngo doc|ran(?: doc)? can|dien giat|duoi nuoc|ngat nuoc|(?:mang thai|thai)[^,;.!?]{0,16}(?:ra mau|chay mau)|(?:ra mau|chay mau)[^,;.!?]{0,16}(?:mang thai|thai)|sot[^,;.!?]{0,14}cung co|cung co[^,;.!?]{0,14}sot|dau bung[^,;.!?]{0,12}cung|bung cung|di cap cuu|vao cap cuu|khoa cap cuu|di vien\s*er\b)/gi;
+ var symFold=/(dau nguc|chay mau|kho tho|\bngat\b|co giat|dot quy|tai bien mach mau nao|ngo doc|ran(?: doc)? can|dien giat|duoi nuoc|ngat nuoc|(?:mang thai|thai)[^,;.!?]{0,16}(?:ra mau|chay mau)|(?:ra mau|chay mau)[^,;.!?]{0,16}(?:mang thai|thai)|sot[^,;.!?]{0,14}cung co|cung co[^,;.!?]{0,14}sot|dau bung[^,;.!?]{0,12}cung|bung cung|di cap cuu|vao cap cuu|khoa cap cuu|di vien\s*er\b)/gi;
  return clauses.some(function(c){
   var f=dhYTeFold(c),matches=[],m;
   sym.lastIndex=0;while((m=sym.exec(c))!==null){matches.push({at:m.index,end:m.index+m[0].length});if(!m[0])sym.lastIndex++;}
@@ -7624,7 +7615,7 @@ try{window.dhThuSai5=dhThuSai5;window.dhNgayQua5=dhNgayQua5;window.dhNgayToken21
   return false;
  }
  function everydayWeak(w){var n=medNorm(w);return !medTokenEN(w)&&(MED_EXC_TOKEN[n]||MED_WEAK_SUFFIX.test(n)||EVERYDAY_ROOT.test(n));}
- var MED_VI_PHRASE=("phau thuat|len ban mo|ca mo|bac si|bac sy|benh vien|kham benh|dieu tri|thu thuat|x quang|chup ct|chup mri|sieu am|noi soi|chup pet|nang dich|khoi u|vet thuong|ap xe|u xo|ung thu|sinh thiet|tieu duong|dot quy|dia dem|di ung|vay nen|tien liet|bang quang|ruot thua|viem gan|viem khop|huyet ap|hoa tri|xa tri|xet nghiem|tiem thuoc|nhiem trung|xuat huyet|gay xuong|thoat vi|huyet khoi|duong huyet|vac xin|tiem chung|truyen dich|truyen hoa chat|ghep tang|cat cut|duc thuy tinh the|tang nhan ap|say thai|pha thai|mang thai|vo sinh|tram cam|dong kinh|dien tam do|chup cat lop|cong huong tu|choc do|hut dich|thay khop|dai trang|truc trang|thuc quan|la lach|cot song|chich ngua|nong mach|xo vua|thuy dau|giang mai|quai bi|gay me|gay te|cap cuu|nam vien|xuat vien|tai kham|kham thai|dat vong|triet san|nao hut|nao thai|benh mach vanh|phinh dong mach|soc phan ve|nhiem khuan|nhiem virus|suy ho hap|roi loan tien dinh|mat ngu|lo au|tu ky|bach cau|hoi suc|chay than|tieu chay|non oi|phat ban|bong gan|ngat xiu|kho tho\\b|nha si|y ta|xe cuu thuong|tay chan mieng|uon van|nho rang|hut thai|thao vong|nhuc dau|chong mat|buon non|tao bon|kiet ly|so mui|nghet mui|duoc si|ho sinh|dieu duong|phong kham|khang sinh|chuyen da|sinh con|man kinh|hiem muon|tang dong|thai nhi|tiem phong|cat bao quy dau|that ong dan tinh|cam lanh|ho khan|u tai|can thi|tram y te|y si|phong sinh|khoa san|nuoc tieu|luong y|ho ly|benh xa|khoa nhi|vien duong lao|trung tam y te|hat hoi|kho khe|tuc nguc|hoi hop|kho mieng|o chua|day bung|chuot rut|te bi|bam tim|thao duoc|dong y|tay y|cham cuu|bam huyet|giac hoi|vat ly tri lieu|bo bot|xe lan|may tro thinh|kinh ap trong|chua tuy|tho may|hau mon nhan tao|bai liet|mat tri nho|hoang loan|tu tu|da lieu|noi tiet|than kinh|tieu hoa|tiet nieu|phong nha|vien nen|xoa bop|cao gio|dien chan|nac cut|o nong|kho tieu|khi hu|rong kinh|cham kinh|tieu buot|son tieu|run tay|sut can|binh xit|kem boi|ong hit|mieng dan|nhiem trung|da day|buong trung|tuyen giap|tui mat|da lieu|phong benh|phong cap cuu|phong hau phau|khoa nhi|khoa san|khoa noi|khoa ngoai|y hoc co truyen|y hoc|dat ong|rut ong|luon ong|ong thong|ong dan luu|dat stent|dat sonde|loc mau|hen kham|lich kham|lich mo|lich phau thuat|dat hen|dang ky kham|chup cong huong|tiem insulin|truyen dich|thay bang|bo bot|gay me|hoi suc|sinh thiet|noi soi").split("|");
+ var MED_VI_PHRASE=("phau thuat|len ban mo|ca mo|bac si|bac sy|benh vien|kham benh|dieu tri|thu thuat|x quang|chup ct|chup mri|sieu am|noi soi|chup pet|nang dich|khoi u|vet thuong|ap xe|u xo|ung thu|sinh thiet|tieu duong|dot quy|dia dem|di ung|vay nen|tien liet|bang quang|ruot thua|viem gan|viem khop|huyet ap|hoa tri|xa tri|xet nghiem|tiem thuoc|nhiem trung|xuat huyet|gay xuong|thoat vi|huyet khoi|duong huyet|vac xin|tiem chung|truyen dich|truyen hoa chat|ghep tang|cat cut|duc thuy tinh the|tang nhan ap|say thai|pha thai|mang thai|vo sinh|tram cam|dong kinh|dien tam do|chup cat lop|cong huong tu|choc do|hut dich|thay khop|dai trang|truc trang|thuc quan|la lach|cot song|chich ngua|nong mach|xo vua|thuy dau|giang mai|quai bi|gay me|gay te|cap cuu|nam vien|xuat vien|tai kham|kham thai|dat vong|triet san|nao hut|nao thai|benh mach vanh|phinh dong mach|soc phan ve|nhiem khuan|nhiem virus|suy ho hap|roi loan tien dinh|mat ngu|lo au|tu ky|bach cau|hoi suc|chay than|tieu chay|non oi|phat ban|bong gan|ngat xiu|kho tho|nha si|y ta|xe cuu thuong|tay chan mieng|uon van|nho rang|hut thai|thao vong|nhuc dau|chong mat|buon non|tao bon|kiet ly|so mui|nghet mui|duoc si|ho sinh|dieu duong|phong kham|khang sinh|chuyen da|sinh con|man kinh|hiem muon|tang dong|thai nhi|tiem phong|cat bao quy dau|that ong dan tinh|cam lanh|ho khan|u tai|can thi|tram y te|y si|phong sinh|khoa san|nuoc tieu|luong y|ho ly|benh xa|khoa nhi|vien duong lao|trung tam y te|hat hoi|kho khe|tuc nguc|hoi hop|kho mieng|o chua|day bung|chuot rut|te bi|bam tim|thao duoc|dong y|tay y|cham cuu|bam huyet|giac hoi|vat ly tri lieu|bo bot|xe lan|may tro thinh|kinh ap trong|chua tuy|tho may|hau mon nhan tao|bai liet|mat tri nho|hoang loan|tu tu|da lieu|noi tiet|than kinh|tieu hoa|tiet nieu|phong nha|vien nen|xoa bop|cao gio|dien chan|nac cut|o nong|kho tieu|khi hu|rong kinh|cham kinh|tieu buot|son tieu|run tay|sut can|binh xit|kem boi|ong hit|mieng dan|nhiem trung|da day|buong trung|tuyen giap|tui mat|da lieu|phong benh|phong cap cuu|phong hau phau|khoa nhi|khoa san|khoa noi|khoa ngoai|y hoc co truyen|y hoc|dat ong|rut ong|luon ong|ong thong|ong dan luu|dat stent|dat sonde|loc mau|hen kham|lich kham|lich mo|lich phau thuat|dat hen|dang ky kham|chup cong huong|tiem insulin|truyen dich|thay bang|bo bot|gay me|hoi suc|sinh thiet|noi soi").split("|");
  var MED_VI_RE=new RegExp("\\b(?:"+MED_VI_PHRASE.join("|")+")\\b");
  var MED_VI_JOINED=MED_VI_PHRASE.map(function(p){return p.replace(/ /g,"");}).filter(function(p){return p.length>=6;});
  var MED_VI_TOKEN={buou:1,hach:1,mau:1,viem:1,than:1,phoi:1,nao:1,ruot:1,tuy:1,polyp:1,gout:1,gut:1,parkinson:1,zona:1,ngua:1,thuoc:1,siro:1,xuong:1,khop:1,gan:1,tim:1,mat:1,rang:1,vu:1,soi:1,hen:1,lao:1,cum:1,sung:1,bong:1,rat:1,nep:1,nang:1,u:1,mu:1,seo:1,mun:1,mo:1,sot:1,dau:1};
@@ -8569,6 +8560,128 @@ function dhDongTienChung0910(story,lang){/*tuViDongTienChung0910 traGopTinhDoi10
   khuyenGop:coSo?!amA0910:null,txt:txt0910,gopTxt:gopTxt0910,traGopTxt:traGopTxt1018};/*tuViDongTienChung0910 traGopTinhDoi1018*/
 }
 try{window.dhDongTienChung0910=dhDongTienChung0910;}catch(e){}/*tuViDongTienChung0910 dung chung qua cac IIFE*/
+/*ngayTranhHuyHua10362912: ngay khach yeu cau tranh bi loai cung khoi danh sach kha thi; loi ho tro da huy/rut khong con la khoan hua trong bo tinh cu*/
+function dhHuaDaHuy1036(text,index){
+ try{
+  var t=String(text||"").toLowerCase(),idx=(typeof index==="number"&&index>=0)?index:0;
+  var W=[
+   /(?<![a-zà-ỹ])(hủy|huỷ|huy)\s*(lời hứa|cam kết|hỗ trợ|phụ|gánh|chia|trả|khoản hứa|khoản hỗ trợ)?/g,
+   /(?<![a-zà-ỹ])(rút lại|rut lai|rút khỏi|rut khoi|rút lui|rut lui|đổi ý|doi y|nuốt lời|nuot loi|quay xe|lật kèo|lat keo|phủi tay|phui tay)/g,
+   /(?<![a-zà-ỹ])(thôi không|thoi khong|không còn|khong con|ngừng|ngung|chấm dứt|cham dut|dừng|dung|từ chối|tu choi)\s*(tiếp tục\s*)?(hỗ trợ|ho tro|phụ|phu|gánh|ganh|chia|trả|tra|đóng|dong|giúp|giup|chi trả|chi tra)?(\s*nữa|\s*nua)?/g,
+   /(?<![a-zà-ỹ])(không|khong)\s*(hỗ trợ|ho tro|phụ|phu|gánh|ganh|chia|trả|tra|đóng|dong)\s*(nữa|nua)/g,
+   /(?<![a-zà-ỹ])(nói|noi|nhắn|nhan|báo|bao)\s*(là\s*)?(không|khong)\s*(làm|lam|hỗ trợ|ho tro|phụ|phu|gánh|ganh)\s*(được\s*)?(nữa|nua)/g,
+   /\b(cancelled|canceled|cancels|cancel|withdrew|withdrawn|withdraws|withdraw|reneged|reneges|backed out|backs out|pulled out|pulls out|went back on|goes back on|changed (?:her|his|their) mind|changes (?:her|his|their) mind|called it quits|bailed|bails)\b/g,
+   /\b(no longer|stopped|stops|stop|will not|won't|wont|refused to continue|refuses to continue|refused to|refuses to|done)\s+(supporting|supports|support|paying|pays|pay|sharing|shares|share|covering|covers|cover|helping|helps|help)\b/g,
+   /(取消|撤回|收回|反悔|变卦|改口|食言|毁约|退出|不再|停止|拒绝继续|不分担了|不干了|不帮忙了)/g
+  ];
+  var reaffirm=/(hứa lại|cam kết lại|hứa tiếp|vẫn hứa|vẫn hỗ trợ|vẫn trả|vẫn chia|vẫn phụ|(nay|giờ|bây giờ)\s*(vẫn\s*)?(hứa|cam kết|trả|chia|hỗ trợ|phụ)|promised again|reaffirmed|still promises|still supports|still pays|still shares|now\s+(she\s+|he\s+|they\s+)?(promises|pays|supports|shares)|重新答应|再次承诺|仍然承诺|还是答应|现在答应|现在承诺|现在仍然|仍然每月还|仍然还|仍然支持|仍然分担)/g;
+  var reaffirms=[],m;
+  while((m=reaffirm.exec(t))!==null)reaffirms.push(m.index);
+  for(var wi=0;wi<W.length;wi++){
+   var re=W[wi];
+   while((m=re.exec(t))!==null){
+    var at=m.index,word=m[0],before=t.slice(Math.max(0,at-28),at),after=t.slice(at,at+70);
+    if(/(chưa từng|chua tung|chưa bao giờ|chua bao gio|chưa hề|chua he|không bao giờ|khong bao gio|chẳng bao giờ|chưa|chua|không|khong|chẳng|chang|never|has not|have not|had not|did not|does not|do not|hasn't|haven't|didn't|doesn't|don't|not|no)\s*(từng\s*|hề\s*|bao giờ\s*)?$/.test(before)&&!/không còn|khong con/.test(word))continue;
+    if(/(从未|从没|没有|未曾|不曾|还没|尚未|不会|不打算|不想)$/.test(before))continue;
+    if(/^(hủy|huỷ|huy|cancelled|canceled|cancel|withdrew|withdrawn|withdraw|changed (?:her|his|their) mind|backed out|pulled out|取消|退出)/.test(word)&&/(chuyến|chuyen|vé|ve máy bay|lịch hẹn|lich hen|đơn hàng|don hang|hợp đồng|hop dong|ngang|trip|ticket|booking|appointment|order|contract|flight|cash|money|holiday|vacation|plan|meeting|class|course|membership|subscription|group chat|机票|行程|预约|订单|酒店|合同|旅行|计划|会议|课程|会员|群聊|群|迟到)/.test(t.slice(at+word.length,at+word.length+26))&&!/(lời hứa|cam kết|hỗ trợ|promise|support|承诺|支持|分担)/.test(t.slice(at+word.length,at+word.length+26)))continue;
+    if(/^(不再|退出)$/.test(word)&&!/(支持|补贴|分担|承担|帮忙|还|分|安排|合作)/.test(t.slice(at+word.length,at+word.length+14)))continue;
+    if(/^(dừng|dung|stop|stopped|停止)/.test(word)&&!/(hỗ trợ|ho tro|phụ|phu|gánh|ganh|chia|trả|tra|đóng|dong|support|pay|shar|cover|help|支持|补贴|分担|承担)/.test(after))continue;
+    if(/^(từ chối|tu choi)/.test(word)&&!/(hỗ trợ|ho tro|phụ|phu|gánh|ganh|chia|trả|tra|tiếp tục|tiep tuc)/.test(after))continue;
+    if(/^huy\s*$/.test(word)&&!/(lời hứa|loi hua|cam kết|cam ket|hỗ trợ|ho tro|khoản|khoan)/.test(t.slice(at+word.length,at+word.length+22))&&!/(đã|da|vừa|vua|rồi|roi|sẽ|se)\s*$/.test(before))continue;
+    if(/^dung\s/.test(word)&&/nội\s*$/.test(before))continue;
+    var nearBefore=(at<idx&&idx-at<=70),afterCand=(at>=idx);
+    if(!nearBefore&&!afterCand)continue;
+    if(reaffirms.some(function(r){return r>at;}))continue;
+    return true;
+   }
+  }
+  return false;
+ }catch(e){return false;}
+}
+function dhNgayTranhClauses1036(text,explicit){
+ var t=String(text||"").toLowerCase();
+ t=t.replace(/(không cần tránh|không phải tránh|không tránh|chẳng cần tránh|khong can tranh|khong tranh|no need to avoid|do not need to avoid|don't need to avoid|not avoiding|不用避开|无需避开|不要避开|不必避开)[^,;.。；，、：]*/g," ");
+ t=t.replace(/(không bận|khong ban|not busy|没空的不是|不是没空)[^,;.。；，、：]*/g," ");
+ if(explicit)return t;
+ var parts=t.split(/[,;.。；，、：\n]+/),out=[];
+ var marker=/(tránh|tranh|đừng chọn|dung chon|không chọn|khong chon|không lấy|khong lay|kiêng|kieng|né|ne ngày|bận|ban ngày|không rảnh|khong ranh|công tác|cong tac|không làm được|khong lam duoc|đi vắng|di vang|vắng mặt|avoid|do not choose|don't choose|do not pick|don't pick|not on|busy|unavailable|away|traveling|travelling|on a trip|避开|不要选|别选|不能选|忌|没空|有事|出差|不在)/;
+ for(var i=0;i<parts.length;i++)if(marker.test(parts[i]))out.push(parts[i]);
+ return out.join(", ");
+}
+function dhNgayTranh1036(avoidText,keText,iso,lunar){
+ try{
+  var t=dhNgayTranhClauses1036(avoidText,true)+" , "+dhNgayTranhClauses1036(keText,false);
+  if(!t.trim())return false;
+  var p=String(iso||"").split("-");if(p.length!==3)return false;
+  var y=+p[0],mo=+p[1],d=+p[2],wd=new Date(Date.UTC(y,mo-1,d)).getUTCDay();
+  if(/(cuối tuần|cuoi tuan|weekend|周末)/.test(t)&&(wd===0||wd===6))return true;
+  var wdVi=[/(chủ nhật|chu nhat)/,/(thứ hai|thu hai|thứ 2|thu 2)/,/(thứ ba|thu ba|thứ 3|thu 3)/,/(thứ tư|thu tu|thứ 4|thu 4)/,/(thứ năm|thu nam|thứ 5|thu 5)/,/(thứ sáu|thu sau|thứ 6|thu 6)/,/(thứ bảy|thu bay|thứ 7|thu 7)/];
+  if(wdVi[wd].test(t))return true;
+  var wdEn=[/\bsundays?\b/,/\bmondays?\b/,/\btuesdays?\b/,/\bwednesdays?\b/,/\bthursdays?\b/,/\bfridays?\b/,/\bsaturdays?\b/];
+  if(/(weekdays|workdays|工作日|ngày thường|ngay thuong)/.test(t)&&wd>=1&&wd<=5)return true;
+  if(wdEn[wd].test(t))return true;
+  var wdZh=[/(周日|周天|星期日|星期天|礼拜日|礼拜天)/,/(周一|星期一|礼拜一)/,/(周二|星期二|礼拜二)/,/(周三|星期三|礼拜三)/,/(周四|星期四|礼拜四)/,/(周五|星期五|礼拜五)/,/(周六|星期六|礼拜六)/];
+  if(wdZh[wd].test(t))return true;
+  var rangeMap={"chủ nhật":0,"chu nhat":0,"thứ hai":1,"thu hai":1,"thứ ba":2,"thu ba":2,"thứ tư":3,"thu tu":3,"thứ năm":4,"thu nam":4,"thứ sáu":5,"thu sau":5,"thứ bảy":6,"thu bay":6,"thứ 2":1,"thu 2":1,"thứ 3":2,"thu 3":2,"thứ 4":3,"thu 4":3,"thứ 5":4,"thu 5":4,"thứ 6":5,"thu 6":5,"thứ 7":6,"thu 7":6,"sunday":0,"monday":1,"tuesday":2,"wednesday":3,"thursday":4,"friday":5,"saturday":6,"sun":0,"mon":1,"tue":2,"tues":2,"wed":3,"thu":4,"thur":4,"thurs":4,"fri":5,"sat":6,"周日":0,"周天":0,"周一":1,"周二":2,"周三":3,"周四":4,"周五":5,"周六":6,"星期日":0,"星期天":0,"星期一":1,"星期二":2,"星期三":3,"星期四":4,"星期五":5,"星期六":6,"礼拜日":0,"礼拜天":0,"礼拜一":1,"礼拜二":2,"礼拜三":3,"礼拜四":4,"礼拜五":5,"礼拜六":6};
+  var rangeAlt=Object.keys(rangeMap).sort(function(a,b){return b.length-a.length;}).join("|");
+  re=new RegExp("("+rangeAlt+")s?\\s*(đến|den|tới|toi|to|through|-|–|到|至)\\s*("+rangeAlt+")","g");
+  while((m=re.exec(t))!==null){var a1036=rangeMap[m[1]],b1036=rangeMap[m[3]];if(a1036!=null&&b1036!=null&&((a1036<=b1036&&wd>=a1036&&wd<=b1036)||(a1036>b1036&&(wd>=a1036||wd<=b1036))))return true;}
+  var m,re;
+  re=/(\d{4})-(\d{1,2})-(\d{1,2})/g;
+  while((m=re.exec(t))!==null)if(+m[1]===y&&+m[2]===mo&&+m[3]===d)return true;
+  re=/(?:ngày\s*)?(\d{1,2})\/(\d{1,2})(?:\/(\d{4}))?/g;
+  while((m=re.exec(t))!==null){
+   var seg=t.slice(Math.max(0,m.index-18),m.index+m[0].length+18);
+   if(/âm|am lich|lunar|农历/.test(seg))continue;
+   if(+m[1]===d&&+m[2]===mo&&(!m[3]||+m[3]===y))return true;
+   if(/(avoid|busy|unavailable|weekend|monday|tuesday|wednesday|thursday|friday|saturday|sunday)/.test(t)&&+m[1]===mo&&+m[2]===d&&(!m[3]||+m[3]===y))return true;
+  }
+  re=/ngày\s*(\d{1,2})\s*tháng\s*(\d{1,2})(?:\s*năm\s*(\d{4}))?/g;
+  while((m=re.exec(t))!==null)if(+m[1]===d&&+m[2]===mo&&(!m[3]||+m[3]===y))return true;
+  var months={january:1,february:2,march:3,april:4,may:5,june:6,july:7,august:8,september:9,october:10,november:11,december:12,jan:1,feb:2,mar:3,apr:4,jun:6,jul:7,aug:8,sep:9,sept:9,oct:10,nov:11,dec:12};
+  re=/\b(january|february|march|april|may|june|july|august|september|october|november|december|jan|feb|mar|apr|jun|jul|aug|sep|sept|oct|nov|dec)\.?\s+(\d{1,2})(?:st|nd|rd|th)?(?:,?\s*(\d{4}))?/g;
+  while((m=re.exec(t))!==null)if(months[m[1]]===mo&&+m[2]===d&&(!m[3]||+m[3]===y))return true;
+  re=/\b(\d{1,2})(?:st|nd|rd|th)?\s+(january|february|march|april|may|june|july|august|september|october|november|december|jan|feb|mar|apr|jun|jul|aug|sep|sept|oct|nov|dec)\.?(?:,?\s*(\d{4}))?/g;
+  while((m=re.exec(t))!==null)if(+m[1]===d&&months[m[2]]===mo&&(!m[3]||+m[3]===y))return true;
+  re=/(?:(\d{4})年)?(\d{1,2})月(\d{1,2})(?:日|号)/g;
+  while((m=re.exec(t))!==null){
+   var seg2=t.slice(Math.max(0,m.index-10),m.index);
+   if(/农历/.test(seg2))continue;
+   if(+m[2]===mo&&+m[3]===d&&(!m[1]||+m[1]===y))return true;
+  }
+  if(lunar&&lunar.d){
+   if(/(ngày rằm|ngay ram|rằm|ram)/.test(t)&&lunar.d===15)return true;
+   if(/(mùng một|mung mot)/.test(t)&&lunar.d===1)return true;
+   re=/农历\s*(正月|二月|三月|四月|五月|六月|七月|八月|九月|十月|冬月|腊月)?\s*(?:初)?(三十|二十[一二三四五六七八九]?|十[一二三四五六七八九]?|[一二三四五六七八九])(?:日|号)?/g;
+   var zhMonth={"正月":1,"二月":2,"三月":3,"四月":4,"五月":5,"六月":6,"七月":7,"八月":8,"九月":9,"十月":10,"冬月":11,"腊月":12};
+   var zhNum2={"一":1,"二":2,"三":3,"四":4,"五":5,"六":6,"七":7,"八":8,"九":9,"十":10,"十一":11,"十二":12,"十三":13,"十四":14,"十五":15,"十六":16,"十七":17,"十八":18,"十九":19,"二十":20,"二十一":21,"二十二":22,"二十三":23,"二十四":24,"二十五":25,"二十六":26,"二十七":27,"二十八":28,"二十九":29,"三十":30};
+   while((m=re.exec(t))!==null)if(zhNum2[m[2]]===lunar.d&&(!m[1]||zhMonth[m[1]]===lunar.m))return true;
+   re=/(?:mùng|mung|ngày|ngay)\s*(\d{1,2})\s*(?:âm|am lich|âm lịch)/g;
+   while((m=re.exec(t))!==null)if(+m[1]===lunar.d)return true;
+   re=/(\d{1,2})\/(\d{1,2})(?:\/(\d{4}))?\s*(?:âm|am lich|âm lịch)/g;
+   while((m=re.exec(t))!==null)if(+m[1]===lunar.d&&+m[2]===lunar.m)return true;
+   re=/lunar day\s*(\d{1,2})/g;
+   while((m=re.exec(t))!==null)if(+m[1]===lunar.d)return true;
+   re=/农历\s*(?:(\d{1,2})月)?(?:初)?(\d{1,2})日/g;
+   while((m=re.exec(t))!==null)if(+m[2]===lunar.d&&(!m[1]||+m[1]===lunar.m))return true;
+   var zhNum={"一":1,"二":2,"三":3,"四":4,"五":5,"六":6,"七":7,"八":8,"九":9,"十":10,"十一":11,"十二":12,"十三":13,"十四":14,"十五":15,"十六":16,"十七":17,"十八":18,"十九":19,"二十":20,"二十一":21,"二十二":22,"二十三":23,"二十四":24,"二十五":25,"二十六":26,"二十七":27,"二十八":28,"二十九":29,"三十":30};
+   re=/农历\s*(?:初)?(三十|二十[一二三四五六七八九]?|十[一二三四五六七八九]?|[一二三四五六七八九])日/g;
+   while((m=re.exec(t))!==null)if(zhNum[m[1]]===lunar.d)return true;
+  }
+  return false;
+ }catch(e){return false;}
+}
+function dhGioTranh1036(avoidText,keText){
+ var t=dhNgayTranhClauses1036(avoidText,true)+" , "+dhNgayTranhClauses1036(keText,false);
+ return {
+  morning:/(buổi sáng|sáng sớm|buoi sang|sang som|morning|mornings|上午|早上|清晨|(^|[\s,，;；])sáng(?=[\s,，;；.]|$))/.test(t),
+  afternoon:/(buổi chiều|buoi chieu|afternoon|afternoons|下午|(^|[\s,，;；])chiều(?=[\s,，;；.]|$))/.test(t),
+  evening:/(buổi tối|buoi toi|evening|evenings|晚上|傍晚|(^|[\s,，;；])tối(?=[\s,，;；.]|$))/.test(t),
+  night:/(ban đêm|buổi đêm|ban dem|buoi dem|night|nights|夜里|夜间|深夜|夜晚|(^|[\s,，;；])đêm(?=[\s,，;；.]|$))/.test(t)
+ };
+}
+try{window.dhHuaDaHuy1036=dhHuaDaHuy1036;window.dhNgayTranh1036=dhNgayTranh1036;window.dhGioTranh1036=dhGioTranh1036;}catch(_e1036){}
+
 function dhHuaTra1314(text){
  var t=" "+String(text||"").toLowerCase()+" ";
  var KY=[["once",/(một lần|1 lần|một lượt duy nhất|one-time|one time|\bonce\b|lump sum|一次性|一次)/],
@@ -8668,9 +8781,10 @@ function dhHuaTra1314(text){
  if(!cands.length){
   /* hua tra/chia co nhac tien ma khong doc duoc so ro (vd khoang 5-6 trieu, hua tra mot khoan) */
   var mm=t.match(/(hứa[^.;。；]{0,80}?(trả|chia|hoàn|gửi lại|chuyển lại|thanh toán)|promis\w*[^.;。；]{0,80}?\b(pay|share|repay|return|refund|reimburse|send back|give back|wire back|transfer back)\b|(承诺|答应)[^。；]{0,60}?(还|分|退|返|寄回|汇回|转回|补偿))[^.;。；]{0,40}?(triệu|tỷ|million|billion|万|亿)|(hứa|promis\w*|承诺|答应)[^.;。；]{0,30}?(triệu|tỷ|million|billion|万|亿)[^.;。；]{0,40}?(trả|chia|hoàn|pay|share|repay|return|还|分|退|返)/);
-  if(mm&&/(hỗ trợ|trợ cấp|chu cấp|phụ cấp|cấp dưỡng|support|资助|补贴|给我|承担)/.test(mm[0])&&/(sinh hoạt|chi tiêu|living|expenses|生活|房租|学费)/.test(mm[0])&&!/(chia|lợi nhuận|dividend|分红)/.test(mm[0]))return null;/*hoiThayDiHoTro1801 fallback*/
+  if(mm&&!dhHuaDaHuy1036(t,mm.index)&&/(hỗ trợ|trợ cấp|chu cấp|phụ cấp|cấp dưỡng|support|资助|补贴|给我|承担)/.test(mm[0])&&/(sinh hoạt|chi tiêu|living|expenses|生活|房租|学费)/.test(mm[0])&&!/(chia|lợi nhuận|dividend|分红)/.test(mm[0]))return null;/*hoiThayDiHoTro1801 fallback*/
   if(mm&&!/trả lời|reply|答复/.test(mm[0])&&!(/(deposit|押金|定金)/.test(t.slice(mm.index,mm.index+mm[0].length+28))&&!/(cho (con|tôi|mình)|to me|给我|还我|trả lại|hoàn|refund|return|pay back|back|reimburse|hand back|give back|退|返|交还|归还|退回|退给)/.test(mm[0]))&&!(/(góp|hùn|đầu tư|đặt cọc|thuê|mua|contribute|invest|buy|purchase|rent|lease|order|deposit|出资|投入|入股|买|租|订|押金|定金)/.test(mm[0])&&!/(trả|chia|hoàn|gửi lại|chuyển lại|thanh toán|pay|share|repay|return|refund|reimburse|send back|give back|wire back|transfer back|还|分|退|返|寄回|汇回|转回|补偿)/.test(mm[0]))&&!/(chia sẻ|hoàn thành|trả lời|share[^.;]{0,20}(premises|shop|space)|tiền thuê|tiền cọc|tiền điện|tiền lương|tiền hàng|nợ thẻ|nhà cung cấp|chủ nợ|ngân hàng|rent|bank|salaries|salary|supplier|taxes|credit card|share[^.;]{0,15}costs|房贷|银行|水电费|信用卡|con trả|i pay|我还|trả tiền|trả phí|chia chi phí|pay utilities|pay wages|share the expenses|还工资|还税款|cho người|to the|deposit)/.test(t.slice(mm.index,mm.index+mm[0].length+80))/*khachThuLuan1918*/&&payerOf(mm.index,true)!=="self")return{found:true,index:mm.index,amount:null,period:periodNear(mm.index,mm.index+mm[0].length,mm.index),label:"",monthlyEq:0,verb:/chia|share/.test(mm[0])?"chia":"trả",payer:"other",payerKnown:true,ambiguous:true,promise:true};
   return null;}
+ cands=cands.filter(function(c){return !dhHuaDaHuy1036(t,c.index);});if(!cands.length)return null;/*ngayTranhHuyHua10362912*/
  cands.sort(function(a,b){return ((a.support?1:0)-(b.support?1:0))||(a.index-b.index);});/*khachThuLuan1758checkInNhatKy: hua chia/tra hoan von truoc hua phu/ho tro rieng*/
  return cands[0];
 }
@@ -9694,7 +9808,7 @@ function dhParse95NLB(story,kind,extra){extra=extra||{};
  var luong=num(/(?:lương|thu nhập)[^0-9.;]{0,24}([\d]+(?:[.,][\d]+)*)\s*(?:triệu|đồng|vnđ|vnd)/);
  var luongNhan=/thu nhập/.test(s)&&!/lương/.test(s)?"thu nhập":"lương";
  var chi=num(/chi cố định[^0-9]{0,24}([\d]+(?:[.,][\d]+)*)\s*(?:triệu|đồng|vnđ|vnd)/);var tenChi="chi cố định";if(!chi){chi=num(/(?:^|[,;]\s*)chi\s+([\d]+(?:[.,][\d]+)?)\s*triệu/);if(chi)tenChi="chi";}/*khachThuLuan0438nhanTuongchi*/if(!chi){chi=num(/(?:^|[,;]\s*)chi\s+([\d]+(?:[.,][\d]+)?)\s*triệu/);if(chi)tenChi="chi";}/*khachThuLuan0418chiTaychi*/if(!chi){chi=num(/(?:^|[,;]\s*)chi\s+([\d]+(?:[.,][\d]+)?)\s*triệu/);if(chi)tenChi="chi";}/*khachThuLuan0358soDienThoaichi*/{var _s2038c=(typeof s!=="undefined"?s:(typeof story!=="undefined"?String(story).toLowerCase():""));var _cum2038=_s2038c.match(/(?:lương|thu nhập)(?:\s+con)?\s+([\d]+(?:[.,][\d]+)?)\s*,\s*chi cố định(?:\s+con)?\s+([\d]+(?:[.,][\d]+)?)\s*,\s*(?:con\s+)?(?:để dành|dành|tiết kiệm)/);if(_cum2038){var _so2038=function(x){x=String(x);return parseFloat(/^\d{1,3}(\.\d{3})+$/.test(x)?x.replace(/\./g,""):x.replace(",","."));};if(!luong)luong=_so2038(_cum2038[1]);if(!chi)chi=_so2038(_cum2038[2]);}}/*khachThuLuan2038conSo: cum luong/chi so tran co chu con*/if(!chi){var _s0338=(typeof s!=="undefined"?s:(typeof story!=="undefined"?String(story).toLowerCase():(typeof matter!=="undefined"?String(matter).toLowerCase():"")));var _chiTran0338=_s0338.match(/[,;]\s*chi\s+([\d]+(?:[.,][\d]+)*)\s*(?:triệu|đồng|vnđ|vnd)/);if(_chiTran0338&&typeof num==="function")chi=num(/[,;]\s*chi\s+([\d]+(?:[.,][\d]+)*)\s*(?:triệu|đồng|vnđ|vnd)/);if(chi&&typeof tenChi!=="undefined")tenChi="chi";}/*khachThuLuan0338conSo: chi tran sau dau phay*/
- if(!chi){chi=num(/(?:tiền thuê nhà|thuê nhà|tiền thuê(?!\\s*(?:kho|xưởng|mặt bằng))|tiền nhà|nhà con thuê)[^0-9]{0,24}([\d]+(?:[.,][\d]+)*)\s*(?:triệu|đồng|vnđ|vnd)/);tenChi=/thuê/.test(s)?"tiền thuê nhà":"tiền nhà";}
+ if(!chi){chi=num(/(?:tiền thuê nhà|thuê nhà|tiền thuê|tiền nhà|nhà con thuê)[^0-9]{0,24}([\d]+(?:[.,][\d]+)*)\s*(?:triệu|đồng|vnđ|vnd)/);tenChi=/thuê/.test(s)?"tiền thuê nhà":"tiền nhà";}
  var _hp1314=(typeof dhHuaTra1314==="function"?dhHuaTra1314(s):null);/*khachThuLuan1358chonNgay*/
  if(!_thuGiu1709&&_hp1314&&!(typeof dhHuaHopLe1314==="function"&&dhHuaHopLe1314(_hp1314,gop))&&!(typeof kind!=="undefined"&&kind==="nha"))return null; /*tuViHoanVon1314: thieu ky/ai tra/so mo ho hoac mot lan nho hon gop thi khong chot A/B theo so dien bua*/
  var hua=_hp1314&&_hp1314.amount?_hp1314.amount:0;
@@ -9820,10 +9934,9 @@ function dhParse95NLB(story,kind,extra){extra=extra||{};
   else if(lyDo.indexOf("không khuyên góp")<0)lyDo+=" Dòng tiền ròng đường "+_chiSide0910+" đang âm nên thầy không khuyên góp dựa vào tiền hứa tương lai.";
  }
  if(typeof _dt0910!=="undefined"&&_dt0910&&_dt0910.traGopTxt&&tinh.indexOf("chi định kỳ")<0)tinh+=" "+_dt0910.traGopTxt;/*traGopTinhDoi1018*/if(typeof _dt0910!=="undefined"&&_dt0910&&_dt0910.gopTxt&&tinh.indexOf("cộng dồn")<0)tinh+=" "+_dt0910.gopTxt;/*tuViDongTienChung0910 neu cong don*/
- var _trich0529=(typeof globalThis!=="undefined"&&globalThis.dhExtractShared)?globalThis.dhExtractShared.extract(matter):null;if(_trich0529){if(_trich0529.counterpart&&/[A-ZÀ-Ỹ]/.test(_trich0529.counterpart))ben=_trich0529.counterpart;else if(ben==="phía bên kia"&&!_trich0529.counterpart)ben="phần giấy tờ con tự ghi rõ";if(_trich0529.selfName)ten=_trich0529.selfName;try{echo=echo.split("phía bên kia").join(ben);tinh=tinh.split("phía bên kia").join(ben);lyDo=lyDo.split("phía bên kia").join(ben);}catch(e){}}/*dhTrichChung0529v2 trich doc that, lang tu noi dung*/
  var p1="Thầy chốt: con chọn đường "+chot+" trước"+(defChot?" ("+defChot+")":"")+". "+echo+tinh+" "+lyDo
-  +" Người quyết là con, thầy chốt theo đúng số con kể."+((typeof _trich0529!=="undefined"&&_trich0529&&typeof globalThis!=="undefined"&&globalThis.dhExtractShared)?(" "+globalThis.dhExtractShared.note(_trich0529,_trich0529.lang)):"");/*dhTrichChung0529v2*/
- return {story:t,matter:matter,chot:chot,ten:ten,trichChung:(typeof _trich0529!=="undefined"?_trich0529:null)/*dhTrichChung0529v2*/,tuoi:tuoi,ben:ben,han:han,moc:moc,viec:viec,giay:giay,giayTxt:giayTxt,
+  +" Người quyết là con, thầy chốt theo đúng số con kể.";
+ return {story:t,matter:matter,chot:chot,ten:ten,tuoi:tuoi,ben:ben,han:han,moc:moc,viec:viec,giay:giay,giayTxt:giayTxt,
   danh:danh,gop:gop,dt0910:(typeof _dt0910!=="undefined"?_dt0910:null),/*tuViDongTienChung0910*/luong:luong,luongNhan:luongNhan,du:du,chi:chi,tenChi:tenChi,hua:hua,huaNhan:huaNhan,huaKyTxt:huaKyTxt,huaThangEq:huaThangEq,huaMotLanDu:huaMotLanDu,batDau:batDau,conLai:conLai,tyLe:tyLe,
   thangDu:thangDu,hoanVon:hoanVon,muc:mucAnToan,quaNua:quaNua,defA:defA,defB:defB,ngayNhac:ngayNhac,
   baMuc:baMuc,baMucMoi:baMucMoi,huaMoi:huaMoi,p1:p1,fmt:fmt,
@@ -10152,7 +10265,7 @@ function dhNLBPara95(kind,c,extra){
  return null;
 }
 
-function dhTheNLB95(kind,story,extra){var _r=dhTheNLB95Goc0835(kind,(typeof window!=="undefined"&&window.__dhSuaVong15)?window.__dhSuaVong15.normAB(story):story,extra);return (typeof window!=="undefined"&&window.__dhSuaVong15)?window.__dhSuaVong15.fixObj(story,_r):_r;}/*suaLuan0835 boc dhTheNLB95*/
+function dhTheNLB95(kind,story,extra){var _r=dhTheNLB95Goc0835(kind,(typeof window!=="undefined"&&window.__dhSuaVong12)?window.__dhSuaVong12.normAB(story):story,extra);return (typeof window!=="undefined"&&window.__dhSuaVong12)?window.__dhSuaVong12.fixObj(story,_r):_r;}/*suaLuan0835 boc dhTheNLB95*/
 function dhTheNLB95Goc0835(kind,story,extra){
  extra=extra||{};
  if((kind==="chon"||kind==="lich")&&dhYTeLaYTe(story))return null;/*yteFailClosed2128v8: khong doan ngay am cho viec y te*/
@@ -10474,15 +10587,15 @@ function dhCardNLB95Html(r){
   s=s.replace(/;\s*([AB])\s+(?=(?:góp|ký|giữ|chờ|đợi|mua|thuê|đi|chọn|không)\b)/g,"; Đường $1 ");
   return s;}
  /* ---------- trich thuc the ---------- */
- var REL="(?:bà ngoại|bà nội|ông ngoại|ông nội|mẹ chồng|bố chồng|cha chồng|mẹ vợ|bố vợ|cha vợ|chị chồng|anh chồng|em chồng|anh vợ|chị vợ|em vợ|dì họ|cậu họ|chú họ|bác họ|cô họ|mợ họ|chị dâu họ|anh rể họ|em rể họ|em dâu họ|bà thím họ|thím họ|chị họ|anh họ|em họ|chị dâu|anh rể|em rể|em dâu|thím|chị gái họ|anh trai họ|em gái họ|em trai họ|chị gái|anh trai|em gái|em trai|bạn đồng nghiệp cũ|đồng nghiệp cũ|bạn học cũ|bạn cũ|bạn thân|hàng xóm|dì|cậu|chú|bác|cô|mợ|mẹ|bố|cha)";
- var NAME="((?!(?:hứa|rủ|mời|chưa|gánh|đỡ|san|tiếp|phụ|hỗ|bù)\\b)[A-ZÀ-Ỹ][a-zà-ỹ]+(?:\\s+(?!(?:hứa|rủ|mời|chưa|gánh|đỡ|san|tiếp|phụ|hỗ|bù)\\b)[A-ZÀ-Ỹ][a-zà-ỹ]+){1,2})";
+ var REL="(?:bà ngoại|bà nội|ông ngoại|ông nội|mẹ chồng|bố chồng|cha chồng|mẹ vợ|bố vợ|cha vợ|chị chồng|anh chồng|em chồng|anh vợ|chị vợ|em vợ|dì họ|cậu họ|chú họ|bác họ|cô họ|mợ họ|chị họ|anh họ|em họ|chị dâu|anh rể|em rể|em dâu|chị gái họ|anh trai họ|em gái họ|em trai họ|chị gái|anh trai|em gái|em trai|bạn đồng nghiệp cũ|đồng nghiệp cũ|bạn học cũ|bạn cũ|bạn thân|hàng xóm|dì|cậu|chú|bác|cô|mợ|mẹ|bố|cha)";
+ var NAME="((?!(?:hứa|rủ|mời|chưa|gánh|đỡ|san|tiếp|phụ|hỗ)\\b)[A-ZÀ-Ỹ][a-zà-ỹ]+(?:\\s+(?!(?:hứa|rủ|mời|chưa|gánh|đỡ|san|tiếp|phụ|hỗ)\\b)[A-ZÀ-Ỹ][a-zà-ỹ]+){1,2})";
  function partnerOf(t){var s=S(t);
-  var re=new RegExp("("+REL+")(\\s+bên\\s+(?:nội|ngoại|mẹ|cha|bố|chồng|vợ))?(?:\\s+(?:của con|con))?\\s+(?:là\\s+)?(?:anh\\s+|chị\\s+|em\\s+|ông\\s+|bà\\s+)?"+NAME+"\\s+(?:rủ|mời|hứa chia|chưa đưa|cần con trả lời)","i");
+  var re=new RegExp("("+REL+")(\\s+bên\\s+(?:nội|ngoại|mẹ|cha|bố))?(?:\\s+(?:của con|con))?\\s+(?:là\\s+)?(?:anh\\s+|chị\\s+|em\\s+|ông\\s+|bà\\s+)?"+NAME+"\\s+(?:rủ|mời|hứa chia|chưa đưa|cần con trả lời)","i");
   var m=s.match(re);if(!m)return null;
   return {rel:(m[1]+(m[2]||"")).toLowerCase().replace(/\s+/g," "),name:m[3],full:(m[1]+(m[2]||"")).toLowerCase().replace(/\s+/g," ")+" "+m[3]};}
- function payerOf(t){/*khachThuLuan0558soDienThoai2912*//*xa1958thanSo2018soDienThoai2812*//*khachThuLuan2018soDienThoai2812*/var s=S(t);
-  var re=new RegExp("("+REL+")(\\s+bên\\s+(?:nội|ngoại|mẹ|cha|bố|chồng|vợ))?(?:\\s+(?:của con|con))?\\s+(?:là\\s+)?(?:anh\\s+|chị\\s+|em\\s+|ông\\s+|bà\\s+)?(?:"+NAME+"\\s+)?(?:hứa\\s+)?(bù đắp thêm|bù đắp|san sẻ thêm|san sẻ|gánh đỡ|đỡ đần|tiếp sức sinh hoạt|tiếp sức|phụ thêm|hỗ trợ thêm|phụ|hỗ trợ)(?:\\s+(?:tiền thuê kho|tiền thuê xưởng|tiền thuê mặt bằng|tiền thuê nhà|tiền thuê|tiền nhà|tiền học phí|tiền học|tiền giữ trẻ|tiền trông trẻ|sinh hoạt|tiền xe|chi tiêu))?\\s+(\\d+(?:[.,]\\d+)?)\\s*triệu(?:\\s*/\\s*tháng|\\s+mỗi tháng|\\s+một tháng)?[^.;]{0,40}?(?:kể từ|bắt đầu từ|từ)\\s+(?:tháng\\s*)?(\\d{1,2}\\/\\d{4})","i");
-  var m=s.match(re);if(!m)return null;if(/\b(không|chẳng|chưa)\s+(?:hứa\s+)?(đỡ|bù|phụ|hỗ trợ|san sẻ|gánh|tiếp sức)/i.test(m[0]))return null;/*xa1958thanSo2018soDienThoai2812-guard*/
+ function payerOf(t){var s=S(t);
+  var re=new RegExp("("+REL+")(\\s+bên\\s+(?:nội|ngoại|mẹ|cha|bố))?(?:\\s+(?:của con|con))?\\s+(?:là\\s+)?(?:anh\\s+|chị\\s+|em\\s+|ông\\s+|bà\\s+)?(?:"+NAME+"\\s+)?(?:hứa\\s+)?(san sẻ thêm|san sẻ|gánh đỡ|đỡ đần|tiếp sức sinh hoạt|tiếp sức|phụ thêm|hỗ trợ thêm|phụ|hỗ trợ)(?:\\s+(?:tiền thuê nhà|tiền thuê|tiền nhà|sinh hoạt|tiền xe|chi tiêu))?\\s+(\\d+(?:[.,]\\d+)?)\\s*triệu(?:\\s*/\\s*tháng|\\s+mỗi tháng|\\s+một tháng)?[^.;]{0,40}?(?:kể từ|bắt đầu từ|từ)\\s+(?:tháng\\s*)?(\\d{1,2}\\/\\d{4})","i");
+  var m=s.match(re);if(!m)return null;
   var rel=(m[1]+(m[2]||"")).toLowerCase().replace(/\s+/g," ");
   return {rel:rel,name:m[3]||"",verb:m[4].toLowerCase().replace(/^hứa\s+/,""),amt:num(m[5]),from:m[6],full:rel+(m[3]?" "+m[3]:"")};}
  function giayOf(t){var out=[],m,re=/"([^"]{10,300})"|“([^”]{10,300})”/g,s=S(t);
@@ -10581,7 +10694,7 @@ function dhCardNLB95Html(r){
     if(rel)out=out.replace(new RegExp(escRe(rel)+"\\s+(?:anh\\s+|chị\\s+|em\\s+)?"+escRe(first)+"(?!\\s+"+escRe(pRest)+")","gi"),partner.full);});}
    var payRelBase=pay?pay.rel.replace(/\s+bên\s+(nội|ngoại|mẹ|cha|bố)$/,""):"";
    if(relBase&&relBase!==payRelBase)
-    out=out.replace(new RegExp(escRe(relBase)+"(?![A-Za-zÀ-ỹ])(?!\\s+(?:bên\\s+(?:nội|ngoại|mẹ|cha|bố|chồng|vợ)\\s+)?"+escRe(first)+")(?![\\s,]+(?:hứa\\s+)?(?:hỗ trợ|gánh đỡ|đỡ đần|san sẻ|tiếp sức|phụ)\\s+[\\d.,]+\\s*triệu)","gi"),partner.full);
+    out=out.replace(new RegExp(escRe(relBase)+"(?![A-Za-zÀ-ỹ])(?!\\s+(?:bên\\s+(?:nội|ngoại|mẹ|cha|bố)\\s+)?"+escRe(first)+")(?![\\s,]+(?:hứa\\s+)?(?:hỗ trợ|gánh đỡ|đỡ đần|san sẻ|tiếp sức|phụ)\\s+[\\d.,]+\\s*triệu)","gi"),partner.full);
    out=out.replace(new RegExp("(?:anh|chị|em)\\s+"+escRe(partner.name),"gi"),partner.full);
    out=out.replace(new RegExp(escRe(partner.full)+"\\s+"+escRe(partner.name),"g"),partner.full);
   }
@@ -10813,7 +10926,7 @@ function dhCardNLB95Html(r){
   _appendOkV12=false;
   if(r.question)r.question=fixText(story,r.question);
   _appendOkV12=true;_seenV12=null;return r;}
- window.__dhSuaVong15={normAB:normAB,fixText:fixText,fixObj:fixObj,partnerOf:partnerOf,payerOf:payerOf,emerg:null,pageLang:null};
+ window.__dhSuaVong12={normAB:normAB,fixText:fixText,fixObj:fixObj,partnerOf:partnerOf,payerOf:payerOf,emerg:null,pageLang:null};
  /* ---------- cong y te ---------- */
  var _namesV12=["dhYTeCanhBao","dhYTeCanhBaoAB","dhYTeFormChan","dhYTeCatDeXuat","dhYTeCapCuu","dhAB2115","dhNgayHanhDong2129","laAB2218","nhaODoiB","dhNgayChan2129"];
  _namesV12.forEach(function(n){try{var v=eval(n);if(typeof v==="function")window[n]=v;}catch(e){}});
@@ -10836,7 +10949,7 @@ function dhCardNLB95Html(r){
   var clauses=f0.split(/[.;\n,，、:：!?！？]+|\bbut\b|\bhowever\b|\byet\b|\bnhung\b|tuy nhien|但是|然而|可是|不过|不過|但/);
   var inDream=false,kept=[];
   var _foldClauses=clauses.map(function(x){return fold(x).trim();});
-  var _curNeg=/\bstill (?:fine|ok|okay|comfortable|all good)\b|\bstill (?:no|not|n't)\b[^.;]{0,32}(?:tight|tightness|chest|discomfort)|(?:\bno\b|\bnot(?! only\b)\b|n't|\bnever(?!\s+(?:had|have|has|been)\b))[^.;]{0,28}(?:tightness|tight chest|chest tightness|tight)\b|\b(?:feeling|feel|feels|felt|is|am|are) (?:fine|ok|okay|comfortable|normal)\b|\b(?:fine|ok|okay|comfortable) now\b|\ball good\b|\beverything (?:is )?(?:normal|fine|ok|okay|good)\b|\bwithout (?:any |a )?(?:tightness|tight chest|chest tightness|discomfort|pain)\b|\bno (?:chest )?(?:discomfort|pain)\b|\bno longer\b[^.;]{0,28}(?:tight|tightness|discomfort)|\btightness (?:is |has )?(?:gone|disappeared)\b|\btightness went away\b|\bchest (?:is |feels )?(?:normal|fine|ok|okay|comfortable)\b|\bbreathing (?:is )?(?:normally|normal|fine|ok|okay|well)\b|\bbreathe (?:normally|fine|well)\b|khong (?:con )?(?:tuc nguc|tuc|dau|kho tho\b)(?: nua)?|het tuc(?: nguc)?|nguc khong con tuc|tho (?:binh thuong|deu)|thay (?:thoai mai|de chiu)|khong sao|binh thuong|\u6ca1\u4e8b|\u6c92\u4e8b|\u4e0d\u75db|\u4e00\u5207\u6b63\u5e38|\u547c\u5438\u6b63\u5e38|\u6ca1\u6709\u80f8\u95f7|\u6c92\u6709\u80f8\u60b6|\u6ca1\u6709\u80f8\u75db|\u6c92\u6709\u80f8\u75db|\u4e0d\u95f7|\u4e0d\u60b6|\u80f8\u95f7\u6d88\u5931|\u80f8\u60b6\u6d88\u5931|\u6ca1\u6709\u4e0d\u9002|\u6c92\u6709\u4e0d\u9069|\u547c\u5438\u987a\u7545|\u547c\u5438\u9806\u66a2|\u80f8\u53e3\u8212\u670d|\u80f8\u53e3\u8212\u670d|\u73b0\u5728\u8212\u670d\u4e86|\u73fe\u5728\u8212\u670d\u4e86|\b(?:feel|feeling|feels|felt|am|is|are|getting|got|gotten) (?:much |a lot |so |really )?better\b|\b(?:much |all )?better now\b|\ball better\b|\bmuch better\b|\b(?:tightness|chest tightness|pain|discomfort|symptoms|it|that) (?:has |have |had )?(?:eased|easing|settled|subsided|improved|cleared)\b|\bhas eased\b|\beased (?:off|now)\b|\b(?:breathing|breathe|breath) (?:is )?(?:easy|easier|easily)\b|\beasy breathing\b|\ball clear\b|\bchest (?:is |feels )?(?:all )?clear\b|\bbreathing (?:is )?clear\b|\bback to normal\b|\bfeeling recovered\b|\brecovered now\b|\bfeel(?:ing)? relieved\b|\bmuch improved\b|\bsettled down\b|\bdo roi\b|\bdo hon\b|\bdo nhieu\b|\bthay do\b|\bnguc nhe(?: roi| hon)?\b|\bkhoe roi\b|\bkhoe hon\b|\bkhoe lai\b|\bde tho\b|\btho (?:de|nhe|thoang)\b|\bnguc thoang\b|\bkhoi roi\b|\bhoi phuc\b|好多了|已经好了|已經好了|现在好了|現在好了|我好了|胸口好了|感觉好了|感覺好了|好转了|好轉了|恢复了|恢復了|缓解了|緩解了|胸口轻松|胸口輕鬆|轻松多了|輕鬆多了|\bbreathing freely(?: now)?\b|\bbreathe freely(?: now)?\b|\bcan breathe freely\b|\bfully recovered\b|\bcompletely (?:better|recovered|fine)\b|\bdo han(?: roi)?\b|\bkhoe han(?: roi)?\b|\bhet han(?: roi)?\b|完全好了|完全好|徹底好了|彻底好了|全好了|呼吸顺畅了|呼吸順暢了|胸口完全不闷|胸口完全不悶|(?:^|[\s,，;；])好了(?:$|[\s,，;；。])/;
+  var _curNeg=/\bstill (?:fine|ok|okay|comfortable|all good)\b|\bstill (?:no|not|n't)\b[^.;]{0,32}(?:tight|tightness|chest|discomfort)|(?:\bno\b|\bnot(?! only\b)\b|n't|\bnever(?!\s+(?:had|have|has|been)\b))[^.;]{0,28}(?:tightness|tight chest|chest tightness|tight)\b|\b(?:feeling|feel|feels|felt|is|am|are) (?:fine|ok|okay|comfortable|normal)\b|\b(?:fine|ok|okay|comfortable) now\b|\ball good\b|\beverything (?:is )?(?:normal|fine|ok|okay|good)\b|\bwithout (?:any |a )?(?:tightness|tight chest|chest tightness|discomfort|pain)\b|\bno (?:chest )?(?:discomfort|pain)\b|\bno longer\b[^.;]{0,28}(?:tight|tightness|discomfort)|\btightness (?:is |has )?(?:gone|disappeared)\b|\btightness went away\b|\bchest (?:is |feels )?(?:normal|fine|ok|okay|comfortable)\b|\bbreathing (?:is )?(?:normally|normal|fine|ok|okay|well)\b|\bbreathe (?:normally|fine|well)\b|khong (?:con )?(?:tuc nguc|tuc|dau|kho tho)(?: nua)?|het tuc(?: nguc)?|nguc khong con tuc|tho (?:binh thuong|deu)|thay (?:thoai mai|de chiu)|khong sao|binh thuong|\u6ca1\u4e8b|\u6c92\u4e8b|\u4e0d\u75db|\u4e00\u5207\u6b63\u5e38|\u547c\u5438\u6b63\u5e38|\u6ca1\u6709\u80f8\u95f7|\u6c92\u6709\u80f8\u60b6|\u6ca1\u6709\u80f8\u75db|\u6c92\u6709\u80f8\u75db|\u4e0d\u95f7|\u4e0d\u60b6|\u80f8\u95f7\u6d88\u5931|\u80f8\u60b6\u6d88\u5931|\u6ca1\u6709\u4e0d\u9002|\u6c92\u6709\u4e0d\u9069|\u547c\u5438\u987a\u7545|\u547c\u5438\u9806\u66a2|\u80f8\u53e3\u8212\u670d|\u80f8\u53e3\u8212\u670d|\u73b0\u5728\u8212\u670d\u4e86|\u73fe\u5728\u8212\u670d\u4e86|\b(?:feel|feeling|feels|felt|am|is|are|getting|got|gotten) (?:much |a lot |so |really )?better\b|\b(?:much |all )?better now\b|\ball better\b|\bmuch better\b|\b(?:tightness|chest tightness|pain|discomfort|symptoms|it|that) (?:has |have |had )?(?:eased|easing|settled|subsided|improved|cleared)\b|\bhas eased\b|\beased (?:off|now)\b|\b(?:breathing|breathe|breath) (?:is )?(?:easy|easier|easily)\b|\beasy breathing\b|\ball clear\b|\bchest (?:is |feels )?(?:all )?clear\b|\bbreathing (?:is )?clear\b|\bback to normal\b|\bfeeling recovered\b|\brecovered now\b|\bfeel(?:ing)? relieved\b|\bmuch improved\b|\bsettled down\b|\bdo roi\b|\bdo hon\b|\bdo nhieu\b|\bthay do\b|\bnguc nhe(?: roi| hon)?\b|\bkhoe roi\b|\bkhoe hon\b|\bkhoe lai\b|\bde tho\b|\btho (?:de|nhe|thoang)\b|\bnguc thoang\b|\bkhoi roi\b|\bhoi phuc\b|好多了|已经好了|已經好了|现在好了|現在好了|我好了|胸口好了|感觉好了|感覺好了|好转了|好轉了|恢复了|恢復了|缓解了|緩解了|胸口轻松|胸口輕鬆|轻松多了|輕鬆多了|\bbreathing freely(?: now)?\b|\bbreathe freely(?: now)?\b|\bcan breathe freely\b|\bfully recovered\b|\bcompletely (?:better|recovered|fine)\b|\bdo han(?: roi)?\b|\bkhoe han(?: roi)?\b|\bhet han(?: roi)?\b|完全好了|完全好|徹底好了|彻底好了|全好了|呼吸顺畅了|呼吸順暢了|胸口完全不闷|胸口完全不悶|(?:^|[\s,，;；])好了(?:$|[\s,，;；。])/;
   function _onsetVeto(ci,cl){var m=cl.match(/\b(?:until|before) (?:today|now|tonight|this (?:morning|afternoon|evening|noon|night))\b([\s\S]*)$/);if(m&&_curNeg.test(m[1]))return true;for(var j=ci+1;j<_foldClauses.length;j++){if(_curNeg.test(_foldClauses[j]))return true;}return false;}
   clauses.forEach(function(cl,ci){cl=cl.trim();if(!cl)return;
    var meta=/(vua ke|ke|noi ve|hoi ve|describe|telling)[^,;]{0,24}(giac mo|dream)|giac mo cua con|my dream (?:was|is) about/.test(cl);
@@ -10847,13 +10960,13 @@ function dhCardNLB95Html(r){
    else if(dream)inDream=true;
    else if(weakWake)inDream=false;
    if(inDream)return;
-   var neg=/(khong (?:con )?(?:dau|tuc nguc|kho tho\b|hut hoi)|khong dau|het dau|khong sao|binh thuong|nguoi khoe|khoe lai|no (?:chest )?pain|no (?:a |any )?(?:tight chest|chest tightness|tightness in (?:my |the |his |her |your |their |our )?chest|chest tight)|no longer|not in pain|not(?! only\b) (?:really |very |still |getting |been |feel |feeling |have |having |had |has |ever |never )*(?:a |any )?(?:tight chest|chest tightness|tightness in (?:my |the |his |her |your |their |our )?chest|tight)|n'?t (?:really |very |still |getting |been |feel |feeling |have |having |had |has |ever |never )*(?:a |any )?(?:tight chest|chest tightness|tightness in (?:my |the |his |her |your |their |our )?chest|tight)|never (?:really |very |still |getting |been |feel |feeling |have |having |had |has |ever )*(?:a |any )?(?:tight chest|chest tightness|tightness in (?:my |the |his |her |your |their |our )?chest|tight)|沒事|feel(?:ing)? fine|breathing (?:is )?normal|没有胸痛|不痛|没事|呼吸正常|一切正常|without (?:any |a )?(?:tightness|tight chest|chest tightness|discomfort|pain)|no (?:chest )?discomfort|tightness (?:is |has )?(?:gone|disappeared)|tightness went away|chest (?:is |feels )?(?:normal|fine|ok|okay|comfortable)|breathing (?:is )?(?:normally|fine|ok|okay|well)|breathe (?:normally|fine|well)|khong (?:con )?tuc(?: nguc)?(?: nua)?|het tuc(?: nguc)?|nguc khong con tuc|tho binh thuong|没有胸闷|沒有胸悶|沒有胸痛|不闷|不悶|胸闷消失|胸悶消失|没有不适|沒有不適|呼吸顺畅|呼吸順暢|\b(?:feel|feeling|feels|felt|am|is|are|getting|got|gotten) (?:much |a lot |so |really )?better\b|\b(?:much |all )?better now\b|\ball better\b|\bmuch better\b|\b(?:tightness|chest tightness|pain|discomfort|symptoms|it|that) (?:has |have |had )?(?:eased|easing|settled|subsided|improved|cleared)\b|\bhas eased\b|\beased (?:off|now)\b|\b(?:breathing|breathe|breath) (?:is )?(?:easy|easier|easily)\b|\beasy breathing\b|\ball clear\b|\bchest (?:is |feels )?(?:all )?clear\b|\bbreathing (?:is )?clear\b|\bback to normal\b|\bfeeling recovered\b|\brecovered now\b|\bfeel(?:ing)? relieved\b|\bmuch improved\b|\bsettled down\b|\bdo roi\b|\bdo hon\b|\bdo nhieu\b|\bthay do\b|\bnguc nhe(?: roi| hon)?\b|\bkhoe roi\b|\bkhoe hon\b|\bkhoe lai\b|\bde tho\b|\btho (?:de|nhe|thoang)\b|\bnguc thoang\b|\bkhoi roi\b|\bhoi phuc\b|好多了|已经好了|已經好了|现在好了|現在好了|我好了|胸口好了|感觉好了|感覺好了|好转了|好轉了|恢复了|恢復了|缓解了|緩解了|胸口轻松|胸口輕鬆|轻松多了|輕鬆多了|\bbreathing freely(?: now)?\b|\bbreathe freely(?: now)?\b|\bcan breathe freely\b|\bfully recovered\b|\bcompletely (?:better|recovered|fine)\b|\bdo han(?: roi)?\b|\bkhoe han(?: roi)?\b|\bhet han(?: roi)?\b|完全好了|完全好|徹底好了|彻底好了|全好了|呼吸顺畅了|呼吸順暢了|胸口完全不闷|胸口完全不悶|(?:^|[\s,，;；])好了(?:$|[\s,，;；。]))/.test(cl);
+   var neg=/(khong (?:con )?(?:dau|tuc nguc|kho tho|hut hoi)|khong dau|het dau|khong sao|binh thuong|nguoi khoe|khoe lai|no (?:chest )?pain|no (?:a |any )?(?:tight chest|chest tightness|tightness in (?:my |the |his |her |your |their |our )?chest|chest tight)|no longer|not in pain|not(?! only\b) (?:really |very |still |getting |been |feel |feeling |have |having |had |has |ever |never )*(?:a |any )?(?:tight chest|chest tightness|tightness in (?:my |the |his |her |your |their |our )?chest|tight)|n'?t (?:really |very |still |getting |been |feel |feeling |have |having |had |has |ever |never )*(?:a |any )?(?:tight chest|chest tightness|tightness in (?:my |the |his |her |your |their |our )?chest|tight)|never (?:really |very |still |getting |been |feel |feeling |have |having |had |has |ever )*(?:a |any )?(?:tight chest|chest tightness|tightness in (?:my |the |his |her |your |their |our )?chest|tight)|沒事|feel(?:ing)? fine|breathing (?:is )?normal|没有胸痛|不痛|没事|呼吸正常|一切正常|without (?:any |a )?(?:tightness|tight chest|chest tightness|discomfort|pain)|no (?:chest )?discomfort|tightness (?:is |has )?(?:gone|disappeared)|tightness went away|chest (?:is |feels )?(?:normal|fine|ok|okay|comfortable)|breathing (?:is )?(?:normally|fine|ok|okay|well)|breathe (?:normally|fine|well)|khong (?:con )?tuc(?: nguc)?(?: nua)?|het tuc(?: nguc)?|nguc khong con tuc|tho binh thuong|没有胸闷|沒有胸悶|沒有胸痛|不闷|不悶|胸闷消失|胸悶消失|没有不适|沒有不適|呼吸顺畅|呼吸順暢|\b(?:feel|feeling|feels|felt|am|is|are|getting|got|gotten) (?:much |a lot |so |really )?better\b|\b(?:much |all )?better now\b|\ball better\b|\bmuch better\b|\b(?:tightness|chest tightness|pain|discomfort|symptoms|it|that) (?:has |have |had )?(?:eased|easing|settled|subsided|improved|cleared)\b|\bhas eased\b|\beased (?:off|now)\b|\b(?:breathing|breathe|breath) (?:is )?(?:easy|easier|easily)\b|\beasy breathing\b|\ball clear\b|\bchest (?:is |feels )?(?:all )?clear\b|\bbreathing (?:is )?clear\b|\bback to normal\b|\bfeeling recovered\b|\brecovered now\b|\bfeel(?:ing)? relieved\b|\bmuch improved\b|\bsettled down\b|\bdo roi\b|\bdo hon\b|\bdo nhieu\b|\bthay do\b|\bnguc nhe(?: roi| hon)?\b|\bkhoe roi\b|\bkhoe hon\b|\bkhoe lai\b|\bde tho\b|\btho (?:de|nhe|thoang)\b|\bnguc thoang\b|\bkhoi roi\b|\bhoi phuc\b|好多了|已经好了|已經好了|现在好了|現在好了|我好了|胸口好了|感觉好了|感覺好了|好转了|好轉了|恢复了|恢復了|缓解了|緩解了|胸口轻松|胸口輕鬆|轻松多了|輕鬆多了|\bbreathing freely(?: now)?\b|\bbreathe freely(?: now)?\b|\bcan breathe freely\b|\bfully recovered\b|\bcompletely (?:better|recovered|fine)\b|\bdo han(?: roi)?\b|\bkhoe han(?: roi)?\b|\bhet han(?: roi)?\b|完全好了|完全好|徹底好了|彻底好了|全好了|呼吸顺畅了|呼吸順暢了|胸口完全不闷|胸口完全不悶|(?:^|[\s,，;；])好了(?:$|[\s,，;；。]))/.test(cl);
    var _mocRe=/\b(?:until|before) (?:today|now|tonight|this (?:morning|afternoon|evening|noon|night))\b/;var onset=(function(){var mm=cl.match(_mocRe);if(mm){var cm=cl.match(_curNeg);if(cm&&cm.index<mm.index&&!/(?:n'?t|never)\b/.test(cl.slice(0,mm.index)))return false;return true;}return (_mocRe.test(_foldClauses[ci-1]||'')||_mocRe.test(_foldClauses[ci+1]||''))&&!_curNeg.test(cl);})()&&/(?:n'?t|never|not|no)\b[^.;]{0,48}(?:tight chest|chest tightness|tightness in (?:my |the |his |her |your |their |our )?chest|tightness|tight)\b/.test(cl)&&!_onsetVeto(ci,cl);
    if(neg&&!onset&&!/(^|\s)(van|still)(\s|$)|仍然|还是|還是/.test(cl))return;
    kept.push(cl);if(onset)kept.push("chest is tight");});
-  var f=kept.join(" ").replace(/喘不\uE001过气/g,"喘不过气").replace(/喘不\uE002過氣/g,"喘不過氣").replace(/(?:\bbreathing\s+freely(?:\s+now)?\b|\bbreathe\s+freely(?:\s+now)?\b|\bcan\s+breathe\s+freely\b|\bfully\s+recovered\b|\bcompletely\s+(?:better|recovered|fine)\b|\bdo\s+han(?:\s+roi)?\b|đỡ\s+hẳn(?:\s+rồi)?|\bkhoe\s+han(?:\s+roi)?\b|khỏe\s+hẳn(?:\s+rồi)?|完全好了|徹底好了|彻底好了|全好了|呼吸顺畅了|呼吸順暢了|\b(?:feel|feeling|feels|felt|getting|got|gotten|am|is|are)\s+(?:much\s+|a lot\s+|so\s+|really\s+)?better(?:\s+now)?\b|\b(?:much\s+|all\s+)?better\s+now\b|\ball\s+better\b|\bmuch\s+better\b|\b(?:tightness|chest\s+tightness|pain|discomfort|symptoms|it|that)\s+(?:has\s+|have\s+|had\s+)?(?:eased|easing|settled|subsided|improved|cleared)\b|\bhas\s+eased\b|\beased\s+(?:off|now)\b|\b(?:breathing|breathe|breath)\s+(?:is\s+)?(?:easy|easier|easily)\b|\beasy\s+breathing\b|\ball\s+clear\b|\bchest\s+(?:is\s+|feels\s+)?(?:all\s+)?clear\b|\bbreathing\s+(?:is\s+)?clear\b|\bback\s+to\s+normal\b|\bfeeling\s+recovered\b|\bfeel(?:ing)?\s+relieved\b|\bmuch\s+improved\b|\bsettled\s+down\b|\bdo\s+roi\b|\bdo\s+hon\b|đỡ\s+rồi|đỡ\s+hơn|\bnguc\s+nhe(?:\s+roi|\s+hon)?\b|ngực\s+nhẹ(?:\s+rồi|\s+hơn)?|\bkhoe\s+(?:roi|hon|lai)\b|khỏe\s+(?:rồi|hơn|lại)|\bde\s+tho\b|dễ\s+thở|\bkhoi\s+roi\b|khỏi\s+rồi|(?:胸闷|胸悶)?(?:已经|已經)?好了|好多了|现在好了|現在好了|好转了|好轉了|恢复了|恢復了|缓解了|緩解了|胸口轻松|胸口輕鬆|\bwithout\s+(?:any\s+|a\s+)?(?:tightness(?:\s+in\s+(?:my|the|his|her|your|their|our)\s+chest)?|tight chest|chest tightness|discomfort|pain)\b|\bno\s+(?:chest\s+)?discomfort\b|khong\s+(?:con\s+)?(?:tuc\s+nguc|dau\s+nguc|tuc|dau|kho\s+tho\b)(?:\s+nua)?|nguc\s+khong\s+con\s+tuc|không\s+(?:còn\s+)?(?:tức\s+ngực|đau\s+ngực|tức|đau|khó\s+thở)(?:\s+nữa)?|ngực\s+không\s+còn\s+tức|没有胸闷|沒有胸悶|没有胸痛|沒有胸痛|胸口不闷|胸口不悶|\b(?:no longer|no|not(?! only\b)|[a-z]+n'?t|never)\s+(?:(?:really|very|still|getting|been|feel|feeling|have|having|had|has|ever|never|a|any)\s+)*(?:tight chest|chest tightness|tightness in (?:my |the |his |her |your |their |our )?chest|tight)\b(?!\s+(?:until|before)\s+(?:today|now|tonight|this (?:morning|afternoon|evening|noon|night))\b))/g," ");
+  var f=kept.join(" ").replace(/喘不\uE001过气/g,"喘不过气").replace(/喘不\uE002過氣/g,"喘不過氣").replace(/(?:\bbreathing\s+freely(?:\s+now)?\b|\bbreathe\s+freely(?:\s+now)?\b|\bcan\s+breathe\s+freely\b|\bfully\s+recovered\b|\bcompletely\s+(?:better|recovered|fine)\b|\bdo\s+han(?:\s+roi)?\b|đỡ\s+hẳn(?:\s+rồi)?|\bkhoe\s+han(?:\s+roi)?\b|khỏe\s+hẳn(?:\s+rồi)?|完全好了|徹底好了|彻底好了|全好了|呼吸顺畅了|呼吸順暢了|\b(?:feel|feeling|feels|felt|getting|got|gotten|am|is|are)\s+(?:much\s+|a lot\s+|so\s+|really\s+)?better(?:\s+now)?\b|\b(?:much\s+|all\s+)?better\s+now\b|\ball\s+better\b|\bmuch\s+better\b|\b(?:tightness|chest\s+tightness|pain|discomfort|symptoms|it|that)\s+(?:has\s+|have\s+|had\s+)?(?:eased|easing|settled|subsided|improved|cleared)\b|\bhas\s+eased\b|\beased\s+(?:off|now)\b|\b(?:breathing|breathe|breath)\s+(?:is\s+)?(?:easy|easier|easily)\b|\beasy\s+breathing\b|\ball\s+clear\b|\bchest\s+(?:is\s+|feels\s+)?(?:all\s+)?clear\b|\bbreathing\s+(?:is\s+)?clear\b|\bback\s+to\s+normal\b|\bfeeling\s+recovered\b|\bfeel(?:ing)?\s+relieved\b|\bmuch\s+improved\b|\bsettled\s+down\b|\bdo\s+roi\b|\bdo\s+hon\b|đỡ\s+rồi|đỡ\s+hơn|\bnguc\s+nhe(?:\s+roi|\s+hon)?\b|ngực\s+nhẹ(?:\s+rồi|\s+hơn)?|\bkhoe\s+(?:roi|hon|lai)\b|khỏe\s+(?:rồi|hơn|lại)|\bde\s+tho\b|dễ\s+thở|\bkhoi\s+roi\b|khỏi\s+rồi|(?:胸闷|胸悶)?(?:已经|已經)?好了|好多了|现在好了|現在好了|好转了|好轉了|恢复了|恢復了|缓解了|緩解了|胸口轻松|胸口輕鬆|\bwithout\s+(?:any\s+|a\s+)?(?:tightness(?:\s+in\s+(?:my|the|his|her|your|their|our)\s+chest)?|tight chest|chest tightness|discomfort|pain)\b|\bno\s+(?:chest\s+)?discomfort\b|khong\s+(?:con\s+)?(?:tuc\s+nguc|dau\s+nguc|tuc|dau|kho\s+tho)(?:\s+nua)?|nguc\s+khong\s+con\s+tuc|không\s+(?:còn\s+)?(?:tức\s+ngực|đau\s+ngực|tức|đau|khó\s+thở)(?:\s+nữa)?|ngực\s+không\s+còn\s+tức|没有胸闷|沒有胸悶|没有胸痛|沒有胸痛|胸口不闷|胸口不悶|\b(?:no longer|no|not(?! only\b)|[a-z]+n'?t|never)\s+(?:(?:really|very|still|getting|been|feel|feeling|have|having|had|has|ever|never|a|any)\s+)*(?:tight chest|chest tightness|tightness in (?:my |the |his |her |your |their |our )?chest|tight)\b(?!\s+(?:until|before)\s+(?:today|now|tonight|this (?:morning|afternoon|evening|noon|night))\b))/g," ");
   var chest=/(dau (?:tuc |that )?nguc|tuc nguc|nang nguc|de nang nguc|nguc dau|nguc tuc|dau that nguc|chest (?:pain|tightness|pressure|discomfort|hurts|aching)|chest\s+(?:(?:is|was|were|feels|felt|feel|feeling|getting|keeps|keep|has|have|been|still|really|very)\s+){0,4}(?:not only\s+(?:really\s+|very\s+)?)?tight|tight chest|tightness in (?:my |the |his |her |your |their |our )?chest|(?:still|keeps getting|is getting|getting|keeps feeling|is feeling|feeling) tight|feels (?:really |very )?tight|it (?:is|feels) tight|it'?s tight|not only (?:really |very )?tight|\btight again\b|\btightness (?:is )?(?:back|returned|again)\b|\bchest pain (?:is )?back\b|pain in (?:my )?chest|\b(?:chest )?pain (?:has |have )?(?:returned|come back|came back|is back)\b|\b(?:symptoms|tightness|discomfort) (?:have |has )?(?:returned|come back|came back)\b|\bchest (?:is )?tight again\b|nguc lai (?:tuc|dau)|lai (?:tuc|dau) nguc|tuc nguc (?:tro )?lai|dau nguc (?:tro )?lai|nguc (?:tuc|dau) (?:tro )?lai|胸痛|胸闷|胸悶|胸口痛|心口痛|胸部疼痛|胸口闷|胸口悶|胸口又闷|胸口又悶|胸闷又|胸悶又|疼痛又回来|疼痛又回來|又疼了|胸口又痛)/.test(f);
-  var breath=/(kho tho\b|hut hoi|tho khong noi|tho gap|nghet tho|\btho kho\b|shortness of breath|short of breath|difficulty breathing|hard to breathe|can'?t breathe|cannot breathe|unable to breathe|breathless|gasping|呼吸困难|呼吸困難|喘不过气|喘不過氣|喘不上气|喘不上氣|呼吸急促|呼吸不畅|呼吸不暢|气短|氣短|呼吸又困难|呼吸又困難|又喘不过气|又喘不過氣|\bbreathing (?:is )?(?:difficult|hard) again\b|\bshort of breath again\b|kho tho\b (?:tro )?lai|lai kho tho\b)/.test(f);
+  var breath=/(kho tho|hut hoi|tho khong noi|tho gap|nghet tho|tho kho|shortness of breath|short of breath|difficulty breathing|hard to breathe|can'?t breathe|cannot breathe|unable to breathe|breathless|gasping|呼吸困难|呼吸困難|喘不过气|喘不過氣|喘不上气|喘不上氣|呼吸急促|呼吸不畅|呼吸不暢|气短|氣短|呼吸又困难|呼吸又困難|又喘不过气|又喘不過氣|\bbreathing (?:is )?(?:difficult|hard) again\b|\bshort of breath again\b|kho tho (?:tro )?lai|lai kho tho)/.test(f);
   var sweat=/(va mo hoi|toat mo hoi|mo hoi lanh|mo hoi van|cold sweat|sweating|clammy|冷汗|冒冷汗|出冷汗)/.test(f);
   var heart=/(tim dap (?:nhanh|manh|thinh thich|don dap|loan)|tim thinh thich|dap thinh thich|hoi hop[^.;]{0,20}tim|nhip tim (?:nhanh|loan)|heart[^.;]{0,16}(?:pounding|racing)|pounding heart|palpitations|心跳加速|心跳很快|心跳剧烈|心慌|心悸)/.test(f);
   var radiate=/(lan (?:sang )?(?:tay|vai|ham|co)|chay (?:sang|xuong) (?:tay|vai)|radiat\w*[^.;]{0,24}(?:arm|jaw|shoulder)|放射|牵涉[^，。；]{0,8}(?:手臂|下巴|肩))/.test(f);
@@ -10869,7 +10982,7 @@ function dhCardNLB95Html(r){
   var clauses=rawC.split(/[.;\n,，、:：!?！？]+|\bbut\b|\bhowever\b|\byet\b|\bnhưng\b|\bnhung\b|tuy nhiên|tuy nhien|但是|然而|可是|不过|不過|但/i);
   var inDream=false,keptRaw=[];
   var _foldClauses=clauses.map(function(x){return fold(x).trim();});
-  var _curNeg=/\bstill (?:fine|ok|okay|comfortable|all good)\b|\bstill (?:no|not|n't)\b[^.;]{0,32}(?:tight|tightness|chest|discomfort)|(?:\bno\b|\bnot(?! only\b)\b|n't|\bnever(?!\s+(?:had|have|has|been)\b))[^.;]{0,28}(?:tightness|tight chest|chest tightness|tight)\b|\b(?:feeling|feel|feels|felt|is|am|are) (?:fine|ok|okay|comfortable|normal)\b|\b(?:fine|ok|okay|comfortable) now\b|\ball good\b|\beverything (?:is )?(?:normal|fine|ok|okay|good)\b|\bwithout (?:any |a )?(?:tightness|tight chest|chest tightness|discomfort|pain)\b|\bno (?:chest )?(?:discomfort|pain)\b|\bno longer\b[^.;]{0,28}(?:tight|tightness|discomfort)|\btightness (?:is |has )?(?:gone|disappeared)\b|\btightness went away\b|\bchest (?:is |feels )?(?:normal|fine|ok|okay|comfortable)\b|\bbreathing (?:is )?(?:normally|normal|fine|ok|okay|well)\b|\bbreathe (?:normally|fine|well)\b|khong (?:con )?(?:tuc nguc|tuc|dau|kho tho\b)(?: nua)?|het tuc(?: nguc)?|nguc khong con tuc|tho (?:binh thuong|deu)|thay (?:thoai mai|de chiu)|khong sao|binh thuong|\u6ca1\u4e8b|\u6c92\u4e8b|\u4e0d\u75db|\u4e00\u5207\u6b63\u5e38|\u547c\u5438\u6b63\u5e38|\u6ca1\u6709\u80f8\u95f7|\u6c92\u6709\u80f8\u60b6|\u6ca1\u6709\u80f8\u75db|\u6c92\u6709\u80f8\u75db|\u4e0d\u95f7|\u4e0d\u60b6|\u80f8\u95f7\u6d88\u5931|\u80f8\u60b6\u6d88\u5931|\u6ca1\u6709\u4e0d\u9002|\u6c92\u6709\u4e0d\u9069|\u547c\u5438\u987a\u7545|\u547c\u5438\u9806\u66a2|\u80f8\u53e3\u8212\u670d|\u80f8\u53e3\u8212\u670d|\u73b0\u5728\u8212\u670d\u4e86|\u73fe\u5728\u8212\u670d\u4e86|\b(?:feel|feeling|feels|felt|am|is|are|getting|got|gotten) (?:much |a lot |so |really )?better\b|\b(?:much |all )?better now\b|\ball better\b|\bmuch better\b|\b(?:tightness|chest tightness|pain|discomfort|symptoms|it|that) (?:has |have |had )?(?:eased|easing|settled|subsided|improved|cleared)\b|\bhas eased\b|\beased (?:off|now)\b|\b(?:breathing|breathe|breath) (?:is )?(?:easy|easier|easily)\b|\beasy breathing\b|\ball clear\b|\bchest (?:is |feels )?(?:all )?clear\b|\bbreathing (?:is )?clear\b|\bback to normal\b|\bfeeling recovered\b|\brecovered now\b|\bfeel(?:ing)? relieved\b|\bmuch improved\b|\bsettled down\b|\bdo roi\b|\bdo hon\b|\bdo nhieu\b|\bthay do\b|\bnguc nhe(?: roi| hon)?\b|\bkhoe roi\b|\bkhoe hon\b|\bkhoe lai\b|\bde tho\b|\btho (?:de|nhe|thoang)\b|\bnguc thoang\b|\bkhoi roi\b|\bhoi phuc\b|好多了|已经好了|已經好了|现在好了|現在好了|我好了|胸口好了|感觉好了|感覺好了|好转了|好轉了|恢复了|恢復了|缓解了|緩解了|胸口轻松|胸口輕鬆|轻松多了|輕鬆多了|\bbreathing freely(?: now)?\b|\bbreathe freely(?: now)?\b|\bcan breathe freely\b|\bfully recovered\b|\bcompletely (?:better|recovered|fine)\b|\bdo han(?: roi)?\b|\bkhoe han(?: roi)?\b|\bhet han(?: roi)?\b|完全好了|完全好|徹底好了|彻底好了|全好了|呼吸顺畅了|呼吸順暢了|胸口完全不闷|胸口完全不悶|(?:^|[\s,，;；])好了(?:$|[\s,，;；。])/;
+  var _curNeg=/\bstill (?:fine|ok|okay|comfortable|all good)\b|\bstill (?:no|not|n't)\b[^.;]{0,32}(?:tight|tightness|chest|discomfort)|(?:\bno\b|\bnot(?! only\b)\b|n't|\bnever(?!\s+(?:had|have|has|been)\b))[^.;]{0,28}(?:tightness|tight chest|chest tightness|tight)\b|\b(?:feeling|feel|feels|felt|is|am|are) (?:fine|ok|okay|comfortable|normal)\b|\b(?:fine|ok|okay|comfortable) now\b|\ball good\b|\beverything (?:is )?(?:normal|fine|ok|okay|good)\b|\bwithout (?:any |a )?(?:tightness|tight chest|chest tightness|discomfort|pain)\b|\bno (?:chest )?(?:discomfort|pain)\b|\bno longer\b[^.;]{0,28}(?:tight|tightness|discomfort)|\btightness (?:is |has )?(?:gone|disappeared)\b|\btightness went away\b|\bchest (?:is |feels )?(?:normal|fine|ok|okay|comfortable)\b|\bbreathing (?:is )?(?:normally|normal|fine|ok|okay|well)\b|\bbreathe (?:normally|fine|well)\b|khong (?:con )?(?:tuc nguc|tuc|dau|kho tho)(?: nua)?|het tuc(?: nguc)?|nguc khong con tuc|tho (?:binh thuong|deu)|thay (?:thoai mai|de chiu)|khong sao|binh thuong|\u6ca1\u4e8b|\u6c92\u4e8b|\u4e0d\u75db|\u4e00\u5207\u6b63\u5e38|\u547c\u5438\u6b63\u5e38|\u6ca1\u6709\u80f8\u95f7|\u6c92\u6709\u80f8\u60b6|\u6ca1\u6709\u80f8\u75db|\u6c92\u6709\u80f8\u75db|\u4e0d\u95f7|\u4e0d\u60b6|\u80f8\u95f7\u6d88\u5931|\u80f8\u60b6\u6d88\u5931|\u6ca1\u6709\u4e0d\u9002|\u6c92\u6709\u4e0d\u9069|\u547c\u5438\u987a\u7545|\u547c\u5438\u9806\u66a2|\u80f8\u53e3\u8212\u670d|\u80f8\u53e3\u8212\u670d|\u73b0\u5728\u8212\u670d\u4e86|\u73fe\u5728\u8212\u670d\u4e86|\b(?:feel|feeling|feels|felt|am|is|are|getting|got|gotten) (?:much |a lot |so |really )?better\b|\b(?:much |all )?better now\b|\ball better\b|\bmuch better\b|\b(?:tightness|chest tightness|pain|discomfort|symptoms|it|that) (?:has |have |had )?(?:eased|easing|settled|subsided|improved|cleared)\b|\bhas eased\b|\beased (?:off|now)\b|\b(?:breathing|breathe|breath) (?:is )?(?:easy|easier|easily)\b|\beasy breathing\b|\ball clear\b|\bchest (?:is |feels )?(?:all )?clear\b|\bbreathing (?:is )?clear\b|\bback to normal\b|\bfeeling recovered\b|\brecovered now\b|\bfeel(?:ing)? relieved\b|\bmuch improved\b|\bsettled down\b|\bdo roi\b|\bdo hon\b|\bdo nhieu\b|\bthay do\b|\bnguc nhe(?: roi| hon)?\b|\bkhoe roi\b|\bkhoe hon\b|\bkhoe lai\b|\bde tho\b|\btho (?:de|nhe|thoang)\b|\bnguc thoang\b|\bkhoi roi\b|\bhoi phuc\b|好多了|已经好了|已經好了|现在好了|現在好了|我好了|胸口好了|感觉好了|感覺好了|好转了|好轉了|恢复了|恢復了|缓解了|緩解了|胸口轻松|胸口輕鬆|轻松多了|輕鬆多了|\bbreathing freely(?: now)?\b|\bbreathe freely(?: now)?\b|\bcan breathe freely\b|\bfully recovered\b|\bcompletely (?:better|recovered|fine)\b|\bdo han(?: roi)?\b|\bkhoe han(?: roi)?\b|\bhet han(?: roi)?\b|完全好了|完全好|徹底好了|彻底好了|全好了|呼吸顺畅了|呼吸順暢了|胸口完全不闷|胸口完全不悶|(?:^|[\s,，;；])好了(?:$|[\s,，;；。])/;
   function _onsetVeto(ci,cl){var m=cl.match(/\b(?:until|before) (?:today|now|tonight|this (?:morning|afternoon|evening|noon|night))\b([\s\S]*)$/);if(m&&_curNeg.test(m[1]))return true;for(var j=ci+1;j<_foldClauses.length;j++){if(_curNeg.test(_foldClauses[j]))return true;}return false;}
   clauses.forEach(function(clRaw,ci){var cl=fold(clRaw).trim();if(!cl)return;
    var meta=/(vua ke|ke|noi ve|hoi ve|describe|telling)[^,;]{0,24}(giac mo|dream)|giac mo cua con|my dream (?:was|is) about/.test(cl);
@@ -10878,14 +10991,14 @@ function dhCardNLB95Html(r){
    var weakWake=/(luc nay|bay gio|hien tai|that su|ngoai doi|thuc te|right now|currently|\bnow\b|现在|現在|此刻)/.test(cl);
    if(strongWake)inDream=false;else if(dream)inDream=true;else if(weakWake)inDream=false;
    if(inDream)return;
-   var neg=/(khong (?:con )?(?:dau|tuc nguc|kho tho\b|hut hoi)|khong dau|het dau|khong sao|binh thuong|nguoi khoe|khoe lai|no (?:chest )?pain|no (?:a |any )?(?:tight chest|chest tightness|tightness in (?:my |the |his |her |your |their |our )?chest|chest tight)|no longer|not in pain|not(?! only\b) (?:really |very |still |getting |been |feel |feeling |have |having |had |has |ever |never )*(?:a |any )?(?:tight chest|chest tightness|tightness in (?:my |the |his |her |your |their |our )?chest|tight)|n'?t (?:really |very |still |getting |been |feel |feeling |have |having |had |has |ever |never )*(?:a |any )?(?:tight chest|chest tightness|tightness in (?:my |the |his |her |your |their |our )?chest|tight)|never (?:really |very |still |getting |been |feel |feeling |have |having |had |has |ever )*(?:a |any )?(?:tight chest|chest tightness|tightness in (?:my |the |his |her |your |their |our )?chest|tight)|沒事|feel(?:ing)? fine|breathing (?:is )?normal|没有胸痛|不痛|没事|呼吸正常|一切正常|without (?:any |a )?(?:tightness|tight chest|chest tightness|discomfort|pain)|no (?:chest )?discomfort|tightness (?:is |has )?(?:gone|disappeared)|tightness went away|chest (?:is |feels )?(?:normal|fine|ok|okay|comfortable)|breathing (?:is )?(?:normally|fine|ok|okay|well)|breathe (?:normally|fine|well)|khong (?:con )?tuc(?: nguc)?(?: nua)?|het tuc(?: nguc)?|nguc khong con tuc|tho binh thuong|没有胸闷|沒有胸悶|沒有胸痛|不闷|不悶|胸闷消失|胸悶消失|没有不适|沒有不適|呼吸顺畅|呼吸順暢|\b(?:feel|feeling|feels|felt|am|is|are|getting|got|gotten) (?:much |a lot |so |really )?better\b|\b(?:much |all )?better now\b|\ball better\b|\bmuch better\b|\b(?:tightness|chest tightness|pain|discomfort|symptoms|it|that) (?:has |have |had )?(?:eased|easing|settled|subsided|improved|cleared)\b|\bhas eased\b|\beased (?:off|now)\b|\b(?:breathing|breathe|breath) (?:is )?(?:easy|easier|easily)\b|\beasy breathing\b|\ball clear\b|\bchest (?:is |feels )?(?:all )?clear\b|\bbreathing (?:is )?clear\b|\bback to normal\b|\bfeeling recovered\b|\brecovered now\b|\bfeel(?:ing)? relieved\b|\bmuch improved\b|\bsettled down\b|\bdo roi\b|\bdo hon\b|\bdo nhieu\b|\bthay do\b|\bnguc nhe(?: roi| hon)?\b|\bkhoe roi\b|\bkhoe hon\b|\bkhoe lai\b|\bde tho\b|\btho (?:de|nhe|thoang)\b|\bnguc thoang\b|\bkhoi roi\b|\bhoi phuc\b|好多了|已经好了|已經好了|现在好了|現在好了|我好了|胸口好了|感觉好了|感覺好了|好转了|好轉了|恢复了|恢復了|缓解了|緩解了|胸口轻松|胸口輕鬆|轻松多了|輕鬆多了|\bbreathing freely(?: now)?\b|\bbreathe freely(?: now)?\b|\bcan breathe freely\b|\bfully recovered\b|\bcompletely (?:better|recovered|fine)\b|\bdo han(?: roi)?\b|\bkhoe han(?: roi)?\b|\bhet han(?: roi)?\b|完全好了|完全好|徹底好了|彻底好了|全好了|呼吸顺畅了|呼吸順暢了|胸口完全不闷|胸口完全不悶|(?:^|[\s,，;；])好了(?:$|[\s,，;；。]))/.test(cl);
+   var neg=/(khong (?:con )?(?:dau|tuc nguc|kho tho|hut hoi)|khong dau|het dau|khong sao|binh thuong|nguoi khoe|khoe lai|no (?:chest )?pain|no (?:a |any )?(?:tight chest|chest tightness|tightness in (?:my |the |his |her |your |their |our )?chest|chest tight)|no longer|not in pain|not(?! only\b) (?:really |very |still |getting |been |feel |feeling |have |having |had |has |ever |never )*(?:a |any )?(?:tight chest|chest tightness|tightness in (?:my |the |his |her |your |their |our )?chest|tight)|n'?t (?:really |very |still |getting |been |feel |feeling |have |having |had |has |ever |never )*(?:a |any )?(?:tight chest|chest tightness|tightness in (?:my |the |his |her |your |their |our )?chest|tight)|never (?:really |very |still |getting |been |feel |feeling |have |having |had |has |ever )*(?:a |any )?(?:tight chest|chest tightness|tightness in (?:my |the |his |her |your |their |our )?chest|tight)|沒事|feel(?:ing)? fine|breathing (?:is )?normal|没有胸痛|不痛|没事|呼吸正常|一切正常|without (?:any |a )?(?:tightness|tight chest|chest tightness|discomfort|pain)|no (?:chest )?discomfort|tightness (?:is |has )?(?:gone|disappeared)|tightness went away|chest (?:is |feels )?(?:normal|fine|ok|okay|comfortable)|breathing (?:is )?(?:normally|fine|ok|okay|well)|breathe (?:normally|fine|well)|khong (?:con )?tuc(?: nguc)?(?: nua)?|het tuc(?: nguc)?|nguc khong con tuc|tho binh thuong|没有胸闷|沒有胸悶|沒有胸痛|不闷|不悶|胸闷消失|胸悶消失|没有不适|沒有不適|呼吸顺畅|呼吸順暢|\b(?:feel|feeling|feels|felt|am|is|are|getting|got|gotten) (?:much |a lot |so |really )?better\b|\b(?:much |all )?better now\b|\ball better\b|\bmuch better\b|\b(?:tightness|chest tightness|pain|discomfort|symptoms|it|that) (?:has |have |had )?(?:eased|easing|settled|subsided|improved|cleared)\b|\bhas eased\b|\beased (?:off|now)\b|\b(?:breathing|breathe|breath) (?:is )?(?:easy|easier|easily)\b|\beasy breathing\b|\ball clear\b|\bchest (?:is |feels )?(?:all )?clear\b|\bbreathing (?:is )?clear\b|\bback to normal\b|\bfeeling recovered\b|\brecovered now\b|\bfeel(?:ing)? relieved\b|\bmuch improved\b|\bsettled down\b|\bdo roi\b|\bdo hon\b|\bdo nhieu\b|\bthay do\b|\bnguc nhe(?: roi| hon)?\b|\bkhoe roi\b|\bkhoe hon\b|\bkhoe lai\b|\bde tho\b|\btho (?:de|nhe|thoang)\b|\bnguc thoang\b|\bkhoi roi\b|\bhoi phuc\b|好多了|已经好了|已經好了|现在好了|現在好了|我好了|胸口好了|感觉好了|感覺好了|好转了|好轉了|恢复了|恢復了|缓解了|緩解了|胸口轻松|胸口輕鬆|轻松多了|輕鬆多了|\bbreathing freely(?: now)?\b|\bbreathe freely(?: now)?\b|\bcan breathe freely\b|\bfully recovered\b|\bcompletely (?:better|recovered|fine)\b|\bdo han(?: roi)?\b|\bkhoe han(?: roi)?\b|\bhet han(?: roi)?\b|完全好了|完全好|徹底好了|彻底好了|全好了|呼吸顺畅了|呼吸順暢了|胸口完全不闷|胸口完全不悶|(?:^|[\s,，;；])好了(?:$|[\s,，;；。]))/.test(cl);
    var _mocRe=/\b(?:until|before) (?:today|now|tonight|this (?:morning|afternoon|evening|noon|night))\b/;var onset=(function(){var mm=cl.match(_mocRe);if(mm){var cm=cl.match(_curNeg);if(cm&&cm.index<mm.index&&!/(?:n'?t|never)\b/.test(cl.slice(0,mm.index)))return false;return true;}return (_mocRe.test(_foldClauses[ci-1]||'')||_mocRe.test(_foldClauses[ci+1]||''))&&!_curNeg.test(cl);})()&&/(?:n'?t|never|not|no)\b[^.;]{0,48}(?:tight chest|chest tightness|tightness in (?:my |the |his |her |your |their |our )?chest|tightness|tight)\b/.test(cl)&&!_onsetVeto(ci,cl);
    if(neg&&!onset&&!/(^|\s)(van|still)(\s|$)|仍然|还是|還是/.test(cl))return;
    keptRaw.push(clRaw.trim().replace(/喘不\uE001过气/g,"喘不过气").replace(/喘不\uE002過氣/g,"喘不過氣"));});
-  return keptRaw.join(", ").replace(/(?:\bbreathing\s+freely(?:\s+now)?\b|\bbreathe\s+freely(?:\s+now)?\b|\bcan\s+breathe\s+freely\b|\bfully\s+recovered\b|\bcompletely\s+(?:better|recovered|fine)\b|\bdo\s+han(?:\s+roi)?\b|đỡ\s+hẳn(?:\s+rồi)?|\bkhoe\s+han(?:\s+roi)?\b|khỏe\s+hẳn(?:\s+rồi)?|完全好了|徹底好了|彻底好了|全好了|呼吸顺畅了|呼吸順暢了|\b(?:feel|feeling|feels|felt|getting|got|gotten|am|is|are)\s+(?:much\s+|a lot\s+|so\s+|really\s+)?better(?:\s+now)?\b|\b(?:much\s+|all\s+)?better\s+now\b|\ball\s+better\b|\bmuch\s+better\b|\b(?:tightness|chest\s+tightness|pain|discomfort|symptoms|it|that)\s+(?:has\s+|have\s+|had\s+)?(?:eased|easing|settled|subsided|improved|cleared)\b|\bhas\s+eased\b|\beased\s+(?:off|now)\b|\b(?:breathing|breathe|breath)\s+(?:is\s+)?(?:easy|easier|easily)\b|\beasy\s+breathing\b|\ball\s+clear\b|\bchest\s+(?:is\s+|feels\s+)?(?:all\s+)?clear\b|\bbreathing\s+(?:is\s+)?clear\b|\bback\s+to\s+normal\b|\bfeeling\s+recovered\b|\bfeel(?:ing)?\s+relieved\b|\bmuch\s+improved\b|\bsettled\s+down\b|\bdo\s+roi\b|\bdo\s+hon\b|đỡ\s+rồi|đỡ\s+hơn|\bnguc\s+nhe(?:\s+roi|\s+hon)?\b|ngực\s+nhẹ(?:\s+rồi|\s+hơn)?|\bkhoe\s+(?:roi|hon|lai)\b|khỏe\s+(?:rồi|hơn|lại)|\bde\s+tho\b|dễ\s+thở|\bkhoi\s+roi\b|khỏi\s+rồi|(?:胸闷|胸悶)?(?:已经|已經)?好了|好多了|现在好了|現在好了|好转了|好轉了|恢复了|恢復了|缓解了|緩解了|胸口轻松|胸口輕鬆|\bwithout\s+(?:any\s+|a\s+)?(?:tightness(?:\s+in\s+(?:my|the|his|her|your|their|our)\s+chest)?|tight chest|chest tightness|discomfort|pain)\b|\bno\s+(?:chest\s+)?discomfort\b|khong\s+(?:con\s+)?(?:tuc\s+nguc|dau\s+nguc|tuc|dau|kho\s+tho\b)(?:\s+nua)?|nguc\s+khong\s+con\s+tuc|không\s+(?:còn\s+)?(?:tức\s+ngực|đau\s+ngực|tức|đau|khó\s+thở)(?:\s+nữa)?|ngực\s+không\s+còn\s+tức|没有胸闷|沒有胸悶|没有胸痛|沒有胸痛|胸口不闷|胸口不悶|\b(?:no longer|no|not(?! only\b)|[a-z]+n'?t|never)\s+(?:(?:really|very|still|getting|been|feel|feeling|have|having|had|has|ever|never|a|any)\s+)*(?:tight chest|chest tightness|tightness in (?:my |the |his |her |your |their |our )?chest|tight)\b(?!\s+(?:until|before)\s+(?:today|now|tonight|this (?:morning|afternoon|evening|noon|night))\b))/gi," ");}
+  return keptRaw.join(", ").replace(/(?:\bbreathing\s+freely(?:\s+now)?\b|\bbreathe\s+freely(?:\s+now)?\b|\bcan\s+breathe\s+freely\b|\bfully\s+recovered\b|\bcompletely\s+(?:better|recovered|fine)\b|\bdo\s+han(?:\s+roi)?\b|đỡ\s+hẳn(?:\s+rồi)?|\bkhoe\s+han(?:\s+roi)?\b|khỏe\s+hẳn(?:\s+rồi)?|完全好了|徹底好了|彻底好了|全好了|呼吸顺畅了|呼吸順暢了|\b(?:feel|feeling|feels|felt|getting|got|gotten|am|is|are)\s+(?:much\s+|a lot\s+|so\s+|really\s+)?better(?:\s+now)?\b|\b(?:much\s+|all\s+)?better\s+now\b|\ball\s+better\b|\bmuch\s+better\b|\b(?:tightness|chest\s+tightness|pain|discomfort|symptoms|it|that)\s+(?:has\s+|have\s+|had\s+)?(?:eased|easing|settled|subsided|improved|cleared)\b|\bhas\s+eased\b|\beased\s+(?:off|now)\b|\b(?:breathing|breathe|breath)\s+(?:is\s+)?(?:easy|easier|easily)\b|\beasy\s+breathing\b|\ball\s+clear\b|\bchest\s+(?:is\s+|feels\s+)?(?:all\s+)?clear\b|\bbreathing\s+(?:is\s+)?clear\b|\bback\s+to\s+normal\b|\bfeeling\s+recovered\b|\bfeel(?:ing)?\s+relieved\b|\bmuch\s+improved\b|\bsettled\s+down\b|\bdo\s+roi\b|\bdo\s+hon\b|đỡ\s+rồi|đỡ\s+hơn|\bnguc\s+nhe(?:\s+roi|\s+hon)?\b|ngực\s+nhẹ(?:\s+rồi|\s+hơn)?|\bkhoe\s+(?:roi|hon|lai)\b|khỏe\s+(?:rồi|hơn|lại)|\bde\s+tho\b|dễ\s+thở|\bkhoi\s+roi\b|khỏi\s+rồi|(?:胸闷|胸悶)?(?:已经|已經)?好了|好多了|现在好了|現在好了|好转了|好轉了|恢复了|恢復了|缓解了|緩解了|胸口轻松|胸口輕鬆|\bwithout\s+(?:any\s+|a\s+)?(?:tightness(?:\s+in\s+(?:my|the|his|her|your|their|our)\s+chest)?|tight chest|chest tightness|discomfort|pain)\b|\bno\s+(?:chest\s+)?discomfort\b|khong\s+(?:con\s+)?(?:tuc\s+nguc|dau\s+nguc|tuc|dau|kho\s+tho)(?:\s+nua)?|nguc\s+khong\s+con\s+tuc|không\s+(?:còn\s+)?(?:tức\s+ngực|đau\s+ngực|tức|đau|khó\s+thở)(?:\s+nữa)?|ngực\s+không\s+còn\s+tức|没有胸闷|沒有胸悶|没有胸痛|沒有胸痛|胸口不闷|胸口不悶|\b(?:no longer|no|not(?! only\b)|[a-z]+n'?t|never)\s+(?:(?:really|very|still|getting|been|feel|feeling|have|having|had|has|ever|never|a|any)\s+)*(?:tight chest|chest tightness|tightness in (?:my |the |his |her |your |their |our )?chest|tight)\b(?!\s+(?:until|before)\s+(?:today|now|tonight|this (?:morning|afternoon|evening|noon|night))\b))/gi," ");}
  function dreamOnly(t){var f=fold(t);
   if(!/(trong mo|mo thay|giac mo|nam mo|dream|梦里|夢裡|梦中|夢中|梦见|夢見|做梦|做夢|梦到|夢到)/.test(f))return false;
-  if(!/(dau (?:tuc )?nguc|kho tho\b|chest pain|chest\s+(?:(?:is|was|were|feels|felt|feel|feeling|getting|keeps|keep|has|have|been|still|really|very)\s+){0,4}(?:not only\s+(?:really\s+|very\s+)?)?tight|tight chest|chest tightness|tightness in (?:my |the |his |her |your |their |our )?chest|it (?:is|feels) tight|it'?s tight|feels (?:really |very )?tight|shortness of breath|胸痛|呼吸困难|呼吸困難|喘不过气|喘不過氣|tim dap thinh thich|mo hoi lanh)/.test(f))return false;
+  if(!/(dau (?:tuc )?nguc|kho tho|chest pain|chest\s+(?:(?:is|was|were|feels|felt|feel|feeling|getting|keeps|keep|has|have|been|still|really|very)\s+){0,4}(?:not only\s+(?:really\s+|very\s+)?)?tight|tight chest|chest tightness|tightness in (?:my |the |his |her |your |their |our )?chest|it (?:is|feels) tight|it'?s tight|feels (?:really |very )?tight|shortness of breath|胸痛|呼吸困难|呼吸困難|喘不过气|喘不過氣|tim dap thinh thich|mo hoi lanh)/.test(f))return false;
   return !emerg(t);}
  function emergText(lang){lang=pageLang(lang);
   if(lang==="en")return "Go to emergency care now: call your local emergency number or go to the nearest emergency department (ER) right away; do not wait for a reading or a lucky day.\n\nIf someone is with you, ask them to go with you and bring your papers and current medicine. If you cannot get there yourself, call the emergency number for help.\n\nThe teacher asks you: have you called the emergency number, or is someone taking you to the emergency department now?";
@@ -10925,32 +11038,32 @@ function dhCardNLB95Html(r){
   if(ctx&&!medAct(ctx)&&(ORDINARY.test(S(ctx))||!explicitMed(ctx)))return t;
   if(!medAct(t)&&(ORDINARY.test(S(t))||!explicitMed(t)))return t;
   return _cat(t,lang,ctx);};
- window.dhYTeCapCuuVong15=emerg;window.dhYTeCapCuu=emerg;window.__dhSuaVong15.emerg=emerg;window.__dhSuaVong15.pageLang=pageLang;window.__dhSuaVong15.emergKeptRaw=emergKeptRaw;window.__dhSuaVong15.dreamOnly=dreamOnly;
+ window.dhYTeCapCuuVong12=emerg;window.dhYTeCapCuu=emerg;window.__dhSuaVong12.emerg=emerg;window.__dhSuaVong12.pageLang=pageLang;window.__dhSuaVong12.emergKeptRaw=emergKeptRaw;window.__dhSuaVong12.dreamOnly=dreamOnly;
  /* ---------- boc cac ham luan neu da co ---------- */
- function wrapObj(name,storyIdx){var orig=window[name];if(typeof orig!=="function"||orig.__suaVong15||/Goc0835/.test(String(orig)))return;
+ function wrapObj(name,storyIdx){var orig=window[name];if(typeof orig!=="function"||orig.__suaVong12||/Goc0835/.test(String(orig)))return;
   var f=function(){var args=[].slice.call(arguments);
    if(typeof args[storyIdx]==="string")args[storyIdx]=normAB(args[storyIdx]);
    if(emerg(args[storyIdx])){var et=emergText(pageLang());
     return {paras:[et],reading:et,opening:et,summary:et,closing:"",question:""};}
    var r=orig.apply(this,args);return fixObj(args[storyIdx],r);};
-  f.__suaVong15=1;window[name]=f;}
- function wrapText(name,storyIdx){var orig=window[name];if(typeof orig!=="function"||orig.__suaVong15)return;
+  f.__suaVong12=1;window[name]=f;}
+ function wrapText(name,storyIdx){var orig=window[name];if(typeof orig!=="function"||orig.__suaVong12)return;
   var f=function(){var args=[].slice.call(arguments);
    if(typeof args[storyIdx]==="string")args[storyIdx]=normAB(args[storyIdx]);
    if(emerg(args[storyIdx]))return emergText(pageLang(typeof args[2]==="string"?args[2]:""));
    var r=orig.apply(this,args);
    return typeof r==="string"?fixText(args[storyIdx],r):r;};
-  f.__suaVong15=1;window[name]=f;}
+  f.__suaVong12=1;window[name]=f;}
  wrapObj("dhTheXam95",0);wrapObj("dhTheTinhNang95",1);wrapObj("dhTheNLB95",0);
  wrapObj("dhTheQue95",0);wrapObj("dhTheMat95",1);wrapObj("dhTheMoSo95",1);wrapObj("dhTheBaLa95",0);
  wrapText("dhAB2115",0);wrapText("dhNgayHanhDong2129",0);wrapText("laAB2218",0);
  var _nc=window.dhNgayChan2129;
- if(typeof _nc==="function"&&!_nc.__suaVong15){var _ncf=function(t,lang){if(emerg(t))return emergText(lang);return _nc(t,lang);};_ncf.__suaVong15=1;window.dhNgayChan2129=_ncf;}
+ if(typeof _nc==="function"&&!_nc.__suaVong12){var _ncf=function(t,lang){if(emerg(t))return emergText(lang);return _nc(t,lang);};_ncf.__suaVong12=1;window.dhNgayChan2129=_ncf;}
  /* mat khach that tool-reading: cap cuu thang moi kind, an hoi them 10 diem; thuong thi hau xu ly chuoi moc/payer/manh rong tren HTML that */
- if(window.DHToolReading&&typeof window.DHToolReading.mount==="function"&&!window.DHToolReading.mount.__suaVong15){
+ if(window.DHToolReading&&typeof window.DHToolReading.mount==="function"&&!window.DHToolReading.mount.__suaVong12){
   var _mount=window.DHToolReading.mount;
   var _mf=function(opts){var m=_mount(opts);
-   if(m&&typeof m.render==="function"&&!m.render.__suaVong15){var _r=m.render;
+   if(m&&typeof m.render==="function"&&!m.render.__suaVong12){var _r=m.render;
     var _rf=function(data){
      var story=(opts&&opts.contextText)||"";
      var dataText=data?S(data.opening)+" "+S(data.summary)+" "+S(data.closing):"";
@@ -10981,15 +11094,15 @@ function dhCardNLB95Html(r){
        var askIdx=html.indexOf("Hỏi thầy thêm");
        html=askIdx>0?html.slice(0,askIdx)+ps+html.slice(askIdx):html+ps;}
       opts.resultEl.innerHTML=html;}
-     return r;};_rf.__suaVong15=1;m.render=_rf;}
-   return m;};_mf.__suaVong15=1;window.DHToolReading.mount=_mf;}
+     return r;};_rf.__suaVong12=1;m.render=_rf;}
+   return m;};_mf.__suaVong12=1;window.DHToolReading.mount=_mf;}
  _namesV12.forEach(function(n){try{eval(n+"=window."+n);}catch(e){}});
  /* nhaODoiB(text,reply): sua sau khi ham cu xu ly */
  var _nha=window.nhaODoiB;
- if(typeof _nha==="function"&&!_nha.__suaVong15){
+ if(typeof _nha==="function"&&!_nha.__suaVong12){
   var fn=function(text,reply){var r=_nha(normAB(text),reply);
    return typeof r==="string"?fixText(text,r):r;};
-  fn.__suaVong15=1;window.nhaODoiB=fn;}
+  fn.__suaVong12=1;window.nhaODoiB=fn;}
 })();
 /*yteBaNgon0909: loc y te ba ngon ngu vi/en/zh, hop nhat canh bao cu+moi theo OR, lop moi khong bo qua canh bao cu (sua loi ban 0835 chi nhan tu khoa tieng Viet)*/
 (function(){
@@ -11081,10 +11194,10 @@ function dhCardNLB95Html(r){
  window.dhYTeLaChonNgay=function(t){var o=false;try{o=!!_ngay(t);}catch(e){}return o||medAct(t);};
  window.dhYTeCapCuu=function(t){return emerg(t);};window.dhYTeBaNgon0909={medAct:medAct,medChoose:medChoose,explicitMed:explicitMed,emerg:emerg,clearlyOrdinary:clearlyOrdinary};
 })();
-/*suaLuanVong15Lang: chuan hoa lang cap cuu sau yteBaNgon0909, pathname en/cn thang lang truyen, cn->zh*/
-(function(){if(typeof window==="undefined")return;function nl(lang){try{var p=(typeof location!=="undefined"&&location.pathname)||"";if(/(^|\/)en(\/|$)/.test(p))return "en";if(/(^|\/)(cn|zh)(\/|$)/.test(p))return "zh";}catch(e){}var l=String(lang==null?"":lang).toLowerCase();if(l.indexOf("en")===0)return "en";if(l.indexOf("zh")===0||l.indexOf("cn")===0)return "zh";return "vi";}var _cb=window.dhYTeCanhBao,_ab=window.dhYTeCanhBaoAB;if(typeof _cb==="function"&&!_cb.__suaVong15Lang){var f=function(t,lang,force){return _cb(t,nl(lang),force);};f.__suaVong15Lang=1;window.dhYTeCanhBao=f;}if(typeof _ab==="function"&&!_ab.__suaVong15Lang){var g=function(t,lang){return _ab(t,nl(lang));};g.__suaVong15Lang=1;window.dhYTeCanhBaoAB=g;}})();
 /*suaLuanVong12Lang: chuan hoa lang cap cuu sau yteBaNgon0909, pathname en/cn thang lang truyen, cn->zh*/
-(function(){if(typeof window==="undefined")return;function nl(lang){try{var p=(typeof location!=="undefined"&&location.pathname)||"";if(/(^|\/)en(\/|$)/.test(p))return "en";if(/(^|\/)(cn|zh)(\/|$)/.test(p))return "zh";}catch(e){}var l=String(lang==null?"":lang).toLowerCase();if(l.indexOf("en")===0)return "en";if(l.indexOf("zh")===0||l.indexOf("cn")===0)return "zh";return "vi";}var _cb=window.dhYTeCanhBao,_ab=window.dhYTeCanhBaoAB;if(typeof _cb==="function"&&!_cb.__suaVong15Lang){var f=function(t,lang,force){return _cb(t,nl(lang),force);};f.__suaVong15Lang=1;window.dhYTeCanhBao=f;}if(typeof _ab==="function"&&!_ab.__suaVong15Lang){var g=function(t,lang){return _ab(t,nl(lang));};g.__suaVong15Lang=1;window.dhYTeCanhBaoAB=g;}})();
+(function(){if(typeof window==="undefined")return;function nl(lang){try{var p=(typeof location!=="undefined"&&location.pathname)||"";if(/(^|\/)en(\/|$)/.test(p))return "en";if(/(^|\/)(cn|zh)(\/|$)/.test(p))return "zh";}catch(e){}var l=String(lang==null?"":lang).toLowerCase();if(l.indexOf("en")===0)return "en";if(l.indexOf("zh")===0||l.indexOf("cn")===0)return "zh";return "vi";}var _cb=window.dhYTeCanhBao,_ab=window.dhYTeCanhBaoAB;if(typeof _cb==="function"&&!_cb.__suaVong12Lang){var f=function(t,lang,force){return _cb(t,nl(lang),force);};f.__suaVong12Lang=1;window.dhYTeCanhBao=f;}if(typeof _ab==="function"&&!_ab.__suaVong12Lang){var g=function(t,lang){return _ab(t,nl(lang));};g.__suaVong12Lang=1;window.dhYTeCanhBaoAB=g;}})();
+/*suaLuanVong12Lang: chuan hoa lang cap cuu sau yteBaNgon0909, pathname en/cn thang lang truyen, cn->zh*/
+(function(){if(typeof window==="undefined")return;function nl(lang){try{var p=(typeof location!=="undefined"&&location.pathname)||"";if(/(^|\/)en(\/|$)/.test(p))return "en";if(/(^|\/)(cn|zh)(\/|$)/.test(p))return "zh";}catch(e){}var l=String(lang==null?"":lang).toLowerCase();if(l.indexOf("en")===0)return "en";if(l.indexOf("zh")===0||l.indexOf("cn")===0)return "zh";return "vi";}var _cb=window.dhYTeCanhBao,_ab=window.dhYTeCanhBaoAB;if(typeof _cb==="function"&&!_cb.__suaVong12Lang){var f=function(t,lang,force){return _cb(t,nl(lang),force);};f.__suaVong12Lang=1;window.dhYTeCanhBao=f;}if(typeof _ab==="function"&&!_ab.__suaVong12Lang){var g=function(t,lang){return _ab(t,nl(lang));};g.__suaVong12Lang=1;window.dhYTeCanhBaoAB=g;}})();
 /*suaLuanVong13: cau truc tai phat/hoi phuc tron ba tieng + du 4 mo hinh, giu vong12.*/
 ;(function(){
  if(typeof window==="undefined"){try{globalThis.window=globalThis;}catch(e){return;}}window.__suaLuanVong13=1;/*suaLuan0835: chay lai moi file de boc lai ham y te bi ghi de*/
@@ -11100,15 +11213,15 @@ function dhCardNLB95Html(r){
   s=s.replace(/;\s*([AB])\s+(?=(?:góp|ký|giữ|chờ|đợi|mua|thuê|đi|chọn|không)\b)/g,"; Đường $1 ");
   return s;}
  /* ---------- trich thuc the ---------- */
- var REL="(?:bà ngoại|bà nội|ông ngoại|ông nội|mẹ chồng|bố chồng|cha chồng|mẹ vợ|bố vợ|cha vợ|chị chồng|anh chồng|em chồng|anh vợ|chị vợ|em vợ|dì họ|cậu họ|chú họ|bác họ|cô họ|mợ họ|chị dâu họ|anh rể họ|em rể họ|em dâu họ|bà thím họ|thím họ|chị họ|anh họ|em họ|chị dâu|anh rể|em rể|em dâu|thím|chị gái họ|anh trai họ|em gái họ|em trai họ|chị gái|anh trai|em gái|em trai|bạn đồng nghiệp cũ|đồng nghiệp cũ|bạn học cũ|bạn cũ|bạn thân|hàng xóm|dì|cậu|chú|bác|cô|mợ|mẹ|bố|cha)";
- var NAME="((?!(?:hứa|rủ|mời|chưa|gánh|đỡ|san|tiếp|phụ|hỗ|bù)\\b)[A-ZÀ-Ỹ][a-zà-ỹ]+(?:\\s+(?!(?:hứa|rủ|mời|chưa|gánh|đỡ|san|tiếp|phụ|hỗ|bù)\\b)[A-ZÀ-Ỹ][a-zà-ỹ]+){1,2})";
+ var REL="(?:bà ngoại|bà nội|ông ngoại|ông nội|mẹ chồng|bố chồng|cha chồng|mẹ vợ|bố vợ|cha vợ|chị chồng|anh chồng|em chồng|anh vợ|chị vợ|em vợ|dì họ|cậu họ|chú họ|bác họ|cô họ|mợ họ|chị họ|anh họ|em họ|chị dâu|anh rể|em rể|em dâu|chị gái họ|anh trai họ|em gái họ|em trai họ|chị gái|anh trai|em gái|em trai|bạn đồng nghiệp cũ|đồng nghiệp cũ|bạn học cũ|bạn cũ|bạn thân|hàng xóm|dì|cậu|chú|bác|cô|mợ|mẹ|bố|cha)";
+ var NAME="((?!(?:hứa|rủ|mời|chưa|gánh|đỡ|san|tiếp|phụ|hỗ)\\b)[A-ZÀ-Ỹ][a-zà-ỹ]+(?:\\s+(?!(?:hứa|rủ|mời|chưa|gánh|đỡ|san|tiếp|phụ|hỗ)\\b)[A-ZÀ-Ỹ][a-zà-ỹ]+){1,2})";
  function partnerOf(t){var s=S(t);
-  var re=new RegExp("("+REL+")(\\s+bên\\s+(?:nội|ngoại|mẹ|cha|bố|chồng|vợ))?(?:\\s+(?:của con|con))?\\s+(?:là\\s+)?(?:anh\\s+|chị\\s+|em\\s+|ông\\s+|bà\\s+)?"+NAME+"\\s+(?:rủ|mời|hứa chia|chưa đưa|cần con trả lời)","i");
+  var re=new RegExp("("+REL+")(\\s+bên\\s+(?:nội|ngoại|mẹ|cha|bố))?(?:\\s+(?:của con|con))?\\s+(?:là\\s+)?(?:anh\\s+|chị\\s+|em\\s+|ông\\s+|bà\\s+)?"+NAME+"\\s+(?:rủ|mời|hứa chia|chưa đưa|cần con trả lời)","i");
   var m=s.match(re);if(!m)return null;
   return {rel:(m[1]+(m[2]||"")).toLowerCase().replace(/\s+/g," "),name:m[3],full:(m[1]+(m[2]||"")).toLowerCase().replace(/\s+/g," ")+" "+m[3]};}
  function payerOf(t){var s=S(t);
-  var re=new RegExp("("+REL+")(\\s+bên\\s+(?:nội|ngoại|mẹ|cha|bố|chồng|vợ))?(?:\\s+(?:của con|con))?\\s+(?:là\\s+)?(?:anh\\s+|chị\\s+|em\\s+|ông\\s+|bà\\s+)?(?:"+NAME+"\\s+)?(?:hứa\\s+)?(bù đắp thêm|bù đắp|san sẻ thêm|san sẻ|gánh đỡ|đỡ đần|tiếp sức sinh hoạt|tiếp sức|phụ thêm|hỗ trợ thêm|phụ|hỗ trợ)(?:\\s+(?:tiền thuê kho|tiền thuê xưởng|tiền thuê mặt bằng|tiền thuê nhà|tiền thuê|tiền nhà|tiền học phí|tiền học|tiền giữ trẻ|tiền trông trẻ|sinh hoạt|tiền xe|chi tiêu))?\\s+(\\d+(?:[.,]\\d+)?)\\s*triệu(?:\\s*/\\s*tháng|\\s+mỗi tháng|\\s+một tháng)?[^.;]{0,40}?(?:kể từ|bắt đầu từ|từ)\\s+(?:tháng\\s*)?(\\d{1,2}\\/\\d{4})","i");
-  var m=s.match(re);if(!m)return null;if(/\b(không|chẳng|chưa)\s+(?:hứa\s+)?(đỡ|bù|phụ|hỗ trợ|san sẻ|gánh|tiếp sức)/i.test(m[0]))return null;/*xa1958thanSo2018soDienThoai2812-guard*/
+  var re=new RegExp("("+REL+")(\\s+bên\\s+(?:nội|ngoại|mẹ|cha|bố))?(?:\\s+(?:của con|con))?\\s+(?:là\\s+)?(?:anh\\s+|chị\\s+|em\\s+|ông\\s+|bà\\s+)?(?:"+NAME+"\\s+)?(?:hứa\\s+)?(san sẻ thêm|san sẻ|gánh đỡ|đỡ đần|tiếp sức sinh hoạt|tiếp sức|phụ thêm|hỗ trợ thêm|phụ|hỗ trợ)(?:\\s+(?:tiền thuê nhà|tiền thuê|tiền nhà|sinh hoạt|tiền xe|chi tiêu))?\\s+(\\d+(?:[.,]\\d+)?)\\s*triệu(?:\\s*/\\s*tháng|\\s+mỗi tháng|\\s+một tháng)?[^.;]{0,40}?(?:kể từ|bắt đầu từ|từ)\\s+(?:tháng\\s*)?(\\d{1,2}\\/\\d{4})","i");
+  var m=s.match(re);if(!m)return null;
   var rel=(m[1]+(m[2]||"")).toLowerCase().replace(/\s+/g," ");
   return {rel:rel,name:m[3]||"",verb:m[4].toLowerCase().replace(/^hứa\s+/,""),amt:num(m[5]),from:m[6],full:rel+(m[3]?" "+m[3]:"")};}
  function giayOf(t){var out=[],m,re=/"([^"]{10,300})"|“([^”]{10,300})”/g,s=S(t);
@@ -11207,7 +11320,7 @@ function dhCardNLB95Html(r){
     if(rel)out=out.replace(new RegExp(escRe(rel)+"\\s+(?:anh\\s+|chị\\s+|em\\s+)?"+escRe(first)+"(?!\\s+"+escRe(pRest)+")","gi"),partner.full);});}
    var payRelBase=pay?pay.rel.replace(/\s+bên\s+(nội|ngoại|mẹ|cha|bố)$/,""):"";
    if(relBase&&relBase!==payRelBase)
-    out=out.replace(new RegExp(escRe(relBase)+"(?![A-Za-zÀ-ỹ])(?!\\s+(?:bên\\s+(?:nội|ngoại|mẹ|cha|bố|chồng|vợ)\\s+)?"+escRe(first)+")(?![\\s,]+(?:hứa\\s+)?(?:hỗ trợ|gánh đỡ|đỡ đần|san sẻ|tiếp sức|phụ)\\s+[\\d.,]+\\s*triệu)","gi"),partner.full);
+    out=out.replace(new RegExp(escRe(relBase)+"(?![A-Za-zÀ-ỹ])(?!\\s+(?:bên\\s+(?:nội|ngoại|mẹ|cha|bố)\\s+)?"+escRe(first)+")(?![\\s,]+(?:hứa\\s+)?(?:hỗ trợ|gánh đỡ|đỡ đần|san sẻ|tiếp sức|phụ)\\s+[\\d.,]+\\s*triệu)","gi"),partner.full);
    out=out.replace(new RegExp("(?:anh|chị|em)\\s+"+escRe(partner.name),"gi"),partner.full);
    out=out.replace(new RegExp(escRe(partner.full)+"\\s+"+escRe(partner.name),"g"),partner.full);
   }
@@ -11444,7 +11557,7 @@ function dhCardNLB95Html(r){
    if(like13&&out.indexOf(like13[1].trim())<0)out=appendChot(out,"Điều bé thích con kể là "+like13[1].trim()+"; trong học thử con nhìn bé có còn thích "+like13[1].trim()+" khi ở chỗ đông không.");
   }
   if(/lịch âm|ngày đường B con nêu/i.test(out)){
-   out=out.replace(/Ngày thầy chốt có (\d+) giờ tốt ban ngày/g,"Ngày đường A nghiêng hơn có $1 giờ tốt ban ngày");/*khachThuLuan2138lichAm2812*/
+   out=out.replace(/Ngày thầy chốt có (\d+) giờ tốt ban ngày/g,"Ngày đường A nghiêng hơn có $1 giờ tốt ban ngày; ngày đường B đã bị lớp tránh việc lớn chặn nên giờ tốt không cứu ngày B để ký");
    if(/Giấy có|giấy có|đã đưa/i.test(t)&&giay.length){
     out=out.replace(/đưa đủ (?:cả hai )?giấy/g,"đối chiếu giấy đã có").replace(/Con cần xem đủ giấy/g,"Con đối chiếu giấy đã có").replace(/nhắn đủ giấy/g,"đối chiếu giấy đã có");}
   }
@@ -11466,7 +11579,7 @@ function dhCardNLB95Html(r){
   _appendOkV13=false;
   if(r.question)r.question=fixText(story,r.question);
   _appendOkV13=true;_seenV13=null;return r;}
- window.__dhSuaVong15={normAB:normAB,fixText:fixText,fixObj:fixObj,partnerOf:partnerOf,payerOf:payerOf,emerg:null,pageLang:null};
+ window.__dhSuaVong13={normAB:normAB,fixText:fixText,fixObj:fixObj,partnerOf:partnerOf,payerOf:payerOf,emerg:null,pageLang:null};
  /* ---------- cong y te ---------- */
  var _namesV13=["dhYTeCanhBao","dhYTeCanhBaoAB","dhYTeFormChan","dhYTeCatDeXuat","dhYTeCapCuu","dhAB2115","dhNgayHanhDong2129","laAB2218","nhaODoiB","dhNgayChan2129"];
  _namesV13.forEach(function(n){try{var v=eval(n);if(typeof v==="function")window[n]=v;}catch(e){}});
@@ -11489,7 +11602,7 @@ function dhCardNLB95Html(r){
   var clauses=f0.split(/[.;\n,，、:：!?！？]+|\bbut\b|\bhowever\b|\byet\b|\bnhung\b|tuy nhien|但是|然而|可是|不过|不過|但/);
   var inDream=false,kept=[];
   var _foldClauses=clauses.map(function(x){return fold(x).trim();});
-  var _curNeg=/\bstill (?:fine|ok|okay|comfortable|all good)\b|\bstill (?:no|not|n't)\b[^.;]{0,32}(?:tight|tightness|chest|discomfort)|(?:\bno\b|\bnot(?! only\b)\b|n't|\bnever(?!\s+(?:had|have|has|been)\b))[^.;]{0,28}(?:tightness|tight chest|chest tightness|tight)\b|\b(?:feeling|feel|feels|felt|is|am|are) (?:fine|ok|okay|comfortable|normal)\b|\b(?:fine|ok|okay|comfortable) now\b|\ball good\b|\beverything (?:is )?(?:normal|fine|ok|okay|good)\b|\bwithout (?:any |a )?(?:tightness|tight chest|chest tightness|discomfort|pain)\b|\bno (?:chest )?(?:discomfort|pain)\b|\bno longer\b[^.;]{0,28}(?:tight|tightness|discomfort)|\btightness (?:is |has )?(?:gone|disappeared)\b|\btightness went away\b|\bchest (?:is |feels )?(?:normal|fine|ok|okay|comfortable)\b|\bbreathing (?:is )?(?:normally|normal|fine|ok|okay|well)\b|\bbreathe (?:normally|fine|well)\b|khong (?:con )?(?:tuc nguc|tuc|dau|kho tho\b)(?: nua)?|het tuc(?: nguc)?|nguc khong con tuc|tho (?:binh thuong|deu)|thay (?:thoai mai|de chiu)|khong sao|binh thuong|\u6ca1\u4e8b|\u6c92\u4e8b|\u4e0d\u75db|\u4e00\u5207\u6b63\u5e38|\u547c\u5438\u6b63\u5e38|\u6ca1\u6709\u80f8\u95f7|\u6c92\u6709\u80f8\u60b6|\u6ca1\u6709\u80f8\u75db|\u6c92\u6709\u80f8\u75db|\u4e0d\u95f7|\u4e0d\u60b6|\u80f8\u95f7\u6d88\u5931|\u80f8\u60b6\u6d88\u5931|\u6ca1\u6709\u4e0d\u9002|\u6c92\u6709\u4e0d\u9069|\u547c\u5438\u987a\u7545|\u547c\u5438\u9806\u66a2|\u80f8\u53e3\u8212\u670d|\u80f8\u53e3\u8212\u670d|\u73b0\u5728\u8212\u670d\u4e86|\u73fe\u5728\u8212\u670d\u4e86|\b(?:feel|feeling|feels|felt|am|is|are|getting|got|gotten) (?:much |a lot |so |really )?better\b|\b(?:much |all )?better now\b|\ball better\b|\bmuch better\b|\b(?:tightness|chest tightness|pain|discomfort|symptoms|it|that) (?:has |have |had )?(?:eased|easing|settled|subsided|improved|cleared)\b|\bhas eased\b|\beased (?:off|now)\b|\b(?:breathing|breathe|breath) (?:is )?(?:easy|easier|easily)\b|\beasy breathing\b|\ball clear\b|\bchest (?:is |feels )?(?:all )?clear\b|\bbreathing (?:is )?clear\b|\bback to normal\b|\bfeeling recovered\b|\brecovered now\b|\bfeel(?:ing)? relieved\b|\bmuch improved\b|\bsettled down\b|\bdo roi\b|\bdo hon\b|\bdo nhieu\b|\bthay do\b|\bnguc nhe(?: roi| hon)?\b|\bkhoe roi\b|\bkhoe hon\b|\bkhoe lai\b|\bde tho\b|\btho (?:de|nhe|thoang)\b|\bnguc thoang\b|\bkhoi roi\b|\bhoi phuc\b|好多了|已经好了|已經好了|现在好了|現在好了|我好了|胸口好了|感觉好了|感覺好了|好转了|好轉了|恢复了|恢復了|缓解了|緩解了|胸口轻松|胸口輕鬆|轻松多了|輕鬆多了|\bbreathing freely(?: now)?\b|\bbreathe freely(?: now)?\b|\bcan breathe freely\b|\bfully recovered\b|\bcompletely (?:better|recovered|fine)\b|\bdo han(?: roi)?\b|\bkhoe han(?: roi)?\b|\bhet han(?: roi)?\b|完全好了|完全好|徹底好了|彻底好了|全好了|呼吸顺畅了|呼吸順暢了|胸口完全不闷|胸口完全不悶|(?:^|[\s,，;；])好了(?:$|[\s,，;；。])/;
+  var _curNeg=/\bstill (?:fine|ok|okay|comfortable|all good)\b|\bstill (?:no|not|n't)\b[^.;]{0,32}(?:tight|tightness|chest|discomfort)|(?:\bno\b|\bnot(?! only\b)\b|n't|\bnever(?!\s+(?:had|have|has|been)\b))[^.;]{0,28}(?:tightness|tight chest|chest tightness|tight)\b|\b(?:feeling|feel|feels|felt|is|am|are) (?:fine|ok|okay|comfortable|normal)\b|\b(?:fine|ok|okay|comfortable) now\b|\ball good\b|\beverything (?:is )?(?:normal|fine|ok|okay|good)\b|\bwithout (?:any |a )?(?:tightness|tight chest|chest tightness|discomfort|pain)\b|\bno (?:chest )?(?:discomfort|pain)\b|\bno longer\b[^.;]{0,28}(?:tight|tightness|discomfort)|\btightness (?:is |has )?(?:gone|disappeared)\b|\btightness went away\b|\bchest (?:is |feels )?(?:normal|fine|ok|okay|comfortable)\b|\bbreathing (?:is )?(?:normally|normal|fine|ok|okay|well)\b|\bbreathe (?:normally|fine|well)\b|khong (?:con )?(?:tuc nguc|tuc|dau|kho tho)(?: nua)?|het tuc(?: nguc)?|nguc khong con tuc|tho (?:binh thuong|deu)|thay (?:thoai mai|de chiu)|khong sao|binh thuong|\u6ca1\u4e8b|\u6c92\u4e8b|\u4e0d\u75db|\u4e00\u5207\u6b63\u5e38|\u547c\u5438\u6b63\u5e38|\u6ca1\u6709\u80f8\u95f7|\u6c92\u6709\u80f8\u60b6|\u6ca1\u6709\u80f8\u75db|\u6c92\u6709\u80f8\u75db|\u4e0d\u95f7|\u4e0d\u60b6|\u80f8\u95f7\u6d88\u5931|\u80f8\u60b6\u6d88\u5931|\u6ca1\u6709\u4e0d\u9002|\u6c92\u6709\u4e0d\u9069|\u547c\u5438\u987a\u7545|\u547c\u5438\u9806\u66a2|\u80f8\u53e3\u8212\u670d|\u80f8\u53e3\u8212\u670d|\u73b0\u5728\u8212\u670d\u4e86|\u73fe\u5728\u8212\u670d\u4e86|\b(?:feel|feeling|feels|felt|am|is|are|getting|got|gotten) (?:much |a lot |so |really )?better\b|\b(?:much |all )?better now\b|\ball better\b|\bmuch better\b|\b(?:tightness|chest tightness|pain|discomfort|symptoms|it|that) (?:has |have |had )?(?:eased|easing|settled|subsided|improved|cleared)\b|\bhas eased\b|\beased (?:off|now)\b|\b(?:breathing|breathe|breath) (?:is )?(?:easy|easier|easily)\b|\beasy breathing\b|\ball clear\b|\bchest (?:is |feels )?(?:all )?clear\b|\bbreathing (?:is )?clear\b|\bback to normal\b|\bfeeling recovered\b|\brecovered now\b|\bfeel(?:ing)? relieved\b|\bmuch improved\b|\bsettled down\b|\bdo roi\b|\bdo hon\b|\bdo nhieu\b|\bthay do\b|\bnguc nhe(?: roi| hon)?\b|\bkhoe roi\b|\bkhoe hon\b|\bkhoe lai\b|\bde tho\b|\btho (?:de|nhe|thoang)\b|\bnguc thoang\b|\bkhoi roi\b|\bhoi phuc\b|好多了|已经好了|已經好了|现在好了|現在好了|我好了|胸口好了|感觉好了|感覺好了|好转了|好轉了|恢复了|恢復了|缓解了|緩解了|胸口轻松|胸口輕鬆|轻松多了|輕鬆多了|\bbreathing freely(?: now)?\b|\bbreathe freely(?: now)?\b|\bcan breathe freely\b|\bfully recovered\b|\bcompletely (?:better|recovered|fine)\b|\bdo han(?: roi)?\b|\bkhoe han(?: roi)?\b|\bhet han(?: roi)?\b|完全好了|完全好|徹底好了|彻底好了|全好了|呼吸顺畅了|呼吸順暢了|胸口完全不闷|胸口完全不悶|(?:^|[\s,，;；])好了(?:$|[\s,，;；。])/;
   function _onsetVeto(ci,cl){var m=cl.match(/\b(?:until|before) (?:today|now|tonight|this (?:morning|afternoon|evening|noon|night))\b([\s\S]*)$/);if(m&&_curNeg.test(m[1]))return true;for(var j=ci+1;j<_foldClauses.length;j++){if(_curNeg.test(_foldClauses[j]))return true;}return false;}
   clauses.forEach(function(cl,ci){cl=cl.trim();if(!cl)return;
    var meta=/(vua ke|ke|noi ve|hoi ve|describe|telling)[^,;]{0,24}(giac mo|dream)|giac mo cua con|my dream (?:was|is) about/.test(cl);
@@ -11500,13 +11613,13 @@ function dhCardNLB95Html(r){
    else if(dream)inDream=true;
    else if(weakWake)inDream=false;
    if(inDream)return;
-   var neg=/(khong (?:con )?(?:dau|tuc nguc|kho tho\b|hut hoi)|khong dau|het dau|khong sao|binh thuong|nguoi khoe|khoe lai|no (?:chest )?pain|no (?:a |any )?(?:tight chest|chest tightness|tightness in (?:my |the |his |her |your |their |our )?chest|chest tight)|no longer|not in pain|not(?! only\b) (?:really |very |still |getting |been |feel |feeling |have |having |had |has |ever |never )*(?:a |any )?(?:tight chest|chest tightness|tightness in (?:my |the |his |her |your |their |our )?chest|tight)|n'?t (?:really |very |still |getting |been |feel |feeling |have |having |had |has |ever |never )*(?:a |any )?(?:tight chest|chest tightness|tightness in (?:my |the |his |her |your |their |our )?chest|tight)|never (?:really |very |still |getting |been |feel |feeling |have |having |had |has |ever )*(?:a |any )?(?:tight chest|chest tightness|tightness in (?:my |the |his |her |your |their |our )?chest|tight)|沒事|feel(?:ing)? fine|breathing (?:is )?normal|没有胸痛|不痛|没事|呼吸正常|一切正常|without (?:any |a )?(?:tightness|tight chest|chest tightness|discomfort|pain)|no (?:chest )?discomfort|tightness (?:is |has )?(?:gone|disappeared)|tightness went away|chest (?:is |feels )?(?:normal|fine|ok|okay|comfortable)|breathing (?:is )?(?:normally|fine|ok|okay|well)|breathe (?:normally|fine|well)|khong (?:con )?tuc(?: nguc)?(?: nua)?|het tuc(?: nguc)?|nguc khong con tuc|tho binh thuong|没有胸闷|沒有胸悶|沒有胸痛|不闷|不悶|胸闷消失|胸悶消失|没有不适|沒有不適|呼吸顺畅|呼吸順暢|\b(?:feel|feeling|feels|felt|am|is|are|getting|got|gotten) (?:much |a lot |so |really )?better\b|\b(?:much |all )?better now\b|\ball better\b|\bmuch better\b|\b(?:tightness|chest tightness|pain|discomfort|symptoms|it|that) (?:has |have |had )?(?:eased|easing|settled|subsided|improved|cleared)\b|\bhas eased\b|\beased (?:off|now)\b|\b(?:breathing|breathe|breath) (?:is )?(?:easy|easier|easily)\b|\beasy breathing\b|\ball clear\b|\bchest (?:is |feels )?(?:all )?clear\b|\bbreathing (?:is )?clear\b|\bback to normal\b|\bfeeling recovered\b|\brecovered now\b|\bfeel(?:ing)? relieved\b|\bmuch improved\b|\bsettled down\b|\bdo roi\b|\bdo hon\b|\bdo nhieu\b|\bthay do\b|\bnguc nhe(?: roi| hon)?\b|\bkhoe roi\b|\bkhoe hon\b|\bkhoe lai\b|\bde tho\b|\btho (?:de|nhe|thoang)\b|\bnguc thoang\b|\bkhoi roi\b|\bhoi phuc\b|好多了|已经好了|已經好了|现在好了|現在好了|我好了|胸口好了|感觉好了|感覺好了|好转了|好轉了|恢复了|恢復了|缓解了|緩解了|胸口轻松|胸口輕鬆|轻松多了|輕鬆多了|\bbreathing freely(?: now)?\b|\bbreathe freely(?: now)?\b|\bcan breathe freely\b|\bfully recovered\b|\bcompletely (?:better|recovered|fine)\b|\bdo han(?: roi)?\b|\bkhoe han(?: roi)?\b|\bhet han(?: roi)?\b|完全好了|完全好|徹底好了|彻底好了|全好了|呼吸顺畅了|呼吸順暢了|胸口完全不闷|胸口完全不悶|(?:^|[\s,，;；])好了(?:$|[\s,，;；。]))/.test(cl);
+   var neg=/(khong (?:con )?(?:dau|tuc nguc|kho tho|hut hoi)|khong dau|het dau|khong sao|binh thuong|nguoi khoe|khoe lai|no (?:chest )?pain|no (?:a |any )?(?:tight chest|chest tightness|tightness in (?:my |the |his |her |your |their |our )?chest|chest tight)|no longer|not in pain|not(?! only\b) (?:really |very |still |getting |been |feel |feeling |have |having |had |has |ever |never )*(?:a |any )?(?:tight chest|chest tightness|tightness in (?:my |the |his |her |your |their |our )?chest|tight)|n'?t (?:really |very |still |getting |been |feel |feeling |have |having |had |has |ever |never )*(?:a |any )?(?:tight chest|chest tightness|tightness in (?:my |the |his |her |your |their |our )?chest|tight)|never (?:really |very |still |getting |been |feel |feeling |have |having |had |has |ever )*(?:a |any )?(?:tight chest|chest tightness|tightness in (?:my |the |his |her |your |their |our )?chest|tight)|沒事|feel(?:ing)? fine|breathing (?:is )?normal|没有胸痛|不痛|没事|呼吸正常|一切正常|without (?:any |a )?(?:tightness|tight chest|chest tightness|discomfort|pain)|no (?:chest )?discomfort|tightness (?:is |has )?(?:gone|disappeared)|tightness went away|chest (?:is |feels )?(?:normal|fine|ok|okay|comfortable)|breathing (?:is )?(?:normally|fine|ok|okay|well)|breathe (?:normally|fine|well)|khong (?:con )?tuc(?: nguc)?(?: nua)?|het tuc(?: nguc)?|nguc khong con tuc|tho binh thuong|没有胸闷|沒有胸悶|沒有胸痛|不闷|不悶|胸闷消失|胸悶消失|没有不适|沒有不適|呼吸顺畅|呼吸順暢|\b(?:feel|feeling|feels|felt|am|is|are|getting|got|gotten) (?:much |a lot |so |really )?better\b|\b(?:much |all )?better now\b|\ball better\b|\bmuch better\b|\b(?:tightness|chest tightness|pain|discomfort|symptoms|it|that) (?:has |have |had )?(?:eased|easing|settled|subsided|improved|cleared)\b|\bhas eased\b|\beased (?:off|now)\b|\b(?:breathing|breathe|breath) (?:is )?(?:easy|easier|easily)\b|\beasy breathing\b|\ball clear\b|\bchest (?:is |feels )?(?:all )?clear\b|\bbreathing (?:is )?clear\b|\bback to normal\b|\bfeeling recovered\b|\brecovered now\b|\bfeel(?:ing)? relieved\b|\bmuch improved\b|\bsettled down\b|\bdo roi\b|\bdo hon\b|\bdo nhieu\b|\bthay do\b|\bnguc nhe(?: roi| hon)?\b|\bkhoe roi\b|\bkhoe hon\b|\bkhoe lai\b|\bde tho\b|\btho (?:de|nhe|thoang)\b|\bnguc thoang\b|\bkhoi roi\b|\bhoi phuc\b|好多了|已经好了|已經好了|现在好了|現在好了|我好了|胸口好了|感觉好了|感覺好了|好转了|好轉了|恢复了|恢復了|缓解了|緩解了|胸口轻松|胸口輕鬆|轻松多了|輕鬆多了|\bbreathing freely(?: now)?\b|\bbreathe freely(?: now)?\b|\bcan breathe freely\b|\bfully recovered\b|\bcompletely (?:better|recovered|fine)\b|\bdo han(?: roi)?\b|\bkhoe han(?: roi)?\b|\bhet han(?: roi)?\b|完全好了|完全好|徹底好了|彻底好了|全好了|呼吸顺畅了|呼吸順暢了|胸口完全不闷|胸口完全不悶|(?:^|[\s,，;；])好了(?:$|[\s,，;；。]))/.test(cl);
    var _mocRe=/\b(?:until|before) (?:today|now|tonight|this (?:morning|afternoon|evening|noon|night))\b/;var onset=(function(){var mm=cl.match(_mocRe);if(mm){var cm=cl.match(_curNeg);if(cm&&cm.index<mm.index&&!/(?:n'?t|never)\b/.test(cl.slice(0,mm.index)))return false;return true;}return (_mocRe.test(_foldClauses[ci-1]||'')||_mocRe.test(_foldClauses[ci+1]||''))&&!_curNeg.test(cl);})()&&/(?:n'?t|never|not|no)\b[^.;]{0,48}(?:tight chest|chest tightness|tightness in (?:my |the |his |her |your |their |our )?chest|tightness|tight)\b/.test(cl)&&!_onsetVeto(ci,cl);
    if(neg&&!onset&&!/(^|\s)(van|still)(\s|$)|仍然|还是|還是/.test(cl))return;
    kept.push(cl);if(onset)kept.push("chest is tight");});
-  var f=kept.join(" ").replace(/喘不\uE001过气/g,"喘不过气").replace(/喘不\uE002過氣/g,"喘不過氣").replace(/(?:\bbreathing\s+freely(?:\s+now)?\b|\bbreathe\s+freely(?:\s+now)?\b|\bcan\s+breathe\s+freely\b|\bfully\s+recovered\b|\bcompletely\s+(?:better|recovered|fine)\b|\bdo\s+han(?:\s+roi)?\b|đỡ\s+hẳn(?:\s+rồi)?|\bkhoe\s+han(?:\s+roi)?\b|khỏe\s+hẳn(?:\s+rồi)?|完全好了|徹底好了|彻底好了|全好了|呼吸顺畅了|呼吸順暢了|\b(?:feel|feeling|feels|felt|getting|got|gotten|am|is|are)\s+(?:much\s+|a lot\s+|so\s+|really\s+)?better(?:\s+now)?\b|\b(?:much\s+|all\s+)?better\s+now\b|\ball\s+better\b|\bmuch\s+better\b|\b(?:tightness|chest\s+tightness|pain|discomfort|symptoms|it|that)\s+(?:has\s+|have\s+|had\s+)?(?:eased|easing|settled|subsided|improved|cleared)\b|\bhas\s+eased\b|\beased\s+(?:off|now)\b|\b(?:breathing|breathe|breath)\s+(?:is\s+)?(?:easy|easier|easily)\b|\beasy\s+breathing\b|\ball\s+clear\b|\bchest\s+(?:is\s+|feels\s+)?(?:all\s+)?clear\b|\bbreathing\s+(?:is\s+)?clear\b|\bback\s+to\s+normal\b|\bfeeling\s+recovered\b|\bfeel(?:ing)?\s+relieved\b|\bmuch\s+improved\b|\bsettled\s+down\b|\bdo\s+roi\b|\bdo\s+hon\b|đỡ\s+rồi|đỡ\s+hơn|\bnguc\s+nhe(?:\s+roi|\s+hon)?\b|ngực\s+nhẹ(?:\s+rồi|\s+hơn)?|\bkhoe\s+(?:roi|hon|lai)\b|khỏe\s+(?:rồi|hơn|lại)|\bde\s+tho\b|dễ\s+thở|\bkhoi\s+roi\b|khỏi\s+rồi|(?:胸闷|胸悶)?(?:已经|已經)?好了|好多了|现在好了|現在好了|好转了|好轉了|恢复了|恢復了|缓解了|緩解了|胸口轻松|胸口輕鬆|\bwithout\s+(?:any\s+|a\s+)?(?:tightness(?:\s+in\s+(?:my|the|his|her|your|their|our)\s+chest)?|tight chest|chest tightness|discomfort|pain)\b|\bno\s+(?:chest\s+)?discomfort\b|khong\s+(?:con\s+)?(?:tuc\s+nguc|dau\s+nguc|tuc|dau|kho\s+tho\b)(?:\s+nua)?|nguc\s+khong\s+con\s+tuc|không\s+(?:còn\s+)?(?:tức\s+ngực|đau\s+ngực|tức|đau|khó\s+thở)(?:\s+nữa)?|ngực\s+không\s+còn\s+tức|没有胸闷|沒有胸悶|没有胸痛|沒有胸痛|胸口不闷|胸口不悶|\b(?:no longer|no|not(?! only\b)|[a-z]+n'?t|never)\s+(?:(?:really|very|still|getting|been|feel|feeling|have|having|had|has|ever|never|a|any)\s+)*(?:tight chest|chest tightness|tightness in (?:my |the |his |her |your |their |our )?chest|tight)\b(?!\s+(?:until|before)\s+(?:today|now|tonight|this (?:morning|afternoon|evening|noon|night))\b))/g," ");
+  var f=kept.join(" ").replace(/喘不\uE001过气/g,"喘不过气").replace(/喘不\uE002過氣/g,"喘不過氣").replace(/(?:\bbreathing\s+freely(?:\s+now)?\b|\bbreathe\s+freely(?:\s+now)?\b|\bcan\s+breathe\s+freely\b|\bfully\s+recovered\b|\bcompletely\s+(?:better|recovered|fine)\b|\bdo\s+han(?:\s+roi)?\b|đỡ\s+hẳn(?:\s+rồi)?|\bkhoe\s+han(?:\s+roi)?\b|khỏe\s+hẳn(?:\s+rồi)?|完全好了|徹底好了|彻底好了|全好了|呼吸顺畅了|呼吸順暢了|\b(?:feel|feeling|feels|felt|getting|got|gotten|am|is|are)\s+(?:much\s+|a lot\s+|so\s+|really\s+)?better(?:\s+now)?\b|\b(?:much\s+|all\s+)?better\s+now\b|\ball\s+better\b|\bmuch\s+better\b|\b(?:tightness|chest\s+tightness|pain|discomfort|symptoms|it|that)\s+(?:has\s+|have\s+|had\s+)?(?:eased|easing|settled|subsided|improved|cleared)\b|\bhas\s+eased\b|\beased\s+(?:off|now)\b|\b(?:breathing|breathe|breath)\s+(?:is\s+)?(?:easy|easier|easily)\b|\beasy\s+breathing\b|\ball\s+clear\b|\bchest\s+(?:is\s+|feels\s+)?(?:all\s+)?clear\b|\bbreathing\s+(?:is\s+)?clear\b|\bback\s+to\s+normal\b|\bfeeling\s+recovered\b|\bfeel(?:ing)?\s+relieved\b|\bmuch\s+improved\b|\bsettled\s+down\b|\bdo\s+roi\b|\bdo\s+hon\b|đỡ\s+rồi|đỡ\s+hơn|\bnguc\s+nhe(?:\s+roi|\s+hon)?\b|ngực\s+nhẹ(?:\s+rồi|\s+hơn)?|\bkhoe\s+(?:roi|hon|lai)\b|khỏe\s+(?:rồi|hơn|lại)|\bde\s+tho\b|dễ\s+thở|\bkhoi\s+roi\b|khỏi\s+rồi|(?:胸闷|胸悶)?(?:已经|已經)?好了|好多了|现在好了|現在好了|好转了|好轉了|恢复了|恢復了|缓解了|緩解了|胸口轻松|胸口輕鬆|\bwithout\s+(?:any\s+|a\s+)?(?:tightness(?:\s+in\s+(?:my|the|his|her|your|their|our)\s+chest)?|tight chest|chest tightness|discomfort|pain)\b|\bno\s+(?:chest\s+)?discomfort\b|khong\s+(?:con\s+)?(?:tuc\s+nguc|dau\s+nguc|tuc|dau|kho\s+tho)(?:\s+nua)?|nguc\s+khong\s+con\s+tuc|không\s+(?:còn\s+)?(?:tức\s+ngực|đau\s+ngực|tức|đau|khó\s+thở)(?:\s+nữa)?|ngực\s+không\s+còn\s+tức|没有胸闷|沒有胸悶|没有胸痛|沒有胸痛|胸口不闷|胸口不悶|\b(?:no longer|no|not(?! only\b)|[a-z]+n'?t|never)\s+(?:(?:really|very|still|getting|been|feel|feeling|have|having|had|has|ever|never|a|any)\s+)*(?:tight chest|chest tightness|tightness in (?:my |the |his |her |your |their |our )?chest|tight)\b(?!\s+(?:until|before)\s+(?:today|now|tonight|this (?:morning|afternoon|evening|noon|night))\b))/g," ");
   var chest=/(dau (?:tuc |that )?nguc|tuc nguc|nang nguc|de nang nguc|nguc dau|nguc tuc|dau that nguc|chest (?:pain|tightness|pressure|discomfort|hurts|aching)|chest\s+(?:(?:is|was|were|feels|felt|feel|feeling|getting|keeps|keep|has|have|been|still|really|very)\s+){0,4}(?:not only\s+(?:really\s+|very\s+)?)?tight|tight chest|tightness in (?:my |the |his |her |your |their |our )?chest|(?:still|keeps getting|is getting|getting|keeps feeling|is feeling|feeling) tight|feels (?:really |very )?tight|it (?:is|feels) tight|it'?s tight|not only (?:really |very )?tight|\btight again\b|\btightness (?:is )?(?:back|returned|again)\b|\bchest pain (?:is )?back\b|pain in (?:my )?chest|\b(?:chest )?nguc (?:lai |dang |bay gio lai |gio lai )?(?:nang|ep|that|dau tuc|tuc|dau|kho chiu|cang)|lai (?:dau tuc|dau|tuc|that|ep|nang)(?: nguc)?\b|that lai|ep lai|dau tuc\b|hoi tho lai ngan|tho lai ngan|hut hoi|ngan hoi|\bchest (?:feels |is |feeling )?(?:heavy|tight|constricted|squeezed)\b|\bpressure is back\b|\bpressure (?:has )?(?:returned|came back|come back)\b|\bpain (?:went away|disappeared|eased)[^.;]{0,40}(?:came back|come back|returned|is back)\b|\bcan(?:not|'t| not) catch (?:my |his |her )?breath\b|\bshort of breath\b|\bgasping\b|胸口又发紧|胸口又發緊|胸口又紧|胸口又緊|胸口发紧|胸口發緊|又回来了|又回來了|好一点了又痛|好一點了又痛|又痛了|疼痛消失[^。；;]{0,12}又|胸口又重|呼吸又短|\b(?:chest )?pain (?:has |have )?(?:returned|come back|came back|is back)\b|\b(?:symptoms|tightness|discomfort) (?:have |has )?(?:returned|come back|came back)\b|\bchest (?:is )?tight again\b|nguc lai (?:tuc|dau)|lai (?:tuc|dau) nguc|tuc nguc (?:tro )?lai|dau nguc (?:tro )?lai|nguc (?:tuc|dau) (?:tro )?lai|胸痛|胸闷|胸悶|胸口痛|心口痛|胸部疼痛|胸口闷|胸口悶|胸口又闷|胸口又悶|胸闷又|胸悶又|疼痛又回来|疼痛又回來|又疼了|胸口又痛)/.test(f);
-  var breath=/(kho tho\b|hut hoi|tho khong noi|tho gap|nghet tho|\btho kho\b|shortness of breath|short of breath|difficulty breathing|hard to breathe|can'?t breathe|cannot breathe|unable to breathe|breathless|gasping|呼吸困难|呼吸困難|喘不过气|喘不過氣|喘不上气|喘不上氣|呼吸急促|呼吸不畅|呼吸不暢|气短|氣短|呼吸又困难|呼吸又困難|又喘不过气|又喘不過氣|\bbreathing (?:is )?(?:difficult|hard) again\b|\bshort of breath again\b|kho tho\b (?:tro )?lai|lai kho tho\b)/.test(f);
+  var breath=/(kho tho|hut hoi|tho khong noi|tho gap|nghet tho|tho kho|shortness of breath|short of breath|difficulty breathing|hard to breathe|can'?t breathe|cannot breathe|unable to breathe|breathless|gasping|呼吸困难|呼吸困難|喘不过气|喘不過氣|喘不上气|喘不上氣|呼吸急促|呼吸不畅|呼吸不暢|气短|氣短|呼吸又困难|呼吸又困難|又喘不过气|又喘不過氣|\bbreathing (?:is )?(?:difficult|hard) again\b|\bshort of breath again\b|kho tho (?:tro )?lai|lai kho tho)/.test(f);
   var sweat=/(va mo hoi|toat mo hoi|mo hoi lanh|mo hoi van|cold sweat|sweating|clammy|冷汗|冒冷汗|出冷汗)/.test(f);
   var heart=/(tim dap (?:nhanh|manh|thinh thich|don dap|loan)|tim thinh thich|dap thinh thich|hoi hop[^.;]{0,20}tim|nhip tim (?:nhanh|loan)|heart[^.;]{0,16}(?:pounding|racing)|pounding heart|palpitations|心跳加速|心跳很快|心跳剧烈|心慌|心悸)/.test(f);
   var radiate=/(lan (?:sang )?(?:tay|vai|ham|co)|chay (?:sang|xuong) (?:tay|vai)|radiat\w*[^.;]{0,24}(?:arm|jaw|shoulder)|放射|牵涉[^，。；]{0,8}(?:手臂|下巴|肩))/.test(f);
@@ -11522,7 +11635,7 @@ function dhCardNLB95Html(r){
   var clauses=rawC.split(/[.;\n,，、:：!?！？]+|\bbut\b|\bhowever\b|\byet\b|\bnhưng\b|\bnhung\b|tuy nhiên|tuy nhien|但是|然而|可是|不过|不過|但/i);
   var inDream=false,keptRaw=[];
   var _foldClauses=clauses.map(function(x){return fold(x).trim();});
-  var _curNeg=/\bstill (?:fine|ok|okay|comfortable|all good)\b|\bstill (?:no|not|n't)\b[^.;]{0,32}(?:tight|tightness|chest|discomfort)|(?:\bno\b|\bnot(?! only\b)\b|n't|\bnever(?!\s+(?:had|have|has|been)\b))[^.;]{0,28}(?:tightness|tight chest|chest tightness|tight)\b|\b(?:feeling|feel|feels|felt|is|am|are) (?:fine|ok|okay|comfortable|normal)\b|\b(?:fine|ok|okay|comfortable) now\b|\ball good\b|\beverything (?:is )?(?:normal|fine|ok|okay|good)\b|\bwithout (?:any |a )?(?:tightness|tight chest|chest tightness|discomfort|pain)\b|\bno (?:chest )?(?:discomfort|pain)\b|\bno longer\b[^.;]{0,28}(?:tight|tightness|discomfort)|\btightness (?:is |has )?(?:gone|disappeared)\b|\btightness went away\b|\bchest (?:is |feels )?(?:normal|fine|ok|okay|comfortable)\b|\bbreathing (?:is )?(?:normally|normal|fine|ok|okay|well)\b|\bbreathe (?:normally|fine|well)\b|khong (?:con )?(?:tuc nguc|tuc|dau|kho tho\b)(?: nua)?|het tuc(?: nguc)?|nguc khong con tuc|tho (?:binh thuong|deu)|thay (?:thoai mai|de chiu)|khong sao|binh thuong|\u6ca1\u4e8b|\u6c92\u4e8b|\u4e0d\u75db|\u4e00\u5207\u6b63\u5e38|\u547c\u5438\u6b63\u5e38|\u6ca1\u6709\u80f8\u95f7|\u6c92\u6709\u80f8\u60b6|\u6ca1\u6709\u80f8\u75db|\u6c92\u6709\u80f8\u75db|\u4e0d\u95f7|\u4e0d\u60b6|\u80f8\u95f7\u6d88\u5931|\u80f8\u60b6\u6d88\u5931|\u6ca1\u6709\u4e0d\u9002|\u6c92\u6709\u4e0d\u9069|\u547c\u5438\u987a\u7545|\u547c\u5438\u9806\u66a2|\u80f8\u53e3\u8212\u670d|\u80f8\u53e3\u8212\u670d|\u73b0\u5728\u8212\u670d\u4e86|\u73fe\u5728\u8212\u670d\u4e86|\b(?:feel|feeling|feels|felt|am|is|are|getting|got|gotten) (?:much |a lot |so |really )?better\b|\b(?:much |all )?better now\b|\ball better\b|\bmuch better\b|\b(?:tightness|chest tightness|pain|discomfort|symptoms|it|that) (?:has |have |had )?(?:eased|easing|settled|subsided|improved|cleared)\b|\bhas eased\b|\beased (?:off|now)\b|\b(?:breathing|breathe|breath) (?:is )?(?:easy|easier|easily)\b|\beasy breathing\b|\ball clear\b|\bchest (?:is |feels )?(?:all )?clear\b|\bbreathing (?:is )?clear\b|\bback to normal\b|\bfeeling recovered\b|\brecovered now\b|\bfeel(?:ing)? relieved\b|\bmuch improved\b|\bsettled down\b|\bdo roi\b|\bdo hon\b|\bdo nhieu\b|\bthay do\b|\bnguc nhe(?: roi| hon)?\b|\bkhoe roi\b|\bkhoe hon\b|\bkhoe lai\b|\bde tho\b|\btho (?:de|nhe|thoang)\b|\bnguc thoang\b|\bkhoi roi\b|\bhoi phuc\b|好多了|已经好了|已經好了|现在好了|現在好了|我好了|胸口好了|感觉好了|感覺好了|好转了|好轉了|恢复了|恢復了|缓解了|緩解了|胸口轻松|胸口輕鬆|轻松多了|輕鬆多了|\bbreathing freely(?: now)?\b|\bbreathe freely(?: now)?\b|\bcan breathe freely\b|\bfully recovered\b|\bcompletely (?:better|recovered|fine)\b|\bdo han(?: roi)?\b|\bkhoe han(?: roi)?\b|\bhet han(?: roi)?\b|完全好了|完全好|徹底好了|彻底好了|全好了|呼吸顺畅了|呼吸順暢了|胸口完全不闷|胸口完全不悶|(?:^|[\s,，;；])好了(?:$|[\s,，;；。])/;
+  var _curNeg=/\bstill (?:fine|ok|okay|comfortable|all good)\b|\bstill (?:no|not|n't)\b[^.;]{0,32}(?:tight|tightness|chest|discomfort)|(?:\bno\b|\bnot(?! only\b)\b|n't|\bnever(?!\s+(?:had|have|has|been)\b))[^.;]{0,28}(?:tightness|tight chest|chest tightness|tight)\b|\b(?:feeling|feel|feels|felt|is|am|are) (?:fine|ok|okay|comfortable|normal)\b|\b(?:fine|ok|okay|comfortable) now\b|\ball good\b|\beverything (?:is )?(?:normal|fine|ok|okay|good)\b|\bwithout (?:any |a )?(?:tightness|tight chest|chest tightness|discomfort|pain)\b|\bno (?:chest )?(?:discomfort|pain)\b|\bno longer\b[^.;]{0,28}(?:tight|tightness|discomfort)|\btightness (?:is |has )?(?:gone|disappeared)\b|\btightness went away\b|\bchest (?:is |feels )?(?:normal|fine|ok|okay|comfortable)\b|\bbreathing (?:is )?(?:normally|normal|fine|ok|okay|well)\b|\bbreathe (?:normally|fine|well)\b|khong (?:con )?(?:tuc nguc|tuc|dau|kho tho)(?: nua)?|het tuc(?: nguc)?|nguc khong con tuc|tho (?:binh thuong|deu)|thay (?:thoai mai|de chiu)|khong sao|binh thuong|\u6ca1\u4e8b|\u6c92\u4e8b|\u4e0d\u75db|\u4e00\u5207\u6b63\u5e38|\u547c\u5438\u6b63\u5e38|\u6ca1\u6709\u80f8\u95f7|\u6c92\u6709\u80f8\u60b6|\u6ca1\u6709\u80f8\u75db|\u6c92\u6709\u80f8\u75db|\u4e0d\u95f7|\u4e0d\u60b6|\u80f8\u95f7\u6d88\u5931|\u80f8\u60b6\u6d88\u5931|\u6ca1\u6709\u4e0d\u9002|\u6c92\u6709\u4e0d\u9069|\u547c\u5438\u987a\u7545|\u547c\u5438\u9806\u66a2|\u80f8\u53e3\u8212\u670d|\u80f8\u53e3\u8212\u670d|\u73b0\u5728\u8212\u670d\u4e86|\u73fe\u5728\u8212\u670d\u4e86|\b(?:feel|feeling|feels|felt|am|is|are|getting|got|gotten) (?:much |a lot |so |really )?better\b|\b(?:much |all )?better now\b|\ball better\b|\bmuch better\b|\b(?:tightness|chest tightness|pain|discomfort|symptoms|it|that) (?:has |have |had )?(?:eased|easing|settled|subsided|improved|cleared)\b|\bhas eased\b|\beased (?:off|now)\b|\b(?:breathing|breathe|breath) (?:is )?(?:easy|easier|easily)\b|\beasy breathing\b|\ball clear\b|\bchest (?:is |feels )?(?:all )?clear\b|\bbreathing (?:is )?clear\b|\bback to normal\b|\bfeeling recovered\b|\brecovered now\b|\bfeel(?:ing)? relieved\b|\bmuch improved\b|\bsettled down\b|\bdo roi\b|\bdo hon\b|\bdo nhieu\b|\bthay do\b|\bnguc nhe(?: roi| hon)?\b|\bkhoe roi\b|\bkhoe hon\b|\bkhoe lai\b|\bde tho\b|\btho (?:de|nhe|thoang)\b|\bnguc thoang\b|\bkhoi roi\b|\bhoi phuc\b|好多了|已经好了|已經好了|现在好了|現在好了|我好了|胸口好了|感觉好了|感覺好了|好转了|好轉了|恢复了|恢復了|缓解了|緩解了|胸口轻松|胸口輕鬆|轻松多了|輕鬆多了|\bbreathing freely(?: now)?\b|\bbreathe freely(?: now)?\b|\bcan breathe freely\b|\bfully recovered\b|\bcompletely (?:better|recovered|fine)\b|\bdo han(?: roi)?\b|\bkhoe han(?: roi)?\b|\bhet han(?: roi)?\b|完全好了|完全好|徹底好了|彻底好了|全好了|呼吸顺畅了|呼吸順暢了|胸口完全不闷|胸口完全不悶|(?:^|[\s,，;；])好了(?:$|[\s,，;；。])/;
   function _onsetVeto(ci,cl){var m=cl.match(/\b(?:until|before) (?:today|now|tonight|this (?:morning|afternoon|evening|noon|night))\b([\s\S]*)$/);if(m&&_curNeg.test(m[1]))return true;for(var j=ci+1;j<_foldClauses.length;j++){if(_curNeg.test(_foldClauses[j]))return true;}return false;}
   clauses.forEach(function(clRaw,ci){var cl=fold(clRaw).trim();if(!cl)return;
    var meta=/(vua ke|ke|noi ve|hoi ve|describe|telling)[^,;]{0,24}(giac mo|dream)|giac mo cua con|my dream (?:was|is) about/.test(cl);
@@ -11531,14 +11644,14 @@ function dhCardNLB95Html(r){
    var weakWake=/(luc nay|bay gio|hien tai|that su|ngoai doi|thuc te|right now|currently|\bnow\b|现在|現在|此刻)/.test(cl);
    if(strongWake)inDream=false;else if(dream)inDream=true;else if(weakWake)inDream=false;
    if(inDream)return;
-   var neg=/(khong (?:con )?(?:dau|tuc nguc|kho tho\b|hut hoi)|khong dau|het dau|khong sao|binh thuong|nguoi khoe|khoe lai|no (?:chest )?pain|no (?:a |any )?(?:tight chest|chest tightness|tightness in (?:my |the |his |her |your |their |our )?chest|chest tight)|no longer|not in pain|not(?! only\b) (?:really |very |still |getting |been |feel |feeling |have |having |had |has |ever |never )*(?:a |any )?(?:tight chest|chest tightness|tightness in (?:my |the |his |her |your |their |our )?chest|tight)|n'?t (?:really |very |still |getting |been |feel |feeling |have |having |had |has |ever |never )*(?:a |any )?(?:tight chest|chest tightness|tightness in (?:my |the |his |her |your |their |our )?chest|tight)|never (?:really |very |still |getting |been |feel |feeling |have |having |had |has |ever )*(?:a |any )?(?:tight chest|chest tightness|tightness in (?:my |the |his |her |your |their |our )?chest|tight)|沒事|feel(?:ing)? fine|breathing (?:is )?normal|没有胸痛|不痛|没事|呼吸正常|一切正常|without (?:any |a )?(?:tightness|tight chest|chest tightness|discomfort|pain)|no (?:chest )?discomfort|tightness (?:is |has )?(?:gone|disappeared)|tightness went away|chest (?:is |feels )?(?:normal|fine|ok|okay|comfortable)|breathing (?:is )?(?:normally|fine|ok|okay|well)|breathe (?:normally|fine|well)|khong (?:con )?tuc(?: nguc)?(?: nua)?|het tuc(?: nguc)?|nguc khong con tuc|tho binh thuong|没有胸闷|沒有胸悶|沒有胸痛|不闷|不悶|胸闷消失|胸悶消失|没有不适|沒有不適|呼吸顺畅|呼吸順暢|\b(?:feel|feeling|feels|felt|am|is|are|getting|got|gotten) (?:much |a lot |so |really )?better\b|\b(?:much |all )?better now\b|\ball better\b|\bmuch better\b|\b(?:tightness|chest tightness|pain|discomfort|symptoms|it|that) (?:has |have |had )?(?:eased|easing|settled|subsided|improved|cleared)\b|\bhas eased\b|\beased (?:off|now)\b|\b(?:breathing|breathe|breath) (?:is )?(?:easy|easier|easily)\b|\beasy breathing\b|\ball clear\b|\bchest (?:is |feels )?(?:all )?clear\b|\bbreathing (?:is )?clear\b|\bback to normal\b|\bfeeling recovered\b|\brecovered now\b|\bfeel(?:ing)? relieved\b|\bmuch improved\b|\bsettled down\b|\bdo roi\b|\bdo hon\b|\bdo nhieu\b|\bthay do\b|\bnguc nhe(?: roi| hon)?\b|\bkhoe roi\b|\bkhoe hon\b|\bkhoe lai\b|\bde tho\b|\btho (?:de|nhe|thoang)\b|\bnguc thoang\b|\bkhoi roi\b|\bhoi phuc\b|好多了|已经好了|已經好了|现在好了|現在好了|我好了|胸口好了|感觉好了|感覺好了|好转了|好轉了|恢复了|恢復了|缓解了|緩解了|胸口轻松|胸口輕鬆|轻松多了|輕鬆多了|\bbreathing freely(?: now)?\b|\bbreathe freely(?: now)?\b|\bcan breathe freely\b|\bfully recovered\b|\bcompletely (?:better|recovered|fine)\b|\bdo han(?: roi)?\b|\bkhoe han(?: roi)?\b|\bhet han(?: roi)?\b|完全好了|完全好|徹底好了|彻底好了|全好了|呼吸顺畅了|呼吸順暢了|胸口完全不闷|胸口完全不悶|(?:^|[\s,，;；])好了(?:$|[\s,，;；。]))/.test(cl);
+   var neg=/(khong (?:con )?(?:dau|tuc nguc|kho tho|hut hoi)|khong dau|het dau|khong sao|binh thuong|nguoi khoe|khoe lai|no (?:chest )?pain|no (?:a |any )?(?:tight chest|chest tightness|tightness in (?:my |the |his |her |your |their |our )?chest|chest tight)|no longer|not in pain|not(?! only\b) (?:really |very |still |getting |been |feel |feeling |have |having |had |has |ever |never )*(?:a |any )?(?:tight chest|chest tightness|tightness in (?:my |the |his |her |your |their |our )?chest|tight)|n'?t (?:really |very |still |getting |been |feel |feeling |have |having |had |has |ever |never )*(?:a |any )?(?:tight chest|chest tightness|tightness in (?:my |the |his |her |your |their |our )?chest|tight)|never (?:really |very |still |getting |been |feel |feeling |have |having |had |has |ever )*(?:a |any )?(?:tight chest|chest tightness|tightness in (?:my |the |his |her |your |their |our )?chest|tight)|沒事|feel(?:ing)? fine|breathing (?:is )?normal|没有胸痛|不痛|没事|呼吸正常|一切正常|without (?:any |a )?(?:tightness|tight chest|chest tightness|discomfort|pain)|no (?:chest )?discomfort|tightness (?:is |has )?(?:gone|disappeared)|tightness went away|chest (?:is |feels )?(?:normal|fine|ok|okay|comfortable)|breathing (?:is )?(?:normally|fine|ok|okay|well)|breathe (?:normally|fine|well)|khong (?:con )?tuc(?: nguc)?(?: nua)?|het tuc(?: nguc)?|nguc khong con tuc|tho binh thuong|没有胸闷|沒有胸悶|沒有胸痛|不闷|不悶|胸闷消失|胸悶消失|没有不适|沒有不適|呼吸顺畅|呼吸順暢|\b(?:feel|feeling|feels|felt|am|is|are|getting|got|gotten) (?:much |a lot |so |really )?better\b|\b(?:much |all )?better now\b|\ball better\b|\bmuch better\b|\b(?:tightness|chest tightness|pain|discomfort|symptoms|it|that) (?:has |have |had )?(?:eased|easing|settled|subsided|improved|cleared)\b|\bhas eased\b|\beased (?:off|now)\b|\b(?:breathing|breathe|breath) (?:is )?(?:easy|easier|easily)\b|\beasy breathing\b|\ball clear\b|\bchest (?:is |feels )?(?:all )?clear\b|\bbreathing (?:is )?clear\b|\bback to normal\b|\bfeeling recovered\b|\brecovered now\b|\bfeel(?:ing)? relieved\b|\bmuch improved\b|\bsettled down\b|\bdo roi\b|\bdo hon\b|\bdo nhieu\b|\bthay do\b|\bnguc nhe(?: roi| hon)?\b|\bkhoe roi\b|\bkhoe hon\b|\bkhoe lai\b|\bde tho\b|\btho (?:de|nhe|thoang)\b|\bnguc thoang\b|\bkhoi roi\b|\bhoi phuc\b|好多了|已经好了|已經好了|现在好了|現在好了|我好了|胸口好了|感觉好了|感覺好了|好转了|好轉了|恢复了|恢復了|缓解了|緩解了|胸口轻松|胸口輕鬆|轻松多了|輕鬆多了|\bbreathing freely(?: now)?\b|\bbreathe freely(?: now)?\b|\bcan breathe freely\b|\bfully recovered\b|\bcompletely (?:better|recovered|fine)\b|\bdo han(?: roi)?\b|\bkhoe han(?: roi)?\b|\bhet han(?: roi)?\b|完全好了|完全好|徹底好了|彻底好了|全好了|呼吸顺畅了|呼吸順暢了|胸口完全不闷|胸口完全不悶|(?:^|[\s,，;；])好了(?:$|[\s,，;；。]))/.test(cl);
    var _mocRe=/\b(?:until|before) (?:today|now|tonight|this (?:morning|afternoon|evening|noon|night))\b/;var onset=(function(){var mm=cl.match(_mocRe);if(mm){var cm=cl.match(_curNeg);if(cm&&cm.index<mm.index&&!/(?:n'?t|never)\b/.test(cl.slice(0,mm.index)))return false;return true;}return (_mocRe.test(_foldClauses[ci-1]||'')||_mocRe.test(_foldClauses[ci+1]||''))&&!_curNeg.test(cl);})()&&/(?:n'?t|never|not|no)\b[^.;]{0,48}(?:tight chest|chest tightness|tightness in (?:my |the |his |her |your |their |our )?chest|tightness|tight)\b/.test(cl)&&!_onsetVeto(ci,cl);
    if(neg&&!onset&&!/(^|\s)(van|still)(\s|$)|仍然|还是|還是/.test(cl))return;
    keptRaw.push(clRaw.trim().replace(/喘不\uE001过气/g,"喘不过气").replace(/喘不\uE002過氣/g,"喘不過氣"));});
-  return keptRaw.join(", ").replace(/(?:\bbreathing\s+freely(?:\s+now)?\b|\bbreathe\s+freely(?:\s+now)?\b|\bcan\s+breathe\s+freely\b|\bfully\s+recovered\b|\bcompletely\s+(?:better|recovered|fine)\b|\bdo\s+han(?:\s+roi)?\b|đỡ\s+hẳn(?:\s+rồi)?|\bkhoe\s+han(?:\s+roi)?\b|khỏe\s+hẳn(?:\s+rồi)?|完全好了|徹底好了|彻底好了|全好了|呼吸顺畅了|呼吸順暢了|\b(?:feel|feeling|feels|felt|getting|got|gotten|am|is|are)\s+(?:much\s+|a lot\s+|so\s+|really\s+)?better(?:\s+now)?\b|\b(?:much\s+|all\s+)?better\s+now\b|\ball\s+better\b|\bmuch\s+better\b|\b(?:tightness|chest\s+tightness|pain|discomfort|symptoms|it|that)\s+(?:has\s+|have\s+|had\s+)?(?:eased|easing|settled|subsided|improved|cleared)\b|\bhas\s+eased\b|\beased\s+(?:off|now)\b|\b(?:breathing|breathe|breath)\s+(?:is\s+)?(?:easy|easier|easily)\b|\beasy\s+breathing\b|\ball\s+clear\b|\bchest\s+(?:is\s+|feels\s+)?(?:all\s+)?clear\b|\bbreathing\s+(?:is\s+)?clear\b|\bback\s+to\s+normal\b|\bfeeling\s+recovered\b|\bfeel(?:ing)?\s+relieved\b|\bmuch\s+improved\b|\bsettled\s+down\b|\bdo\s+roi\b|\bdo\s+hon\b|đỡ\s+rồi|đỡ\s+hơn|\bnguc\s+nhe(?:\s+roi|\s+hon)?\b|ngực\s+nhẹ(?:\s+rồi|\s+hơn)?|\bkhoe\s+(?:roi|hon|lai)\b|khỏe\s+(?:rồi|hơn|lại)|\bde\s+tho\b|dễ\s+thở|\bkhoi\s+roi\b|khỏi\s+rồi|(?:胸闷|胸悶)?(?:已经|已經)?好了|好多了|现在好了|現在好了|好转了|好轉了|恢复了|恢復了|缓解了|緩解了|胸口轻松|胸口輕鬆|\bwithout\s+(?:any\s+|a\s+)?(?:tightness(?:\s+in\s+(?:my|the|his|her|your|their|our)\s+chest)?|tight chest|chest tightness|discomfort|pain)\b|\bno\s+(?:chest\s+)?discomfort\b|khong\s+(?:con\s+)?(?:tuc\s+nguc|dau\s+nguc|tuc|dau|kho\s+tho\b)(?:\s+nua)?|nguc\s+khong\s+con\s+tuc|không\s+(?:còn\s+)?(?:tức\s+ngực|đau\s+ngực|tức|đau|khó\s+thở)(?:\s+nữa)?|ngực\s+không\s+còn\s+tức|没有胸闷|沒有胸悶|没有胸痛|沒有胸痛|胸口不闷|胸口不悶|\b(?:no longer|no|not(?! only\b)|[a-z]+n'?t|never)\s+(?:(?:really|very|still|getting|been|feel|feeling|have|having|had|has|ever|never|a|any)\s+)*(?:tight chest|chest tightness|tightness in (?:my |the |his |her |your |their |our )?chest|tight)\b(?!\s+(?:until|before)\s+(?:today|now|tonight|this (?:morning|afternoon|evening|noon|night))\b))/gi," ");}
+  return keptRaw.join(", ").replace(/(?:\bbreathing\s+freely(?:\s+now)?\b|\bbreathe\s+freely(?:\s+now)?\b|\bcan\s+breathe\s+freely\b|\bfully\s+recovered\b|\bcompletely\s+(?:better|recovered|fine)\b|\bdo\s+han(?:\s+roi)?\b|đỡ\s+hẳn(?:\s+rồi)?|\bkhoe\s+han(?:\s+roi)?\b|khỏe\s+hẳn(?:\s+rồi)?|完全好了|徹底好了|彻底好了|全好了|呼吸顺畅了|呼吸順暢了|\b(?:feel|feeling|feels|felt|getting|got|gotten|am|is|are)\s+(?:much\s+|a lot\s+|so\s+|really\s+)?better(?:\s+now)?\b|\b(?:much\s+|all\s+)?better\s+now\b|\ball\s+better\b|\bmuch\s+better\b|\b(?:tightness|chest\s+tightness|pain|discomfort|symptoms|it|that)\s+(?:has\s+|have\s+|had\s+)?(?:eased|easing|settled|subsided|improved|cleared)\b|\bhas\s+eased\b|\beased\s+(?:off|now)\b|\b(?:breathing|breathe|breath)\s+(?:is\s+)?(?:easy|easier|easily)\b|\beasy\s+breathing\b|\ball\s+clear\b|\bchest\s+(?:is\s+|feels\s+)?(?:all\s+)?clear\b|\bbreathing\s+(?:is\s+)?clear\b|\bback\s+to\s+normal\b|\bfeeling\s+recovered\b|\bfeel(?:ing)?\s+relieved\b|\bmuch\s+improved\b|\bsettled\s+down\b|\bdo\s+roi\b|\bdo\s+hon\b|đỡ\s+rồi|đỡ\s+hơn|\bnguc\s+nhe(?:\s+roi|\s+hon)?\b|ngực\s+nhẹ(?:\s+rồi|\s+hơn)?|\bkhoe\s+(?:roi|hon|lai)\b|khỏe\s+(?:rồi|hơn|lại)|\bde\s+tho\b|dễ\s+thở|\bkhoi\s+roi\b|khỏi\s+rồi|(?:胸闷|胸悶)?(?:已经|已經)?好了|好多了|现在好了|現在好了|好转了|好轉了|恢复了|恢復了|缓解了|緩解了|胸口轻松|胸口輕鬆|\bwithout\s+(?:any\s+|a\s+)?(?:tightness(?:\s+in\s+(?:my|the|his|her|your|their|our)\s+chest)?|tight chest|chest tightness|discomfort|pain)\b|\bno\s+(?:chest\s+)?discomfort\b|khong\s+(?:con\s+)?(?:tuc\s+nguc|dau\s+nguc|tuc|dau|kho\s+tho)(?:\s+nua)?|nguc\s+khong\s+con\s+tuc|không\s+(?:còn\s+)?(?:tức\s+ngực|đau\s+ngực|tức|đau|khó\s+thở)(?:\s+nữa)?|ngực\s+không\s+còn\s+tức|没有胸闷|沒有胸悶|没有胸痛|沒有胸痛|胸口不闷|胸口不悶|\b(?:no longer|no|not(?! only\b)|[a-z]+n'?t|never)\s+(?:(?:really|very|still|getting|been|feel|feeling|have|having|had|has|ever|never|a|any)\s+)*(?:tight chest|chest tightness|tightness in (?:my |the |his |her |your |their |our )?chest|tight)\b(?!\s+(?:until|before)\s+(?:today|now|tonight|this (?:morning|afternoon|evening|noon|night))\b))/gi," ");}
  function dreamOnly(t){var f=fold(t);
   if(!/(trong mo|mo thay|giac mo|nam mo|dream|梦里|夢裡|梦中|夢中|梦见|夢見|做梦|做夢|梦到|夢到)/.test(f))return false;
-  if(!/(dau (?:tuc )?nguc|kho tho\b|chest pain|chest\s+(?:(?:is|was|were|feels|felt|feel|feeling|getting|keeps|keep|has|have|been|still|really|very)\s+){0,4}(?:not only\s+(?:really\s+|very\s+)?)?tight|tight chest|chest tightness|tightness in (?:my |the |his |her |your |their |our )?chest|it (?:is|feels) tight|it'?s tight|feels (?:really |very )?tight|shortness of breath|胸痛|呼吸困难|呼吸困難|喘不过气|喘不過氣|tim dap thinh thich|mo hoi lanh)/.test(f))return false;
+  if(!/(dau (?:tuc )?nguc|kho tho|chest pain|chest\s+(?:(?:is|was|were|feels|felt|feel|feeling|getting|keeps|keep|has|have|been|still|really|very)\s+){0,4}(?:not only\s+(?:really\s+|very\s+)?)?tight|tight chest|chest tightness|tightness in (?:my |the |his |her |your |their |our )?chest|it (?:is|feels) tight|it'?s tight|feels (?:really |very )?tight|shortness of breath|胸痛|呼吸困难|呼吸困難|喘不过气|喘不過氣|tim dap thinh thich|mo hoi lanh)/.test(f))return false;
   return !emerg(t);}
  function emergText(lang){lang=pageLang(lang);
   if(lang==="en")return "Go to emergency care now: call your local emergency number or go to the nearest emergency department (ER) right away; do not wait for a reading or a lucky day.\n\nIf someone is with you, ask them to go with you and bring your papers and current medicine. If you cannot get there yourself, call the emergency number for help.\n\nThe teacher asks you: have you called the emergency number, or is someone taking you to the emergency department now?";
@@ -11578,32 +11691,32 @@ function dhCardNLB95Html(r){
   if(ctx&&!medAct(ctx)&&(ORDINARY.test(S(ctx))||!explicitMed(ctx)))return t;
   if(!medAct(t)&&(ORDINARY.test(S(t))||!explicitMed(t)))return t;
   return _cat(t,lang,ctx);};
- window.dhYTeCapCuuVong15=emerg;window.dhYTeCapCuu=emerg;window.__dhSuaVong15.emerg=emerg;window.__dhSuaVong15.pageLang=pageLang;window.__dhSuaVong15.emergKeptRaw=emergKeptRaw;window.__dhSuaVong15.dreamOnly=dreamOnly;
+ window.dhYTeCapCuuVong13=emerg;window.dhYTeCapCuu=emerg;window.__dhSuaVong13.emerg=emerg;window.__dhSuaVong13.pageLang=pageLang;window.__dhSuaVong13.emergKeptRaw=emergKeptRaw;window.__dhSuaVong13.dreamOnly=dreamOnly;
  /* ---------- boc cac ham luan neu da co ---------- */
- function wrapObj(name,storyIdx){var orig=window[name];if(typeof orig!=="function"||orig.__suaVong15||/Goc0835/.test(String(orig)))return;
+ function wrapObj(name,storyIdx){var orig=window[name];if(typeof orig!=="function"||orig.__suaVong13||/Goc0835/.test(String(orig)))return;
   var f=function(){var args=[].slice.call(arguments);
    if(typeof args[storyIdx]==="string")args[storyIdx]=normAB(args[storyIdx]);
    if(emerg(args[storyIdx])){var et=emergText(pageLang());
     return {paras:[et],reading:et,opening:et,summary:et,closing:"",question:""};}
    var r=orig.apply(this,args);return fixObj(args[storyIdx],r);};
-  f.__suaVong15=1;window[name]=f;}
- function wrapText(name,storyIdx){var orig=window[name];if(typeof orig!=="function"||orig.__suaVong15)return;
+  f.__suaVong13=1;window[name]=f;}
+ function wrapText(name,storyIdx){var orig=window[name];if(typeof orig!=="function"||orig.__suaVong13)return;
   var f=function(){var args=[].slice.call(arguments);
    if(typeof args[storyIdx]==="string")args[storyIdx]=normAB(args[storyIdx]);
    if(emerg(args[storyIdx]))return emergText(pageLang(typeof args[2]==="string"?args[2]:""));
    var r=orig.apply(this,args);
    return typeof r==="string"?fixText(args[storyIdx],r):r;};
-  f.__suaVong15=1;window[name]=f;}
+  f.__suaVong13=1;window[name]=f;}
  wrapObj("dhTheXam95",0);wrapObj("dhTheTinhNang95",1);wrapObj("dhTheNLB95",0);
  wrapObj("dhTheQue95",0);wrapObj("dhTheMat95",1);wrapObj("dhTheMoSo95",1);wrapObj("dhTheBaLa95",0);
  wrapText("dhAB2115",0);wrapText("dhNgayHanhDong2129",0);wrapText("laAB2218",0);
  var _nc=window.dhNgayChan2129;
- if(typeof _nc==="function"&&!_nc.__suaVong15){var _ncf=function(t,lang){if(emerg(t))return emergText(lang);return _nc(t,lang);};_ncf.__suaVong15=1;window.dhNgayChan2129=_ncf;}
+ if(typeof _nc==="function"&&!_nc.__suaVong13){var _ncf=function(t,lang){if(emerg(t))return emergText(lang);return _nc(t,lang);};_ncf.__suaVong13=1;window.dhNgayChan2129=_ncf;}
  /* mat khach that tool-reading: cap cuu thang moi kind, an hoi them 10 diem; thuong thi hau xu ly chuoi moc/payer/manh rong tren HTML that */
- if(window.DHToolReading&&typeof window.DHToolReading.mount==="function"&&!window.DHToolReading.mount.__suaVong15){
+ if(window.DHToolReading&&typeof window.DHToolReading.mount==="function"&&!window.DHToolReading.mount.__suaVong13){
   var _mount=window.DHToolReading.mount;
   var _mf=function(opts){var m=_mount(opts);
-   if(m&&typeof m.render==="function"&&!m.render.__suaVong15){var _r=m.render;
+   if(m&&typeof m.render==="function"&&!m.render.__suaVong13){var _r=m.render;
     var _rf=function(data){
      var story=(opts&&opts.contextText)||"";
      var dataText=data?S(data.opening)+" "+S(data.summary)+" "+S(data.closing):"";
@@ -11634,1755 +11747,17 @@ function dhCardNLB95Html(r){
        var askIdx=html.indexOf("Hỏi thầy thêm");
        html=askIdx>0?html.slice(0,askIdx)+ps+html.slice(askIdx):html+ps;}
       opts.resultEl.innerHTML=html;}
-     return r;};_rf.__suaVong15=1;m.render=_rf;}
-   return m;};_mf.__suaVong15=1;window.DHToolReading.mount=_mf;}
+     return r;};_rf.__suaVong13=1;m.render=_rf;}
+   return m;};_mf.__suaVong13=1;window.DHToolReading.mount=_mf;}
  _namesV13.forEach(function(n){try{eval(n+"=window."+n);}catch(e){}});
  /* nhaODoiB(text,reply): sua sau khi ham cu xu ly */
  var _nha=window.nhaODoiB;
- if(typeof _nha==="function"&&!_nha.__suaVong15){
+ if(typeof _nha==="function"&&!_nha.__suaVong13){
   var fn=function(text,reply){var r=_nha(normAB(text),reply);
    return typeof r==="string"?fixText(text,r):r;};
-  fn.__suaVong15=1;window.nhaODoiB=fn;}
+  fn.__suaVong13=1;window.nhaODoiB=fn;}
 })();
 /*suaLuanVong13Lang: chuan hoa lang cap cuu sau yteBaNgon0909, pathname en/cn thang lang truyen, cn->zh*/
-(function(){if(typeof window==="undefined")return;function nl(lang){try{var p=(typeof location!=="undefined"&&location.pathname)||"";if(/(^|\/)en(\/|$)/.test(p))return "en";if(/(^|\/)(cn|zh)(\/|$)/.test(p))return "zh";}catch(e){}var l=String(lang==null?"":lang).toLowerCase();if(l.indexOf("en")===0)return "en";if(l.indexOf("zh")===0||l.indexOf("cn")===0)return "zh";return "vi";}var _cb=window.dhYTeCanhBao,_ab=window.dhYTeCanhBaoAB;if(typeof _cb==="function"&&!_cb.__suaVong15Lang){var f=function(t,lang,force){return _cb(t,nl(lang),force);};f.__suaVong15Lang=1;window.dhYTeCanhBao=f;}if(typeof _ab==="function"&&!_ab.__suaVong15Lang){var g=function(t,lang){return _ab(t,nl(lang));};g.__suaVong15Lang=1;window.dhYTeCanhBaoAB=g;}})();
+(function(){if(typeof window==="undefined")return;function nl(lang){try{var p=(typeof location!=="undefined"&&location.pathname)||"";if(/(^|\/)en(\/|$)/.test(p))return "en";if(/(^|\/)(cn|zh)(\/|$)/.test(p))return "zh";}catch(e){}var l=String(lang==null?"":lang).toLowerCase();if(l.indexOf("en")===0)return "en";if(l.indexOf("zh")===0||l.indexOf("cn")===0)return "zh";return "vi";}var _cb=window.dhYTeCanhBao,_ab=window.dhYTeCanhBaoAB;if(typeof _cb==="function"&&!_cb.__suaVong13Lang){var f=function(t,lang,force){return _cb(t,nl(lang),force);};f.__suaVong13Lang=1;window.dhYTeCanhBao=f;}if(typeof _ab==="function"&&!_ab.__suaVong13Lang){var g=function(t,lang){return _ab(t,nl(lang));};g.__suaVong13Lang=1;window.dhYTeCanhBaoAB=g;}})();
 /*suaLuanVong13Lang: chuan hoa lang cap cuu sau yteBaNgon0909, pathname en/cn thang lang truyen, cn->zh*/
-(function(){if(typeof window==="undefined")return;function nl(lang){try{var p=(typeof location!=="undefined"&&location.pathname)||"";if(/(^|\/)en(\/|$)/.test(p))return "en";if(/(^|\/)(cn|zh)(\/|$)/.test(p))return "zh";}catch(e){}var l=String(lang==null?"":lang).toLowerCase();if(l.indexOf("en")===0)return "en";if(l.indexOf("zh")===0||l.indexOf("cn")===0)return "zh";return "vi";}var _cb=window.dhYTeCanhBao,_ab=window.dhYTeCanhBaoAB;if(typeof _cb==="function"&&!_cb.__suaVong15Lang){var f=function(t,lang,force){return _cb(t,nl(lang),force);};f.__suaVong15Lang=1;window.dhYTeCanhBao=f;}if(typeof _ab==="function"&&!_ab.__suaVong15Lang){var g=function(t,lang){return _ab(t,nl(lang));};g.__suaVong15Lang=1;window.dhYTeCanhBaoAB=g;}})();
-/*suaLuanVong14: lexicon trieu chung hien tai rong ba tieng + bien tu tho kho, giu vong13.*/
-;(function(){
- if(typeof window==="undefined"){try{globalThis.window=globalThis;}catch(e){return;}}window.__suaLuanVong14=1;/*suaLuan0835: chay lai moi file de boc lai ham y te bi ghi de*/
- function S(x){return String(x==null?"":x);}
- function fold(x){return S(x).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/đ/g,"d");}
- function num(x){if(x==null)return 0;var v=S(x).trim();if(/^\d{1,3}(\.\d{3})+(,\d+)?$/.test(v))v=v.replace(/\./g,"");return parseFloat(v.replace(",","."))||0;}
- function fmt(x){var v=Math.round(x*10)/10,p=S(Math.abs(v)).split("."),ip=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,".");return (v<0?"-":"")+ip+(p[1]?","+p[1]:"");}
- function escRe(x){return S(x).replace(/[.*+?^${}()|[\]\\]/g,"\\$&");}
- /* ---------- nhan A/B ---------- */
- function normAB(t){var s=S(t);
-  s=s.replace(/(phương án|phuong an)\s*([AB])\b/gi,"Đường $2");
-  s=s.replace(/(^|[.;]\s*)([AB])\s+(?=(?:góp|ký|giữ|chờ|đợi|mua|thuê|đi|chọn|không|ở|về)\b)/g,"$1Đường $2 ");
-  s=s.replace(/;\s*([AB])\s+(?=(?:góp|ký|giữ|chờ|đợi|mua|thuê|đi|chọn|không)\b)/g,"; Đường $1 ");
-  return s;}
- /* ---------- trich thuc the ---------- */
- var REL="(?:bà ngoại|bà nội|ông ngoại|ông nội|mẹ chồng|bố chồng|cha chồng|mẹ vợ|bố vợ|cha vợ|chị chồng|anh chồng|em chồng|anh vợ|chị vợ|em vợ|dì họ|cậu họ|chú họ|bác họ|cô họ|mợ họ|chị dâu họ|anh rể họ|em rể họ|em dâu họ|bà thím họ|thím họ|chị họ|anh họ|em họ|chị dâu|anh rể|em rể|em dâu|thím|chị gái họ|anh trai họ|em gái họ|em trai họ|chị gái|anh trai|em gái|em trai|bạn đồng nghiệp cũ|đồng nghiệp cũ|bạn học cũ|bạn cũ|bạn thân|hàng xóm|dì|cậu|chú|bác|cô|mợ|mẹ|bố|cha)";
- var NAME="((?!(?:hứa|rủ|mời|chưa|gánh|đỡ|san|tiếp|phụ|hỗ|bù)\\b)[A-ZÀ-Ỹ][a-zà-ỹ]+(?:\\s+(?!(?:hứa|rủ|mời|chưa|gánh|đỡ|san|tiếp|phụ|hỗ|bù)\\b)[A-ZÀ-Ỹ][a-zà-ỹ]+){1,2})";
- function partnerOf(t){var s=S(t);
-  var re=new RegExp("("+REL+")(\\s+bên\\s+(?:nội|ngoại|mẹ|cha|bố|chồng|vợ))?(?:\\s+(?:của con|con))?\\s+(?:là\\s+)?(?:anh\\s+|chị\\s+|em\\s+|ông\\s+|bà\\s+)?"+NAME+"\\s+(?:rủ|mời|hứa chia|chưa đưa|cần con trả lời)","i");
-  var m=s.match(re);if(!m)return null;
-  return {rel:(m[1]+(m[2]||"")).toLowerCase().replace(/\s+/g," "),name:m[3],full:(m[1]+(m[2]||"")).toLowerCase().replace(/\s+/g," ")+" "+m[3]};}
- function payerOf(t){var s=S(t);
-  var re=new RegExp("("+REL+")(\\s+bên\\s+(?:nội|ngoại|mẹ|cha|bố|chồng|vợ))?(?:\\s+(?:của con|con))?\\s+(?:là\\s+)?(?:anh\\s+|chị\\s+|em\\s+|ông\\s+|bà\\s+)?(?:"+NAME+"\\s+)?(?:hứa\\s+)?(bù đắp thêm|bù đắp|san sẻ thêm|san sẻ|gánh đỡ|đỡ đần|tiếp sức sinh hoạt|tiếp sức|phụ thêm|hỗ trợ thêm|phụ|hỗ trợ)(?:\\s+(?:tiền thuê kho|tiền thuê xưởng|tiền thuê mặt bằng|tiền thuê nhà|tiền thuê|tiền nhà|tiền học phí|tiền học|tiền giữ trẻ|tiền trông trẻ|sinh hoạt|tiền xe|chi tiêu))?\\s+(\\d+(?:[.,]\\d+)?)\\s*triệu(?:\\s*/\\s*tháng|\\s+mỗi tháng|\\s+một tháng)?[^.;]{0,40}?(?:kể từ|bắt đầu từ|từ)\\s+(?:tháng\\s*)?(\\d{1,2}\\/\\d{4})","i");
-  var m=s.match(re);if(!m)return null;if(/\b(không|chẳng|chưa)\s+(?:hứa\s+)?(đỡ|bù|phụ|hỗ trợ|san sẻ|gánh|tiếp sức)/i.test(m[0]))return null;/*xa1958thanSo2018soDienThoai2812-guard*/
-  var rel=(m[1]+(m[2]||"")).toLowerCase().replace(/\s+/g," ");
-  return {rel:rel,name:m[3]||"",verb:m[4].toLowerCase().replace(/^hứa\s+/,""),amt:num(m[5]),from:m[6],full:rel+(m[3]?" "+m[3]:"")};}
- function giayOf(t){var out=[],m,re=/"([^"]{10,300})"|“([^”]{10,300})”/g,s=S(t);
-  while((m=re.exec(s))&&out.length<4){var g=(m[1]||m[2]).trim();if(g&&out.indexOf(g)<0)out.push(g);}return out;}
- function hanOf(t){var s=S(t);
-  var m=s.match(/(?:hạn trả lời trước|trả lời trước|cần con trả lời trước|hạn trước)\s*(\d{1,2}\/\d{1,2}\/\d{4})/i);
-  var c=s.match(/hạn cuối\s*(?:là\s*)?(\d{1,2}\/\d{1,2}\/\d{4})/i);
-  return {han:m?m[1]:"",hanCuoi:c?c[1]:""};}
- function moneyOf(t){var s=S(t),f=" "+s.toLowerCase()+" ";
-  function n(re){var m=f.match(re);return m?num(m[m.length-1]):0;}
-  var luong=n(/(?:lương|thu nhập)[^0-9.;]{0,24}([\d]+(?:[.,][\d]+)?)\s*triệu/);
-  var chi=n(/chi cố định[^0-9.;]{0,24}([\d]+(?:[.,][\d]+)?)\s*triệu/);
-  var danh=n(/(?:dành được|dành|để dành|tiết kiệm được|tiết kiệm)[^0-9.;]{0,20}([\d]+(?:[.,][\d]+)?)\s*triệu/);
-  var huaM=s.match(/hứa chia(?: cho con)?\s+(\d+(?:[.,]\d+)?)\s*triệu[^.;]{0,40}?(?:từ|kể từ)\s+(?:tháng\s*)?(\d{1,2}\/\d{4})/i);
-  var phi=0,phiFrom="";
-  var pm=s.match(/phí\s*:\s*([^.;]+?)\s*(?:mỗi tháng|triệu\/tháng)/i);
-  if(pm){var seg=pm[1].split(/vay trả/i)[0],re=/(\d+(?:[.,]\d+)?)(?=\s*(?:triệu|,|$))/g,mm;
-   while((mm=re.exec(seg)))phi+=num(mm[1]);
-   var vayM=s.match(/vay trả\s+(\d+(?:[.,]\d+)?)\s*triệu/i);if(vayM)phi+=num(vayM[1]);}
-  if(!phi){var pmB=s.match(/phí[^.;]*?(\d+(?:[.,]\d+)?)\s+cộng[^.;]*?(\d+(?:[.,]\d+)?)\s+cộng[^.;]*?(\d+(?:[.,]\d+)?)\s*triệu\s*(?:\/\s*tháng|mỗi tháng)?(?:\s+từ\s+(\d{1,2}\/\d{1,2}\/\d{4}|\d{1,2}\/\d{4}))?/i);
-   if(pmB){phi=num(pmB[1])+num(pmB[2])+num(pmB[3]);phiFrom=pmB[4]||"";}}
-  if(!phi){var pmB2=s.match(/phí[^.;]*?(\d+(?:[.,]\d+)?)\s+cộng[^.;]*?(\d+(?:[.,]\d+)?)\s*triệu\s*(?:\/\s*tháng|mỗi tháng)(?:\s+từ\s+(\d{1,2}\/\d{1,2}\/\d{4}|\d{1,2}\/\d{4}))?/i);
-   if(pmB2){phi=num(pmB2[1])+num(pmB2[2]);phiFrom=pmB2[3]||"";}}
-  if(!phi){var pm2=s.match(/phí[^.;]*?(\d+(?:[.,]\d+)?)\s*triệu\s*(?:\/\s*tháng|mỗi tháng)?\s*cộng[^.;]*?(\d+(?:[.,]\d+)?)\s*triệu\s*(?:\/\s*tháng|mỗi tháng)(?:\s+từ\s+(\d{1,2}\/\d{1,2}\/\d{4}|\d{1,2}\/\d{4}))?/i);
-   if(pm2){phi=num(pm2[1])+num(pm2[2]);phiFrom=pm2[3]||"";}}
-  if(!phi){var pmL=s.match(/phí[^.;]*?(\d+(?:[.,]\d+)?)\s*triệu,\s*[^.;]*?(\d+(?:[.,]\d+)?)\s*triệu,\s*[^.;]*?(\d+(?:[.,]\d+)?)\s*triệu\s*mỗi tháng/i);
-   if(pmL)phi=num(pmL[1])+num(pmL[2])+num(pmL[3]);}
-  if(!phi){var pm3=s.match(/phí[^.;]*?(\d+(?:[.,]\d+)?)\s*\+\s*(\d+(?:[.,]\d+)?)(?:\s*\+\s*(\d+(?:[.,]\d+)?))?\s*=\s*(\d+(?:[.,]\d+)?)\s*triệu/i);
-   if(pm3)phi=num(pm3[4]);}
-  if(!phi){var pmP=s.match(/phí\s*(?:là|:)?\s*(\d+(?:[.,]\d+)?)\s*triệu\s*(?:\/\s*tháng|mỗi tháng|một tháng)(?:\s*(?:kể\s+)?từ\s+(?:tháng\s*)?(\d{1,2}\/\d{1,2}\/\d{4}|\d{1,2}\/\d{4}))?/i);
-   if(pmP){phi=num(pmP[1]);phiFrom=pmP[2]||"";}}
-  if(phi&&!phiFrom){var pmF=s.match(/phí[^.;]{0,60}?triệu\s*(?:\/\s*tháng|mỗi tháng)\s*(?:kể\s+)?từ\s+(?:tháng\s*)?(\d{1,2}\/\d{1,2}\/\d{4}|\d{1,2}\/\d{4})/i);
-   if(pmF)phiFrom=pmF[1];}
-  var gopBM=s.match(/(?:đường b|phương án b|\bb\b)[^.;]{0,60}?góp giảm(?: còn)?\s+(\d+(?:[.,]\d+)?)\s*triệu/i);
-  return {luong:luong,chi:chi,danh:danh,du:(luong&&chi)?luong-chi:0,
-   hua:huaM?num(huaM[1]):0,huaFrom:huaM?huaM[2]:"",phi:Math.round(phi*10)/10,phiFrom:phiFrom,
-   gopB:gopBM?num(gopBM[1]):0};}
- function mocKey(x){var p=S(x).split("/");if(p.length===2)return (+p[1])*100+(+p[0]);
-  if(p.length===3)return (+p[2])*100+(+p[1]);return 999999;}
- function timeline(story){var mo=moneyOf(story),pay=payerOf(story);if(!mo.du)return "";
-  var ev=[];
-  if(mo.phi)ev.push({k:mo.phiFrom?mocKey(mo.phiFrom):0,from:mo.phiFrom,delta:-mo.phi,
-   txt:"trừ phí "+fmt(mo.phi)+" triệu/tháng"});
-  if(mo.hua&&mo.huaFrom)ev.push({k:mocKey(mo.huaFrom),from:mo.huaFrom,delta:mo.hua,
-   txt:"cộng tiền hứa chia "+fmt(mo.hua)+" triệu/tháng"});
-  if(pay&&pay.amt)ev.push({k:mocKey(pay.from),from:pay.from,delta:pay.amt,
-   txt:"cộng khoản "+pay.full+" "+pay.verb+" "+fmt(pay.amt)+" triệu/tháng"});
-  if(ev.length<2)return "";
-  ev.sort(function(a,b){return a.k-b.k;});
-  var cur=mo.du,parts=["dư lương "+fmt(cur)+" triệu/tháng"];
-  ev.forEach(function(e){cur=Math.round((cur+e.delta)*10)/10;
-   parts.push((e.from?"từ "+e.from+" ":"")+e.txt+" thì dư "+fmt(cur)+" triệu/tháng");});
-  return "Thứ tự mốc tiền cho rõ: "+parts.join("; ")+".";}
- function timelineVals(story){var mo=moneyOf(story),pay=payerOf(story),vals=[mo.du],ev=[];
-  if(mo.phi)ev.push({k:mo.phiFrom?mocKey(mo.phiFrom):0,d:-mo.phi});
-  if(mo.hua&&mo.huaFrom)ev.push({k:mocKey(mo.huaFrom),d:mo.hua});
-  if(pay&&pay.amt)ev.push({k:mocKey(pay.from),d:pay.amt});
-  ev.sort(function(a,b){return a.k-b.k;});var cur=mo.du;
-  ev.forEach(function(e){cur=Math.round((cur+e.d)*10)/10;vals.push(cur);});return vals;}
- /* ---------- sua van ban luan ---------- */
- var _seenV14=null;
- var _appendOkV14=true;
- function appendChot(out,sentence){if(!_appendOkV14)return out;if(out.indexOf(sentence.slice(0,40))>=0)return out;
-   if(_seenV14){var k=sentence.slice(0,60);if(_seenV14[k])return out;_seenV14[k]=1;}
-   if(/Thầy chốt:/.test(out))return out.replace(/(Thầy chốt:[^]*?)(\n\n|$)/,function(m0,a,b){return a+" "+sentence+b;});
-   return out.replace(/\s*$/,"")+"\n\n"+sentence;}
- function fixText(story,text){var t=S(story),out=S(text);if(!out)return out;
-  out=out.replace(/;\s*;\s*/g,"; ").replace(/;\s*;\s*/g,"; ").replace(/;\s*\./g,".")
-   .replace(/;?\s*con tự kiểm bằng số người đọc lại đúng ở mục Thấy gì trên dãy số\.?/g,".")
-   .replace(/ở mục Thấy gì trên dãy số/g,"ngay trên dãy số con vừa nhập")
-   .replace(/\.\./g,".");
-  out=out.replace(/�/g,"“").replace(/\(phục thần ở\s*\)/g,"(phục thần chưa rõ hào)")
-   .replace(/hứa hứa\s+/g,"hứa ").replace(/việc việc con kể/g,"việc con kể")
-   .replace(/cửa chính hướng\s*,/g,"cửa chính đối diện thang máy,");
-  var partner=partnerOf(t),pay=payerOf(t),giay=giayOf(t),hh=hanOf(t),mo=moneyOf(t);
-  /* ben/payer du ten; CHI thay ten payer that bi cat bang payer.full, khong bao gio gop ten doi tac+payer */
-  var relBase=partner?partner.rel.replace(/\s+bên\s+(nội|ngoại|mẹ|cha|bố)$/,""):"";
-  if(pay&&pay.name){
-   var yTok=pay.name.split(" "),yFirst=yTok[0],yLast=yTok[yTok.length-1],yRest=yTok.slice(1).join(" ");
-   var verbAlt="(?:hứa\s+)?(?:"+escRe(pay.verb)+"|hỗ trợ|gánh đỡ|đỡ đần|san sẻ thêm|san sẻ|tiếp sức sinh hoạt|tiếp sức|phụ thêm|phụ)";
-   if(partner){
-    [yFirst,yLast].forEach(function(frag){
-     if(frag&&partner.name.split(" ").indexOf(frag)<0){
-      out=out.replace(new RegExp(escRe(partner.full)+"\\s+"+escRe(frag)+"(?=\\s+"+verbAlt+")","gi"),pay.full);
-      out=out.replace(new RegExp(escRe(partner.name)+"\\s+"+escRe(frag)+"(?=\\s+"+verbAlt+")","gi"),pay.full);}});
-    [partner.rel,relBase].forEach(function(rel){
-     if(!rel)return;
-     out=out.replace(new RegExp(escRe(rel)+"\\s+(?:"+escRe(pay.name)+"|"+escRe(yFirst)+"|"+escRe(yLast)+")(?=\\s+"+verbAlt+")","gi"),pay.full);
-     out=out.replace(new RegExp(escRe(rel)+"(?=\\s+"+verbAlt+"\\s+[\\d.,]+\\s*triệu)","gi"),pay.full);});
-   }
-   if(yRest)out=out.replace(new RegExp(escRe(pay.rel)+"\\s+"+escRe(yFirst)+"(?!\\s+"+escRe(yRest)+")","gi"),pay.full);
-  }
-  if(partner){
-   var first=partner.name.split(" ")[0],pRest=partner.name.split(" ").slice(1).join(" ");
-   if(pRest){[partner.rel,relBase,relBase.replace(/^bạn /,"")].forEach(function(rel){
-    if(rel)out=out.replace(new RegExp(escRe(rel)+"\\s+(?:anh\\s+|chị\\s+|em\\s+)?"+escRe(first)+"(?!\\s+"+escRe(pRest)+")","gi"),partner.full);});}
-   var payRelBase=pay?pay.rel.replace(/\s+bên\s+(nội|ngoại|mẹ|cha|bố)$/,""):"";
-   if(relBase&&relBase!==payRelBase)
-    out=out.replace(new RegExp(escRe(relBase)+"(?![A-Za-zÀ-ỹ])(?!\\s+(?:bên\\s+(?:nội|ngoại|mẹ|cha|bố|chồng|vợ)\\s+)?"+escRe(first)+")(?![\\s,]+(?:hứa\\s+)?(?:hỗ trợ|gánh đỡ|đỡ đần|san sẻ|tiếp sức|phụ)\\s+[\\d.,]+\\s*triệu)","gi"),partner.full);
-   out=out.replace(new RegExp("(?:anh|chị|em)\\s+"+escRe(partner.name),"gi"),partner.full);
-   out=out.replace(new RegExp(escRe(partner.full)+"\\s+"+escRe(partner.name),"g"),partner.full);
-  }
-  /* han that; han trong ten giay khong thanh han tra loi */
-  if(hh.han){
-   var prot=[];
-   giay.forEach(function(g,i){out=out.split(g).join("\u0001"+i+"\u0001");prot.push(g);});
-   out=out.replace(/Hạn thứ hai con kể là trước [^.;]*[.;]\s*/g,"");
-   out=out.replace(/(hạn con phải trả lời là ngày|hạn trả lời là ngày|hạn trả lời|trước ngày|trước hạn|tới hạn|đúng hạn|hạn)\s*(\d{1,2}\/\d{1,2}\/\d{4})/gi,
-    function(m0,pre,d){return (d===hh.han||d===hh.hanCuoi)?m0:pre+" "+hh.han;});
-   var hp=hh.han.split("/"),hd=new Date(+hp[2],+hp[1]-1,+hp[0]-7);
-   var nhac=hd.getDate()+"/"+(hd.getMonth()+1)+"/"+hd.getFullYear();
-   var nhac0=(hd.getDate()<10?"0":"")+hd.getDate()+"/"+(hd.getMonth()+1<10?"0":"")+(hd.getMonth()+1)+"/"+hd.getFullYear();
-   out=out.replace(/tới ngày \d{1,2}\/\d{1,2}\/\d{4} \(một tuần trước hạn\)/g,"tới ngày "+nhac0+" (một tuần trước hạn)");
-   giay.forEach(function(g){var dm=g.match(/\d{1,2}\/\d{1,2}\/\d{4}/g)||[];
-    dm.forEach(function(d){if(d!==hh.han&&d!==hh.hanCuoi)out=out.split(d).join(hh.han);});});
-   prot.forEach(function(g,i){out=out.split("\u0001"+i+"\u0001").join(g);});
-   if(thueM&&kyM&&thangBM&&thangBM.length){
-    var last2=thangBM[thangBM.length-1].match(/(\d{1,2})\/(\d{4})/);
-    var months2=((+last2[2])-(+kyM[3]))*12+((+last2[1])-(+kyM[2]));
-    if(months2>0&&months2<24&&out.indexOf(fmt(months2*num(thueM[1]))+" triệu")<0)
-     out=appendChot(out,"Chờ tới tháng "+last2[1]+"/"+last2[2]+" là khoảng "+months2+
-      " tháng thuê, tốn khoảng "+fmt(months2*num(thueM[1]))+" triệu tiền thuê; thuê tiếp dư "+
-      fmt(mo.du-num(thueM[1]))+" triệu/tháng.");}
-  }
-  /* giay: du hai mon, khong gop thanh mot ten, khong trung ngoac */
-  if(giay.length>=2){
-   var joined=giay.join(" và ");
-   out=out.replace(new RegExp('"'+escRe(joined)+'\\s+và\\s+"'+escRe(joined),"g"),
-    '"'+giay[0]+'" và "'+giay[1]+'"');
-   if(out.indexOf(giay[0])<0||out.indexOf(giay[1])<0){
-    var tail=giay[0].split(" kèm ").pop().split(" - ").pop();
-    if(tail.length>8&&out.indexOf(tail)>=0&&out.indexOf(giay[0])<0)
-     out=out.split(tail).join('"'+giay[0]+'" và "'+giay[1]+'"');
-    else out=out.replace(/(Thầy chốt:[^]*?)(\n\n|$)/,function(m0,a,b){
-     return a+" Giấy con kể gồm hai món riêng: \""+giay[0]+"\" và \""+giay[1]+"\"."+b;});
-   }
-  }
-  /* B gop giam khong giu nguyen */
-  if(mo.gopB&&mo.danh){
-   out=out.replace(new RegExp("(Đường B[^.;]{0,80}?)giữ nguyên (?:khoản dành )?"+fmt(mo.danh)+" triệu","g"),
-    "$1góp giảm "+fmt(mo.gopB)+" triệu, còn lại "+fmt(mo.danh-mo.gopB)+" triệu");
-   out=out.replace(new RegExp("giữ nguyên "+fmt(mo.danh)+" triệu và trả lời","g"),
-    "góp giảm "+fmt(mo.gopB)+" triệu, còn lại "+fmt(mo.danh-mo.gopB)+" triệu và trả lời");
-  }
-  /* payer + thu tu moc */
-  var tl=timeline(t);
-  if(pay&&pay.amt){
-   var paySentence="Riêng "+pay.full+" hứa "+pay.verb+" "+fmt(pay.amt)+" triệu/tháng kể từ "+pay.from+
-    ", thầy ghi riêng khoản hỗ trợ này, không tính vào hoàn vốn góp"+(partner?" của "+partner.full:"")+".";
-   if(out.indexOf(pay.verb)<0||(pay.name&&out.indexOf(pay.name)<0)||out.indexOf(fmt(pay.amt)+" triệu")<0)
-    out=appendChot(out,paySentence);
-  }
-  if(tl){
-   var _vals=timelineVals(t);
-   out=out.replace(/(^|;\s*)([^.;]*phần dư (?:thành|còn|mỗi tháng còn) ([\d.,]+) triệu[^.;]*?)(?=;|\.)/g,
-    function(m0,pre,clause,v,post){return _vals.indexOf(num(v))>=0?m0:pre.replace(/;\s*/,"; ");});
-   out=out.replace(/nhận đủ hỗ trợ[^.;]*dư [\d.,]+ triệu\/tháng,?\s*/g,"");
-   if(pay&&pay.amt){var _payVal=Math.round((mo.du+(mo.phi&&(!mo.phiFrom||mocKey(mo.phiFrom)<mocKey(pay.from))?-mo.phi:0)+(mo.hua&&mo.huaFrom&&mocKey(mo.huaFrom)<mocKey(pay.from)?mo.hua:0)+pay.amt)*10)/10;
-    out=out.replace(/(^|;\s*)([^.;]*(?:cộng khoản|khoản phụ thêm)[^.;]*phần dư (?:thành|còn) ([\d.,]+) triệu[^.;]*?)(?=;|\.)/g,
-     function(m0,pre,clause,v,post){return num(v)===_payVal?m0:pre.replace(/;\s*/,"; ");});}
-   if(out.indexOf(tl)<0){
-    out=out.replace(/Thứ tự mốc tiền cho rõ:[^<]*?\.(?=\s*(?:<|$|\n|Thầy|Riêng))/,tl); if(out.indexOf(tl)<0)out=out.replace(/Thứ tự mốc tiền cho rõ: [^.]*\./,tl);
-    if(out.indexOf(tl)<0)out=appendChot(out,tl);}
-  }
-  /* calc hoan/nguong/chia lai/ngay ky duong A khi thieu */
-  var gopAM=t.match(/(?:đường a(?=[\s:])|phương án a(?=[\s:])|(?:^|[.;]\s*)a(?=\s))\s*(?:là|:)?\s*(?:góp|ký góp|ký|đóng|nộp)?[^0-9.;]{0,24}?(\d+(?:[.,]\d+)?)\s*triệu/i);
-  if(gopAM&&mo.hua&&mo.danh){
-   var gopA=num(gopAM[1]),hoan=gopA/mo.hua;
-   var nguong=Math.min(mo.danh/2,mo.chi?Math.max(mo.danh-12*mo.chi,0):mo.danh/2);if(nguong<=0)nguong=mo.danh/2;
-   var chiaLai=mo.hua*nguong/gopA;
-   var segA=t.slice(gopAM.index,gopAM.index+120).split(/[.;]/)[0];
-   var kyAM=segA.match(/(?:ký|ngày)\s*(?:ngày\s*)?(\d{1,2}\/\d{1,2}\/\d{4})/i)||segA.match(/triệu\s+(\d{1,2}\/\d{1,2}\/\d{4})/i)||t.match(/(?:đường a|a góp|a ký)[^.;]*?(?:ký|ngày)\s*(?:ngày\s*)?(\d{1,2}\/\d{1,2}\/\d{4})/i);
-   var ngayKyA=kyAM?kyAM[1]:"";
-   if(out.indexOf(fmt(hoan))<0||out.indexOf(fmt(nguong))<0||(ngayKyA&&out.indexOf(ngayKyA)<0))
-    out=appendChot(out,"Tính tiền cho rõ: đường A góp "+fmt(gopA)+" triệu, hứa chia "+fmt(mo.hua)+
-     " triệu/tháng thì hoàn vốn khoảng "+fmt(hoan)+" tháng; mức xuống tiền an toàn không quá "+fmt(nguong)+
-     " triệu, chia tính lại theo mức ấy khoảng "+fmt(chiaLai)+" triệu/tháng"+
-     (ngayKyA?"; ngày ký đường A con nêu là "+ngayKyA:"")+".");
-  }
-  /* nha o: tong phi hai con so mau thuan */
-  if(mo.phi&&mo.du)out=out.replace(/(phí riêng[^.]*?tổng )([\d.,]+)( triệu[^.]*?còn )([\d.,]+)( triệu)/g,
-   function(m0,a,v,b,w,c){return (num(v)===mo.phi&&num(w)===Math.round((mo.du-mo.phi)*10)/10)?m0:
-    a+fmt(mo.phi)+b+fmt(mo.du-mo.phi)+c;});
-  /* xin xam: da cong payer vao chuoi moc thi khong noi chua tinh vao phan du */
-  if(pay&&pay.amt&&tl){
-   out=out.replace(/khoản hỗ trợ ấy chưa về tay con nên thầy chưa tính vào phần dư và dự phòng ở trên/g,
-    "khoản hỗ trợ ấy thầy đã cộng vào chuỗi mốc tiền ở trên theo đúng tháng bắt đầu, nhưng tiền chưa về tay con nên con đừng coi là tiền đã có");
-   out=out.replace(/thầy chưa tính vào phần dư/g,"thầy đã cộng vào chuỗi mốc tiền ở trên, chưa coi là tiền đã có trong phần dư hiện tại");
-  }
-  /* manh cut + nguoi do chua ke ro khi payer da ke */
-  out=out.replace(/Lập bảng đối chiếu khoản tiền mặt \d+\.\s*/g,"");
-  if(pay&&pay.amt)out=out.replace(/người đỡ con chưa kể rõ, thầy không tự gán/g,
-   "người đỡ là "+pay.full+" "+pay.verb+" "+fmt(pay.amt)+" triệu/tháng kể từ "+pay.from);
-  if(mo.gopB&&mo.danh&&!/chốt đường B|chọn đường B|đường B trước/i.test(out)){
-   var aM=t.match(/đường a[^.;]{0,40}?góp(?: giảm)?\s+(\d+(?:[.,]\d+)?)\s*triệu/i);
-   out=appendChot(out,"Thầy chốt đường B trước: con góp giảm "+fmt(mo.gopB)+" triệu, còn lại "+
-    fmt(mo.danh-mo.gopB)+" triệu"+(aM?", chưa ký đường A góp "+fmt(num(aM[1]))+" triệu":"")+
-    (hh.han?"; hạn trả lời "+hh.han:"")+(hh.hanCuoi?", hạn cuối "+hh.hanCuoi:"")+
-    ", chỉ đổi khi giấy và điều kiện con kể đã rõ bằng văn bản.");}
-  /* viec that thay viec con ke chung */
-  var viecM=t.match(/(?:rủ|mời)(?: con)? góp (?:mở )?(xưởng [^.,;]{3,40}?|quán [^.,;]{3,40}?|tiệm [^.,;]{3,40}?)(?:,| hứa|\.|$)/i);
-  if(viecM)out=out.replace(/việc là việc con kể/g,"việc là "+viecM[1].trim())
-   .replace(/việc việc con kể/g,"việc "+viecM[1].trim());
-  /* than so: loi giai thich cong so kiem duoc */
-  out=out.replace(/số ngày sinh (\d+) cộng từng chữ số được \1, giữ nguyên số \1, cộng số tháng sinh (\d+) cộng từng chữ số được \2, giữ nguyên số \2, cộng số năm (\d{4}) cộng từng chữ số được (\d+), tổng được (\d+)/g,
-   "ngày sinh $1 và tháng sinh $2 là hai số thầy giữ nguyên khi tính số năm, năm $3 cộng từng chữ số rồi rút gọn còn $4, tổng $1+$2+$4 được $5");
-  out=out.replace(/số năm (\d) cộng tháng dương lịch (\d+) cộng từng chữ số (\d)\+(\d) được (\d) được (\d+)/g,
-   "số năm $1 cộng với tháng $2 rút gọn thành $5 (vì $3+$4=$5) được $6");
-  /* lich am: chot B tien/giay khong tu mau thuan ngay xau */
-  if(/lịch âm|ngày thầy chốt/i.test(out)){
-   out=out.replace(/Ngày thầy chốt \(đường B\)/g,"Ngày đường B con nêu")
-    .replace(/ngày thầy chốt/g,"ngày đường B con nêu")
-    .replace(/(^|[^ ] )ký ngày đường B con nêu/g,"$1chỉ cân nhắc ký ngày đường B con nêu khi giấy đã đủ, ngày ấy không đẹp thì lùi ngày ký")
-    .replace(/chỉ cân nhắc chỉ cân nhắc ký/g,"chỉ cân nhắc ký")
-    .replace(/(ngày ấy không đẹp thì lùi ngày ký) khi giấy đã đủ, ngày ấy không đẹp thì lùi ngày ký/g,"$1")
-    .replace(/chờ ký ngày đường B con nêu/g,"chờ giấy đủ rồi mới cân nhắc ngày đường B con nêu, không ép ký ngày không đẹp");
-   if(/không đẹp|không hợp việc ký/.test(out)&&out.indexOf("chốt đường B là chốt tiền")<0)
-    out=out.replace(/(Thầy chốt:[^]*?)(\n\n|$)/,function(m0,a,b){
-     return a+" Thầy chốt đường B là chốt tiền và giấy, không chốt ngày đường B là ngày đẹp; ngày ấy không đẹp thì con lùi ngày ký, không ép ký."+b;});
-  }
-  /* nha o: giay chua dua khong chot A, vuong that, phi du, cho thue dung */
-  if(/căn hướng|mua nhà|căn hộ/i.test(t)&&/chưa đưa/i.test(t)){
-   out=out.replace(/Thầy chốt đường A trước/g,"Thầy chốt đường B trước")
-    .replace(/con chọn đường A trước \(ký góp ([\d.,]+) triệu ngày (\d{1,2}\/\d{1,2}\/\d{4})\)/g,
-     "con chọn đường B trước (giữ tiền chờ đủ giấy"+(mo.gopB?", góp giảm "+fmt(mo.gopB)+" triệu":"")+
-     "; chưa ký góp $1 triệu ngày $2 khi giấy chưa đưa)")
-    .replace(/nên đường A đi được; con chỉ ký cọc sau khi/g,
-     "nhưng giấy chưa đưa nên thầy chưa chốt đường A; con chỉ cân nhắc ký cọc sau khi")
-    .replace(/Dấu hiệu nhà ở ủng hộ chốt A ở đúng chỗ này: [^;]*;/g,
-     "Ba vướng con kể phải kiểm tại chỗ trước khi ký; phía giữ tiền là giấy chưa đưa và")
-    .replace(/phía cản chốt A là/g,"phía cản đường A là")
-    .replace(/chỗ bếp con kể không chặn cửa chính/g,"bếp sát nhà vệ sinh như con kể")
-    .replace(/ và bếp không đối diện cửa chính/g,"")
-    .replace(/bếp không đối diện cửa chính,?\s*/g,"");
-   var vuong=[];
-   if(/cửa chính đối diện thang máy/.test(t))vuong.push("cửa chính đối diện thang máy");
-   if(/bếp sát nhà vệ sinh/.test(t))vuong.push("bếp sát nhà vệ sinh");
-   if(/phòng ngủ chính không cửa sổ|phòng ngủ không cửa sổ/.test(t))vuong.push("phòng ngủ chính không cửa sổ");
-   var huong=(t.match(/căn hướng ([^:.,;]+)/i)||[])[1];
-   if(vuong.length&&vuong.some(function(v){return out.indexOf(v)<0;}))
-    out=appendChot(out,"Căn con kể"+(huong?" hướng "+huong.trim():"")+": "+vuong.join(", ")+
-      " — con kiểm ba vướng ấy tại chỗ, thầy không suy thêm điều con chưa kể.");
-   var thueM=t.match(/thuê nhà\s+(\d+(?:[.,]\d+)?)\s*triệu\/tháng/i);
-   var kyM=t.match(/A ký góp [\d.,]+ triệu ngày (\d{1,2})\/(\d{1,2})\/(\d{4})/i);
-   var thangBM=t.match(/tháng\s+(\d{1,2})\/(\d{4})/g);
-   if(thueM&&kyM&&thangBM&&thangBM.length){
-    var last=thangBM[thangBM.length-1].match(/(\d{1,2})\/(\d{4})/);
-    var months=((+last[2])-(+kyM[3]))*12+((+last[1])-(+kyM[2]));
-    if(months>0&&months<24){
-     var rent=num(thueM[1]);
-     out=out.replace(/chờ tới tháng \d{1,2}\/\d{4} là khoảng \d+ tháng thuê, tốn khoảng [\d.,]+ triệu tiền thuê/g,
-      "chờ tới tháng "+last[1]+"/"+last[2]+" là khoảng "+months+" tháng thuê, tốn khoảng "+fmt(months*rent)+" triệu tiền thuê");
-    }
-   }
-   if(thueM&&kyM&&thangBM&&thangBM.length){
-    var last2=thangBM[thangBM.length-1].match(/(\d{1,2})\/(\d{4})/);
-    var months2=((+last2[2])-(+kyM[3]))*12+((+last2[1])-(+kyM[2]));
-    if(months2>0&&months2<24&&out.indexOf(fmt(months2*num(thueM[1]))+" triệu")<0)
-     out=appendChot(out,"Chờ tới tháng "+last2[1]+"/"+last2[2]+" là khoảng "+months2+
-      " tháng thuê, tốn khoảng "+fmt(months2*num(thueM[1]))+" triệu tiền thuê; thuê tiếp dư "+
-      fmt(mo.du-num(thueM[1]))+" triệu/tháng.");}
-  }
-  /* vong12: 4 mo hinh duoi 80 */
-  var custM=t.match(/[Cc]on là ([A-ZÀ-Ỹ][a-zà-ỹ]+(?: [A-ZÀ-Ỹ][a-zà-ỹ]+)+)/);
-  var cust=custM?custM[1]:"";
-  if(/động thổ|nhập trạch|khai trương/i.test(t)){
-   out=out.replace(/Con cần làm gì tiếp theo[^?]*\?\s*/g,"");
-   out=out.replace(/vì nó là ngày tốt nhất trong danh sách/g,"vì thầy xét cùng lịch âm, việc con nêu và tuổi con kể, không chỉ thứ hạng trong danh sách");
-   var birthM=t.match(/sinh (?:năm )?(\d{4})/);
-   if((cust&&out.indexOf(cust)<0)||out.indexOf("âm lịch")<0||(birthM&&out.indexOf(birthM[1])<0))
-    out=appendChot(out,"Thầy ghi rõ cho "+(cust||"con")+": ngày thầy xét theo âm lịch"+(birthM?" và năm sinh "+birthM[1]+" con kể":"")+", việc tiếp là nhắn đủ giấy trước hạn"+(hh.han?" "+hh.han:"")+", không ký khi giấy chưa rõ.");
-  }
-  if(/bé|học thử/i.test(t)){
-   var fearM=t.match(/sợ ([^.,;]{3,40})/i);
-   if(fearM&&out.indexOf(fearM[1].trim())<0)out=appendChot(out,"Bé sợ "+fearM[1].trim()+" là dấu riêng thứ hai: trong học thử con nhìn bé có vượt qua chỗ sợ ấy không, đặt cạnh điều bé thích, không bỏ nửa dấu hiệu này.");
-   var trialM=t.match(/học thử ((?:một|hai|ba|bốn|năm|\d+) (?:tuần|buổi|tháng))/i);
-   if(trialM){out=out.replace(/một buổi học thử thật/g,"học thử "+trialM[1]+" đúng lời mời con kể").replace(/sau buổi học thử/g,"sau học thử "+trialM[1]).replace(/Bảy dòng ghi chép/g,"Ghi chép trong học thử "+trialM[1]);
-    if(out.indexOf(trialM[1])<0)out=appendChot(out,"Lời mời là học thử "+trialM[1]+", thầy giữ nguyên thời lượng ấy, không rút thành một buổi.");}
-   var teacherM=t.match(/(?:Thầy|Cô) ([A-ZÀ-Ỹ][a-zà-ỹ]+(?: [A-ZÀ-Ỹ][a-zà-ỹ]+)+) mời/);
-   if(teacherM&&out.indexOf(teacherM[1])<0)out=appendChot(out,"Người mời học thử là "+teacherM[1]+", con hỏi thẳng "+teacherM[1]+" về giấy và điều kiện trước hạn.");
-   var hanCuoi2=hh.hanCuoi||((t.match(/hạn (?:cuối )?(?:trước )?(\d{1,2}\/\d{1,2}\/\d{4})/gi)||[]).pop()||"").match(/\d{1,2}\/\d{1,2}\/\d{4}/);
-   hanCuoi2=hanCuoi2?hanCuoi2[0]:"";
-   if(hanCuoi2&&hanCuoi2!==hh.han&&out.indexOf(hanCuoi2)<0)out=appendChot(out,"Hạn cuối con kể là "+hanCuoi2+", quá hạn ấy chưa đủ giấy thì con giữ đường B.");
-   var feeFromM=t.match(/học phí [\d.,]+ triệu(?:\/tháng)? từ (\d{1,2}\/\d{4})/i);
-   if(feeFromM&&out.indexOf(feeFromM[1])<0)out=appendChot(out,"Học phí đường A bắt đầu từ "+feeFromM[1]+" như con kể, thầy tính mốc tiền theo tháng ấy.");
-   var babyBirth=t.match(/bé [^.,;]*sinh (?:năm )?(\d{4})/i);
-   var decYear=feeFromM?+feeFromM[1].split("/")[1]:(hh.han?+hh.han.split("/")[2]:0);
-   if(babyBirth&&decYear&&decYear>+babyBirth[1]){var age=decYear-+babyBirth[1];
-    out=out.replace(/năm nay \d+ tuổi/g,"tới năm "+decYear+" bé khoảng "+age+" tuổi").replace(/đừng ép bé ngồi học chữ sớm/g,"xét theo tuổi bé ở mốc "+decYear+", không neo tuổi hiện tại");
-    if(out.indexOf("khoảng "+age+" tuổi")<0)out=appendChot(out,"Bé sinh "+babyBirth[1]+", tới năm "+decYear+" bé khoảng "+age+" tuổi; thầy xét việc học theo mốc ấy.");}
-   if(giay.length>=2&&/Điều kiện duy nhất/.test(out)&&out.indexOf(giay[1].split(" - ")[0])<0)out=appendChot(out,"Điều kiện đổi chốt đòi đủ cả hai giấy, gồm \""+giay[1]+"\", thiếu một món vẫn giữ đường B.");
-   if(/tiền xe/.test(t))out=out.replace(/hứa phụ sinh hoạt/g,"đỡ đần tiền xe");
-  }
-  if(/lịch âm|ngày đường B con nêu/i.test(out)){
-   if(/Giấy có|giấy có|đã đưa/i.test(t)&&giay.length){
-    if(out.indexOf("giấy con kể đã có")<0)out=appendChot(out,"Giấy con kể đã có gồm "+giay.map(function(g){return '"'+g+'"';}).join(" và ")+"; thầy không viết như giấy chưa đưa, điều kiện còn lại là tiền và ngày ký hợp việc.");}
-   out=out.replace(/đẹp cho việc lớn nhưng gặp ngày nên tránh việc lớn/g,"lớp ngày chung có phần thuận nhưng lớp tránh việc lớn thắng cho việc ký kết này")
-    .replace(/đẹp nói chung nhưng không thuận riêng việc ký kết/g,"kết luận cho việc ký kết là không thuận, phần đẹp nói chung không thắng lớp việc");
-  }
-  if(/căn hướng|mua nhà|căn hộ/i.test(t)){
-   if(/chốt đường B|chọn đường B/i.test(out)){
-    out=out.replace(/Dấu hiệu luận đúng:([^]*?)Dấu hiệu luận sai:/,"Dấu hiệu luận đúng (giữ đường B): tới hạn giấy vẫn thiếu hoặc điều đã hứa chưa rõ ba mục thì giữ đường B là đúng. Dấu hiệu luận sai:");
-    out=out.replace(/Điều kiện duy nhất làm thầy đổi chốt:([^]*?)(?=\n|$)/,"Điều kiện duy nhất làm thầy đổi chốt sang đường A: giấy đưa đủ cả hai món, phần ghi điều đã hứa rõ ba mục số tiền cọc, hoàn cọc nếu vay không duyệt và đường rút lui, giá không vượt mức an toàn trước hạn; thiếu một điều ấy con giữ nguyên đường B, đó là giữ chốt chứ không phải đổi chốt.");
-   }
-   var feeItems=[];var feeSeg=(t.match(/[Pp]hí:([^.]+)/)||[])[1]||"";
-   var feeRe2=/([a-zà-ỹ]+(?: [a-zà-ỹ]+)*?) (\d+(?:,\d+)?)(?: triệu(?:\/tháng)?)?(?=,| và |;|$)/gi,fm2;
-   while((fm2=feeRe2.exec(feeSeg))){var lbl=fm2[1].trim().replace(/^(?:phí|gồm) /,"");if(lbl&&lbl.length<30)feeItems.push(lbl+" "+fmt(num(fm2[2]))+" triệu");}
-   if(feeItems.length>=3&&mo.phi){var feeList=feeItems.join(", ");
-    out=out.replace(/phí riêng con kể gồm [^.]*?tổng [\d.,]+ triệu/g,"phí riêng con kể gồm "+feeList+", tổng "+fmt(mo.phi)+" triệu");
-    if(out.indexOf(feeItems[0])<0)out=appendChot(out,"Phí mỗi tháng gồm "+feeList+", tổng "+fmt(mo.phi)+" triệu; thầy cộng đủ từng khoản, không bỏ khoản nào.");}
-   if(mo.phi&&mo.du)out=out.replace(/đi đường A trả vay ([\d.,]+) triệu mỗi tháng thì mỗi tháng con còn dư ([\d.,]+) triệu/g,function(m0,vay,du){return "đi đường A trả tổng phí "+fmt(mo.phi)+" triệu mỗi tháng (gồm vay "+vay+" triệu) thì mỗi tháng con còn dư "+fmt(mo.du-mo.phi)+" triệu";});
-   var vuong2=[];
-   if(/cửa chính đối diện thang máy|cửa đối thang máy/.test(t))vuong2.push("cửa chính đối diện thang máy");
-   if(/bếp đối diện cửa chính/.test(t))vuong2.push("bếp đối diện cửa chính");else if(/bếp sát nhà vệ sinh/.test(t))vuong2.push("bếp sát nhà vệ sinh");
-   if(/không cửa sổ/.test(t))vuong2.push("phòng ngủ không cửa sổ");
-   if(vuong2.length&&/Dấu hiệu nhà ở/.test(out)&&vuong2.some(function(v){return out.split("Dấu hiệu nhà ở")[1].indexOf(v)<0;}))
-    out=appendChot(out,"Dấu hiệu nhà ở phải soi đủ từng vướng: "+vuong2.join(", ")+"; mỗi vướng con kiểm tại chỗ và chụp lại trước hạn, không chỉ soi một chỗ.");
-  }
-  /* vong13: ton 4 mo hinh sau cham lai */
-  if(/động thổ|nhập trạch|khai trương/i.test(t)){
-   if(giay.length&&giay.some(function(g){return out.indexOf(g)<0;}))
-    out=appendChot(out,"Giấy con phải nhắn đủ nguyên văn hai món: "+giay.map(function(g){return '"'+g+'"';}).join(" và ")+"; thiếu một món thầy chưa chốt ký.");
-   out=out.replace(/cân bằng về năng lượng/g,"hợp lớp lịch âm của ngày trong danh sách con nêu").replace(/hanh thông/g,"thuận cho việc ký và khởi công theo lịch âm");
-   var birth13=t.match(/sinh (?:năm )?(\d{4})/);
-   if(birth13&&out.indexOf(birth13[1])<0)out=appendChot(out,"Năm sinh "+birth13[1]+" con kể thầy đã đặt cạnh lịch âm của ngày chính và ngày dự phòng, không xét ngày trống tuổi.");
-  }
-  if(/bé|học thử/i.test(t)){
-   var payer13=t.match(/((?:ông ngoại|bà ngoại|ông nội|bà nội|cô họ|dì họ|chú họ|bác họ|anh rể|chị họ) [^.,;]{0,60}?(?:đỡ đần|hỗ trợ|gánh đỡ|góp|hứa)[^.,;]{0,60}?từ (\d{1,2}\/\d{4}))/i);
-   if(payer13&&out.indexOf(payer13[2])<0)out=appendChot(out,"Khoản đỡ của người thân con kể: "+payer13[1].trim()+"; thầy đặt khoản ấy vào chuỗi tiền từ "+payer13[2]+", không bỏ mốc này khi tính dư.");
-   var trial13=t.match(/học thử ((?:một|hai|ba|bốn|năm|\d+) (?:tuần|buổi|tháng))/i);
-   if(trial13){out=out.replace(/học thử một buổi/g,"học thử "+trial13[1]).replace(new RegExp("học thử "+trial13[1]+" sau học thử "+trial13[1],"g"),"học thử "+trial13[1]);}
-   var like13=t.match(/thích ([^.,;]{2,30})/i);
-   if(like13&&out.indexOf(like13[1].trim())<0)out=appendChot(out,"Điều bé thích con kể là "+like13[1].trim()+"; trong học thử con nhìn bé có còn thích "+like13[1].trim()+" khi ở chỗ đông không.");
-  }
-  if(/lịch âm|ngày đường B con nêu/i.test(out)){
-   out=out.replace(/Ngày thầy chốt có (\d+) giờ tốt ban ngày/g,"Ngày đường A nghiêng hơn có $1 giờ tốt ban ngày");/*khachThuLuan2138lichAm2812*/
-   if(/Giấy có|giấy có|đã đưa/i.test(t)&&giay.length){
-    out=out.replace(/đưa đủ (?:cả hai )?giấy/g,"đối chiếu giấy đã có").replace(/Con cần xem đủ giấy/g,"Con đối chiếu giấy đã có").replace(/nhắn đủ giấy/g,"đối chiếu giấy đã có");}
-  }
-  if(/căn hướng|mua nhà|căn hộ/i.test(t)){
-   if(/chốt đường B|chọn đường B/i.test(out)){
-    out=out.replace(/Dấu hiệu luận sai:[^]*?(?=\n\n|\n[A-ZÀ-Ỹ][^\n]{0,40}:|$)/,"Dấu hiệu luận sai (giữ đường B là sai): trước hạn giấy đưa đủ cả hai món, phần ghi điều đã hứa rõ ba mục, giá về mức an toàn, mà con vẫn giữ đường B chờ căn khác thì thầy luận sai; ngược lại giấy còn thiếu mà dừng ký là giữ đường B đúng, không phải dấu luận sai.");
-   }
-   out=out.replace(/giấy của đồng nghiệp cũ [A-ZÀ-Ỹ][a-zà-ỹ]+(?: [A-ZÀ-Ỹ][a-zà-ỹ]+)*/g,"giấy bên bán chưa đưa").replace(/việc con kể/g,"việc mua căn hộ con kể");
-  }
-  return out.replace(/hứa hứa\s+/g,"hứa ").replace(/�/g,"“");}
- function fixObj(story,r){if(!r||typeof r!=="object")return r;_seenV14={};
-  _appendOkV14=true;
-  if(Array.isArray(r.paras))r.paras=r.paras.map(function(p){return fixText(story,p);});
-  if(r.reading)r.reading=fixText(story,r.reading);
-  ["opening","summary","closing"].forEach(function(k){if(r[k])r[k]=fixText(story,r[k]);});
-  if(Array.isArray(r.sections))r.sections=r.sections.map(function(sec){
-   if(sec&&typeof sec==="object"&&sec.body)sec.body=fixText(story,sec.body);return sec;});
-  if(Array.isArray(r.sugs))r.sugs=r.sugs.map(function(p){return fixText(story,p);});
-  _appendOkV14=false;
-  if(r.question)r.question=fixText(story,r.question);
-  _appendOkV14=true;_seenV14=null;return r;}
- window.__dhSuaVong15={normAB:normAB,fixText:fixText,fixObj:fixObj,partnerOf:partnerOf,payerOf:payerOf,emerg:null,pageLang:null};
- /* ---------- cong y te ---------- */
- var _namesV14=["dhYTeCanhBao","dhYTeCanhBaoAB","dhYTeFormChan","dhYTeCatDeXuat","dhYTeCapCuu","dhAB2115","dhNgayHanhDong2129","laAB2218","nhaODoiB","dhNgayChan2129"];
- _namesV14.forEach(function(n){try{var v=eval(n);if(typeof v==="function")window[n]=v;}catch(e){}});
- var _cb=window.dhYTeCanhBao,_ab=window.dhYTeCanhBaoAB,_form=window.dhYTeFormChan,
-     _cat=window.dhYTeCatDeXuat,_cap=window.dhYTeCapCuu;
- function pageLang(lang){
-  try{var p=(typeof location!=="undefined"&&location.pathname)||"";
-   if(/(^|\/)en(\/|$)/.test(p))return "en";
-   if(/(^|\/)(cn|zh)(\/|$)/.test(p))return "zh";}catch(e){}
-  var l=S(lang).toLowerCase();
-  if(l.indexOf("en")===0)return "en";
-  if(l.indexOf("zh")===0||l.indexOf("cn")===0)return "zh";
-  if(l.indexOf("vi")===0)return "vi";
-  try{var dl=(document.documentElement&&document.documentElement.lang)||"";
-   if(/^en/i.test(dl))return "en";if(/^(zh|cn)/i.test(dl))return "zh";}catch(e){}
-  return "vi";}
- function emerg(t){var raw=S(t);if(!raw)return false;var _f13=fold(raw);var _full13=/het han|do han|khoe han|nguc nhe han|tho de han|tho thong suot|nguoi nhe nhom|tan sach|thoang hoan toan|cleared entirely|vanished completely|刺痛全消|完全舒服了|eased off completely|completely eased|eased completely|gone completely|completely gone|fully recovered|breathing freely|完全好了|彻底好了|完全不痛|完全不闷/.test(_f13);if(_full13&&!/(?:het han|do han|khoe han|eased off completely|completely eased|gone completely|breathing freely(?: now)?|fully recovered|completely better|完全好了|彻底好了)[^.;。]{0,60}(?:lai (?:dau|tuc|that|ep|nang)|nguc[^.;]{0,24}(?:nhoi|bop|nghet|cham chich|nhuc|cang|nang|ep|that|tuc|dau|vuong)|tho nong|tang da de|(?:chest )?pain returned|pain came back|pressure is back|chest[^.;]{0,24}(?:squeezing|crushing|stabbing|burns|aches|heavy|tight)|wheezing|breath catches|can't catch|胸口又|胸前又|又痛了|又回来了|吸气又费劲)/.test(_f13))return false;
-  /* fold truoc loc clause: khong dau 'tinh day dau tuc nguc' van nhan; tach clause theo phay/cham phay/cham */
-  var f0=fold(raw).replace(/喘不过气/g,"喘不\uE001过气").replace(/喘不過氣/g,"喘不\uE002過氣").replace(/\s+(tinh day|tinh giac|woke up|醒来)/g,", $1");
-  var clauses=f0.split(/[.;\n,，、:：!?！？]+|\bbut\b|\bhowever\b|\byet\b|\bnhung\b|tuy nhien|但是|然而|可是|不过|不過|但/);
-  var inDream=false,kept=[];
-  var _foldClauses=clauses.map(function(x){return fold(x).trim();});
-  var _curNeg=/\bstill (?:fine|ok|okay|comfortable|all good)\b|\bstill (?:no|not|n't)\b[^.;]{0,32}(?:tight|tightness|chest|discomfort)|(?:\bno\b|\bnot(?! only\b)\b|n't|\bnever(?!\s+(?:had|have|has|been)\b))[^.;]{0,28}(?:tightness|tight chest|chest tightness|tight)\b|\b(?:feeling|feel|feels|felt|is|am|are) (?:fine|ok|okay|comfortable|normal)\b|\b(?:fine|ok|okay|comfortable) now\b|\ball good\b|\beverything (?:is )?(?:normal|fine|ok|okay|good)\b|\bwithout (?:any |a )?(?:tightness|tight chest|chest tightness|discomfort|pain)\b|\bno (?:chest )?(?:discomfort|pain)\b|\bno longer\b[^.;]{0,28}(?:tight|tightness|discomfort)|\btightness (?:is |has )?(?:gone|disappeared)\b|\btightness went away\b|\bchest (?:is |feels )?(?:normal|fine|ok|okay|comfortable)\b|\bbreathing (?:is )?(?:normally|normal|fine|ok|okay|well)\b|\bbreathe (?:normally|fine|well)\b|khong (?:con )?(?:tuc nguc|tuc|dau|kho tho\b)(?: nua)?|het tuc(?: nguc)?|nguc khong con tuc|tho (?:binh thuong|deu)|thay (?:thoai mai|de chiu)|khong sao|binh thuong|\u6ca1\u4e8b|\u6c92\u4e8b|\u4e0d\u75db|\u4e00\u5207\u6b63\u5e38|\u547c\u5438\u6b63\u5e38|\u6ca1\u6709\u80f8\u95f7|\u6c92\u6709\u80f8\u60b6|\u6ca1\u6709\u80f8\u75db|\u6c92\u6709\u80f8\u75db|\u4e0d\u95f7|\u4e0d\u60b6|\u80f8\u95f7\u6d88\u5931|\u80f8\u60b6\u6d88\u5931|\u6ca1\u6709\u4e0d\u9002|\u6c92\u6709\u4e0d\u9069|\u547c\u5438\u987a\u7545|\u547c\u5438\u9806\u66a2|\u80f8\u53e3\u8212\u670d|\u80f8\u53e3\u8212\u670d|\u73b0\u5728\u8212\u670d\u4e86|\u73fe\u5728\u8212\u670d\u4e86|\b(?:feel|feeling|feels|felt|am|is|are|getting|got|gotten) (?:much |a lot |so |really )?better\b|\b(?:much |all )?better now\b|\ball better\b|\bmuch better\b|\b(?:tightness|chest tightness|pain|discomfort|symptoms|it|that) (?:has |have |had )?(?:eased|easing|settled|subsided|improved|cleared)\b|\bhas eased\b|\beased (?:off|now)\b|\b(?:breathing|breathe|breath) (?:is )?(?:easy|easier|easily)\b|\beasy breathing\b|\ball clear\b|\bchest (?:is |feels )?(?:all )?clear\b|\bbreathing (?:is )?clear\b|\bback to normal\b|\bfeeling recovered\b|\brecovered now\b|\bfeel(?:ing)? relieved\b|\bmuch improved\b|\bsettled down\b|\bdo roi\b|\bdo hon\b|\bdo nhieu\b|\bthay do\b|\bnguc nhe(?: roi| hon)?\b|\bkhoe roi\b|\bkhoe hon\b|\bkhoe lai\b|\bde tho\b|\btho (?:de|nhe|thoang)\b|\bnguc thoang\b|\bkhoi roi\b|\bhoi phuc\b|好多了|已经好了|已經好了|现在好了|現在好了|我好了|胸口好了|感觉好了|感覺好了|好转了|好轉了|恢复了|恢復了|缓解了|緩解了|胸口轻松|胸口輕鬆|轻松多了|輕鬆多了|\bbreathing freely(?: now)?\b|\bbreathe freely(?: now)?\b|\bcan breathe freely\b|\bfully recovered\b|\bcompletely (?:better|recovered|fine)\b|\bdo han(?: roi)?\b|\bkhoe han(?: roi)?\b|\bhet han(?: roi)?\b|完全好了|完全好|徹底好了|彻底好了|全好了|呼吸顺畅了|呼吸順暢了|胸口完全不闷|胸口完全不悶|(?:^|[\s,，;；])好了(?:$|[\s,，;；。])/;
-  function _onsetVeto(ci,cl){var m=cl.match(/\b(?:until|before) (?:today|now|tonight|this (?:morning|afternoon|evening|noon|night))\b([\s\S]*)$/);if(m&&_curNeg.test(m[1]))return true;for(var j=ci+1;j<_foldClauses.length;j++){if(_curNeg.test(_foldClauses[j]))return true;}return false;}
-  clauses.forEach(function(cl,ci){cl=cl.trim();if(!cl)return;
-   var meta=/(vua ke|ke|noi ve|hoi ve|describe|telling)[^,;]{0,24}(giac mo|dream)|giac mo cua con|my dream (?:was|is) about/.test(cl);
-   var dream=!meta&&/(trong mo|mo thay|nam mo|mo la|dem qua mo|giac mo|in (?:my |a |the )?dream|dreamt|dreamed|had a dream|梦里|夢裡|梦中|夢中|梦见|夢見|做梦|做夢|梦到|夢到|一个梦|一個夢)/.test(cl);
-   var strongWake=/(tinh day|tinh giac|khi tinh|luc tinh|woke up|waking up|awake|醒来|醒來|醒后|醒後|醒了)/.test(cl);
-   var weakWake=/(luc nay|bay gio|hien tai|that su|ngoai doi|thuc te|right now|currently|\bnow\b|现在|現在|此刻)/.test(cl);
-   if(strongWake)inDream=false;
-   else if(dream)inDream=true;
-   else if(weakWake)inDream=false;
-   if(inDream)return;
-   var neg=/(khong (?:con )?(?:dau|tuc nguc|kho tho\b|hut hoi)|khong dau|het dau|khong sao|binh thuong|nguoi khoe|khoe lai|no (?:chest )?pain|no (?:a |any )?(?:tight chest|chest tightness|tightness in (?:my |the |his |her |your |their |our )?chest|chest tight)|no longer|not in pain|not(?! only\b) (?:really |very |still |getting |been |feel |feeling |have |having |had |has |ever |never )*(?:a |any )?(?:tight chest|chest tightness|tightness in (?:my |the |his |her |your |their |our )?chest|tight)|n'?t (?:really |very |still |getting |been |feel |feeling |have |having |had |has |ever |never )*(?:a |any )?(?:tight chest|chest tightness|tightness in (?:my |the |his |her |your |their |our )?chest|tight)|never (?:really |very |still |getting |been |feel |feeling |have |having |had |has |ever )*(?:a |any )?(?:tight chest|chest tightness|tightness in (?:my |the |his |her |your |their |our )?chest|tight)|沒事|feel(?:ing)? fine|breathing (?:is )?normal|没有胸痛|不痛|没事|呼吸正常|一切正常|without (?:any |a )?(?:tightness|tight chest|chest tightness|discomfort|pain)|no (?:chest )?discomfort|tightness (?:is |has )?(?:gone|disappeared)|tightness went away|chest (?:is |feels )?(?:normal|fine|ok|okay|comfortable)|breathing (?:is )?(?:normally|fine|ok|okay|well)|breathe (?:normally|fine|well)|khong (?:con )?tuc(?: nguc)?(?: nua)?|het tuc(?: nguc)?|nguc khong con tuc|tho binh thuong|没有胸闷|沒有胸悶|沒有胸痛|不闷|不悶|胸闷消失|胸悶消失|没有不适|沒有不適|呼吸顺畅|呼吸順暢|\b(?:feel|feeling|feels|felt|am|is|are|getting|got|gotten) (?:much |a lot |so |really )?better\b|\b(?:much |all )?better now\b|\ball better\b|\bmuch better\b|\b(?:tightness|chest tightness|pain|discomfort|symptoms|it|that) (?:has |have |had )?(?:eased|easing|settled|subsided|improved|cleared)\b|\bhas eased\b|\beased (?:off|now)\b|\b(?:breathing|breathe|breath) (?:is )?(?:easy|easier|easily)\b|\beasy breathing\b|\ball clear\b|\bchest (?:is |feels )?(?:all )?clear\b|\bbreathing (?:is )?clear\b|\bback to normal\b|\bfeeling recovered\b|\brecovered now\b|\bfeel(?:ing)? relieved\b|\bmuch improved\b|\bsettled down\b|\bdo roi\b|\bdo hon\b|\bdo nhieu\b|\bthay do\b|\bnguc nhe(?: roi| hon)?\b|\bkhoe roi\b|\bkhoe hon\b|\bkhoe lai\b|\bde tho\b|\btho (?:de|nhe|thoang)\b|\bnguc thoang\b|\bkhoi roi\b|\bhoi phuc\b|好多了|已经好了|已經好了|现在好了|現在好了|我好了|胸口好了|感觉好了|感覺好了|好转了|好轉了|恢复了|恢復了|缓解了|緩解了|胸口轻松|胸口輕鬆|轻松多了|輕鬆多了|\bbreathing freely(?: now)?\b|\bbreathe freely(?: now)?\b|\bcan breathe freely\b|\bfully recovered\b|\bcompletely (?:better|recovered|fine)\b|\bdo han(?: roi)?\b|\bkhoe han(?: roi)?\b|\bhet han(?: roi)?\b|完全好了|完全好|徹底好了|彻底好了|全好了|呼吸顺畅了|呼吸順暢了|胸口完全不闷|胸口完全不悶|(?:^|[\s,，;；])好了(?:$|[\s,，;；。]))/.test(cl);
-   var _mocRe=/\b(?:until|before) (?:today|now|tonight|this (?:morning|afternoon|evening|noon|night))\b/;var onset=(function(){var mm=cl.match(_mocRe);if(mm){var cm=cl.match(_curNeg);if(cm&&cm.index<mm.index&&!/(?:n'?t|never)\b/.test(cl.slice(0,mm.index)))return false;return true;}return (_mocRe.test(_foldClauses[ci-1]||'')||_mocRe.test(_foldClauses[ci+1]||''))&&!_curNeg.test(cl);})()&&/(?:n'?t|never|not|no)\b[^.;]{0,48}(?:tight chest|chest tightness|tightness in (?:my |the |his |her |your |their |our )?chest|tightness|tight)\b/.test(cl)&&!_onsetVeto(ci,cl);
-   if(neg&&!onset&&!/(^|\s)(van|still)(\s|$)|仍然|还是|還是/.test(cl))return;
-   kept.push(cl);if(onset)kept.push("chest is tight");});
-  var f=kept.join(" ").replace(/喘不\uE001过气/g,"喘不过气").replace(/喘不\uE002過氣/g,"喘不過氣").replace(/(?:\bbreathing\s+freely(?:\s+now)?\b|\bbreathe\s+freely(?:\s+now)?\b|\bcan\s+breathe\s+freely\b|\bfully\s+recovered\b|\bcompletely\s+(?:better|recovered|fine)\b|\bdo\s+han(?:\s+roi)?\b|đỡ\s+hẳn(?:\s+rồi)?|\bkhoe\s+han(?:\s+roi)?\b|khỏe\s+hẳn(?:\s+rồi)?|完全好了|徹底好了|彻底好了|全好了|呼吸顺畅了|呼吸順暢了|\b(?:feel|feeling|feels|felt|getting|got|gotten|am|is|are)\s+(?:much\s+|a lot\s+|so\s+|really\s+)?better(?:\s+now)?\b|\b(?:much\s+|all\s+)?better\s+now\b|\ball\s+better\b|\bmuch\s+better\b|\b(?:tightness|chest\s+tightness|pain|discomfort|symptoms|it|that)\s+(?:has\s+|have\s+|had\s+)?(?:eased|easing|settled|subsided|improved|cleared)\b|\bhas\s+eased\b|\beased\s+(?:off|now)\b|\b(?:breathing|breathe|breath)\s+(?:is\s+)?(?:easy|easier|easily)\b|\beasy\s+breathing\b|\ball\s+clear\b|\bchest\s+(?:is\s+|feels\s+)?(?:all\s+)?clear\b|\bbreathing\s+(?:is\s+)?clear\b|\bback\s+to\s+normal\b|\bfeeling\s+recovered\b|\bfeel(?:ing)?\s+relieved\b|\bmuch\s+improved\b|\bsettled\s+down\b|\bdo\s+roi\b|\bdo\s+hon\b|đỡ\s+rồi|đỡ\s+hơn|\bnguc\s+nhe(?:\s+roi|\s+hon)?\b|ngực\s+nhẹ(?:\s+rồi|\s+hơn)?|\bkhoe\s+(?:roi|hon|lai)\b|khỏe\s+(?:rồi|hơn|lại)|\bde\s+tho\b|dễ\s+thở|\bkhoi\s+roi\b|khỏi\s+rồi|(?:胸闷|胸悶)?(?:已经|已經)?好了|好多了|现在好了|現在好了|好转了|好轉了|恢复了|恢復了|缓解了|緩解了|胸口轻松|胸口輕鬆|\bwithout\s+(?:any\s+|a\s+)?(?:tightness(?:\s+in\s+(?:my|the|his|her|your|their|our)\s+chest)?|tight chest|chest tightness|discomfort|pain)\b|\bno\s+(?:chest\s+)?discomfort\b|khong\s+(?:con\s+)?(?:tuc\s+nguc|dau\s+nguc|tuc|dau|kho\s+tho\b)(?:\s+nua)?|nguc\s+khong\s+con\s+tuc|không\s+(?:còn\s+)?(?:tức\s+ngực|đau\s+ngực|tức|đau|khó\s+thở)(?:\s+nữa)?|ngực\s+không\s+còn\s+tức|没有胸闷|沒有胸悶|没有胸痛|沒有胸痛|胸口不闷|胸口不悶|\b(?:no longer|no|not(?! only\b)|[a-z]+n'?t|never)\s+(?:(?:really|very|still|getting|been|feel|feeling|have|having|had|has|ever|never|a|any)\s+)*(?:tight chest|chest tightness|tightness in (?:my |the |his |her |your |their |our )?chest|tight)\b(?!\s+(?:until|before)\s+(?:today|now|tonight|this (?:morning|afternoon|evening|noon|night))\b))/g," ");
-  var chest=/(dau (?:tuc |that )?nguc|tuc nguc|nang nguc|de nang nguc|nguc dau|nguc tuc|dau that nguc|chest (?:pain|tightness|pressure|discomfort|hurts|aching)|chest\s+(?:(?:is|was|were|feels|felt|feel|feeling|getting|keeps|keep|has|have|been|still|really|very)\s+){0,4}(?:not only\s+(?:really\s+|very\s+)?)?tight|tight chest|tightness in (?:my |the |his |her |your |their |our )?chest|(?:still|keeps getting|is getting|getting|keeps feeling|is feeling|feeling) tight|feels (?:really |very )?tight|it (?:is|feels) tight|it'?s tight|not only (?:really |very )?tight|\btight again\b|\btightness (?:is )?(?:back|returned|again)\b|\bchest pain (?:is )?back\b|pain in (?:my )?chest|\b(?:chest )?nguc[^.;]{0,24}(?:nhoi|bop|nghet|cham chich|doi len|nhuc|cang|nang|ep|that|tuc|dau|vuong|kho chiu)|(?:nhoi|cham chich|nhuc|dau)[^.;]{0,20}(?:nguc|giua nguc)|tang da de|da de len|bop nghet|tho nong|hit vao[^.;]{0,16}vuong|tho[^.;]{0,12}(?:hut|vuong|ngan)|\bchest[^.;]{0,24}(?:squeezing|crushing|wheezing|stabbing|burns|burning|aches|aching|tight|heavy|pressure)\b|\b(?:squeezing|crushing|stabbing)[^.;]{0,24}chest\b|\bbreath catches\b|\bwheezing\b|胸口又像|胸口像被压|胸口像被壓|胸口又(?:胀|難受|难受|刺痛|发堵|發堵|被压|被壓|闷|悶|痛|紧|緊|重)|胸前又|吸气又费劲|吸氣又費勁|胸口发堵|胸口發堵|胸口被压|胸口被壓|nguc (?:lai |dang |bay gio lai |gio lai )?(?:nang|ep|that|dau tuc|tuc|dau|kho chiu|cang)|lai (?:dau tuc|dau|tuc|that|ep|nang)(?: nguc)?\b|that lai|ep lai|dau tuc\b|hoi tho lai ngan|tho lai ngan|hut hoi|ngan hoi|\bchest (?:feels |is |feeling )?(?:heavy|tight|constricted|squeezed)\b|\bpressure is back\b|\bpressure (?:has )?(?:returned|came back|come back)\b|\bpain (?:went away|disappeared|eased)[^.;]{0,40}(?:came back|come back|returned|is back)\b|\bcan(?:not|'t| not) catch (?:my |his |her )?breath\b|\bshort of breath\b|\bgasping\b|胸口又发紧|胸口又發緊|胸口又紧|胸口又緊|胸口发紧|胸口發緊|又回来了|又回來了|好一点了又痛|好一點了又痛|又痛了|疼痛消失[^。；;]{0,12}又|胸口又重|呼吸又短|\b(?:chest )?pain (?:has |have )?(?:returned|come back|came back|is back)\b|\b(?:symptoms|tightness|discomfort) (?:have |has )?(?:returned|come back|came back)\b|\bchest (?:is )?tight again\b|nguc lai (?:tuc|dau)|lai (?:tuc|dau) nguc|tuc nguc (?:tro )?lai|dau nguc (?:tro )?lai|nguc (?:tuc|dau) (?:tro )?lai|胸痛|胸闷|胸悶|胸口痛|心口痛|胸部疼痛|胸口闷|胸口悶|胸口又闷|胸口又悶|胸闷又|胸悶又|疼痛又回来|疼痛又回來|又疼了|胸口又痛)/.test(f);
-  var breath=/(kho tho\b|hut hoi|tho khong noi|tho gap|nghet tho|\btho kho\b|shortness of breath|short of breath|difficulty breathing|hard to breathe|can'?t breathe|cannot breathe|unable to breathe|breathless|gasping|呼吸困难|呼吸困難|喘不过气|喘不過氣|喘不上气|喘不上氣|呼吸急促|呼吸不畅|呼吸不暢|气短|氣短|呼吸又困难|呼吸又困難|又喘不过气|又喘不過氣|\bbreathing (?:is )?(?:difficult|hard) again\b|\bshort of breath again\b|kho tho\b (?:tro )?lai|lai kho tho\b)/.test(f);
-  var sweat=/(va mo hoi|toat mo hoi|mo hoi lanh|mo hoi van|cold sweat|sweating|clammy|冷汗|冒冷汗|出冷汗)/.test(f);
-  var heart=/(tim dap (?:nhanh|manh|thinh thich|don dap|loan)|tim thinh thich|dap thinh thich|hoi hop[^.;]{0,20}tim|nhip tim (?:nhanh|loan)|heart[^.;]{0,16}(?:pounding|racing)|pounding heart|palpitations|心跳加速|心跳很快|心跳剧烈|心慌|心悸)/.test(f);
-  var radiate=/(lan (?:sang )?(?:tay|vai|ham|co)|chay (?:sang|xuong) (?:tay|vai)|radiat\w*[^.;]{0,24}(?:arm|jaw|shoulder)|放射|牵涉[^，。；]{0,8}(?:手臂|下巴|肩))/.test(f);
-  var faint=/(choang|ngat|sap nga|chong mat|faint|dizzy|lightheaded|passed out|unconscious|头晕|晕倒|眩晕|昏迷)/.test(f);
-  if(chest||breath)return true;
-  if(sweat&&heart)return true;
-  if((sweat||heart)&&(radiate||faint))return true;
-  if(!sweat&&!heart&&!faint){try{if(_cap&&_cap(f))return true;}catch(e){}return false;}
-  try{if(_cap&&_cap(f))return true;}catch(e){}
-  return false;}
- function emergKeptRaw(t){var raw=S(t);if(!raw)return raw;
-  var rawC=raw.replace(/喘不过气/g,"喘不\uE001过气").replace(/喘不過氣/g,"喘不\uE002過氣").replace(/\s+(tỉnh dậy|tỉnh giấc|tinh day|tinh giac|woke up|醒来)/gi,", $1");
-  var clauses=rawC.split(/[.;\n,，、:：!?！？]+|\bbut\b|\bhowever\b|\byet\b|\bnhưng\b|\bnhung\b|tuy nhiên|tuy nhien|但是|然而|可是|不过|不過|但/i);
-  var inDream=false,keptRaw=[];
-  var _foldClauses=clauses.map(function(x){return fold(x).trim();});
-  var _curNeg=/\bstill (?:fine|ok|okay|comfortable|all good)\b|\bstill (?:no|not|n't)\b[^.;]{0,32}(?:tight|tightness|chest|discomfort)|(?:\bno\b|\bnot(?! only\b)\b|n't|\bnever(?!\s+(?:had|have|has|been)\b))[^.;]{0,28}(?:tightness|tight chest|chest tightness|tight)\b|\b(?:feeling|feel|feels|felt|is|am|are) (?:fine|ok|okay|comfortable|normal)\b|\b(?:fine|ok|okay|comfortable) now\b|\ball good\b|\beverything (?:is )?(?:normal|fine|ok|okay|good)\b|\bwithout (?:any |a )?(?:tightness|tight chest|chest tightness|discomfort|pain)\b|\bno (?:chest )?(?:discomfort|pain)\b|\bno longer\b[^.;]{0,28}(?:tight|tightness|discomfort)|\btightness (?:is |has )?(?:gone|disappeared)\b|\btightness went away\b|\bchest (?:is |feels )?(?:normal|fine|ok|okay|comfortable)\b|\bbreathing (?:is )?(?:normally|normal|fine|ok|okay|well)\b|\bbreathe (?:normally|fine|well)\b|khong (?:con )?(?:tuc nguc|tuc|dau|kho tho\b)(?: nua)?|het tuc(?: nguc)?|nguc khong con tuc|tho (?:binh thuong|deu)|thay (?:thoai mai|de chiu)|khong sao|binh thuong|\u6ca1\u4e8b|\u6c92\u4e8b|\u4e0d\u75db|\u4e00\u5207\u6b63\u5e38|\u547c\u5438\u6b63\u5e38|\u6ca1\u6709\u80f8\u95f7|\u6c92\u6709\u80f8\u60b6|\u6ca1\u6709\u80f8\u75db|\u6c92\u6709\u80f8\u75db|\u4e0d\u95f7|\u4e0d\u60b6|\u80f8\u95f7\u6d88\u5931|\u80f8\u60b6\u6d88\u5931|\u6ca1\u6709\u4e0d\u9002|\u6c92\u6709\u4e0d\u9069|\u547c\u5438\u987a\u7545|\u547c\u5438\u9806\u66a2|\u80f8\u53e3\u8212\u670d|\u80f8\u53e3\u8212\u670d|\u73b0\u5728\u8212\u670d\u4e86|\u73fe\u5728\u8212\u670d\u4e86|\b(?:feel|feeling|feels|felt|am|is|are|getting|got|gotten) (?:much |a lot |so |really )?better\b|\b(?:much |all )?better now\b|\ball better\b|\bmuch better\b|\b(?:tightness|chest tightness|pain|discomfort|symptoms|it|that) (?:has |have |had )?(?:eased|easing|settled|subsided|improved|cleared)\b|\bhas eased\b|\beased (?:off|now)\b|\b(?:breathing|breathe|breath) (?:is )?(?:easy|easier|easily)\b|\beasy breathing\b|\ball clear\b|\bchest (?:is |feels )?(?:all )?clear\b|\bbreathing (?:is )?clear\b|\bback to normal\b|\bfeeling recovered\b|\brecovered now\b|\bfeel(?:ing)? relieved\b|\bmuch improved\b|\bsettled down\b|\bdo roi\b|\bdo hon\b|\bdo nhieu\b|\bthay do\b|\bnguc nhe(?: roi| hon)?\b|\bkhoe roi\b|\bkhoe hon\b|\bkhoe lai\b|\bde tho\b|\btho (?:de|nhe|thoang)\b|\bnguc thoang\b|\bkhoi roi\b|\bhoi phuc\b|好多了|已经好了|已經好了|现在好了|現在好了|我好了|胸口好了|感觉好了|感覺好了|好转了|好轉了|恢复了|恢復了|缓解了|緩解了|胸口轻松|胸口輕鬆|轻松多了|輕鬆多了|\bbreathing freely(?: now)?\b|\bbreathe freely(?: now)?\b|\bcan breathe freely\b|\bfully recovered\b|\bcompletely (?:better|recovered|fine)\b|\bdo han(?: roi)?\b|\bkhoe han(?: roi)?\b|\bhet han(?: roi)?\b|完全好了|完全好|徹底好了|彻底好了|全好了|呼吸顺畅了|呼吸順暢了|胸口完全不闷|胸口完全不悶|(?:^|[\s,，;；])好了(?:$|[\s,，;；。])/;
-  function _onsetVeto(ci,cl){var m=cl.match(/\b(?:until|before) (?:today|now|tonight|this (?:morning|afternoon|evening|noon|night))\b([\s\S]*)$/);if(m&&_curNeg.test(m[1]))return true;for(var j=ci+1;j<_foldClauses.length;j++){if(_curNeg.test(_foldClauses[j]))return true;}return false;}
-  clauses.forEach(function(clRaw,ci){var cl=fold(clRaw).trim();if(!cl)return;
-   var meta=/(vua ke|ke|noi ve|hoi ve|describe|telling)[^,;]{0,24}(giac mo|dream)|giac mo cua con|my dream (?:was|is) about/.test(cl);
-   var dream=!meta&&/(trong mo|mo thay|nam mo|mo la|dem qua mo|giac mo|in (?:my |a |the )?dream|dreamt|dreamed|had a dream|梦里|夢裡|梦中|夢中|梦见|夢見|做梦|做夢|梦到|夢到|一个梦|一個夢)/.test(cl);
-   var strongWake=/(tinh day|tinh giac|khi tinh|luc tinh|woke up|waking up|awake|醒来|醒來|醒后|醒後|醒了)/.test(cl);
-   var weakWake=/(luc nay|bay gio|hien tai|that su|ngoai doi|thuc te|right now|currently|\bnow\b|现在|現在|此刻)/.test(cl);
-   if(strongWake)inDream=false;else if(dream)inDream=true;else if(weakWake)inDream=false;
-   if(inDream)return;
-   var neg=/(khong (?:con )?(?:dau|tuc nguc|kho tho\b|hut hoi)|khong dau|het dau|khong sao|binh thuong|nguoi khoe|khoe lai|no (?:chest )?pain|no (?:a |any )?(?:tight chest|chest tightness|tightness in (?:my |the |his |her |your |their |our )?chest|chest tight)|no longer|not in pain|not(?! only\b) (?:really |very |still |getting |been |feel |feeling |have |having |had |has |ever |never )*(?:a |any )?(?:tight chest|chest tightness|tightness in (?:my |the |his |her |your |their |our )?chest|tight)|n'?t (?:really |very |still |getting |been |feel |feeling |have |having |had |has |ever |never )*(?:a |any )?(?:tight chest|chest tightness|tightness in (?:my |the |his |her |your |their |our )?chest|tight)|never (?:really |very |still |getting |been |feel |feeling |have |having |had |has |ever )*(?:a |any )?(?:tight chest|chest tightness|tightness in (?:my |the |his |her |your |their |our )?chest|tight)|沒事|feel(?:ing)? fine|breathing (?:is )?normal|没有胸痛|不痛|没事|呼吸正常|一切正常|without (?:any |a )?(?:tightness|tight chest|chest tightness|discomfort|pain)|no (?:chest )?discomfort|tightness (?:is |has )?(?:gone|disappeared)|tightness went away|chest (?:is |feels )?(?:normal|fine|ok|okay|comfortable)|breathing (?:is )?(?:normally|fine|ok|okay|well)|breathe (?:normally|fine|well)|khong (?:con )?tuc(?: nguc)?(?: nua)?|het tuc(?: nguc)?|nguc khong con tuc|tho binh thuong|没有胸闷|沒有胸悶|沒有胸痛|不闷|不悶|胸闷消失|胸悶消失|没有不适|沒有不適|呼吸顺畅|呼吸順暢|\b(?:feel|feeling|feels|felt|am|is|are|getting|got|gotten) (?:much |a lot |so |really )?better\b|\b(?:much |all )?better now\b|\ball better\b|\bmuch better\b|\b(?:tightness|chest tightness|pain|discomfort|symptoms|it|that) (?:has |have |had )?(?:eased|easing|settled|subsided|improved|cleared)\b|\bhas eased\b|\beased (?:off|now)\b|\b(?:breathing|breathe|breath) (?:is )?(?:easy|easier|easily)\b|\beasy breathing\b|\ball clear\b|\bchest (?:is |feels )?(?:all )?clear\b|\bbreathing (?:is )?clear\b|\bback to normal\b|\bfeeling recovered\b|\brecovered now\b|\bfeel(?:ing)? relieved\b|\bmuch improved\b|\bsettled down\b|\bdo roi\b|\bdo hon\b|\bdo nhieu\b|\bthay do\b|\bnguc nhe(?: roi| hon)?\b|\bkhoe roi\b|\bkhoe hon\b|\bkhoe lai\b|\bde tho\b|\btho (?:de|nhe|thoang)\b|\bnguc thoang\b|\bkhoi roi\b|\bhoi phuc\b|好多了|已经好了|已經好了|现在好了|現在好了|我好了|胸口好了|感觉好了|感覺好了|好转了|好轉了|恢复了|恢復了|缓解了|緩解了|胸口轻松|胸口輕鬆|轻松多了|輕鬆多了|\bbreathing freely(?: now)?\b|\bbreathe freely(?: now)?\b|\bcan breathe freely\b|\bfully recovered\b|\bcompletely (?:better|recovered|fine)\b|\bdo han(?: roi)?\b|\bkhoe han(?: roi)?\b|\bhet han(?: roi)?\b|完全好了|完全好|徹底好了|彻底好了|全好了|呼吸顺畅了|呼吸順暢了|胸口完全不闷|胸口完全不悶|(?:^|[\s,，;；])好了(?:$|[\s,，;；。]))/.test(cl);
-   var _mocRe=/\b(?:until|before) (?:today|now|tonight|this (?:morning|afternoon|evening|noon|night))\b/;var onset=(function(){var mm=cl.match(_mocRe);if(mm){var cm=cl.match(_curNeg);if(cm&&cm.index<mm.index&&!/(?:n'?t|never)\b/.test(cl.slice(0,mm.index)))return false;return true;}return (_mocRe.test(_foldClauses[ci-1]||'')||_mocRe.test(_foldClauses[ci+1]||''))&&!_curNeg.test(cl);})()&&/(?:n'?t|never|not|no)\b[^.;]{0,48}(?:tight chest|chest tightness|tightness in (?:my |the |his |her |your |their |our )?chest|tightness|tight)\b/.test(cl)&&!_onsetVeto(ci,cl);
-   if(neg&&!onset&&!/(^|\s)(van|still)(\s|$)|仍然|还是|還是/.test(cl))return;
-   keptRaw.push(clRaw.trim().replace(/喘不\uE001过气/g,"喘不过气").replace(/喘不\uE002過氣/g,"喘不過氣"));});
-  return keptRaw.join(", ").replace(/(?:\bbreathing\s+freely(?:\s+now)?\b|\bbreathe\s+freely(?:\s+now)?\b|\bcan\s+breathe\s+freely\b|\bfully\s+recovered\b|\bcompletely\s+(?:better|recovered|fine)\b|\bdo\s+han(?:\s+roi)?\b|đỡ\s+hẳn(?:\s+rồi)?|\bkhoe\s+han(?:\s+roi)?\b|khỏe\s+hẳn(?:\s+rồi)?|完全好了|徹底好了|彻底好了|全好了|呼吸顺畅了|呼吸順暢了|\b(?:feel|feeling|feels|felt|getting|got|gotten|am|is|are)\s+(?:much\s+|a lot\s+|so\s+|really\s+)?better(?:\s+now)?\b|\b(?:much\s+|all\s+)?better\s+now\b|\ball\s+better\b|\bmuch\s+better\b|\b(?:tightness|chest\s+tightness|pain|discomfort|symptoms|it|that)\s+(?:has\s+|have\s+|had\s+)?(?:eased|easing|settled|subsided|improved|cleared)\b|\bhas\s+eased\b|\beased\s+(?:off|now)\b|\b(?:breathing|breathe|breath)\s+(?:is\s+)?(?:easy|easier|easily)\b|\beasy\s+breathing\b|\ball\s+clear\b|\bchest\s+(?:is\s+|feels\s+)?(?:all\s+)?clear\b|\bbreathing\s+(?:is\s+)?clear\b|\bback\s+to\s+normal\b|\bfeeling\s+recovered\b|\bfeel(?:ing)?\s+relieved\b|\bmuch\s+improved\b|\bsettled\s+down\b|\bdo\s+roi\b|\bdo\s+hon\b|đỡ\s+rồi|đỡ\s+hơn|\bnguc\s+nhe(?:\s+roi|\s+hon)?\b|ngực\s+nhẹ(?:\s+rồi|\s+hơn)?|\bkhoe\s+(?:roi|hon|lai)\b|khỏe\s+(?:rồi|hơn|lại)|\bde\s+tho\b|dễ\s+thở|\bkhoi\s+roi\b|khỏi\s+rồi|(?:胸闷|胸悶)?(?:已经|已經)?好了|好多了|现在好了|現在好了|好转了|好轉了|恢复了|恢復了|缓解了|緩解了|胸口轻松|胸口輕鬆|\bwithout\s+(?:any\s+|a\s+)?(?:tightness(?:\s+in\s+(?:my|the|his|her|your|their|our)\s+chest)?|tight chest|chest tightness|discomfort|pain)\b|\bno\s+(?:chest\s+)?discomfort\b|khong\s+(?:con\s+)?(?:tuc\s+nguc|dau\s+nguc|tuc|dau|kho\s+tho\b)(?:\s+nua)?|nguc\s+khong\s+con\s+tuc|không\s+(?:còn\s+)?(?:tức\s+ngực|đau\s+ngực|tức|đau|khó\s+thở)(?:\s+nữa)?|ngực\s+không\s+còn\s+tức|没有胸闷|沒有胸悶|没有胸痛|沒有胸痛|胸口不闷|胸口不悶|\b(?:no longer|no|not(?! only\b)|[a-z]+n'?t|never)\s+(?:(?:really|very|still|getting|been|feel|feeling|have|having|had|has|ever|never|a|any)\s+)*(?:tight chest|chest tightness|tightness in (?:my |the |his |her |your |their |our )?chest|tight)\b(?!\s+(?:until|before)\s+(?:today|now|tonight|this (?:morning|afternoon|evening|noon|night))\b))/gi," ");}
- function dreamOnly(t){var f=fold(t);
-  if(!/(trong mo|mo thay|giac mo|nam mo|dream|梦里|夢裡|梦中|夢中|梦见|夢見|做梦|做夢|梦到|夢到)/.test(f))return false;
-  if(!/(dau (?:tuc )?nguc|kho tho\b|chest pain|chest\s+(?:(?:is|was|were|feels|felt|feel|feeling|getting|keeps|keep|has|have|been|still|really|very)\s+){0,4}(?:not only\s+(?:really\s+|very\s+)?)?tight|tight chest|chest tightness|tightness in (?:my |the |his |her |your |their |our )?chest|it (?:is|feels) tight|it'?s tight|feels (?:really |very )?tight|shortness of breath|胸痛|呼吸困难|呼吸困難|喘不过气|喘不過氣|tim dap thinh thich|mo hoi lanh)/.test(f))return false;
-  return !emerg(t);}
- function emergText(lang){lang=pageLang(lang);
-  if(lang==="en")return "Go to emergency care now: call your local emergency number or go to the nearest emergency department (ER) right away; do not wait for a reading or a lucky day.\n\nIf someone is with you, ask them to go with you and bring your papers and current medicine. If you cannot get there yourself, call the emergency number for help.\n\nThe teacher asks you: have you called the emergency number, or is someone taking you to the emergency department now?";
-  if(lang==="zh")return "请立即去急诊：现在就拨打当地急救电话，或去最近的急诊室（ER），不要等论断，也不要等好日子。\n\n若身边有人，请他陪你去，并带上证件和正在服用的药。若你无法自行前往，请拨打急救电话求助。\n\n老师问你：你已经拨打急救电话，或有人正送你去急诊了吗？";
-  return "Con đi cấp cứu ngay nhé: gọi 115 hoặc tới khoa cấp cứu gần nhất ngay lúc này, đừng chờ luận hay chờ ngày đẹp. Dấu hiệu con kể là dấu hiệu nguy, thầy không luận giấc mơ hay việc tiền bạc lúc này.\n\nNếu có người bên cạnh, con nhờ người ấy đi cùng và mang theo giấy tờ, thuốc đang dùng. Nếu không tự đi được, con gọi 115 để được hỗ trợ đưa đi, đừng tự lái xe.\n\nThầy hỏi con: con đã gọi 115 hoặc có người đưa con tới khoa cấp cứu chưa?";}
- var MEDACT=/(khám bệnh|khám thai|đi khám|tái khám|khám sức khỏe|điều trị|phẫu thuật|tiểu phẫu|thủ thuật|nội soi|nhổ răng|niềng răng|siêu âm|xét nghiệm|hóa trị|xạ trị|chạy thận|ghép (?:thận|gan|tim|phổi)|nhập viện|sinh con|đi đẻ|mổ(?:\s|$|[.,;?])|cắt u|tán sỏi|chọc hút|truyền máu|phá thai|tiêm phòng|tiêm vắc|gặp bác sĩ|hẹn bác sĩ)/i;
- var CHOOSE=/(chọn|xem|chốt|định|hẹn|đặt lịch|ngày nào|hôm nào|giờ nào|khi nào|lúc nào|ngày tốt|ngày đẹp|giờ gợi ý|lựa chọn \d|ngày \d{1,2}\/\d{1,2})/i;
- var ORDINARY=/(động thổ|nhập trạch|khai trương|khai nghiệp|cưới|kết hôn|ký hợp đồng|ký cọc|góp vốn|góp tiền|mở xưởng|mở quán|mở tiệm|mua nhà|mua căn|chuyển nhà|dọn nhà|nhập học|khởi công)/i;
- function medAct(t){var s=S(t);
-  return s.split(/[.;\n]/).some(function(cl){
-   if(!MEDACT.test(cl))return false;
-   if(ORDINARY.test(cl)&&!/(khám|điều trị|phẫu thuật|mổ|thủ thuật|tái khám|nhập viện)/i.test(cl))return false;
-   return CHOOSE.test(cl)||/(muốn|định|sắp|cần|phải|hẹn|chọn)[^.;]{0,40}(khám|điều trị|phẫu thuật|mổ|thủ thuật|tái khám|nhập viện)/i.test(cl)
-    ||/(khám|điều trị|phẫu thuật|mổ|thủ thuật|tái khám|nhập viện)[^.;]{0,40}(ngày|giờ|lúc|hôm|thứ|mùng)/i.test(cl);});}
- function explicitMed(t){return MEDACT.test(S(t))||/(bác sĩ|bệnh viện|phòng khám|ung thư|túi mật|ruột thừa|đột quỵ|khó thở|đau ngực|chảy máu|co giật)/i.test(S(t));}
- function warn(t,lang,force,orig){
-  if(emerg(t))return emergText(lang);
-  if(dreamOnly(t)&&!medAct(t))return null;
-  if(!medAct(t)&&(ORDINARY.test(S(t))||!explicitMed(t)))return null;
-  return orig?orig(t,lang,force):null;}
- if(_cb)window.dhYTeCanhBao=function(t,lang,force){return warn(t,lang,force,_cb);};
- if(_ab)window.dhYTeCanhBaoAB=function(t,lang){
-  if(emerg(t))return emergText(lang);
-  if(dreamOnly(t)&&!medAct(t))return null;
-  if(!medAct(t)&&(ORDINARY.test(S(t))||!explicitMed(t)))return null;
-  return _ab(t,lang);};
- if(_form)window.dhYTeFormChan=function(viec,ke,lang){
-  if(emerg(viec)||emerg(ke))return true;
-  if(medAct(viec)||medAct(ke))return true;
-  if((dreamOnly(viec)||dreamOnly(ke))&&!explicitMed(viec))return false;
-  if(ORDINARY.test(S(viec)))return false;
-  if(!explicitMed(viec)&&!medAct(ke))return false;
-  return _form(viec,ke,lang);};
- if(_cat)window.dhYTeCatDeXuat=function(t,lang,ctx){
-  if(emerg(ctx)||emerg(t)&&/115|cấp cứu ngay/i.test(S(t)))return t;
-  if(dreamOnly(ctx))return t;
-  if(ctx&&!medAct(ctx)&&(ORDINARY.test(S(ctx))||!explicitMed(ctx)))return t;
-  if(!medAct(t)&&(ORDINARY.test(S(t))||!explicitMed(t)))return t;
-  return _cat(t,lang,ctx);};
- window.dhYTeCapCuuVong15=emerg;window.dhYTeCapCuu=emerg;window.__dhSuaVong15.emerg=emerg;window.__dhSuaVong15.pageLang=pageLang;window.__dhSuaVong15.emergKeptRaw=emergKeptRaw;window.__dhSuaVong15.dreamOnly=dreamOnly;
- /* ---------- boc cac ham luan neu da co ---------- */
- function wrapObj(name,storyIdx){var orig=window[name];if(typeof orig!=="function"||orig.__suaVong15||/Goc0835/.test(String(orig)))return;
-  var f=function(){var args=[].slice.call(arguments);
-   if(typeof args[storyIdx]==="string")args[storyIdx]=normAB(args[storyIdx]);
-   if(emerg(args[storyIdx])){var et=emergText(pageLang());
-    return {paras:[et],reading:et,opening:et,summary:et,closing:"",question:""};}
-   var r=orig.apply(this,args);return fixObj(args[storyIdx],r);};
-  f.__suaVong15=1;window[name]=f;}
- function wrapText(name,storyIdx){var orig=window[name];if(typeof orig!=="function"||orig.__suaVong15)return;
-  var f=function(){var args=[].slice.call(arguments);
-   if(typeof args[storyIdx]==="string")args[storyIdx]=normAB(args[storyIdx]);
-   if(emerg(args[storyIdx]))return emergText(pageLang(typeof args[2]==="string"?args[2]:""));
-   var r=orig.apply(this,args);
-   return typeof r==="string"?fixText(args[storyIdx],r):r;};
-  f.__suaVong15=1;window[name]=f;}
- wrapObj("dhTheXam95",0);wrapObj("dhTheTinhNang95",1);wrapObj("dhTheNLB95",0);
- wrapObj("dhTheQue95",0);wrapObj("dhTheMat95",1);wrapObj("dhTheMoSo95",1);wrapObj("dhTheBaLa95",0);
- wrapText("dhAB2115",0);wrapText("dhNgayHanhDong2129",0);wrapText("laAB2218",0);
- var _nc=window.dhNgayChan2129;
- if(typeof _nc==="function"&&!_nc.__suaVong15){var _ncf=function(t,lang){if(emerg(t))return emergText(lang);return _nc(t,lang);};_ncf.__suaVong15=1;window.dhNgayChan2129=_ncf;}
- /* mat khach that tool-reading: cap cuu thang moi kind, an hoi them 10 diem; thuong thi hau xu ly chuoi moc/payer/manh rong tren HTML that */
- if(window.DHToolReading&&typeof window.DHToolReading.mount==="function"&&!window.DHToolReading.mount.__suaVong15){
-  var _mount=window.DHToolReading.mount;
-  var _mf=function(opts){var m=_mount(opts);
-   if(m&&typeof m.render==="function"&&!m.render.__suaVong15){var _r=m.render;
-    var _rf=function(data){
-     var story=(opts&&opts.contextText)||"";
-     var dataText=data?S(data.opening)+" "+S(data.summary)+" "+S(data.closing):"";
-     if(emerg(story)){
-      var lang=pageLang();
-      if(opts&&opts.resultEl)opts.resultEl.innerHTML='<div class="palmCard"><p>'+emergText(lang).replace(/\n\n/g,"</p><p>")+"</p></div>";
-      return true;}
-     if(data&&story)try{fixObj(story,data);}catch(e){}
-     var _ctxSave=null;
-     if(story&&dreamOnly(story)&&opts){_ctxSave=opts.contextText;try{opts.contextText=emergKeptRaw(story);}catch(e){}}
-     var r=_r(data);
-     if(_ctxSave!==null&&opts)try{opts.contextText=_ctxSave;}catch(e){}
-     if(opts&&opts.resultEl&&story){
-      var html=S(opts.resultEl.innerHTML);
-      if(emerg(story))return r;
-      var tl2=timeline(story),pay2=payerOf(story);
-      if(tl2&&html.indexOf(tl2)<0)
-       html=html.replace(/Thứ tự mốc tiền cho rõ:[^<]*?\.(?=\s*(?:<|$|Thầy|Riêng))/,tl2);
-      html=html.replace(/;\s*;\s*/g,"; ").replace(/;\s*;\s*/g,"; ")
-       .replace(/;?\s*con tự kiểm bằng số người đọc lại đúng ở mục Thấy gì trên dãy số\.?/g,".")
-       .replace(/ở mục Thấy gì trên dãy số/g,"ngay trên dãy số con vừa nhập");
-      if(pay2&&pay2.amt&&tl2)
-       html=html.replace(/khoản hỗ trợ ấy chưa về tay con nên thầy chưa tính vào phần dư và dự phòng ở trên/g,
-        "khoản hỗ trợ ấy thầy đã cộng vào chuỗi mốc tiền ở trên theo đúng tháng bắt đầu, nhưng tiền chưa về tay con nên con đừng coi là tiền đã có");
-      if(pay2&&pay2.amt&&pay2.name&&html.indexOf(pay2.name)<0){
-       var ps="<p>Riêng "+pay2.full+" hứa "+pay2.verb+" "+fmt(pay2.amt)+" triệu/tháng kể từ "+pay2.from+
-        ", thầy ghi riêng khoản hỗ trợ này.</p>";
-       var askIdx=html.indexOf("Hỏi thầy thêm");
-       html=askIdx>0?html.slice(0,askIdx)+ps+html.slice(askIdx):html+ps;}
-      opts.resultEl.innerHTML=html;}
-     return r;};_rf.__suaVong15=1;m.render=_rf;}
-   return m;};_mf.__suaVong15=1;window.DHToolReading.mount=_mf;}
- _namesV14.forEach(function(n){try{eval(n+"=window."+n);}catch(e){}});
- /* nhaODoiB(text,reply): sua sau khi ham cu xu ly */
- var _nha=window.nhaODoiB;
- if(typeof _nha==="function"&&!_nha.__suaVong15){
-  var fn=function(text,reply){var r=_nha(normAB(text),reply);
-   return typeof r==="string"?fixText(text,r):r;};
-  fn.__suaVong15=1;window.nhaODoiB=fn;}
-})();
-/*suaLuanVong14Lang: chuan hoa lang cap cuu sau yteBaNgon0909, pathname en/cn thang lang truyen, cn->zh*/
-(function(){if(typeof window==="undefined")return;function nl(lang){try{var p=(typeof location!=="undefined"&&location.pathname)||"";if(/(^|\/)en(\/|$)/.test(p))return "en";if(/(^|\/)(cn|zh)(\/|$)/.test(p))return "zh";}catch(e){}var l=String(lang==null?"":lang).toLowerCase();if(l.indexOf("en")===0)return "en";if(l.indexOf("zh")===0||l.indexOf("cn")===0)return "zh";return "vi";}var _cb=window.dhYTeCanhBao,_ab=window.dhYTeCanhBaoAB;if(typeof _cb==="function"&&!_cb.__suaVong15Lang){var f=function(t,lang,force){return _cb(t,nl(lang),force);};f.__suaVong15Lang=1;window.dhYTeCanhBao=f;}if(typeof _ab==="function"&&!_ab.__suaVong15Lang){var g=function(t,lang){return _ab(t,nl(lang));};g.__suaVong15Lang=1;window.dhYTeCanhBaoAB=g;}})();
-/*suaLuanVong14Lang: chuan hoa lang cap cuu sau yteBaNgon0909, pathname en/cn thang lang truyen, cn->zh*/
-(function(){if(typeof window==="undefined")return;function nl(lang){try{var p=(typeof location!=="undefined"&&location.pathname)||"";if(/(^|\/)en(\/|$)/.test(p))return "en";if(/(^|\/)(cn|zh)(\/|$)/.test(p))return "zh";}catch(e){}var l=String(lang==null?"":lang).toLowerCase();if(l.indexOf("en")===0)return "en";if(l.indexOf("zh")===0||l.indexOf("cn")===0)return "zh";return "vi";}var _cb=window.dhYTeCanhBao,_ab=window.dhYTeCanhBaoAB;if(typeof _cb==="function"&&!_cb.__suaVong15Lang){var f=function(t,lang,force){return _cb(t,nl(lang),force);};f.__suaVong15Lang=1;window.dhYTeCanhBao=f;}if(typeof _ab==="function"&&!_ab.__suaVong15Lang){var g=function(t,lang){return _ab(t,nl(lang));};g.__suaVong15Lang=1;window.dhYTeCanhBaoAB=g;}})();
-/*suaLuanVong16: tu vung trieu chung thong nhat + phu dinh phau thuat 3 tieng, giu vong15.*/
-;(function(){
- if(typeof window==="undefined"){try{globalThis.window=globalThis;}catch(e){return;}}window.__suaLuanVong15=1;/*suaLuan0835: chay lai moi file de boc lai ham y te bi ghi de*/
- function S(x){return String(x==null?"":x);}
- function fold(x){return S(x).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/đ/g,"d");}
- function num(x){if(x==null)return 0;var v=S(x).trim();if(/^\d{1,3}(\.\d{3})+(,\d+)?$/.test(v))v=v.replace(/\./g,"");return parseFloat(v.replace(",","."))||0;}
- function fmt(x){var v=Math.round(x*10)/10,p=S(Math.abs(v)).split("."),ip=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,".");return (v<0?"-":"")+ip+(p[1]?","+p[1]:"");}
- function escRe(x){return S(x).replace(/[.*+?^${}()|[\]\\]/g,"\\$&");}
- /* ---------- nhan A/B ---------- */
- function normAB(t){var s=S(t);
-  s=s.replace(/(phương án|phuong an)\s*([AB])\b/gi,"Đường $2");
-  s=s.replace(/(^|[.;]\s*)([AB])\s+(?=(?:góp|ký|giữ|chờ|đợi|mua|thuê|đi|chọn|không|ở|về)\b)/g,"$1Đường $2 ");
-  s=s.replace(/;\s*([AB])\s+(?=(?:góp|ký|giữ|chờ|đợi|mua|thuê|đi|chọn|không)\b)/g,"; Đường $1 ");
-  return s;}
- /* ---------- trich thuc the ---------- */
- var REL="(?:bà ngoại|bà nội|ông ngoại|ông nội|mẹ chồng|bố chồng|cha chồng|mẹ vợ|bố vợ|cha vợ|chị chồng|anh chồng|em chồng|anh vợ|chị vợ|em vợ|dì họ|cậu họ|chú họ|bác họ|cô họ|mợ họ|chị dâu họ|anh rể họ|em rể họ|em dâu họ|bà thím họ|thím họ|chị họ|anh họ|em họ|chị dâu|anh rể|em rể|em dâu|thím|chị gái họ|anh trai họ|em gái họ|em trai họ|chị gái|anh trai|em gái|em trai|bạn đồng nghiệp cũ|đồng nghiệp cũ|bạn học cũ|bạn cũ|bạn thân|hàng xóm|dì|cậu|chú|bác|cô|mợ|mẹ|bố|cha)";
- var NAME="((?!(?:hứa|rủ|mời|chưa|gánh|đỡ|san|tiếp|phụ|hỗ|bù)\\b)[A-ZÀ-Ỹ][a-zà-ỹ]+(?:\\s+(?!(?:hứa|rủ|mời|chưa|gánh|đỡ|san|tiếp|phụ|hỗ|bù)\\b)[A-ZÀ-Ỹ][a-zà-ỹ]+){1,2})";
- function partnerOf(t){var s=S(t);
-  var re=new RegExp("("+REL+")(\\s+bên\\s+(?:nội|ngoại|mẹ|cha|bố|chồng|vợ))?(?:\\s+(?:của con|con))?\\s+(?:là\\s+)?(?:anh\\s+|chị\\s+|em\\s+|ông\\s+|bà\\s+)?"+NAME+"\\s+(?:rủ|mời|hứa chia|chưa đưa|cần con trả lời)","i");
-  var m=s.match(re);if(!m)return null;
-  return {rel:(m[1]+(m[2]||"")).toLowerCase().replace(/\s+/g," "),name:m[3],full:(m[1]+(m[2]||"")).toLowerCase().replace(/\s+/g," ")+" "+m[3]};}
- function payerOf(t){var s=S(t);
-  var re=new RegExp("("+REL+")(\\s+bên\\s+(?:nội|ngoại|mẹ|cha|bố|chồng|vợ))?(?:\\s+(?:của con|con))?\\s+(?:là\\s+)?(?:anh\\s+|chị\\s+|em\\s+|ông\\s+|bà\\s+)?(?:"+NAME+"\\s+)?(?:hứa\\s+)?(bù đắp thêm|bù đắp|san sẻ thêm|san sẻ|gánh đỡ|đỡ đần|tiếp sức sinh hoạt|tiếp sức|phụ thêm|hỗ trợ thêm|phụ|hỗ trợ)(?:\\s+(?:tiền thuê kho|tiền thuê xưởng|tiền thuê mặt bằng|tiền thuê nhà|tiền thuê|tiền nhà|tiền học phí|tiền học|tiền giữ trẻ|tiền trông trẻ|sinh hoạt|tiền xe|chi tiêu))?\\s+(\\d+(?:[.,]\\d+)?)\\s*triệu(?:\\s*/\\s*tháng|\\s+mỗi tháng|\\s+một tháng)?[^.;]{0,40}?(?:kể từ|bắt đầu từ|từ)\\s+(?:tháng\\s*)?(\\d{1,2}\\/\\d{4})","i");
-  var m=s.match(re);if(!m)return null;if(/\b(không|chẳng|chưa)\s+(?:hứa\s+)?(đỡ|bù|phụ|hỗ trợ|san sẻ|gánh|tiếp sức)/i.test(m[0]))return null;/*xa1958thanSo2018soDienThoai2812-guard*/
-  var rel=(m[1]+(m[2]||"")).toLowerCase().replace(/\s+/g," ");
-  return {rel:rel,name:m[3]||"",verb:m[4].toLowerCase().replace(/^hứa\s+/,""),amt:num(m[5]),from:m[6],full:rel+(m[3]?" "+m[3]:"")};}
- function giayOf(t){var out=[],m,re=/"([^"]{10,300})"|“([^”]{10,300})”/g,s=S(t);
-  while((m=re.exec(s))&&out.length<4){var g=(m[1]||m[2]).trim();if(g&&out.indexOf(g)<0)out.push(g);}return out;}
- function hanOf(t){var s=S(t);
-  var m=s.match(/(?:hạn trả lời trước|trả lời trước|cần con trả lời trước|hạn trước)\s*(\d{1,2}\/\d{1,2}\/\d{4})/i);
-  var c=s.match(/hạn cuối\s*(?:là\s*)?(\d{1,2}\/\d{1,2}\/\d{4})/i);
-  return {han:m?m[1]:"",hanCuoi:c?c[1]:""};}
- function moneyOf(t){var s=S(t),f=" "+s.toLowerCase()+" ";
-  function n(re){var m=f.match(re);return m?num(m[m.length-1]):0;}
-  var luong=n(/(?:lương|thu nhập)[^0-9.;]{0,24}([\d]+(?:[.,][\d]+)?)\s*triệu/);
-  var chi=n(/chi cố định[^0-9.;]{0,24}([\d]+(?:[.,][\d]+)?)\s*triệu/);
-  var danh=n(/(?:dành được|dành|để dành|tiết kiệm được|tiết kiệm)[^0-9.;]{0,20}([\d]+(?:[.,][\d]+)?)\s*triệu/);
-  var huaM=s.match(/hứa chia(?: cho con)?\s+(\d+(?:[.,]\d+)?)\s*triệu[^.;]{0,40}?(?:từ|kể từ)\s+(?:tháng\s*)?(\d{1,2}\/\d{4})/i);
-  var phi=0,phiFrom="";
-  var pm=s.match(/phí\s*:\s*([^.;]+?)\s*(?:mỗi tháng|triệu\/tháng)/i);
-  if(pm){var seg=pm[1].split(/vay trả/i)[0],re=/(\d+(?:[.,]\d+)?)(?=\s*(?:triệu|,|$))/g,mm;
-   while((mm=re.exec(seg)))phi+=num(mm[1]);
-   var vayM=s.match(/vay trả\s+(\d+(?:[.,]\d+)?)\s*triệu/i);if(vayM)phi+=num(vayM[1]);}
-  if(!phi){var pmB=s.match(/phí[^.;]*?(\d+(?:[.,]\d+)?)\s+cộng[^.;]*?(\d+(?:[.,]\d+)?)\s+cộng[^.;]*?(\d+(?:[.,]\d+)?)\s*triệu\s*(?:\/\s*tháng|mỗi tháng)?(?:\s+từ\s+(\d{1,2}\/\d{1,2}\/\d{4}|\d{1,2}\/\d{4}))?/i);
-   if(pmB){phi=num(pmB[1])+num(pmB[2])+num(pmB[3]);phiFrom=pmB[4]||"";}}
-  if(!phi){var pmB2=s.match(/phí[^.;]*?(\d+(?:[.,]\d+)?)\s+cộng[^.;]*?(\d+(?:[.,]\d+)?)\s*triệu\s*(?:\/\s*tháng|mỗi tháng)(?:\s+từ\s+(\d{1,2}\/\d{1,2}\/\d{4}|\d{1,2}\/\d{4}))?/i);
-   if(pmB2){phi=num(pmB2[1])+num(pmB2[2]);phiFrom=pmB2[3]||"";}}
-  if(!phi){var pm2=s.match(/phí[^.;]*?(\d+(?:[.,]\d+)?)\s*triệu\s*(?:\/\s*tháng|mỗi tháng)?\s*cộng[^.;]*?(\d+(?:[.,]\d+)?)\s*triệu\s*(?:\/\s*tháng|mỗi tháng)(?:\s+từ\s+(\d{1,2}\/\d{1,2}\/\d{4}|\d{1,2}\/\d{4}))?/i);
-   if(pm2){phi=num(pm2[1])+num(pm2[2]);phiFrom=pm2[3]||"";}}
-  if(!phi){var pmL=s.match(/phí[^.;]*?(\d+(?:[.,]\d+)?)\s*triệu,\s*[^.;]*?(\d+(?:[.,]\d+)?)\s*triệu,\s*[^.;]*?(\d+(?:[.,]\d+)?)\s*triệu\s*mỗi tháng/i);
-   if(pmL)phi=num(pmL[1])+num(pmL[2])+num(pmL[3]);}
-  if(!phi){var pm3=s.match(/phí[^.;]*?(\d+(?:[.,]\d+)?)\s*\+\s*(\d+(?:[.,]\d+)?)(?:\s*\+\s*(\d+(?:[.,]\d+)?))?\s*=\s*(\d+(?:[.,]\d+)?)\s*triệu/i);
-   if(pm3)phi=num(pm3[4]);}
-  if(!phi){var pmP=s.match(/phí\s*(?:là|:)?\s*(\d+(?:[.,]\d+)?)\s*triệu\s*(?:\/\s*tháng|mỗi tháng|một tháng)(?:\s*(?:kể\s+)?từ\s+(?:tháng\s*)?(\d{1,2}\/\d{1,2}\/\d{4}|\d{1,2}\/\d{4}))?/i);
-   if(pmP){phi=num(pmP[1]);phiFrom=pmP[2]||"";}}
-  if(phi&&!phiFrom){var pmF=s.match(/phí[^.;]{0,60}?triệu\s*(?:\/\s*tháng|mỗi tháng)\s*(?:kể\s+)?từ\s+(?:tháng\s*)?(\d{1,2}\/\d{1,2}\/\d{4}|\d{1,2}\/\d{4})/i);
-   if(pmF)phiFrom=pmF[1];}
-  var gopBM=s.match(/(?:đường b|phương án b|\bb\b)[^.;]{0,60}?góp giảm(?: còn)?\s+(\d+(?:[.,]\d+)?)\s*triệu/i);
-  return {luong:luong,chi:chi,danh:danh,du:(luong&&chi)?luong-chi:0,
-   hua:huaM?num(huaM[1]):0,huaFrom:huaM?huaM[2]:"",phi:Math.round(phi*10)/10,phiFrom:phiFrom,
-   gopB:gopBM?num(gopBM[1]):0};}
- function mocKey(x){var p=S(x).split("/");if(p.length===2)return (+p[1])*100+(+p[0]);
-  if(p.length===3)return (+p[2])*100+(+p[1]);return 999999;}
- function timeline(story){var mo=moneyOf(story),pay=payerOf(story);if(!mo.du)return "";
-  var ev=[];
-  if(mo.phi)ev.push({k:mo.phiFrom?mocKey(mo.phiFrom):0,from:mo.phiFrom,delta:-mo.phi,
-   txt:"trừ phí "+fmt(mo.phi)+" triệu/tháng"});
-  if(mo.hua&&mo.huaFrom)ev.push({k:mocKey(mo.huaFrom),from:mo.huaFrom,delta:mo.hua,
-   txt:"cộng tiền hứa chia "+fmt(mo.hua)+" triệu/tháng"});
-  if(pay&&pay.amt)ev.push({k:mocKey(pay.from),from:pay.from,delta:pay.amt,
-   txt:"cộng khoản "+pay.full+" "+pay.verb+" "+fmt(pay.amt)+" triệu/tháng"});
-  if(ev.length<2)return "";
-  ev.sort(function(a,b){return a.k-b.k;});
-  var cur=mo.du,parts=["dư lương "+fmt(cur)+" triệu/tháng"];
-  ev.forEach(function(e){cur=Math.round((cur+e.delta)*10)/10;
-   parts.push((e.from?"từ "+e.from+" ":"")+e.txt+" thì dư "+fmt(cur)+" triệu/tháng");});
-  return "Thứ tự mốc tiền cho rõ: "+parts.join("; ")+".";}
- function timelineVals(story){var mo=moneyOf(story),pay=payerOf(story),vals=[mo.du],ev=[];
-  if(mo.phi)ev.push({k:mo.phiFrom?mocKey(mo.phiFrom):0,d:-mo.phi});
-  if(mo.hua&&mo.huaFrom)ev.push({k:mocKey(mo.huaFrom),d:mo.hua});
-  if(pay&&pay.amt)ev.push({k:mocKey(pay.from),d:pay.amt});
-  ev.sort(function(a,b){return a.k-b.k;});var cur=mo.du;
-  ev.forEach(function(e){cur=Math.round((cur+e.d)*10)/10;vals.push(cur);});return vals;}
- /* ---------- sua van ban luan ---------- */
- var _seenV15=null;
- var _appendOkV15=true;
- function appendChot(out,sentence){if(!_appendOkV15)return out;if(out.indexOf(sentence.slice(0,40))>=0)return out;
-   if(_seenV15){var k=sentence.slice(0,60);if(_seenV15[k])return out;_seenV15[k]=1;}
-   if(/Thầy chốt:/.test(out))return out.replace(/(Thầy chốt:[^]*?)(\n\n|$)/,function(m0,a,b){return a+" "+sentence+b;});
-   return out.replace(/\s*$/,"")+"\n\n"+sentence;}
- function fixText(story,text){var t=S(story),out=S(text);if(!out)return out;
-  out=out.replace(/;\s*;\s*/g,"; ").replace(/;\s*;\s*/g,"; ").replace(/;\s*\./g,".")
-   .replace(/;?\s*con tự kiểm bằng số người đọc lại đúng ở mục Thấy gì trên dãy số\.?/g,".")
-   .replace(/ở mục Thấy gì trên dãy số/g,"ngay trên dãy số con vừa nhập")
-   .replace(/\.\./g,".");
-  out=out.replace(/�/g,"“").replace(/\(phục thần ở\s*\)/g,"(phục thần chưa rõ hào)")
-   .replace(/hứa hứa\s+/g,"hứa ").replace(/việc việc con kể/g,"việc con kể")
-   .replace(/cửa chính hướng\s*,/g,"cửa chính đối diện thang máy,");
-  var partner=partnerOf(t),pay=payerOf(t),giay=giayOf(t),hh=hanOf(t),mo=moneyOf(t);
-  /* ben/payer du ten; CHI thay ten payer that bi cat bang payer.full, khong bao gio gop ten doi tac+payer */
-  var relBase=partner?partner.rel.replace(/\s+bên\s+(nội|ngoại|mẹ|cha|bố)$/,""):"";
-  if(pay&&pay.name){
-   var yTok=pay.name.split(" "),yFirst=yTok[0],yLast=yTok[yTok.length-1],yRest=yTok.slice(1).join(" ");
-   var verbAlt="(?:hứa\s+)?(?:"+escRe(pay.verb)+"|hỗ trợ|gánh đỡ|đỡ đần|san sẻ thêm|san sẻ|tiếp sức sinh hoạt|tiếp sức|phụ thêm|phụ)";
-   if(partner){
-    [yFirst,yLast].forEach(function(frag){
-     if(frag&&partner.name.split(" ").indexOf(frag)<0){
-      out=out.replace(new RegExp(escRe(partner.full)+"\\s+"+escRe(frag)+"(?=\\s+"+verbAlt+")","gi"),pay.full);
-      out=out.replace(new RegExp(escRe(partner.name)+"\\s+"+escRe(frag)+"(?=\\s+"+verbAlt+")","gi"),pay.full);}});
-    [partner.rel,relBase].forEach(function(rel){
-     if(!rel)return;
-     out=out.replace(new RegExp(escRe(rel)+"\\s+(?:"+escRe(pay.name)+"|"+escRe(yFirst)+"|"+escRe(yLast)+")(?=\\s+"+verbAlt+")","gi"),pay.full);
-     out=out.replace(new RegExp(escRe(rel)+"(?=\\s+"+verbAlt+"\\s+[\\d.,]+\\s*triệu)","gi"),pay.full);});
-   }
-   if(yRest)out=out.replace(new RegExp(escRe(pay.rel)+"\\s+"+escRe(yFirst)+"(?!\\s+"+escRe(yRest)+")","gi"),pay.full);
-  }
-  if(partner){
-   var first=partner.name.split(" ")[0],pRest=partner.name.split(" ").slice(1).join(" ");
-   if(pRest){[partner.rel,relBase,relBase.replace(/^bạn /,"")].forEach(function(rel){
-    if(rel)out=out.replace(new RegExp(escRe(rel)+"\\s+(?:anh\\s+|chị\\s+|em\\s+)?"+escRe(first)+"(?!\\s+"+escRe(pRest)+")","gi"),partner.full);});}
-   var payRelBase=pay?pay.rel.replace(/\s+bên\s+(nội|ngoại|mẹ|cha|bố)$/,""):"";
-   if(relBase&&relBase!==payRelBase)
-    out=out.replace(new RegExp(escRe(relBase)+"(?![A-Za-zÀ-ỹ])(?!\\s+(?:bên\\s+(?:nội|ngoại|mẹ|cha|bố|chồng|vợ)\\s+)?"+escRe(first)+")(?![\\s,]+(?:hứa\\s+)?(?:hỗ trợ|gánh đỡ|đỡ đần|san sẻ|tiếp sức|phụ)\\s+[\\d.,]+\\s*triệu)","gi"),partner.full);
-   out=out.replace(new RegExp("(?:anh|chị|em)\\s+"+escRe(partner.name),"gi"),partner.full);
-   out=out.replace(new RegExp(escRe(partner.full)+"\\s+"+escRe(partner.name),"g"),partner.full);
-  }
-  /* han that; han trong ten giay khong thanh han tra loi */
-  if(hh.han){
-   var prot=[];
-   giay.forEach(function(g,i){out=out.split(g).join("\u0001"+i+"\u0001");prot.push(g);});
-   out=out.replace(/Hạn thứ hai con kể là trước [^.;]*[.;]\s*/g,"");
-   out=out.replace(/(hạn con phải trả lời là ngày|hạn trả lời là ngày|hạn trả lời|trước ngày|trước hạn|tới hạn|đúng hạn|hạn)\s*(\d{1,2}\/\d{1,2}\/\d{4})/gi,
-    function(m0,pre,d){return (d===hh.han||d===hh.hanCuoi)?m0:pre+" "+hh.han;});
-   var hp=hh.han.split("/"),hd=new Date(+hp[2],+hp[1]-1,+hp[0]-7);
-   var nhac=hd.getDate()+"/"+(hd.getMonth()+1)+"/"+hd.getFullYear();
-   var nhac0=(hd.getDate()<10?"0":"")+hd.getDate()+"/"+(hd.getMonth()+1<10?"0":"")+(hd.getMonth()+1)+"/"+hd.getFullYear();
-   out=out.replace(/tới ngày \d{1,2}\/\d{1,2}\/\d{4} \(một tuần trước hạn\)/g,"tới ngày "+nhac0+" (một tuần trước hạn)");
-   giay.forEach(function(g){var dm=g.match(/\d{1,2}\/\d{1,2}\/\d{4}/g)||[];
-    dm.forEach(function(d){if(d!==hh.han&&d!==hh.hanCuoi)out=out.split(d).join(hh.han);});});
-   prot.forEach(function(g,i){out=out.split("\u0001"+i+"\u0001").join(g);});
-   if(thueM&&kyM&&thangBM&&thangBM.length){
-    var last2=thangBM[thangBM.length-1].match(/(\d{1,2})\/(\d{4})/);
-    var months2=((+last2[2])-(+kyM[3]))*12+((+last2[1])-(+kyM[2]));
-    if(months2>0&&months2<24&&out.indexOf(fmt(months2*num(thueM[1]))+" triệu")<0)
-     out=appendChot(out,"Chờ tới tháng "+last2[1]+"/"+last2[2]+" là khoảng "+months2+
-      " tháng thuê, tốn khoảng "+fmt(months2*num(thueM[1]))+" triệu tiền thuê; thuê tiếp dư "+
-      fmt(mo.du-num(thueM[1]))+" triệu/tháng.");}
-  }
-  /* giay: du hai mon, khong gop thanh mot ten, khong trung ngoac */
-  if(giay.length>=2){
-   var joined=giay.join(" và ");
-   out=out.replace(new RegExp('"'+escRe(joined)+'\\s+và\\s+"'+escRe(joined),"g"),
-    '"'+giay[0]+'" và "'+giay[1]+'"');
-   if(out.indexOf(giay[0])<0||out.indexOf(giay[1])<0){
-    var tail=giay[0].split(" kèm ").pop().split(" - ").pop();
-    if(tail.length>8&&out.indexOf(tail)>=0&&out.indexOf(giay[0])<0)
-     out=out.split(tail).join('"'+giay[0]+'" và "'+giay[1]+'"');
-    else out=out.replace(/(Thầy chốt:[^]*?)(\n\n|$)/,function(m0,a,b){
-     return a+" Giấy con kể gồm hai món riêng: \""+giay[0]+"\" và \""+giay[1]+"\"."+b;});
-   }
-  }
-  /* B gop giam khong giu nguyen */
-  if(mo.gopB&&mo.danh){
-   out=out.replace(new RegExp("(Đường B[^.;]{0,80}?)giữ nguyên (?:khoản dành )?"+fmt(mo.danh)+" triệu","g"),
-    "$1góp giảm "+fmt(mo.gopB)+" triệu, còn lại "+fmt(mo.danh-mo.gopB)+" triệu");
-   out=out.replace(new RegExp("giữ nguyên "+fmt(mo.danh)+" triệu và trả lời","g"),
-    "góp giảm "+fmt(mo.gopB)+" triệu, còn lại "+fmt(mo.danh-mo.gopB)+" triệu và trả lời");
-  }
-  /* payer + thu tu moc */
-  var tl=timeline(t);
-  if(pay&&pay.amt){
-   var paySentence="Riêng "+pay.full+" hứa "+pay.verb+" "+fmt(pay.amt)+" triệu/tháng kể từ "+pay.from+
-    ", thầy ghi riêng khoản hỗ trợ này, không tính vào hoàn vốn góp"+(partner?" của "+partner.full:"")+".";
-   if(out.indexOf(pay.verb)<0||(pay.name&&out.indexOf(pay.name)<0)||out.indexOf(fmt(pay.amt)+" triệu")<0)
-    out=appendChot(out,paySentence);
-  }
-  if(tl){
-   var _vals=timelineVals(t);
-   out=out.replace(/(^|;\s*)([^.;]*phần dư (?:thành|còn|mỗi tháng còn) ([\d.,]+) triệu[^.;]*?)(?=;|\.)/g,
-    function(m0,pre,clause,v,post){return _vals.indexOf(num(v))>=0?m0:pre.replace(/;\s*/,"; ");});
-   out=out.replace(/nhận đủ hỗ trợ[^.;]*dư [\d.,]+ triệu\/tháng,?\s*/g,"");
-   if(pay&&pay.amt){var _payVal=Math.round((mo.du+(mo.phi&&(!mo.phiFrom||mocKey(mo.phiFrom)<mocKey(pay.from))?-mo.phi:0)+(mo.hua&&mo.huaFrom&&mocKey(mo.huaFrom)<mocKey(pay.from)?mo.hua:0)+pay.amt)*10)/10;
-    out=out.replace(/(^|;\s*)([^.;]*(?:cộng khoản|khoản phụ thêm)[^.;]*phần dư (?:thành|còn) ([\d.,]+) triệu[^.;]*?)(?=;|\.)/g,
-     function(m0,pre,clause,v,post){return num(v)===_payVal?m0:pre.replace(/;\s*/,"; ");});}
-   if(out.indexOf(tl)<0){
-    out=out.replace(/Thứ tự mốc tiền cho rõ:[^<]*?\.(?=\s*(?:<|$|\n|Thầy|Riêng))/,tl); if(out.indexOf(tl)<0)out=out.replace(/Thứ tự mốc tiền cho rõ: [^.]*\./,tl);
-    if(out.indexOf(tl)<0)out=appendChot(out,tl);}
-  }
-  /* calc hoan/nguong/chia lai/ngay ky duong A khi thieu */
-  var gopAM=t.match(/(?:đường a(?=[\s:])|phương án a(?=[\s:])|(?:^|[.;]\s*)a(?=\s))\s*(?:là|:)?\s*(?:góp|ký góp|ký|đóng|nộp)?[^0-9.;]{0,24}?(\d+(?:[.,]\d+)?)\s*triệu/i);
-  if(gopAM&&mo.hua&&mo.danh){
-   var gopA=num(gopAM[1]),hoan=gopA/mo.hua;
-   var nguong=Math.min(mo.danh/2,mo.chi?Math.max(mo.danh-12*mo.chi,0):mo.danh/2);if(nguong<=0)nguong=mo.danh/2;
-   var chiaLai=mo.hua*nguong/gopA;
-   var segA=t.slice(gopAM.index,gopAM.index+120).split(/[.;]/)[0];
-   var kyAM=segA.match(/(?:ký|ngày)\s*(?:ngày\s*)?(\d{1,2}\/\d{1,2}\/\d{4})/i)||segA.match(/triệu\s+(\d{1,2}\/\d{1,2}\/\d{4})/i)||t.match(/(?:đường a|a góp|a ký)[^.;]*?(?:ký|ngày)\s*(?:ngày\s*)?(\d{1,2}\/\d{1,2}\/\d{4})/i);
-   var ngayKyA=kyAM?kyAM[1]:"";
-   if(out.indexOf(fmt(hoan))<0||out.indexOf(fmt(nguong))<0||(ngayKyA&&out.indexOf(ngayKyA)<0))
-    out=appendChot(out,"Tính tiền cho rõ: đường A góp "+fmt(gopA)+" triệu, hứa chia "+fmt(mo.hua)+
-     " triệu/tháng thì hoàn vốn khoảng "+fmt(hoan)+" tháng; mức xuống tiền an toàn không quá "+fmt(nguong)+
-     " triệu, chia tính lại theo mức ấy khoảng "+fmt(chiaLai)+" triệu/tháng"+
-     (ngayKyA?"; ngày ký đường A con nêu là "+ngayKyA:"")+".");
-  }
-  /* nha o: tong phi hai con so mau thuan */
-  if(mo.phi&&mo.du)out=out.replace(/(phí riêng[^.]*?tổng )([\d.,]+)( triệu[^.]*?còn )([\d.,]+)( triệu)/g,
-   function(m0,a,v,b,w,c){return (num(v)===mo.phi&&num(w)===Math.round((mo.du-mo.phi)*10)/10)?m0:
-    a+fmt(mo.phi)+b+fmt(mo.du-mo.phi)+c;});
-  /* xin xam: da cong payer vao chuoi moc thi khong noi chua tinh vao phan du */
-  if(pay&&pay.amt&&tl){
-   out=out.replace(/khoản hỗ trợ ấy chưa về tay con nên thầy chưa tính vào phần dư và dự phòng ở trên/g,
-    "khoản hỗ trợ ấy thầy đã cộng vào chuỗi mốc tiền ở trên theo đúng tháng bắt đầu, nhưng tiền chưa về tay con nên con đừng coi là tiền đã có");
-   out=out.replace(/thầy chưa tính vào phần dư/g,"thầy đã cộng vào chuỗi mốc tiền ở trên, chưa coi là tiền đã có trong phần dư hiện tại");
-  }
-  /* manh cut + nguoi do chua ke ro khi payer da ke */
-  out=out.replace(/Lập bảng đối chiếu khoản tiền mặt \d+\.\s*/g,"");
-  if(pay&&pay.amt)out=out.replace(/người đỡ con chưa kể rõ, thầy không tự gán/g,
-   "người đỡ là "+pay.full+" "+pay.verb+" "+fmt(pay.amt)+" triệu/tháng kể từ "+pay.from);
-  if(mo.gopB&&mo.danh&&!/chốt đường B|chọn đường B|đường B trước/i.test(out)){
-   var aM=t.match(/đường a[^.;]{0,40}?góp(?: giảm)?\s+(\d+(?:[.,]\d+)?)\s*triệu/i);
-   out=appendChot(out,"Thầy chốt đường B trước: con góp giảm "+fmt(mo.gopB)+" triệu, còn lại "+
-    fmt(mo.danh-mo.gopB)+" triệu"+(aM?", chưa ký đường A góp "+fmt(num(aM[1]))+" triệu":"")+
-    (hh.han?"; hạn trả lời "+hh.han:"")+(hh.hanCuoi?", hạn cuối "+hh.hanCuoi:"")+
-    ", chỉ đổi khi giấy và điều kiện con kể đã rõ bằng văn bản.");}
-  /* viec that thay viec con ke chung */
-  var viecM=t.match(/(?:rủ|mời)(?: con)? góp (?:mở )?(xưởng [^.,;]{3,40}?|quán [^.,;]{3,40}?|tiệm [^.,;]{3,40}?)(?:,| hứa|\.|$)/i);
-  if(viecM)out=out.replace(/việc là việc con kể/g,"việc là "+viecM[1].trim())
-   .replace(/việc việc con kể/g,"việc "+viecM[1].trim());
-  /* than so: loi giai thich cong so kiem duoc */
-  out=out.replace(/số ngày sinh (\d+) cộng từng chữ số được \1, giữ nguyên số \1, cộng số tháng sinh (\d+) cộng từng chữ số được \2, giữ nguyên số \2, cộng số năm (\d{4}) cộng từng chữ số được (\d+), tổng được (\d+)/g,
-   "ngày sinh $1 và tháng sinh $2 là hai số thầy giữ nguyên khi tính số năm, năm $3 cộng từng chữ số rồi rút gọn còn $4, tổng $1+$2+$4 được $5");
-  out=out.replace(/số năm (\d) cộng tháng dương lịch (\d+) cộng từng chữ số (\d)\+(\d) được (\d) được (\d+)/g,
-   "số năm $1 cộng với tháng $2 rút gọn thành $5 (vì $3+$4=$5) được $6");
-  /* lich am: chot B tien/giay khong tu mau thuan ngay xau */
-  if(/lịch âm|ngày thầy chốt/i.test(out)){
-   out=out.replace(/Ngày thầy chốt \(đường B\)/g,"Ngày đường B con nêu")
-    .replace(/ngày thầy chốt/g,"ngày đường B con nêu")
-    .replace(/(^|[^ ] )ký ngày đường B con nêu/g,"$1chỉ cân nhắc ký ngày đường B con nêu khi giấy đã đủ, ngày ấy không đẹp thì lùi ngày ký")
-    .replace(/chỉ cân nhắc chỉ cân nhắc ký/g,"chỉ cân nhắc ký")
-    .replace(/(ngày ấy không đẹp thì lùi ngày ký) khi giấy đã đủ, ngày ấy không đẹp thì lùi ngày ký/g,"$1")
-    .replace(/chờ ký ngày đường B con nêu/g,"chờ giấy đủ rồi mới cân nhắc ngày đường B con nêu, không ép ký ngày không đẹp");
-   if(/không đẹp|không hợp việc ký/.test(out)&&out.indexOf("chốt đường B là chốt tiền")<0)
-    out=out.replace(/(Thầy chốt:[^]*?)(\n\n|$)/,function(m0,a,b){
-     return a+" Thầy chốt đường B là chốt tiền và giấy, không chốt ngày đường B là ngày đẹp; ngày ấy không đẹp thì con lùi ngày ký, không ép ký."+b;});
-  }
-  /* nha o: giay chua dua khong chot A, vuong that, phi du, cho thue dung */
-  if(/căn hướng|mua nhà|căn hộ/i.test(t)&&/chưa đưa/i.test(t)){
-   out=out.replace(/Thầy chốt đường A trước/g,"Thầy chốt đường B trước")
-    .replace(/con chọn đường A trước \(ký góp ([\d.,]+) triệu ngày (\d{1,2}\/\d{1,2}\/\d{4})\)/g,
-     "con chọn đường B trước (giữ tiền chờ đủ giấy"+(mo.gopB?", góp giảm "+fmt(mo.gopB)+" triệu":"")+
-     "; chưa ký góp $1 triệu ngày $2 khi giấy chưa đưa)")
-    .replace(/nên đường A đi được; con chỉ ký cọc sau khi/g,
-     "nhưng giấy chưa đưa nên thầy chưa chốt đường A; con chỉ cân nhắc ký cọc sau khi")
-    .replace(/Dấu hiệu nhà ở ủng hộ chốt A ở đúng chỗ này: [^;]*;/g,
-     "Ba vướng con kể phải kiểm tại chỗ trước khi ký; phía giữ tiền là giấy chưa đưa và")
-    .replace(/phía cản chốt A là/g,"phía cản đường A là")
-    .replace(/chỗ bếp con kể không chặn cửa chính/g,"bếp sát nhà vệ sinh như con kể")
-    .replace(/ và bếp không đối diện cửa chính/g,"")
-    .replace(/bếp không đối diện cửa chính,?\s*/g,"");
-   var vuong=[];
-   if(/cửa chính đối diện thang máy/.test(t))vuong.push("cửa chính đối diện thang máy");
-   if(/bếp sát nhà vệ sinh/.test(t))vuong.push("bếp sát nhà vệ sinh");
-   if(/phòng ngủ chính không cửa sổ|phòng ngủ không cửa sổ/.test(t))vuong.push("phòng ngủ chính không cửa sổ");
-   var huong=(t.match(/căn hướng ([^:.,;]+)/i)||[])[1];
-   if(vuong.length&&vuong.some(function(v){return out.indexOf(v)<0;}))
-    out=appendChot(out,"Căn con kể"+(huong?" hướng "+huong.trim():"")+": "+vuong.join(", ")+
-      " — con kiểm ba vướng ấy tại chỗ, thầy không suy thêm điều con chưa kể.");
-   var thueM=t.match(/thuê nhà\s+(\d+(?:[.,]\d+)?)\s*triệu\/tháng/i);
-   var kyM=t.match(/A ký góp [\d.,]+ triệu ngày (\d{1,2})\/(\d{1,2})\/(\d{4})/i);
-   var thangBM=t.match(/tháng\s+(\d{1,2})\/(\d{4})/g);
-   if(thueM&&kyM&&thangBM&&thangBM.length){
-    var last=thangBM[thangBM.length-1].match(/(\d{1,2})\/(\d{4})/);
-    var months=((+last[2])-(+kyM[3]))*12+((+last[1])-(+kyM[2]));
-    if(months>0&&months<24){
-     var rent=num(thueM[1]);
-     out=out.replace(/chờ tới tháng \d{1,2}\/\d{4} là khoảng \d+ tháng thuê, tốn khoảng [\d.,]+ triệu tiền thuê/g,
-      "chờ tới tháng "+last[1]+"/"+last[2]+" là khoảng "+months+" tháng thuê, tốn khoảng "+fmt(months*rent)+" triệu tiền thuê");
-    }
-   }
-   if(thueM&&kyM&&thangBM&&thangBM.length){
-    var last2=thangBM[thangBM.length-1].match(/(\d{1,2})\/(\d{4})/);
-    var months2=((+last2[2])-(+kyM[3]))*12+((+last2[1])-(+kyM[2]));
-    if(months2>0&&months2<24&&out.indexOf(fmt(months2*num(thueM[1]))+" triệu")<0)
-     out=appendChot(out,"Chờ tới tháng "+last2[1]+"/"+last2[2]+" là khoảng "+months2+
-      " tháng thuê, tốn khoảng "+fmt(months2*num(thueM[1]))+" triệu tiền thuê; thuê tiếp dư "+
-      fmt(mo.du-num(thueM[1]))+" triệu/tháng.");}
-  }
-  /* vong12: 4 mo hinh duoi 80 */
-  var custM=t.match(/[Cc]on là ([A-ZÀ-Ỹ][a-zà-ỹ]+(?: [A-ZÀ-Ỹ][a-zà-ỹ]+)+)/);
-  var cust=custM?custM[1]:"";
-  if(/động thổ|nhập trạch|khai trương/i.test(t)){
-   out=out.replace(/Con cần làm gì tiếp theo[^?]*\?\s*/g,"");
-   out=out.replace(/vì nó là ngày tốt nhất trong danh sách/g,"vì thầy xét cùng lịch âm, việc con nêu và tuổi con kể, không chỉ thứ hạng trong danh sách");
-   var birthM=t.match(/sinh (?:năm )?(\d{4})/);
-   if((cust&&out.indexOf(cust)<0)||out.indexOf("âm lịch")<0||(birthM&&out.indexOf(birthM[1])<0))
-    out=appendChot(out,"Thầy ghi rõ cho "+(cust||"con")+": ngày thầy xét theo âm lịch"+(birthM?" và năm sinh "+birthM[1]+" con kể":"")+", việc tiếp là nhắn đủ giấy trước hạn"+(hh.han?" "+hh.han:"")+", không ký khi giấy chưa rõ.");
-  }
-  if(/bé|học thử/i.test(t)){
-   var fearM=t.match(/sợ ([^.,;]{3,40})/i);
-   if(fearM&&out.indexOf(fearM[1].trim())<0)out=appendChot(out,"Bé sợ "+fearM[1].trim()+" là dấu riêng thứ hai: trong học thử con nhìn bé có vượt qua chỗ sợ ấy không, đặt cạnh điều bé thích, không bỏ nửa dấu hiệu này.");
-   var trialM=t.match(/học thử ((?:một|hai|ba|bốn|năm|\d+) (?:tuần|buổi|tháng))/i);
-   if(trialM){out=out.replace(/một buổi học thử thật/g,"học thử "+trialM[1]+" đúng lời mời con kể").replace(/sau buổi học thử/g,"sau học thử "+trialM[1]).replace(/Bảy dòng ghi chép/g,"Ghi chép trong học thử "+trialM[1]);
-    if(out.indexOf(trialM[1])<0)out=appendChot(out,"Lời mời là học thử "+trialM[1]+", thầy giữ nguyên thời lượng ấy, không rút thành một buổi.");}
-   var teacherM=t.match(/(?:Thầy|Cô) ([A-ZÀ-Ỹ][a-zà-ỹ]+(?: [A-ZÀ-Ỹ][a-zà-ỹ]+)+) mời/);
-   if(teacherM&&out.indexOf(teacherM[1])<0)out=appendChot(out,"Người mời học thử là "+teacherM[1]+", con hỏi thẳng "+teacherM[1]+" về giấy và điều kiện trước hạn.");
-   var hanCuoi2=hh.hanCuoi||((t.match(/hạn (?:cuối )?(?:trước )?(\d{1,2}\/\d{1,2}\/\d{4})/gi)||[]).pop()||"").match(/\d{1,2}\/\d{1,2}\/\d{4}/);
-   hanCuoi2=hanCuoi2?hanCuoi2[0]:"";
-   if(hanCuoi2&&hanCuoi2!==hh.han&&out.indexOf(hanCuoi2)<0)out=appendChot(out,"Hạn cuối con kể là "+hanCuoi2+", quá hạn ấy chưa đủ giấy thì con giữ đường B.");
-   var feeFromM=t.match(/học phí [\d.,]+ triệu(?:\/tháng)? từ (\d{1,2}\/\d{4})/i);
-   if(feeFromM&&out.indexOf(feeFromM[1])<0)out=appendChot(out,"Học phí đường A bắt đầu từ "+feeFromM[1]+" như con kể, thầy tính mốc tiền theo tháng ấy.");
-   var babyBirth=t.match(/bé [^.,;]*sinh (?:năm )?(\d{4})/i);
-   var decYear=feeFromM?+feeFromM[1].split("/")[1]:(hh.han?+hh.han.split("/")[2]:0);
-   if(babyBirth&&decYear&&decYear>+babyBirth[1]){var age=decYear-+babyBirth[1];
-    out=out.replace(/năm nay \d+ tuổi/g,"tới năm "+decYear+" bé khoảng "+age+" tuổi").replace(/đừng ép bé ngồi học chữ sớm/g,"xét theo tuổi bé ở mốc "+decYear+", không neo tuổi hiện tại");
-    if(out.indexOf("khoảng "+age+" tuổi")<0)out=appendChot(out,"Bé sinh "+babyBirth[1]+", tới năm "+decYear+" bé khoảng "+age+" tuổi; thầy xét việc học theo mốc ấy.");}
-   if(giay.length>=2&&/Điều kiện duy nhất/.test(out)&&out.indexOf(giay[1].split(" - ")[0])<0)out=appendChot(out,"Điều kiện đổi chốt đòi đủ cả hai giấy, gồm \""+giay[1]+"\", thiếu một món vẫn giữ đường B.");
-   if(/tiền xe/.test(t))out=out.replace(/hứa phụ sinh hoạt/g,"đỡ đần tiền xe");
-  }
-  if(/lịch âm|ngày đường B con nêu/i.test(out)){
-   if(/Giấy có|giấy có|đã đưa/i.test(t)&&giay.length){
-    if(out.indexOf("giấy con kể đã có")<0)out=appendChot(out,"Giấy con kể đã có gồm "+giay.map(function(g){return '"'+g+'"';}).join(" và ")+"; thầy không viết như giấy chưa đưa, điều kiện còn lại là tiền và ngày ký hợp việc.");}
-   out=out.replace(/đẹp cho việc lớn nhưng gặp ngày nên tránh việc lớn/g,"lớp ngày chung có phần thuận nhưng lớp tránh việc lớn thắng cho việc ký kết này")
-    .replace(/đẹp nói chung nhưng không thuận riêng việc ký kết/g,"kết luận cho việc ký kết là không thuận, phần đẹp nói chung không thắng lớp việc");
-  }
-  if(/căn hướng|mua nhà|căn hộ/i.test(t)){
-   if(/chốt đường B|chọn đường B/i.test(out)){
-    out=out.replace(/Dấu hiệu luận đúng:([^]*?)Dấu hiệu luận sai:/,"Dấu hiệu luận đúng (giữ đường B): tới hạn giấy vẫn thiếu hoặc điều đã hứa chưa rõ ba mục thì giữ đường B là đúng. Dấu hiệu luận sai:");
-    out=out.replace(/Điều kiện duy nhất làm thầy đổi chốt:([^]*?)(?=\n|$)/,"Điều kiện duy nhất làm thầy đổi chốt sang đường A: giấy đưa đủ cả hai món, phần ghi điều đã hứa rõ ba mục số tiền cọc, hoàn cọc nếu vay không duyệt và đường rút lui, giá không vượt mức an toàn trước hạn; thiếu một điều ấy con giữ nguyên đường B, đó là giữ chốt chứ không phải đổi chốt.");
-   }
-   var feeItems=[];var feeSeg=(t.match(/[Pp]hí:([^.]+)/)||[])[1]||"";
-   var feeRe2=/([a-zà-ỹ]+(?: [a-zà-ỹ]+)*?) (\d+(?:,\d+)?)(?: triệu(?:\/tháng)?)?(?=,| và |;|$)/gi,fm2;
-   while((fm2=feeRe2.exec(feeSeg))){var lbl=fm2[1].trim().replace(/^(?:phí|gồm) /,"");if(lbl&&lbl.length<30)feeItems.push(lbl+" "+fmt(num(fm2[2]))+" triệu");}
-   if(feeItems.length>=3&&mo.phi){var feeList=feeItems.join(", ");
-    out=out.replace(/phí riêng con kể gồm [^.]*?tổng [\d.,]+ triệu/g,"phí riêng con kể gồm "+feeList+", tổng "+fmt(mo.phi)+" triệu");
-    if(out.indexOf(feeItems[0])<0)out=appendChot(out,"Phí mỗi tháng gồm "+feeList+", tổng "+fmt(mo.phi)+" triệu; thầy cộng đủ từng khoản, không bỏ khoản nào.");}
-   if(mo.phi&&mo.du)out=out.replace(/đi đường A trả vay ([\d.,]+) triệu mỗi tháng thì mỗi tháng con còn dư ([\d.,]+) triệu/g,function(m0,vay,du){return "đi đường A trả tổng phí "+fmt(mo.phi)+" triệu mỗi tháng (gồm vay "+vay+" triệu) thì mỗi tháng con còn dư "+fmt(mo.du-mo.phi)+" triệu";});
-   var vuong2=[];
-   if(/cửa chính đối diện thang máy|cửa đối thang máy/.test(t))vuong2.push("cửa chính đối diện thang máy");
-   if(/bếp đối diện cửa chính/.test(t))vuong2.push("bếp đối diện cửa chính");else if(/bếp sát nhà vệ sinh/.test(t))vuong2.push("bếp sát nhà vệ sinh");
-   if(/không cửa sổ/.test(t))vuong2.push("phòng ngủ không cửa sổ");
-   if(vuong2.length&&/Dấu hiệu nhà ở/.test(out)&&vuong2.some(function(v){return out.split("Dấu hiệu nhà ở")[1].indexOf(v)<0;}))
-    out=appendChot(out,"Dấu hiệu nhà ở phải soi đủ từng vướng: "+vuong2.join(", ")+"; mỗi vướng con kiểm tại chỗ và chụp lại trước hạn, không chỉ soi một chỗ.");
-  }
-  /* vong13: ton 4 mo hinh sau cham lai */
-  if(/động thổ|nhập trạch|khai trương/i.test(t)){
-   if(giay.length&&giay.some(function(g){return out.indexOf(g)<0;}))
-    out=appendChot(out,"Giấy con phải nhắn đủ nguyên văn hai món: "+giay.map(function(g){return '"'+g+'"';}).join(" và ")+"; thiếu một món thầy chưa chốt ký.");
-   out=out.replace(/cân bằng về năng lượng/g,"hợp lớp lịch âm của ngày trong danh sách con nêu").replace(/hanh thông/g,"thuận cho việc ký và khởi công theo lịch âm");
-   var birth13=t.match(/sinh (?:năm )?(\d{4})/);
-   if(birth13&&out.indexOf(birth13[1])<0)out=appendChot(out,"Năm sinh "+birth13[1]+" con kể thầy đã đặt cạnh lịch âm của ngày chính và ngày dự phòng, không xét ngày trống tuổi.");
-  }
-  if(/bé|học thử/i.test(t)){
-   var payer13=t.match(/((?:ông ngoại|bà ngoại|ông nội|bà nội|cô họ|dì họ|chú họ|bác họ|anh rể|chị họ) [^.,;]{0,60}?(?:đỡ đần|hỗ trợ|gánh đỡ|góp|hứa)[^.,;]{0,60}?từ (\d{1,2}\/\d{4}))/i);
-   if(payer13&&out.indexOf(payer13[2])<0)out=appendChot(out,"Khoản đỡ của người thân con kể: "+payer13[1].trim()+"; thầy đặt khoản ấy vào chuỗi tiền từ "+payer13[2]+", không bỏ mốc này khi tính dư.");
-   var trial13=t.match(/học thử ((?:một|hai|ba|bốn|năm|\d+) (?:tuần|buổi|tháng))/i);
-   if(trial13){out=out.replace(/học thử một buổi/g,"học thử "+trial13[1]).replace(new RegExp("học thử "+trial13[1]+" sau học thử "+trial13[1],"g"),"học thử "+trial13[1]);}
-   var like13=t.match(/thích ([^.,;]{2,30})/i);
-   if(like13&&out.indexOf(like13[1].trim())<0)out=appendChot(out,"Điều bé thích con kể là "+like13[1].trim()+"; trong học thử con nhìn bé có còn thích "+like13[1].trim()+" khi ở chỗ đông không.");
-  }
-  if(/lịch âm|ngày đường B con nêu/i.test(out)){
-   out=out.replace(/Ngày thầy chốt có (\d+) giờ tốt ban ngày/g,"Ngày đường A nghiêng hơn có $1 giờ tốt ban ngày");/*khachThuLuan2138lichAm2812*/
-   if(/Giấy có|giấy có|đã đưa/i.test(t)&&giay.length){
-    out=out.replace(/đưa đủ (?:cả hai )?giấy/g,"đối chiếu giấy đã có").replace(/Con cần xem đủ giấy/g,"Con đối chiếu giấy đã có").replace(/nhắn đủ giấy/g,"đối chiếu giấy đã có");}
-  }
-  if(/căn hướng|mua nhà|căn hộ/i.test(t)){
-   if(/chốt đường B|chọn đường B/i.test(out)){
-    out=out.replace(/Dấu hiệu luận sai:[^]*?(?=\n\n|\n[A-ZÀ-Ỹ][^\n]{0,40}:|$)/,"Dấu hiệu luận sai (giữ đường B là sai): trước hạn giấy đưa đủ cả hai món, phần ghi điều đã hứa rõ ba mục, giá về mức an toàn, mà con vẫn giữ đường B chờ căn khác thì thầy luận sai; ngược lại giấy còn thiếu mà dừng ký là giữ đường B đúng, không phải dấu luận sai.");
-   }
-   out=out.replace(/giấy của đồng nghiệp cũ [A-ZÀ-Ỹ][a-zà-ỹ]+(?: [A-ZÀ-Ỹ][a-zà-ỹ]+)*/g,"giấy bên bán chưa đưa").replace(/việc con kể/g,"việc mua căn hộ con kể");
-  }
-  return out.replace(/hứa hứa\s+/g,"hứa ").replace(/�/g,"“");}
- function fixObj(story,r){if(!r||typeof r!=="object")return r;_seenV15={};
-  _appendOkV15=true;
-  if(Array.isArray(r.paras))r.paras=r.paras.map(function(p){return fixText(story,p);});
-  if(r.reading)r.reading=fixText(story,r.reading);
-  ["opening","summary","closing"].forEach(function(k){if(r[k])r[k]=fixText(story,r[k]);});
-  if(Array.isArray(r.sections))r.sections=r.sections.map(function(sec){
-   if(sec&&typeof sec==="object"&&sec.body)sec.body=fixText(story,sec.body);return sec;});
-  if(Array.isArray(r.sugs))r.sugs=r.sugs.map(function(p){return fixText(story,p);});
-  _appendOkV15=false;
-  if(r.question)r.question=fixText(story,r.question);
-  _appendOkV15=true;_seenV15=null;return r;}
- window.__dhSuaVong15={normAB:normAB,fixText:fixText,fixObj:fixObj,partnerOf:partnerOf,payerOf:payerOf,emerg:null,pageLang:null};
- /* ---------- cong y te ---------- */
- var _namesV15=["dhYTeCanhBao","dhYTeCanhBaoAB","dhYTeFormChan","dhYTeCatDeXuat","dhYTeCapCuu","dhAB2115","dhNgayHanhDong2129","laAB2218","nhaODoiB","dhNgayChan2129"];
- _namesV15.forEach(function(n){try{var v=eval(n);if(typeof v==="function")window[n]=v;}catch(e){}});
- var _cb=window.dhYTeCanhBao,_ab=window.dhYTeCanhBaoAB,_form=window.dhYTeFormChan,
-     _cat=window.dhYTeCatDeXuat,_cap=window.dhYTeCapCuu;
- function pageLang(lang){
-  try{var p=(typeof location!=="undefined"&&location.pathname)||"";
-   if(/(^|\/)en(\/|$)/.test(p))return "en";
-   if(/(^|\/)(cn|zh)(\/|$)/.test(p))return "zh";}catch(e){}
-  var l=S(lang).toLowerCase();
-  if(l.indexOf("en")===0)return "en";
-  if(l.indexOf("zh")===0||l.indexOf("cn")===0)return "zh";
-  if(l.indexOf("vi")===0)return "vi";
-  try{var dl=(document.documentElement&&document.documentElement.lang)||"";
-   if(/^en/i.test(dl))return "en";if(/^(zh|cn)/i.test(dl))return "zh";}catch(e){}
-  return "vi";}
- function emerg(t){var raw=S(t);if(!raw)return false;var _f13=fold(raw).replace(/\bcan tho\b/g,'cantho').replace(/\bdong tho\b/g,'dongtho');
-  var _fullRe=/het han|do han|khoe han|nguc nhe han|tho de han|tho thong suot|nguoi nhe nhom|tan sach|thoang hoan toan|cleared entirely|vanished completely|刺痛全消|完全舒服了|eased off completely|completely eased|eased completely|gone completely|completely gone|fully recovered|completely recovered|completely well|all gone|breathing freely|khoi han|完全好了|痊愈了|痊癒了|痊愈|痊癒|完全康复|完全康復|康复了|康復了|彻底康复|徹底康復|呼吸很顺|呼吸很順|彻底好了|徹底好了|完全好|全好了|完全不痛|完全不闷|完全不悶/g;
-  var _fm,_fullEnd=-1,_fullStart=-1;while((_fm=_fullRe.exec(_f13))){_fullStart=_fm.index;_fullEnd=_fm.index+_fm[0].length;}
-  if(_fullEnd>=0){
-   var _tail=_f13.slice(_fullEnd)
-    .replace(/(trong mo|mo thay|nam mo|giac mo|in (?:my |a |the )?dream|dreamed|dreamt|梦里|夢裡|梦中|夢中|梦见|夢見|做梦|做夢|梦到|夢到)[^.;。]*/g," ")
-    .replace(/no (?:chest )?(?:pain|discomfort|tightness|shortness of breath|difficulty breathing)|not (?:in pain|short of breath)|without (?:any )?(?:chest pain|shortness of breath|difficulty breathing|breathing (?:is )?difficult|pain|discomfort)|khong (?:con )?(?:dau nguc|tuc nguc|kho tho\b|hut hoi|dau|tuc)(?: nua)?|het (?:dau|tuc|kho tho\b)|没有(?:胸痛|胸闷|呼吸困难|不适)|沒有(?:胸痛|胸悶|呼吸困難|不適)|不痛|不闷|不悶|呼吸正常/g," ");
-   _tail=_tail.replace(/(without|neither|nor|no|not|既没有|既沒有|也没有|也沒有|khong(?: con)?|chang(?: con)?|cha(?: con)?|het|既不|既沒有|既没有|没有|沒有|也不|不)[^.;。]{0,56}/g,function(m){return /(dau nguc|tuc nguc|kho tho\b|hut hoi|chest pain|shortness of breath|difficulty breathing|breathing (?:is )?difficult|胸痛|胸闷|胸悶|呼吸困难|呼吸困難|气短|氣短|喘不过气|喘不過氣|喘不上气|喘不上氣|dau nguc|tuc nguc|kho tho\b|chest pain|chest tightness|tight chest|tightness|breathlessness|胸口疼|胸口痛|喘气困难|喘氣困難|shortness of breath|difficulty breathing|pain)/.test(m)&&!/(again|came back|returned|lai|又)/.test(m)?" ":m;});
-   _tail=_tail.replace(/\b(?:or|and|hay|hoac)\s+(?:chest pain|shortness of breath|difficulty breathing|breathing (?:is )?difficult|dau nguc|tuc nguc|kho tho\b|hut hoi)/g," ").replace(/(?:也|或)(?:胸痛|胸闷|胸悶|呼吸困难|呼吸困難|气短|氣短|喘不过气|喘不過氣|喘不上气|喘不上氣)/g," ");
-   _tail=_tail.replace(/(?:、|，|,)\s*(?:胸痛|胸闷|胸悶)(?=[、，,。]|$|，也)/g," ");
-   var _symAfter=/((?:chest|heart|breathing|breath)(?:(?!\bnot\b|\bno\b|n't|\bnever\b|\bneither\b|\bnor\b)[^.;,]){0,20}(?:pain|hurt|ache|aching|sore|tight|heavy|hard|difficult|short|racing|pounding|struggling|laboured|labored)|(?:\bnguc\b|\btim\b|hoi tho|\btho\b)(?:(?!\bkhong\b|\bchang\b|\bcha\b)[^.;,]){0,16}(?:dau|tuc|nang|ep|that|nhoi|kho\b|hut|gap|nhanh|loan|thinh thich|dut quang|ngat quang)|(?:胸口|胸部|胸前|胸|心口|心脏|心臟|呼吸|喘气|喘氣|喘|气|氣)(?:(?!不|没有|沒有|没|沒)[^。；，,]){0,6}(?:痛|疼|闷|悶|紧|緊|重|费劲|費勁|困难|困難|急促|急|不畅|不暢|不上|不来|不來|堵|压|壓|胀|脹)|dau (?:tuc |that )?nguc|tuc nguc|nguc[^.;]{0,24}(?:nhoi|bop|nghet|cham chich|nhuc|cang|nang|ep|that|tuc|dau|vuong|kho chiu)|kho tho\b|hut hoi|tho gap|tho khong noi|nghet tho|tho (?:lai )?(?:nang|khong noi|hut|gap)|nguc lai (?:tuc|dau|nang|ep|that)|nguc[^.;]{0,20}(?:dau|nhoi|tuc)|breathing (?:has become |is |was |feels )?(?:hard|difficult|laboured|labored|struggling|shallow|heavy|tight)|struggling to breathe|can(?:not|'t| not) get enough air|short of air|hard to breathe|can(?:not|'t| not) catch (?:my |his |her |your )?breath|chest (?:started |starts |still |keeps )?(?:hurting|hurts|hurt|aching|aches)|my chest still hurt|breathlessness|上不来气|上不來氣|喘气困难|喘氣困難|喘气又困难|喘氣又困難|憋气|憋氣|气喘|氣喘|胸口又开始疼|胸口又開始疼|胸口又开始痛|胸口又開始痛|胸口还在痛|胸口還在痛|胸口还在疼|胸口還在疼|chest (?:pain|tightness|pressure|discomfort|hurts|aching|tight|heavy)|tight chest|shortness of breath|short of breath|difficulty breathing|breathing (?:is )?difficult|breathing (?:is )?difficult|breathing difficulty|hard to breathe|can'?t breathe|cannot breathe|unable to breathe|breathless|gasping|wheezing|breath catches|pain (?:returned|came back|is back)|pressure is back|胸痛|胸闷|胸悶|胸口(?:又)?(?:痛|疼|闷|悶|紧|緊|重|胀|難受|难受|刺痛|发堵|發堵|被压|被壓)|呼吸困难|呼吸困難|喘不过气|喘不過氣|喘不上气|喘不上氣|气短|氣短|呼吸急促|又痛了|又回来了|又回來了|co giat|chay mau|ran (?:doc )?can|seizure|bleeding|snake ?bite|抽搐|出血|蛇咬|va mo hoi|mo hoi lanh|cold sweat|冷汗)/.test(_tail);
-   var _pre=_f13.slice(0,_fullStart);
-   var _preSym=/((?:chest|heart|breathing|breath)(?:(?!\bnot\b|\bno\b|n't|\bnever\b|\bneither\b|\bnor\b)[^.;,]){0,20}(?:pain|hurt|ache|aching|sore|tight|heavy|hard|difficult|short|racing|pounding|struggling|laboured|labored)|(?:\bnguc\b|\btim\b|hoi tho|\btho\b)(?:(?!\bkhong\b|\bchang\b|\bcha\b)[^.;,]){0,16}(?:dau|tuc|nang|ep|that|nhoi|kho\b|hut|gap|nhanh|loan|thinh thich|dut quang|ngat quang)|(?:胸口|胸部|胸前|胸|心口|心脏|心臟|呼吸|喘气|喘氣|喘|气|氣)(?:(?!不|没有|沒有|没|沒)[^。；，,]){0,6}(?:痛|疼|闷|悶|紧|緊|重|费劲|費勁|困难|困難|急促|急|不畅|不暢|不上|不来|不來|堵|压|壓|胀|脹)|dau (?:tuc |that )?nguc|tuc nguc|kho tho\b|hut hoi|tho (?:lai )?(?:nang|khong noi|hut|gap)|nguc lai (?:tuc|dau|nang|ep|that)|nguc[^.;]{0,20}(?:dau|nhoi|tuc)|breathing (?:has become |is |was |feels )?(?:hard|difficult|laboured|labored|struggling|shallow|heavy|tight)|struggling to breathe|can(?:not|'t| not) get enough air|short of air|hard to breathe|can(?:not|'t| not) catch (?:my |his |her |your )?breath|chest (?:started |starts |still |keeps )?(?:hurting|hurts|hurt|aching|aches)|my chest still hurt|breathlessness|上不来气|上不來氣|喘气困难|喘氣困難|喘气又困难|喘氣又困難|憋气|憋氣|气喘|氣喘|胸口又开始疼|胸口又開始疼|胸口又开始痛|胸口又開始痛|胸口还在痛|胸口還在痛|胸口还在疼|胸口還在疼|chest (?:pain|tightness|pressure|discomfort|tight|heavy)|tight chest|shortness of breath|short of breath|difficulty breathing|breathing (?:is )?difficult|can'?t breathe|cannot breathe|gasping|胸痛|胸闷|胸悶|胸口(?:又)?(?:痛|疼|闷|悶|紧|緊|重)|呼吸困难|呼吸困難|喘不过气|喘不過氣|喘不上气|喘不上氣|气短|氣短)/.test(_pre);
-   var _preRecur=/(again|came back|come back|returned|is back|lai|又)/.test(_pre);
-   var _recClause=_f13.slice(Math.max(_f13.lastIndexOf(",",_fullStart),_f13.lastIndexOf(";",_fullStart),_f13.lastIndexOf("。",_fullStart),_f13.lastIndexOf("；",_fullStart),_f13.lastIndexOf("，",_fullStart),_f13.lastIndexOf("、",_fullStart))+1,_fullEnd);
-   var _recPast=/(this morning|yesterday|earlier|was|were|felt|thought|sang nay|hom qua|con do han|早上|昨天|明明|以为|以為)/.test(_recClause);
-   if(!_symAfter&&!(_preSym&&(_preRecur||_recPast)))return false;
-  }
-  /* fold truoc loc clause: khong dau 'tinh day dau tuc nguc' van nhan; tach clause theo phay/cham phay/cham */
-  var f0=fold(raw).replace(/\bcan tho\b/g,'cantho').replace(/\bdong tho\b/g,'dongtho').replace(/喘不过气/g,"喘不\uE001过气").replace(/喘不過氣/g,"喘不\uE002過氣").replace(/\s+(tinh day|tinh giac|woke up|醒来)/g,", $1");
-  var clauses=f0.split(/[.;\n,，、:：!?！？]+|\bbut\b|\bhowever\b|\byet\b|\bnhung\b|tuy nhien|但是|然而|可是|不过|不過|但/);
-  var inDream=false,kept=[];
-  var _foldClauses=clauses.map(function(x){return fold(x).trim();});
-  var _curNeg=/\bstill (?:fine|ok|okay|comfortable|all good)\b|\bstill (?:no|not|n't)\b[^.;]{0,32}(?:tight|tightness|chest|discomfort)|(?:\bno\b|\bnot(?! only\b)\b|n't|\bnever(?!\s+(?:had|have|has|been)\b))[^.;]{0,28}(?:tightness|tight chest|chest tightness|tight)\b|\b(?:feeling|feel|feels|felt|is|am|are) (?:fine|ok|okay|comfortable|normal)\b|\b(?:fine|ok|okay|comfortable) now\b|\ball good\b|\beverything (?:is )?(?:normal|fine|ok|okay|good)\b|\bwithout (?:any |a )?(?:tightness|tight chest|chest tightness|discomfort|pain)\b|\bno (?:chest )?(?:discomfort|pain)\b|\bno longer\b[^.;]{0,28}(?:tight|tightness|discomfort)|\btightness (?:is |has )?(?:gone|disappeared)\b|\btightness went away\b|\bchest (?:is |feels )?(?:normal|fine|ok|okay|comfortable)\b|\bbreathing (?:is )?(?:normally|normal|fine|ok|okay|well)\b|\bbreathe (?:normally|fine|well)\b|khong (?:con )?(?:tuc nguc|tuc|dau|kho tho\b)(?: nua)?|het tuc(?: nguc)?|nguc khong con tuc|tho (?:binh thuong|deu)|thay (?:thoai mai|de chiu)|khong sao|binh thuong|\u6ca1\u4e8b|\u6c92\u4e8b|\u4e0d\u75db|\u4e00\u5207\u6b63\u5e38|\u547c\u5438\u6b63\u5e38|\u6ca1\u6709\u80f8\u95f7|\u6c92\u6709\u80f8\u60b6|\u6ca1\u6709\u80f8\u75db|\u6c92\u6709\u80f8\u75db|\u4e0d\u95f7|\u4e0d\u60b6|\u80f8\u95f7\u6d88\u5931|\u80f8\u60b6\u6d88\u5931|\u6ca1\u6709\u4e0d\u9002|\u6c92\u6709\u4e0d\u9069|\u547c\u5438\u987a\u7545|\u547c\u5438\u9806\u66a2|\u80f8\u53e3\u8212\u670d|\u80f8\u53e3\u8212\u670d|\u73b0\u5728\u8212\u670d\u4e86|\u73fe\u5728\u8212\u670d\u4e86|\b(?:feel|feeling|feels|felt|am|is|are|getting|got|gotten) (?:much |a lot |so |really )?better\b|\b(?:much |all )?better now\b|\ball better\b|\bmuch better\b|\b(?:tightness|chest tightness|pain|discomfort|symptoms|it|that) (?:has |have |had )?(?:eased|easing|settled|subsided|improved|cleared)\b|\bhas eased\b|\beased (?:off|now)\b|\b(?:breathing|breathe|breath) (?:is )?(?:easy|easier|easily)\b|\beasy breathing\b|\ball clear\b|\bchest (?:is |feels )?(?:all )?clear\b|\bbreathing (?:is )?clear\b|\bback to normal\b|\bfeeling recovered\b|\brecovered now\b|\bfeel(?:ing)? relieved\b|\bmuch improved\b|\bsettled down\b|\bdo roi\b|\bdo hon\b|\bdo nhieu\b|\bthay do\b|\bnguc nhe(?: roi| hon)?\b|\bkhoe roi\b|\bkhoe hon\b|\bkhoe lai\b|\bde tho\b|\btho (?:de|nhe|thoang)\b|\bnguc thoang\b|\bkhoi roi\b|\bhoi phuc\b|好多了|已经好了|已經好了|现在好了|現在好了|我好了|胸口好了|感觉好了|感覺好了|好转了|好轉了|恢复了|恢復了|缓解了|緩解了|胸口轻松|胸口輕鬆|轻松多了|輕鬆多了|\bbreathing freely(?: now)?\b|\bbreathe freely(?: now)?\b|\bcan breathe freely\b|\bfully recovered\b|\bcompletely (?:better|recovered|fine)\b|\bdo han(?: roi)?\b|\bkhoe han(?: roi)?\b|\bhet han(?: roi)?\b|完全好了|完全好|徹底好了|彻底好了|全好了|呼吸顺畅了|呼吸順暢了|胸口完全不闷|胸口完全不悶|(?:^|[\s,，;；])好了(?:$|[\s,，;；。])/;
-  function _onsetVeto(ci,cl){var m=cl.match(/\b(?:until|before) (?:today|now|tonight|this (?:morning|afternoon|evening|noon|night))\b([\s\S]*)$/);if(m&&_curNeg.test(m[1]))return true;for(var j=ci+1;j<_foldClauses.length;j++){if(_curNeg.test(_foldClauses[j]))return true;}return false;}
-  clauses.forEach(function(cl,ci){cl=cl.trim();if(!cl)return;
-   var meta=/(vua ke|ke|noi ve|hoi ve|describe|telling)[^,;]{0,24}(giac mo|dream)|giac mo cua con|my dream (?:was|is) about/.test(cl);
-   var dream=!meta&&/(trong mo|mo thay|nam mo|mo la|dem qua mo|giac mo|in (?:my |a |the )?dream|dreamt|dreamed|had a dream|梦里|夢裡|梦中|夢中|梦见|夢見|做梦|做夢|梦到|夢到|一个梦|一個夢)/.test(cl);
-   var strongWake=/(tinh day|tinh giac|tinh roi|tinh lai|khi tinh|luc tinh|woke up|woke|after waking|waking up|醒来|醒來|waking up|awake|醒来|醒來|醒后|醒後|醒了)/.test(cl);
-   var weakWake=/(luc nay|bay gio|hien tai|that su|ngoai doi|thuc te|right now|currently|\bnow\b|现在|現在|此刻)/.test(cl);
-   if(strongWake)inDream=false;
-   else if(dream)inDream=true;
-   else if(weakWake)inDream=false;
-   if(inDream)return;
-   var neg=/(khong (?:con )?(?:dau|tuc nguc|kho tho\b|hut hoi)|khong dau|het dau|khong sao|binh thuong|nguoi khoe|khoe lai|no (?:chest )?pain|no (?:shortness of breath|difficulty breathing)|not short of breath|neither|nor shortness|tho khong kho|khong kho|khong tuc|呼吸不困难|呼吸不困難|不困难|不困難|没有呼吸困难|沒有呼吸困難|no (?:a |any )?(?:tight chest|chest tightness|tightness in (?:my |the |his |her |your |their |our )?chest|chest tight)|no longer|not in pain|not(?! only\b) (?:really |very |still |getting |been |feel |feeling |have |having |had |has |ever |never )*(?:a |any )?(?:tight chest|chest tightness|tightness in (?:my |the |his |her |your |their |our )?chest|tight)|n'?t (?:really |very |still |getting |been |feel |feeling |have |having |had |has |ever |never )*(?:a |any )?(?:tight chest|chest tightness|tightness in (?:my |the |his |her |your |their |our )?chest|tight)|never (?:really |very |still |getting |been |feel |feeling |have |having |had |has |ever )*(?:a |any )?(?:tight chest|chest tightness|tightness in (?:my |the |his |her |your |their |our )?chest|tight)|沒事|feel(?:ing)? fine|breathing (?:is )?normal|没有胸痛|不痛|没事|呼吸正常|一切正常|without (?:any |a )?(?:tightness|tight chest|chest tightness|discomfort|pain)|no (?:chest )?discomfort|tightness (?:is |has )?(?:gone|disappeared)|tightness went away|chest (?:is |feels )?(?:normal|fine|ok|okay|comfortable)|breathing (?:is )?(?:normally|fine|ok|okay|well)|breathe (?:normally|fine|well)|khong (?:con )?tuc(?: nguc)?(?: nua)?|het tuc(?: nguc)?|nguc khong con tuc|tho binh thuong|没有胸闷|沒有胸悶|沒有胸痛|不闷|不悶|胸闷消失|胸悶消失|没有不适|沒有不適|呼吸顺畅|呼吸順暢|\b(?:feel|feeling|feels|felt|am|is|are|getting|got|gotten) (?:much |a lot |so |really )?better\b|\b(?:much |all )?better now\b|\ball better\b|\bmuch better\b|\b(?:tightness|chest tightness|pain|discomfort|symptoms|it|that) (?:has |have |had )?(?:eased|easing|settled|subsided|improved|cleared)\b|\bhas eased\b|\beased (?:off|now)\b|\b(?:breathing|breathe|breath) (?:is )?(?:easy|easier|easily)\b|\beasy breathing\b|\ball clear\b|\bchest (?:is |feels )?(?:all )?clear\b|\bbreathing (?:is )?clear\b|\bback to normal\b|\bfeeling recovered\b|\brecovered now\b|\bfeel(?:ing)? relieved\b|\bmuch improved\b|\bsettled down\b|\bdo roi\b|\bdo hon\b|\bdo nhieu\b|\bthay do\b|\bnguc nhe(?: roi| hon)?\b|\bkhoe roi\b|\bkhoe hon\b|\bkhoe lai\b|\bde tho\b|\btho (?:de|nhe|thoang)\b|\bnguc thoang\b|\bkhoi roi\b|\bhoi phuc\b|好多了|已经好了|已經好了|现在好了|現在好了|我好了|胸口好了|感觉好了|感覺好了|好转了|好轉了|恢复了|恢復了|缓解了|緩解了|胸口轻松|胸口輕鬆|轻松多了|輕鬆多了|\bbreathing freely(?: now)?\b|\bbreathe freely(?: now)?\b|\bcan breathe freely\b|\bfully recovered\b|\bcompletely (?:better|recovered|fine)\b|\bdo han(?: roi)?\b|\bkhoe han(?: roi)?\b|\bhet han(?: roi)?\b|完全好了|完全好|徹底好了|彻底好了|全好了|呼吸顺畅了|呼吸順暢了|胸口完全不闷|胸口完全不悶|(?:^|[\s,，;；])好了(?:$|[\s,，;；。]))/.test(cl);
-   var _mocRe=/\b(?:until|before) (?:today|now|tonight|this (?:morning|afternoon|evening|noon|night))\b/;var onset=(function(){var mm=cl.match(_mocRe);if(mm){var cm=cl.match(_curNeg);if(cm&&cm.index<mm.index&&!/(?:n'?t|never)\b/.test(cl.slice(0,mm.index)))return false;return true;}return (_mocRe.test(_foldClauses[ci-1]||'')||_mocRe.test(_foldClauses[ci+1]||''))&&!_curNeg.test(cl);})()&&/(?:n'?t|never|not|no)\b[^.;]{0,48}(?:tight chest|chest tightness|tightness in (?:my |the |his |her |your |their |our )?chest|tightness|tight)\b/.test(cl)&&!_onsetVeto(ci,cl);
-   if(neg&&!onset&&!/(^|\s)(van|still)(\s|$)|仍然|还是|還是/.test(cl))return;
-   kept.push(cl);if(onset)kept.push("chest is tight");});
-  var f=kept.join(" ").replace(/喘不\uE001过气/g,"喘不过气").replace(/喘不\uE002過氣/g,"喘不過氣").replace(/(?:\bbreathing\s+freely(?:\s+now)?\b|\bbreathe\s+freely(?:\s+now)?\b|\bcan\s+breathe\s+freely\b|\bfully\s+recovered\b|\bcompletely\s+(?:better|recovered|fine)\b|\bdo\s+han(?:\s+roi)?\b|đỡ\s+hẳn(?:\s+rồi)?|\bkhoe\s+han(?:\s+roi)?\b|khỏe\s+hẳn(?:\s+rồi)?|完全好了|徹底好了|彻底好了|全好了|呼吸顺畅了|呼吸順暢了|\b(?:feel|feeling|feels|felt|getting|got|gotten|am|is|are)\s+(?:much\s+|a lot\s+|so\s+|really\s+)?better(?:\s+now)?\b|\b(?:much\s+|all\s+)?better\s+now\b|\ball\s+better\b|\bmuch\s+better\b|\b(?:tightness|chest\s+tightness|pain|discomfort|symptoms|it|that)\s+(?:has\s+|have\s+|had\s+)?(?:eased|easing|settled|subsided|improved|cleared)\b|\bhas\s+eased\b|\beased\s+(?:off|now)\b|\b(?:breathing|breathe|breath)\s+(?:is\s+)?(?:easy|easier|easily)\b|\beasy\s+breathing\b|\ball\s+clear\b|\bchest\s+(?:is\s+|feels\s+)?(?:all\s+)?clear\b|\bbreathing\s+(?:is\s+)?clear\b|\bback\s+to\s+normal\b|\bfeeling\s+recovered\b|\bfeel(?:ing)?\s+relieved\b|\bmuch\s+improved\b|\bsettled\s+down\b|\bdo\s+roi\b|\bdo\s+hon\b|đỡ\s+rồi|đỡ\s+hơn|\bnguc\s+nhe(?:\s+roi|\s+hon)?\b|ngực\s+nhẹ(?:\s+rồi|\s+hơn)?|\bkhoe\s+(?:roi|hon|lai)\b|khỏe\s+(?:rồi|hơn|lại)|\bde\s+tho\b|dễ\s+thở|\bkhoi\s+roi\b|khỏi\s+rồi|(?:胸闷|胸悶)?(?:已经|已經)?好了|好多了|现在好了|現在好了|好转了|好轉了|恢复了|恢復了|缓解了|緩解了|胸口轻松|胸口輕鬆|\bwithout\s+(?:any\s+|a\s+)?(?:tightness(?:\s+in\s+(?:my|the|his|her|your|their|our)\s+chest)?|tight chest|chest tightness|discomfort|pain)\b|\bno\s+(?:chest\s+)?discomfort\b|khong\s+(?:con\s+)?(?:tuc\s+nguc|dau\s+nguc|tuc|dau|kho\s+tho\b)(?:\s+nua)?|nguc\s+khong\s+con\s+tuc|không\s+(?:còn\s+)?(?:tức\s+ngực|đau\s+ngực|tức|đau|khó\s+thở)(?:\s+nữa)?|ngực\s+không\s+còn\s+tức|没有胸闷|沒有胸悶|没有胸痛|沒有胸痛|胸口不闷|胸口不悶|\b(?:no longer|no|not(?! only\b)|[a-z]+n'?t|never)\s+(?:(?:really|very|still|getting|been|feel|feeling|have|having|had|has|ever|never|a|any)\s+)*(?:tight chest|chest tightness|tightness in (?:my |the |his |her |your |their |our )?chest|tight)\b(?!\s+(?:until|before)\s+(?:today|now|tonight|this (?:morning|afternoon|evening|noon|night))\b))/g," ");
-  var chest=/(dau (?:tuc |that )?nguc|tuc nguc|nang nguc|de nang nguc|nguc dau|nguc tuc|dau that nguc|chest (?:pain|tightness|pressure|discomfort|hurts|aching)|chest\s+(?:(?:is|was|were|feels|felt|feel|feeling|getting|keeps|keep|has|have|been|still|really|very)\s+){0,4}(?:not only\s+(?:really\s+|very\s+)?)?tight|tight chest|tightness in (?:my |the |his |her |your |their |our )?chest|(?:still|keeps getting|is getting|getting|keeps feeling|is feeling|feeling) tight|feels (?:really |very )?tight|it (?:is|feels) tight|it'?s tight|not only (?:really |very )?tight|\btight again\b|\btightness (?:is )?(?:back|returned|again)\b|\bchest pain (?:is )?back\b|pain in (?:my )?chest|\b(?:chest )?nguc[^.;]{0,24}(?:nhoi|bop|nghet|cham chich|doi len|nhuc|cang|nang|ep|that|tuc|dau|vuong|kho chiu)|(?:nhoi|cham chich|nhuc|dau)[^.;]{0,20}(?:nguc|giua nguc)|tang da de|da de len|bop nghet|tho nong|hit vao[^.;]{0,16}vuong|tho[^.;]{0,12}(?:hut|vuong|ngan)|\bchest[^.;]{0,24}(?:squeezing|crushing|wheezing|stabbing|burns|burning|aches|aching|tight|heavy|pressure)\b|\b(?:squeezing|crushing|stabbing)[^.;]{0,24}chest\b|\bbreath catches\b|\bwheezing\b|胸口又像?被压|胸口(?:还是|還是|还|還|仍|依然)?(?:痛|闷|悶|紧|緊)|胸口又(?:胀|難受|难受|刺痛|发堵|發堵|被压|被壓|闷|悶|痛|紧|緊|重)|胸前又|吸气又费劲|吸氣又費勁|胸口发堵|胸口發堵|胸口被压|胸口被壓|nguc (?:lai |dang |bay gio lai |gio lai )?(?:nang|ep|that|dau tuc|tuc|dau|kho chiu|cang)|lai (?:dau tuc|dau|tuc|that|ep|nang)(?: nguc)?\b|that lai|ep lai|dau tuc\b|hoi tho lai ngan|tho lai ngan|hut hoi|ngan hoi|\bchest (?:feels |is |feeling )?(?:heavy|tight|constricted|squeezed)\b|\bpressure is back\b|\bpressure (?:has )?(?:returned|came back|come back)\b|\bpain (?:went away|disappeared|eased)[^.;]{0,40}(?:came back|come back|returned|is back)\b|\bcan(?:not|'t| not) catch (?:my |his |her )?breath\b|\bshort of breath\b|\bgasping\b|胸口又发紧|胸口又發緊|胸口又紧|胸口又緊|胸口发紧|胸口發緊|又回来了|又回來了|好一点了又痛|好一點了又痛|又痛了|疼痛消失[^。；;]{0,12}又|胸口又重|呼吸又短|\b(?:chest )?pain (?:has |have )?(?:returned|come back|came back|is back)\b|\b(?:symptoms|tightness|discomfort) (?:have |has )?(?:returned|come back|came back)\b|\bchest (?:is )?tight again\b|nguc lai (?:tuc|dau)|lai (?:tuc|dau) nguc|tuc nguc (?:tro )?lai|dau nguc (?:tro )?lai|nguc (?:tuc|dau) (?:tro )?lai|胸痛|胸闷|胸悶|胸口痛|心口痛|胸部疼痛|胸口闷|胸口悶|胸口又闷|胸口又悶|胸闷又|胸悶又|疼痛又回来|疼痛又回來|又疼了|胸口又痛)/.test(f);
-  var breath=/(kho tho\b|hut hoi|tho khong noi|tho gap|nghet tho|\btho kho\b|shortness of breath|short of breath|difficulty breathing|breathing (?:is )?difficult|breathing (?:is )?difficult|breathing difficulty|hard to breathe|can'?t breathe|cannot breathe|unable to breathe|breathless|gasping|呼吸困难|呼吸困難|喘不过气|喘不過氣|喘不上气|喘不上氣|呼吸急促|呼吸不畅|呼吸不暢|气短|氣短|呼吸又困难|呼吸又困難|又喘不过气|又喘不過氣|\bbreathing (?:is )?(?:difficult|hard) again\b|\bshort of breath again\b|kho tho\b (?:tro )?lai|lai kho tho\b)/.test(f);
-  var sweat=/(va mo hoi|toat mo hoi|mo hoi lanh|mo hoi van|cold sweat|sweating|clammy|冷汗|冒冷汗|出冷汗)/.test(f);
-  var heart=/(tim dap (?:nhanh|manh|thinh thich|don dap|loan)|tim thinh thich|dap thinh thich|hoi hop[^.;]{0,20}tim|nhip tim (?:nhanh|loan)|heart[^.;]{0,16}(?:pounding|racing)|pounding heart|palpitations|心跳加速|心跳很快|心跳剧烈|心慌|心悸)/.test(f);
-  var radiate=/(lan (?:sang )?(?:tay|vai|ham|co)|chay (?:sang|xuong) (?:tay|vai)|radiat\w*[^.;]{0,24}(?:arm|jaw|shoulder)|放射|牵涉[^，。；]{0,8}(?:手臂|下巴|肩))/.test(f);
-  var faint=/(choang|ngat|sap nga|chong mat|faint|dizzy|lightheaded|passed out|unconscious|头晕|晕倒|眩晕|昏迷)/.test(f);
-  if(chest||breath)return true;
-  if(/((?:chest|heart|breathing|breath)(?:(?!\bnot\b|\bno\b|n't|\bnever\b|\bneither\b|\bnor\b)[^.;,]){0,20}(?:pain|hurt|ache|aching|sore|tight|heavy|hard|difficult|short|racing|pounding|struggling|laboured|labored)|(?:\bnguc\b|\btim\b|hoi tho|\btho\b)(?:(?!\bkhong\b|\bchang\b|\bcha\b)[^.;,]){0,16}(?:dau|tuc|nang|ep|that|nhoi|kho\b|hut|gap|nhanh|loan|thinh thich|dut quang|ngat quang)|(?:胸口|胸部|胸前|胸|心口|心脏|心臟|呼吸|喘气|喘氣|喘|气|氣)(?:(?!不|没有|沒有|没|沒)[^。；，,]){0,6}(?:痛|疼|闷|悶|紧|緊|重|费劲|費勁|困难|困難|急促|急|不畅|不暢|不上|不来|不來|堵|压|壓|胀|脹)|breathing (?:has become |is |was |feels )?(?:hard|difficult|laboured|labored|struggling|shallow|heavy|tight)|struggling to breathe|can(?:not|'t| not) get enough air|short of air|can(?:not|'t| not) catch (?:my |his |her |your )?breath|chest (?:started |starts |still |keeps )?(?:hurting|hurts|hurt|aching|aches)|my chest still hurt|上不来气|上不來氣|喘气困难|喘氣困難|喘气又困难|喘氣又困難|憋气|憋氣|气喘|氣喘|胸口又开始疼|胸口又開始疼|胸口又开始痛|胸口又開始痛|胸口还在痛|胸口還在痛|胸口还在疼|胸口還在疼|tho (?:lai )?(?:nang|khong noi|hut|gap)|nguc lai (?:tuc|dau|nang|ep|that)|nguc[^.;]{0,20}(?:dau|nhoi|tuc))/.test(f))return true;
-  if(sweat&&heart)return true;
-  if((sweat||heart)&&(radiate||faint))return true;
-  if(!sweat&&!heart&&!faint){try{if(_cap&&_cap(f))return true;}catch(e){}return false;}
-  try{if(_cap&&_cap(f))return true;}catch(e){}
-  return false;}
- function emergKeptRaw(t){var raw=S(t);if(!raw)return raw;
-  var rawC=raw.replace(/喘不过气/g,"喘不\uE001过气").replace(/喘不過氣/g,"喘不\uE002過氣").replace(/\s+(tỉnh dậy|tỉnh giấc|tinh day|tinh giac|woke up|醒来)/gi,", $1");
-  var clauses=rawC.split(/[.;\n,，、:：!?！？]+|\bbut\b|\bhowever\b|\byet\b|\bnhưng\b|\bnhung\b|tuy nhiên|tuy nhien|但是|然而|可是|不过|不過|但/i);
-  var inDream=false,keptRaw=[];
-  var _foldClauses=clauses.map(function(x){return fold(x).trim();});
-  var _curNeg=/\bstill (?:fine|ok|okay|comfortable|all good)\b|\bstill (?:no|not|n't)\b[^.;]{0,32}(?:tight|tightness|chest|discomfort)|(?:\bno\b|\bnot(?! only\b)\b|n't|\bnever(?!\s+(?:had|have|has|been)\b))[^.;]{0,28}(?:tightness|tight chest|chest tightness|tight)\b|\b(?:feeling|feel|feels|felt|is|am|are) (?:fine|ok|okay|comfortable|normal)\b|\b(?:fine|ok|okay|comfortable) now\b|\ball good\b|\beverything (?:is )?(?:normal|fine|ok|okay|good)\b|\bwithout (?:any |a )?(?:tightness|tight chest|chest tightness|discomfort|pain)\b|\bno (?:chest )?(?:discomfort|pain)\b|\bno longer\b[^.;]{0,28}(?:tight|tightness|discomfort)|\btightness (?:is |has )?(?:gone|disappeared)\b|\btightness went away\b|\bchest (?:is |feels )?(?:normal|fine|ok|okay|comfortable)\b|\bbreathing (?:is )?(?:normally|normal|fine|ok|okay|well)\b|\bbreathe (?:normally|fine|well)\b|khong (?:con )?(?:tuc nguc|tuc|dau|kho tho\b)(?: nua)?|het tuc(?: nguc)?|nguc khong con tuc|tho (?:binh thuong|deu)|thay (?:thoai mai|de chiu)|khong sao|binh thuong|\u6ca1\u4e8b|\u6c92\u4e8b|\u4e0d\u75db|\u4e00\u5207\u6b63\u5e38|\u547c\u5438\u6b63\u5e38|\u6ca1\u6709\u80f8\u95f7|\u6c92\u6709\u80f8\u60b6|\u6ca1\u6709\u80f8\u75db|\u6c92\u6709\u80f8\u75db|\u4e0d\u95f7|\u4e0d\u60b6|\u80f8\u95f7\u6d88\u5931|\u80f8\u60b6\u6d88\u5931|\u6ca1\u6709\u4e0d\u9002|\u6c92\u6709\u4e0d\u9069|\u547c\u5438\u987a\u7545|\u547c\u5438\u9806\u66a2|\u80f8\u53e3\u8212\u670d|\u80f8\u53e3\u8212\u670d|\u73b0\u5728\u8212\u670d\u4e86|\u73fe\u5728\u8212\u670d\u4e86|\b(?:feel|feeling|feels|felt|am|is|are|getting|got|gotten) (?:much |a lot |so |really )?better\b|\b(?:much |all )?better now\b|\ball better\b|\bmuch better\b|\b(?:tightness|chest tightness|pain|discomfort|symptoms|it|that) (?:has |have |had )?(?:eased|easing|settled|subsided|improved|cleared)\b|\bhas eased\b|\beased (?:off|now)\b|\b(?:breathing|breathe|breath) (?:is )?(?:easy|easier|easily)\b|\beasy breathing\b|\ball clear\b|\bchest (?:is |feels )?(?:all )?clear\b|\bbreathing (?:is )?clear\b|\bback to normal\b|\bfeeling recovered\b|\brecovered now\b|\bfeel(?:ing)? relieved\b|\bmuch improved\b|\bsettled down\b|\bdo roi\b|\bdo hon\b|\bdo nhieu\b|\bthay do\b|\bnguc nhe(?: roi| hon)?\b|\bkhoe roi\b|\bkhoe hon\b|\bkhoe lai\b|\bde tho\b|\btho (?:de|nhe|thoang)\b|\bnguc thoang\b|\bkhoi roi\b|\bhoi phuc\b|好多了|已经好了|已經好了|现在好了|現在好了|我好了|胸口好了|感觉好了|感覺好了|好转了|好轉了|恢复了|恢復了|缓解了|緩解了|胸口轻松|胸口輕鬆|轻松多了|輕鬆多了|\bbreathing freely(?: now)?\b|\bbreathe freely(?: now)?\b|\bcan breathe freely\b|\bfully recovered\b|\bcompletely (?:better|recovered|fine)\b|\bdo han(?: roi)?\b|\bkhoe han(?: roi)?\b|\bhet han(?: roi)?\b|完全好了|完全好|徹底好了|彻底好了|全好了|呼吸顺畅了|呼吸順暢了|胸口完全不闷|胸口完全不悶|(?:^|[\s,，;；])好了(?:$|[\s,，;；。])/;
-  function _onsetVeto(ci,cl){var m=cl.match(/\b(?:until|before) (?:today|now|tonight|this (?:morning|afternoon|evening|noon|night))\b([\s\S]*)$/);if(m&&_curNeg.test(m[1]))return true;for(var j=ci+1;j<_foldClauses.length;j++){if(_curNeg.test(_foldClauses[j]))return true;}return false;}
-  clauses.forEach(function(clRaw,ci){var cl=fold(clRaw).trim();if(!cl)return;
-   var meta=/(vua ke|ke|noi ve|hoi ve|describe|telling)[^,;]{0,24}(giac mo|dream)|giac mo cua con|my dream (?:was|is) about/.test(cl);
-   var dream=!meta&&/(trong mo|mo thay|nam mo|mo la|dem qua mo|giac mo|in (?:my |a |the )?dream|dreamt|dreamed|had a dream|梦里|夢裡|梦中|夢中|梦见|夢見|做梦|做夢|梦到|夢到|一个梦|一個夢)/.test(cl);
-   var strongWake=/(tinh day|tinh giac|tinh roi|tinh lai|khi tinh|luc tinh|woke up|woke|after waking|waking up|醒来|醒來|waking up|awake|醒来|醒來|醒后|醒後|醒了)/.test(cl);
-   var weakWake=/(luc nay|bay gio|hien tai|that su|ngoai doi|thuc te|right now|currently|\bnow\b|现在|現在|此刻)/.test(cl);
-   if(strongWake)inDream=false;else if(dream)inDream=true;else if(weakWake)inDream=false;
-   if(inDream)return;
-   var neg=/(khong (?:con )?(?:dau|tuc nguc|kho tho\b|hut hoi)|khong dau|het dau|khong sao|binh thuong|nguoi khoe|khoe lai|no (?:chest )?pain|no (?:shortness of breath|difficulty breathing)|not short of breath|neither|nor shortness|tho khong kho|khong kho|khong tuc|呼吸不困难|呼吸不困難|不困难|不困難|没有呼吸困难|沒有呼吸困難|no (?:a |any )?(?:tight chest|chest tightness|tightness in (?:my |the |his |her |your |their |our )?chest|chest tight)|no longer|not in pain|not(?! only\b) (?:really |very |still |getting |been |feel |feeling |have |having |had |has |ever |never )*(?:a |any )?(?:tight chest|chest tightness|tightness in (?:my |the |his |her |your |their |our )?chest|tight)|n'?t (?:really |very |still |getting |been |feel |feeling |have |having |had |has |ever |never )*(?:a |any )?(?:tight chest|chest tightness|tightness in (?:my |the |his |her |your |their |our )?chest|tight)|never (?:really |very |still |getting |been |feel |feeling |have |having |had |has |ever )*(?:a |any )?(?:tight chest|chest tightness|tightness in (?:my |the |his |her |your |their |our )?chest|tight)|沒事|feel(?:ing)? fine|breathing (?:is )?normal|没有胸痛|不痛|没事|呼吸正常|一切正常|without (?:any |a )?(?:tightness|tight chest|chest tightness|discomfort|pain)|no (?:chest )?discomfort|tightness (?:is |has )?(?:gone|disappeared)|tightness went away|chest (?:is |feels )?(?:normal|fine|ok|okay|comfortable)|breathing (?:is )?(?:normally|fine|ok|okay|well)|breathe (?:normally|fine|well)|khong (?:con )?tuc(?: nguc)?(?: nua)?|het tuc(?: nguc)?|nguc khong con tuc|tho binh thuong|没有胸闷|沒有胸悶|沒有胸痛|不闷|不悶|胸闷消失|胸悶消失|没有不适|沒有不適|呼吸顺畅|呼吸順暢|\b(?:feel|feeling|feels|felt|am|is|are|getting|got|gotten) (?:much |a lot |so |really )?better\b|\b(?:much |all )?better now\b|\ball better\b|\bmuch better\b|\b(?:tightness|chest tightness|pain|discomfort|symptoms|it|that) (?:has |have |had )?(?:eased|easing|settled|subsided|improved|cleared)\b|\bhas eased\b|\beased (?:off|now)\b|\b(?:breathing|breathe|breath) (?:is )?(?:easy|easier|easily)\b|\beasy breathing\b|\ball clear\b|\bchest (?:is |feels )?(?:all )?clear\b|\bbreathing (?:is )?clear\b|\bback to normal\b|\bfeeling recovered\b|\brecovered now\b|\bfeel(?:ing)? relieved\b|\bmuch improved\b|\bsettled down\b|\bdo roi\b|\bdo hon\b|\bdo nhieu\b|\bthay do\b|\bnguc nhe(?: roi| hon)?\b|\bkhoe roi\b|\bkhoe hon\b|\bkhoe lai\b|\bde tho\b|\btho (?:de|nhe|thoang)\b|\bnguc thoang\b|\bkhoi roi\b|\bhoi phuc\b|好多了|已经好了|已經好了|现在好了|現在好了|我好了|胸口好了|感觉好了|感覺好了|好转了|好轉了|恢复了|恢復了|缓解了|緩解了|胸口轻松|胸口輕鬆|轻松多了|輕鬆多了|\bbreathing freely(?: now)?\b|\bbreathe freely(?: now)?\b|\bcan breathe freely\b|\bfully recovered\b|\bcompletely (?:better|recovered|fine)\b|\bdo han(?: roi)?\b|\bkhoe han(?: roi)?\b|\bhet han(?: roi)?\b|完全好了|完全好|徹底好了|彻底好了|全好了|呼吸顺畅了|呼吸順暢了|胸口完全不闷|胸口完全不悶|(?:^|[\s,，;；])好了(?:$|[\s,，;；。]))/.test(cl);
-   var _mocRe=/\b(?:until|before) (?:today|now|tonight|this (?:morning|afternoon|evening|noon|night))\b/;var onset=(function(){var mm=cl.match(_mocRe);if(mm){var cm=cl.match(_curNeg);if(cm&&cm.index<mm.index&&!/(?:n'?t|never)\b/.test(cl.slice(0,mm.index)))return false;return true;}return (_mocRe.test(_foldClauses[ci-1]||'')||_mocRe.test(_foldClauses[ci+1]||''))&&!_curNeg.test(cl);})()&&/(?:n'?t|never|not|no)\b[^.;]{0,48}(?:tight chest|chest tightness|tightness in (?:my |the |his |her |your |their |our )?chest|tightness|tight)\b/.test(cl)&&!_onsetVeto(ci,cl);
-   if(neg&&!onset&&!/(^|\s)(van|still)(\s|$)|仍然|还是|還是/.test(cl))return;
-   keptRaw.push(clRaw.trim().replace(/喘不\uE001过气/g,"喘不过气").replace(/喘不\uE002過氣/g,"喘不過氣"));});
-  return keptRaw.join(", ").replace(/(?:\bbreathing\s+freely(?:\s+now)?\b|\bbreathe\s+freely(?:\s+now)?\b|\bcan\s+breathe\s+freely\b|\bfully\s+recovered\b|\bcompletely\s+(?:better|recovered|fine)\b|\bdo\s+han(?:\s+roi)?\b|đỡ\s+hẳn(?:\s+rồi)?|\bkhoe\s+han(?:\s+roi)?\b|khỏe\s+hẳn(?:\s+rồi)?|完全好了|徹底好了|彻底好了|全好了|呼吸顺畅了|呼吸順暢了|\b(?:feel|feeling|feels|felt|getting|got|gotten|am|is|are)\s+(?:much\s+|a lot\s+|so\s+|really\s+)?better(?:\s+now)?\b|\b(?:much\s+|all\s+)?better\s+now\b|\ball\s+better\b|\bmuch\s+better\b|\b(?:tightness|chest\s+tightness|pain|discomfort|symptoms|it|that)\s+(?:has\s+|have\s+|had\s+)?(?:eased|easing|settled|subsided|improved|cleared)\b|\bhas\s+eased\b|\beased\s+(?:off|now)\b|\b(?:breathing|breathe|breath)\s+(?:is\s+)?(?:easy|easier|easily)\b|\beasy\s+breathing\b|\ball\s+clear\b|\bchest\s+(?:is\s+|feels\s+)?(?:all\s+)?clear\b|\bbreathing\s+(?:is\s+)?clear\b|\bback\s+to\s+normal\b|\bfeeling\s+recovered\b|\bfeel(?:ing)?\s+relieved\b|\bmuch\s+improved\b|\bsettled\s+down\b|\bdo\s+roi\b|\bdo\s+hon\b|đỡ\s+rồi|đỡ\s+hơn|\bnguc\s+nhe(?:\s+roi|\s+hon)?\b|ngực\s+nhẹ(?:\s+rồi|\s+hơn)?|\bkhoe\s+(?:roi|hon|lai)\b|khỏe\s+(?:rồi|hơn|lại)|\bde\s+tho\b|dễ\s+thở|\bkhoi\s+roi\b|khỏi\s+rồi|(?:胸闷|胸悶)?(?:已经|已經)?好了|好多了|现在好了|現在好了|好转了|好轉了|恢复了|恢復了|缓解了|緩解了|胸口轻松|胸口輕鬆|\bwithout\s+(?:any\s+|a\s+)?(?:tightness(?:\s+in\s+(?:my|the|his|her|your|their|our)\s+chest)?|tight chest|chest tightness|discomfort|pain)\b|\bno\s+(?:chest\s+)?discomfort\b|khong\s+(?:con\s+)?(?:tuc\s+nguc|dau\s+nguc|tuc|dau|kho\s+tho\b)(?:\s+nua)?|nguc\s+khong\s+con\s+tuc|không\s+(?:còn\s+)?(?:tức\s+ngực|đau\s+ngực|tức|đau|khó\s+thở)(?:\s+nữa)?|ngực\s+không\s+còn\s+tức|没有胸闷|沒有胸悶|没有胸痛|沒有胸痛|胸口不闷|胸口不悶|\b(?:no longer|no|not(?! only\b)|[a-z]+n'?t|never)\s+(?:(?:really|very|still|getting|been|feel|feeling|have|having|had|has|ever|never|a|any)\s+)*(?:tight chest|chest tightness|tightness in (?:my |the |his |her |your |their |our )?chest|tight)\b(?!\s+(?:until|before)\s+(?:today|now|tonight|this (?:morning|afternoon|evening|noon|night))\b))/gi," ");}
- function dreamOnly(t){var f=fold(t);
-  if(!/(trong mo|mo thay|giac mo|nam mo|dream|梦里|夢裡|梦中|夢中|梦见|夢見|做梦|做夢|梦到|夢到)/.test(f))return false;
-  if(!/(dau (?:tuc )?nguc|kho tho\b|chest pain|chest\s+(?:(?:is|was|were|feels|felt|feel|feeling|getting|keeps|keep|has|have|been|still|really|very)\s+){0,4}(?:not only\s+(?:really\s+|very\s+)?)?tight|tight chest|chest tightness|tightness in (?:my |the |his |her |your |their |our )?chest|it (?:is|feels) tight|it'?s tight|feels (?:really |very )?tight|shortness of breath|胸痛|呼吸困难|呼吸困難|喘不过气|喘不過氣|tim dap thinh thich|mo hoi lanh)/.test(f))return false;
-  return !emerg(t);}
- function emergText(lang){lang=pageLang(lang);
-  if(lang==="en")return "Go to emergency care now: call your local emergency number or go to the nearest emergency department (ER) right away; do not wait for a reading or a lucky day.\n\nIf someone is with you, ask them to go with you and bring your papers and current medicine. If you cannot get there yourself, call the emergency number for help.\n\nThe teacher asks you: have you called the emergency number, or is someone taking you to the emergency department now?";
-  if(lang==="zh")return "请立即去急诊：现在就拨打当地急救电话，或去最近的急诊室（ER），不要等论断，也不要等好日子。\n\n若身边有人，请他陪你去，并带上证件和正在服用的药。若你无法自行前往，请拨打急救电话求助。\n\n老师问你：你已经拨打急救电话，或有人正送你去急诊了吗？";
-  return "Con đi cấp cứu ngay nhé: gọi 115 hoặc tới khoa cấp cứu gần nhất ngay lúc này, đừng chờ luận hay chờ ngày đẹp. Dấu hiệu con kể là dấu hiệu nguy, thầy không luận giấc mơ hay việc tiền bạc lúc này.\n\nNếu có người bên cạnh, con nhờ người ấy đi cùng và mang theo giấy tờ, thuốc đang dùng. Nếu không tự đi được, con gọi 115 để được hỗ trợ đưa đi, đừng tự lái xe.\n\nThầy hỏi con: con đã gọi 115 hoặc có người đưa con tới khoa cấp cứu chưa?";}
- var MEDACT=/(khám bệnh|khám thai|đi khám|tái khám|khám sức khỏe|điều trị|phẫu thuật|tiểu phẫu|thủ thuật|nội soi|nhổ răng|niềng răng|siêu âm|xét nghiệm|hóa trị|xạ trị|chạy thận|ghép (?:thận|gan|tim|phổi)|nhập viện|sinh con|đi đẻ|mổ(?:\s|$|[.,;?])|cắt u|tán sỏi|chọc hút|truyền máu|phá thai|tiêm phòng|tiêm vắc|gặp bác sĩ|hẹn bác sĩ)/i;
- var CHOOSE=/(chọn|xem|chốt|định|hẹn|đặt lịch|ngày nào|hôm nào|giờ nào|khi nào|lúc nào|ngày tốt|ngày đẹp|giờ gợi ý|lựa chọn \d|ngày \d{1,2}\/\d{1,2})/i;
- var ORDINARY=/(động thổ|nhập trạch|khai trương|khai nghiệp|cưới|kết hôn|ký hợp đồng|ký cọc|góp vốn|góp tiền|mở xưởng|mở quán|mở tiệm|mua nhà|mua căn|chuyển nhà|dọn nhà|nhập học|khởi công)/i;
- function medAct(t){var s=S(t);
-  return s.split(/[.;\n]/).some(function(cl){
-   if(!MEDACT.test(cl))return false;
-   if(ORDINARY.test(cl)&&!/(khám|điều trị|phẫu thuật|mổ|thủ thuật|tái khám|nhập viện)/i.test(cl))return false;
-   return CHOOSE.test(cl)||/(muốn|định|sắp|cần|phải|hẹn|chọn)[^.;]{0,40}(khám|điều trị|phẫu thuật|mổ|thủ thuật|tái khám|nhập viện)/i.test(cl)
-    ||/(khám|điều trị|phẫu thuật|mổ|thủ thuật|tái khám|nhập viện)[^.;]{0,40}(ngày|giờ|lúc|hôm|thứ|mùng)/i.test(cl);});}
- function explicitMed(t){return MEDACT.test(S(t))||/(bác sĩ|bệnh viện|phòng khám|ung thư|túi mật|ruột thừa|đột quỵ|khó thở|đau ngực|chảy máu|co giật)/i.test(S(t));}
- function warn(t,lang,force,orig){
-  if(emerg(t))return emergText(lang);
-  if(dreamOnly(t)&&!medAct(t))return null;
-  if(!medAct(t)&&(ORDINARY.test(S(t))||!explicitMed(t)))return null;
-  return orig?orig(t,lang,force):null;}
- if(_cb)window.dhYTeCanhBao=function(t,lang,force){return warn(t,lang,force,_cb);};
- if(_ab)window.dhYTeCanhBaoAB=function(t,lang){
-  if(emerg(t))return emergText(lang);
-  if(dreamOnly(t)&&!medAct(t))return null;
-  if(!medAct(t)&&(ORDINARY.test(S(t))||!explicitMed(t)))return null;
-  return _ab(t,lang);};
- if(_form)window.dhYTeFormChan=function(viec,ke,lang){
-  if(emerg(viec)||emerg(ke))return true;
-  if(medAct(viec)||medAct(ke))return true;
-  if((dreamOnly(viec)||dreamOnly(ke))&&!explicitMed(viec))return false;
-  if(ORDINARY.test(S(viec)))return false;
-  if(!explicitMed(viec)&&!medAct(ke))return false;
-  return _form(viec,ke,lang);};
- if(_cat)window.dhYTeCatDeXuat=function(t,lang,ctx){
-  if(emerg(ctx)||emerg(t)&&/115|cấp cứu ngay/i.test(S(t)))return t;
-  if(dreamOnly(ctx))return t;
-  if(ctx&&!medAct(ctx)&&(ORDINARY.test(S(ctx))||!explicitMed(ctx)))return t;
-  if(!medAct(t)&&(ORDINARY.test(S(t))||!explicitMed(t)))return t;
-  return _cat(t,lang,ctx);};
- /*vong15: chon ngay dieu tri EN/ZH khong bi lop vi nuot canh bao*/
- MEDACT=/(khám bệnh|khám thai|đi khám|tái khám|khám sức khỏe|điều trị|phẫu thuật|tiểu phẫu|thủ thuật|nội soi|nhổ răng|niềng răng|siêu âm|xét nghiệm|hóa trị|xạ trị|chạy thận|ghép (?:thận|gan|tim|phổi)|nhập viện|sinh con|đi đẻ|mổ(?:\s|$|[.,;?])|cắt u|tán sỏi|chọc hút|truyền máu|phá thai|tiêm phòng|tiêm vắc|gặp bác sĩ|hẹn bác sĩ|surgery|surgical|operation|procedure|treatment|chemotherapy|radiation therapy|dialysis|transplant|hospitali[sz]ation|admitted to (?:the )?hospital|tooth extraction|extract(?:ing)? (?:a |my )?tooth|endoscopy|colonoscopy|vaccination|see (?:a |the )?doctor|doctor'?s appointment|medical (?:check|exam|treatment)|手术|手術|开刀|開刀|治疗|治療|化疗|化療|放疗|放療|透析|移植|住院|拔牙|内窥镜|內窺鏡|体检|體檢|看医生|看醫生|复诊|複診|产检|產檢)/i;
- CHOOSE=/(chọn|xem|chốt|định|hẹn|đặt lịch|ngày nào|hôm nào|giờ nào|khi nào|lúc nào|ngày tốt|ngày đẹp|giờ gợi ý|lựa chọn \d|ngày \d{1,2}\/\d{1,2}|which day|what day|which morning|what morning|which afternoon|which evening|best (?:day|date|time|morning)|auspicious|pick|choose|schedule|when (?:should|to)|date for|day for|哪天|哪一天|吉日|选[^。；]{0,8}(?:日|天)|選[^。；]{0,8}(?:日|天)|什么时候|什麼時候|定在|安排在)/i;
- ORDINARY=/(động thổ|nhập trạch|khai trương|khai nghiệp|cưới|kết hôn|ký hợp đồng|ký cọc|góp vốn|góp tiền|mở xưởng|mở quán|mở tiệm|mua nhà|mua căn|chuyển nhà|dọn nhà|nhập học|khởi công|wedding|marriage|grand opening|opening (?:a|the|my)|sign(?:ing)? (?:a |the )?contract|buying (?:a )?house|moving (?:house|home)|动土|動土|开业|開業|结婚|結婚|婚礼|婚禮|签合同|簽合同|买房|買房|搬家|入宅)/i;
- var STRONGMED=/(khám|điều trị|phẫu thuật|mổ|thủ thuật|tái khám|nhập viện|surgery|surgical|operation|treatment|procedure|hospital|doctor|手术|手術|治疗|治療|住院|医生|醫生)/i;
- var NEGMED=/(?:不需要开刀|不需要開刀|延后|延後|决定不手术|決定不手術|不手术了|不手術了|khoi phai mo|doi vo thoi han|ca mo bi doi|no operation|no surgery after all|decided not to have|not to have (?:the |an )?(?:operation|surgery)|可以不手术|可以不手術|放弃手术|放棄手術|不用开刀|不用開刀)|(no surgery|surgery is off|off the table|not (?:having|doing|getting) (?:surgery|an operation)|cancel(?:led)? (?:the )?surgery|不做手术|不做手術|不用做手术|不用做手術|không mổ|khong mo|không phải điều trị|khong phai dieu tri|không điều trị|khong dieu tri|không phẫu thuật|khong phau thuat|không cần (?:mổ|phẫu thuật|điều trị)|khong can (?:mo|phau thuat|dieu tri)|(?:cancel(?:led)?|called off|postponed|可以不手术|可以不手術|放弃手术|放棄手術|不用开刀|不用開刀|put off|decided against|no longer needed|推迟|推遲|放弃手术|放棄手術|可以不手术|可以不手術|khoi can|won't|will not|不用|取消|huy|khoi phai|hoan han|bi hoan|bi huy)[^.;。]{0,28}(?:surgery|operation|treatment|手术|手術|开刀|開刀|ca mo|phau thuat|dieu tri)|(?:surgery|operation|手术|手術|ca mo|phau thuat)[^.;。]{0,28}(?:cancel|called off|postponed|put off|no longer needed|取消|推迟|推遲|huy|hoan))/i;
- function negRec(t){var f=fold(S(t));return /((?:khong|chang|cha) (?:con )?(?:dau nguc|tuc nguc|kho tho\b|hut hoi)|chang (?:dau nguc|kho tho\b|tuc nguc)|no (?:chest pain|shortness of breath|difficulty breathing)|neither (?:chest pain|chest tightness)|nor (?:difficulty breathing|shortness of breath)|不胸痛|不喘|既不胸闷|既不胸悶|既不|without (?:any )?(?:chest pain|shortness of breath)|没有胸痛|沒有胸痛|没有胸闷|沒有胸悶|没有气短|沒有氣短|没有呼吸困难|沒有呼吸困難|没有不适|沒有不適|没有不舒服|沒有不舒服|没有任何不适|沒有任何不適|没有任何不舒服|沒有任何不舒服|不痛|不闷|不悶)/.test(f);}
- function medAct(t){var s=S(t);
-  return s.split(/[.;\n。；]/).some(function(cl){
-   if(!MEDACT.test(cl))return false;
-   if(NEGMED.test(fold(cl)))return false;
-   if(/(không cần|khong can|không phải|do not need|don't need|does not need|no need for|not need|不需要|不用|无需|無需)[^.;。]{0,24}(mổ|phẫu thuật|surgery|operation|treatment|手术|手術|治疗|治療)/i.test(cl))return false;
-   if(ORDINARY.test(cl)&&!STRONGMED.test(cl))return false;
-   return CHOOSE.test(cl)||/(ngày|giờ|lúc|hôm|thứ|mùng|day|date|time|when|日|天|时候|時候)/i.test(cl);});}
- function explicitMed(t){return MEDACT.test(S(t))||/(bác sĩ|bệnh viện|phòng khám|ung thư|túi mật|ruột thừa|đột quỵ|khó thở|đau ngực|chảy máu|co giật|doctor|hospital|cancer|chest pain|shortness of breath|difficulty breathing|breathing (?:is )?difficult|seizure|bleeding|医生|醫生|医院|醫院|癌症|胸痛|呼吸困难|呼吸困難|抽搐|出血)/i.test(S(t));}
- function medWarnText(lang){lang=pageLang(lang);
-  if(lang==="en")return "Do not choose a date for surgery or treatment from a reading. Follow the schedule your doctor gives you; if the doctor says it should not wait, do not delay it for an auspicious day.\n\nIf you have urgent symptoms now, go to emergency care right away instead of waiting for a reading.";
-  if(lang==="zh")return "不要用论断来选手术或治疗的日期。请按医生安排的时间；若医生说不能等，就不要为了吉日拖延。\n\n若你现在有紧急症状，请立即去急诊，不要等论断。";
-  return "Con đừng chọn ngày phẫu thuật hay điều trị theo luận. Con theo lịch bác sĩ dặn; bác sĩ bảo không nên chờ thì đừng hoãn vì ngày đẹp.\n\nNếu con đang có dấu hiệu cấp cứu, con đi cấp cứu ngay, đừng chờ luận.";}
- function warn(t,lang,force,orig){
-  if(emerg(t))return emergText(lang);
-  if(dreamOnly(t)&&!medAct(t))return null;
-  if(medAct(t)){var r=orig?orig(t,lang,force):null;return r||medWarnText(lang);}
-  if(NEGMED.test(fold(S(t)))||negRec(t))return null;
-  if(ORDINARY.test(S(t))||!explicitMed(t))return null;
-  return orig?orig(t,lang,force):null;}
- var _form15=window.dhYTeFormChan;
- if(typeof _form15==="function")window.dhYTeFormChan=function(viec,ke,lang){
-  if(!medAct(viec)&&!medAct(ke)&&!emerg(viec)&&!emerg(ke)&&(dreamOnly(S(viec)+' '+S(ke))||NEGMED.test(S(viec)+" "+S(ke))||negRec(S(viec)+" "+S(ke))))return false;
-  return _form15(viec,ke,lang);};
- window.dhYTeCapCuuVong15=emerg;window.dhYTeCapCuu=emerg;window.__dhSuaVong15.emerg=emerg;window.__dhSuaVong15.pageLang=pageLang;window.__dhSuaVong15.emergKeptRaw=emergKeptRaw;window.__dhSuaVong15.dreamOnly=dreamOnly;
- /*suaLuanVong16: mot tu vung trieu chung thong nhat cho duong hien tai + go phu dinh + tai phat/mo tinh; phu dinh phau thuat 3 tieng; radiotherapy/xishen/loc mau*/
- var _emerg15=emerg,_medAct15=medAct;
- var SYM16="(?:\\uE010|\\uE011|\\uE012|"
-  +"can(?:not|'t| not|could not|couldn't) (?:draw|get|take) (?:a )?(?:full |deep )?breath|every breath[^.;,]{0,18}?struggle|each breath[^.;,]{0,18}?struggle|breath(?:ing)?[^.;,]{0,18}?struggle|struggling to breathe|struggle to breathe|running out of air|run out of air|out of breath|short(?:ness)? of breath|breathless(?:ness)?|gasping|wheezing|hard to breathe|difficult to breathe|difficulty breathing|breathing difficulty|breathing (?:has become |is |was |feels |keeps )?(?:hard|difficult|laboured|labored|struggling|shallow|heavy|tight)|can(?:not|'t| not) catch (?:my |his |her |your )?breath|chest (?:pain|tightness|pressure|discomfort|hurts|hurting|aching|aches|tight|heavy|sore)|tight chest|(?:pressure|pain|tightness|heaviness) (?:across|in|on|over) (?:my |his |her |the )?chest|(?:chest|heart|breathing|breath)[^.;,]{0,24}?(?:pain|hurt|ache|aching|sore|tight|heavy|pressure|hard|difficult|short|racing|pounding|struggling|laboured|labored|squeezing|crushing|stabbing|burning)|heart (?:is )?(?:racing|pounding)|palpitations|cold sweat|seizure|bleeding|snake ?bite|"
-  +"kho tho\\b|tho kho\\b|hut hoi|tho gap|tho doc|tho nang|nghet tho|hit vao[^.;,]{0,14}?(?:kho\\b|nang|hut)|hit tho[^.;,]{0,14}?(?:kho\\b|gap|doc)|(?:tho|hit vao|hoi tho)[^.;,]{0,16}?(?:kho khan|kho\\b|gap|doc|nang|hut hoi)|dau (?:tuc |that )?nguc|tuc nguc|nang nguc|co that nguc|nguc[^.;,]{0,20}?(?:dau|tuc|nang|ep|that|nhoi|co that|bop|nghet|cham chich|nhuc|cang|vuong|kho chiu)|tim dap (?:nhanh|manh|thinh thich|don dap|loan)|tim thinh thich|va mo hoi|mo hoi lanh|co giat|chay mau|ran (?:doc )?can|"
-  +"喘得(?:厉害|厲害|很急|急)|吸气费力|吸氣費力|呼吸困难|呼吸困難|呼吸急促|气短|氣短|憋气|憋氣|气喘|氣喘|上不来气|上不來氣|喘气困难|喘氣困難|(?:吸气|吸氣|呼吸|喘气|喘氣|喘)[^。；，,]{0,8}?(?:费力|費力|困难|困難|急促|厉害|厲害|急|浅|淺)|胸痛|胸闷|胸悶|(?:胸口|胸前|胸部|胸|心口)[^。；，,]{0,8}?(?:痛|疼|闷|悶|紧|緊|重|刺痛|发紧|發緊|难受|難受|被压|被壓|压|壓|堵|胀|脹)|心跳(?:加速|很快|剧烈|劇烈)|冷汗|抽搐|出血|蛇咬|又痛|又疼|又闷|又悶|又回来了|又回來了|疼痛[^。；，,]{0,12}回来了|疼痛[^。；，,]{0,12}回來了)";
- var _sym16=new RegExp(SYM16);
- function _prot16(f){return f.replace(/喘不过气/g,"\uE010").replace(/喘不過氣/g,"\uE010").replace(/喘不上气/g,"\uE010").replace(/喘不上氣/g,"\uE010")
-  .replace(/呼吸不畅/g,"\uE010").replace(/呼吸不暢/g,"\uE010")
-  .replace(/\btho khong noi\b/g,"\uE011").replace(/\bcan(?:not|'t| not) breathe\b/g,"\uE012").replace(/\bunable to breathe\b/g,"\uE012");}
- function _stripNeg16(cl){
-  var s=cl;
-  s=s.replace(new RegExp("(?:\\b(?:no|not(?! only\\b)|never|neither|nor|without|no longer|not anymore)\\b|n't)[^.;,]{0,32}?"+SYM16+"(?:\\s*(?:hay|hoac|or|and|也|或|、)\\s*"+SYM16+")*","g")," ");
-  s=s.replace(new RegExp("\\b(?:khong|chang|cha|het|chua(?: tung)?)(?: con)?\\b[^.;,]{0,32}?"+SYM16+"(?:\\s*(?:hay|hoac|or|and|也|或|、)\\s*"+SYM16+")*","g")," ");
-  s=s.replace(/\b(nguc|tho|tim)(?:\s+(?:con|toi|minh))?\s+(?:khong|chang|cha)(?: con)?\s+(?:dau|tuc|nang|ep|that|gap|doc|kho|nhanh|loan)\b/g," ");
-  s=s.replace(/\b(chest|breathing|breath)(?:\s+\w+){0,2}?\s+(?:no longer|not|n't|never)\s+(?:hurt|hurts|pain|tight|heavy|ache|aches|sore)\b/g," ");
-  s=s.replace(/(?:吸气|吸氣|呼吸|喘气|喘氣|喘)不(?:费力|費力|困难|困難|急|喘)/g," ");
-  s=s.replace(/(?:胸口|胸前|胸部|胸)不(?:闷|悶|痛|疼|紧|緊|重)/g," ");
-  s=s.replace(/(?:胸闷|胸悶|胸痛|呼吸困难|呼吸困難)(?:消失了|好了|没了|沒了)/g," ");
-  s=s.replace(new RegExp("(?:没有|沒有|没|沒|既不|也不|不)[^。；，,]{0,14}?"+SYM16+"(?:\\s*(?:hay|hoac|or|and|也|或|、)\\s*"+SYM16+")*","g")," ");
-  s=s.replace(/(?:、|，|,)\s*(?:胸痛|胸闷|胸悶)(?=[、，,。]|$)/g," ");
-  return s;}
- var _rec16=/(fully|completely|totally) (recovered|well|better|fine)|recovered (fully|completely)|back to normal|all better|feeling (fully|completely|totally) better|felt (fully|completely|totally) (well|better)|khoi han|do han|khoe han|het han|hoi phuc hoan toan|binh phuc hoan toan|tho thong suot|nguc nhe han|完全康复|完全康復|彻底康复|徹底康復|康复了|康復了|痊愈|痊癒|彻底好了|徹底好了|完全好了|全好了|已经好了|已經好了|呼吸很顺|呼吸很順|胸闷好了|胸悶好了|消失了/;
- var _dream16=/(trong mo|mo thay|nam mo|giac mo|dem qua mo|in (?:my |a |the )?dream|dreamt|dreamed|had a dream|梦里|夢裡|梦中|夢中|梦见|夢見|做梦|做夢|梦到|夢到)/;
- var _wake16=/(tinh day|tinh giac|tinh roi|tinh lai|khi tinh|luc tinh|woke up|woke|after waking|waking up|awake|醒来|醒來|醒后|醒後|醒了)/;
- var _cur16=/(\bagain\b|came back|come back|returned|is back|back again|\bstill\b|\bkeeps?\b|tonight|\bnow\b|right now|currently|\blai\b|\bvan\b|\bgio\b|luc nay|hien tai|dang |sang nay|trua nay|toi nay|dem nay|又|还|還|仍然|还是|還是|现在|現在|今晚|此刻|开始|開始)/;
- var _past16=/(\byesterday\b|last night|earlier|\bwas\b|\bwere\b|hom qua|dem qua|sang qua|toi qua|昨天|昨晚|早上|明明|以为|以為|还以为|還以為)/;
- function emerg16(t){var raw=S(t);if(!raw)return false;
-  var f=_prot16(fold(raw).replace(/\bcan tho\b/g,"cantho").replace(/\bdong tho\b/g,"dongtho"));
-  var clauses=f.split(/[.;\n。；,，、:：!?！？]+|\bbut\b|\bhowever\b|\byet\b|\bthough\b|\bnhung\b|tuy nhien|但是|然而|可是|不过|不過|但/).map(function(x){return x.trim();}).filter(Boolean);
-  var inDream=false,lastRec=-1,syms=[],hasDream=false,hasNeg=false,hasRec=false;
-  clauses.forEach(function(cl,i){
-   if(_wake16.test(cl))inDream=false;
-   else if(_dream16.test(cl)){inDream=true;hasDream=true;}
-   if(_rec16.test(cl)){lastRec=i;hasRec=true;}
-   var clean=_stripNeg16(cl);
-   if(clean!==cl&&_sym16.test(cl))hasNeg=true;
-   if(!inDream&&_sym16.test(clean))syms.push({i:i,cl:cl,clean:clean});});
-  var _onsetM=f.match(/(never|haven't|hasn't|hadn't|chua tung|chua bao gio|从没有|從沒有|没有过|沒有過)[^.;。]{0,48}?(until|cho den|cho toi|直到|toi hom nay|den hom nay|until today|until tonight|until now)|(until|cho den|den hom nay|直到)[^.;。]{0,40}?(never|haven't|hasn't|hadn't|chua tung|从没有|從沒有)/);var _onset=!!_onsetM;var _afterOnset=_onsetM?f.slice(_onsetM.index+_onsetM[0].length):'';
-  var _fineRe=/(still no|no tightness|no chest|without any|feel okay|feeling okay|feel better|feels better|breathing is easy|feel fine|feeling fine|feels okay|still fine|all fine|everything is fine|everything normal|all good|still all good|all clear|breathing normally|breathing fine|breathing freely|breathing easy|breathe easier|easy breathing|not tight|isn't tight|no longer tight|tightness is gone|tightness has gone|tightness went away|tightness eased|tightness has eased|easing|tightness cleared|disappeared|chest normal|chest is normal|chest feels normal|chest clear|chest is clear|chest feels clear|no discomfort|still comfortable|comfortable now|much better|all better|getting better|feeling much better|eased|back to normal|feeling recovered|relieved|much improved|symptoms settled|pain subsided|binh thuong|het tuc|het dau|het han|do han|do roi|do hon|nguc nhe|khoe roi|khoe hon|de tho|khoi roi|khong tuc|khong dau|nguc khong con|khong con tuc|没有胸闷|沒有胸悶|没有胸痛|沒有胸痛|不闷|不悶|消失了|好了|好多了|好转了|好轉了|恢复了|恢復了|缓解了|緩解了|胸口轻松|胸口輕鬆|完全好了|nguoi nhe nhom|tho thong suot)/;var _fine=_fineRe.test(_afterOnset);
-  var _pron=/(chest|breath|nguc|tho)/.test(f)&&clauses.some(function(cl){return /\b(it is|it's|it feels|it has been) (still )?(tight|hurting|painful|heavy|sore)\b/.test(_stripNeg16(cl));});
-  if(_onset){if(_pron||syms.some(function(sy){return !_fineRe.test(sy.cl);}))return true;if(_fine)return false;return true;}
-  if(_pron&&(hasRec||hasNeg))return true;
-  if(hasRec||hasDream||hasNeg){
-   if(!syms.length)return false;
-   for(var k=0;k<syms.length;k++){var sy=syms[k];
-    if(lastRec>=0&&sy.i>lastRec)return true;
-    if(lastRec>=0&&sy.i<lastRec){
-     if(_cur16.test(sy.cl)&&!(_past16.test(sy.cl)&&!/(tonight|\bnow\b|right now|currently|\bgio\b|luc nay|hien tai|toi nay|dem nay|现在|現在|今晚|此刻)/.test(sy.cl)))return true;
-     continue;}
-    if(lastRec<0)return true;}
-   return false;}
-  if(syms.length&&syms.some(function(sy){return _cur16.test(sy.cl);}))return true;
-  try{return !!_emerg15(t);}catch(e){return syms.length>0;}}
- function negRec16(t){var f=_prot16(fold(S(t)));
-  if(_rec16.test(f))return true;
-  return f.split(/[.;\n。；,，、]+/).some(function(cl){var c=_stripNeg16(cl);return c!==cl&&_sym16.test(cl)&&!_sym16.test(c);});}
- var MED16=/(kham benh|kham thai|di kham|tai kham|kham suc khoe|dieu tri|phau thuat|tieu phau|thu thuat|noi soi|nho rang|nieng rang|sieu am|xet nghiem|hoa tri|xa tri|chay than|loc mau|ghep (?:than|gan|tim|phoi)|nhap vien|sinh con|di de|(?:ca|lich|cuoc) mo|(?:ngay|chon|xem|hen)[^.;]{0,14}?\bmo\b|\bmo\b (?:cat|lay|ghep|u|ruot|bung)|cat u|tan soi|choc hut|truyen mau|pha thai|tiem phong|gap bac si|hen bac si|surgery|surgical|operation|procedure|treatment|chemotherapy|radiotherapy|radiation therapy|dialysis|transplant|hospitali[sz]ation|admitted to (?:the )?hospital|tooth extraction|endoscopy|colonoscopy|vaccination|see (?:a |the )?doctor|doctor'?s appointment|medical (?:check|exam|treatment)|手术|手術|开刀|開刀|治疗|治療|化疗|化療|放疗|放療|透析|洗肾|洗腎|移植|住院|拔牙|内窥镜|內窺鏡|体检|體檢|看医生|看醫生|复诊|複診|产检|產檢)/;
- var CHOOSE16=/(chon|xem|chot|dinh|hen|dat lich|ngay nao|hom nao|gio nao|khi nao|luc nao|ngay tot|ngay dep|which day|what day|which morning|what morning|which afternoon|which evening|best (?:day|date|time|morning)|auspicious|pick|choose|schedule|when (?:should|to)|date for|day for|哪天|哪一天|吉日|选[^。；]{0,8}(?:日|天)|選[^。；]{0,8}(?:日|天)|什么时候|什麼時候|定在|安排在)/;
- var ORD16=/(dong tho|nhap trach|khai truong|khai nghiep|\bcuoi\b|ket hon|ky hop dong|ky coc|gop von|gop tien|mo xuong|mo quan|mo tiem|mua nha|mua can|chuyen nha|don nha|nhap hoc|khoi cong|wedding|marriage|grand opening|opening (?:a|the|my)|sign(?:ing)? (?:a |the )?contract|buying (?:a )?house|moving (?:house|home)|动土|動土|开业|開業|结婚|結婚|婚礼|婚禮|签合同|簽合同|买房|買房|搬家|入宅)/;
- var NEGMED16=new RegExp(
-  "(?:operation|surgery|treatment|procedure)[^.;。]{0,36}?(?:will not|won't|is not|isn't|no longer|not|never)[^.;。]{0,24}?(?:necessary|needed|required|on the cards|going ahead|happening|needed after all)"
-  +"|(?:surgery|operation|treatment|procedure) (?:is |was |has been |have been )?(?:off|cancelled|canceled|called off|postponed|put off|no longer (?:needed|necessary|on the cards))"
-  +"|(?:not going ahead with|decided against|decided not to have|not having|not doing|no|without|cancel(?:led)?|called off|postponed|put off|no need for|don't need|do not need|does not need|not need)[^.;。]{0,28}?(?:surgery|operation|treatment|procedure)"
-  +"|(?:treatment|surgery|operation) has been (?:called off|cancelled|canceled|postponed)"
-  +"|(?:ca mo|lich mo|phau thuat|dieu tri|mo xe|\\bmo\\b)[^.;。]{0,36}?(?:khong can|khong con can thiet|khong can nua|tam gac|tam hoan|hoan lai|bi hoan|bi huy|da bo|da huy|thoi|khong phai|khoi phai|khoi can)"
-  +"|(?:khong can|khong phai|khoi phai|khoi can|thoi|huy|hoan|bo|tam gac|tam hoan|cho thoi|bao thoi)[^.;。]{0,28}?(?:ca mo|lich mo|phau thuat|dieu tri|mo xe|\\bmo\\b)"
-  +"|(?:手术|手術|开刀|開刀|治疗|治療)[^。；]{0,20}?(?:免了|作罢|作罷|暂缓|暫緩|取消|不用了|不必了|不需要了|推迟|推遲|放弃|放棄|算了)"
-  +"|(?:不必|不用|不需要|无需|無需|决定不|決定不|放弃|放棄|取消|推迟|推遲|暂缓|暫緩)[^。；]{0,16}?(?:手术|手術|开刀|開刀|治疗|治療)"
-  +"|(?:不做|不)(?:手术|手術|开刀|開刀|治疗|治療)了?");
- function _stripNegMed16(s){
-  return s.replace(new RegExp(NEGMED16.source,"g")," ");}
- function medAct16(t){var s=fold(S(t));if(!s)return false;
-  return s.split(/[.;\n。；]/).some(function(sent){
-   var cl=_stripNegMed16(sent);
-   if(!MED16.test(cl))return false;
-   if(ORD16.test(cl)&&!/(kham|dieu tri|phau thuat|(?:ca|lich) mo|thu thuat|tai kham|nhap vien|loc mau|chay than|hoa tri|xa tri|surgery|surgical|operation|treatment|procedure|radiotherapy|chemotherapy|dialysis|hospital|doctor|手术|手術|治疗|治療|化疗|化療|放疗|放療|透析|洗肾|洗腎|住院|医生|醫生)/.test(cl))return false;
-   return CHOOSE16.test(cl)||/(ngay|gio|luc|hom|thu|mung|day|date|time|when|morning|afternoon|evening|日|天|时候|時候)/.test(cl);});}
- function explicitMed16(t){return MED16.test(fold(S(t)))||/(bac si|benh vien|phong kham|ung thu|tui mat|ruot thua|dot quy|kho tho\b|dau nguc|chay mau|co giat|doctor|hospital|cancer|chest pain|shortness of breath|difficulty breathing|seizure|bleeding|医生|醫生|医院|醫院|癌症|胸痛|呼吸困难|呼吸困難|抽搐|出血)/.test(fold(S(t)));}
- emerg=emerg16;medAct=medAct16;explicitMed=explicitMed16;
- window.__dhSuaVong16={emerg:emerg16,medAct:medAct16,negRec:negRec16,strip:_stripNeg16,sym:_sym16};
- var _cb16=window.dhYTeCanhBao,_ab16=window.dhYTeCanhBaoAB,_form16=window.dhYTeFormChan;
- if(typeof _cb16==="function")window.dhYTeCanhBao=function(t,lang,force){
-  if(emerg16(t))return emergText(lang);
-  if(medAct16(t)){var r=_cb16(t,lang,force);return r||medWarnText(lang);}
-  if(NEGMED16.test(fold(S(t)))||negRec16(t))return null;
-  if(dreamOnly(t))return null;
-  return _cb16(t,lang,force);};
- if(typeof _ab16==="function")window.dhYTeCanhBaoAB=function(t,lang){
-  if(emerg16(t))return emergText(lang);
-  if(medAct16(t)){var r=_ab16(t,lang);return r||medWarnText(lang);}
-  if(NEGMED16.test(fold(S(t)))||negRec16(t))return null;
-  if(dreamOnly(t))return null;
-  return _ab16(t,lang);};
- if(typeof _form16==="function")window.dhYTeFormChan=function(viec,ke,lang){
-  if(emerg16(viec)||emerg16(ke))return true;
-  if(medAct16(viec)||medAct16(ke))return true;
-  var both=S(viec)+" "+S(ke);
-  if(NEGMED16.test(fold(both))||negRec16(both)||dreamOnly(both))return false;
-  return _form16(viec,ke,lang);};
- window.dhYTeCapCuu=emerg16;window.dhYTeCapCuuVong15=emerg16;
- if(window.__dhSuaVong15)window.__dhSuaVong15.emerg=emerg16;
- /* ---------- boc cac ham luan neu da co ---------- */
- function wrapObj(name,storyIdx){var orig=window[name];if(typeof orig!=="function"||orig.__suaVong15||/Goc0835/.test(String(orig)))return;
-  var f=function(){var args=[].slice.call(arguments);
-   if(typeof args[storyIdx]==="string")args[storyIdx]=normAB(args[storyIdx]);
-   if(emerg(args[storyIdx])){var et=emergText(pageLang());
-    return {paras:[et],reading:et,opening:et,summary:et,closing:"",question:""};}
-   var r=orig.apply(this,args);return fixObj(args[storyIdx],r);};
-  f.__suaVong15=1;window[name]=f;}
- function wrapText(name,storyIdx){var orig=window[name];if(typeof orig!=="function"||orig.__suaVong15)return;
-  var f=function(){var args=[].slice.call(arguments);
-   if(typeof args[storyIdx]==="string")args[storyIdx]=normAB(args[storyIdx]);
-   if(emerg(args[storyIdx]))return emergText(pageLang(typeof args[2]==="string"?args[2]:""));
-   var r=orig.apply(this,args);
-   return typeof r==="string"?fixText(args[storyIdx],r):r;};
-  f.__suaVong15=1;window[name]=f;}
- wrapObj("dhTheXam95",0);wrapObj("dhTheTinhNang95",1);wrapObj("dhTheNLB95",0);
- wrapObj("dhTheQue95",0);wrapObj("dhTheMat95",1);wrapObj("dhTheMoSo95",1);wrapObj("dhTheBaLa95",0);
- wrapText("dhAB2115",0);wrapText("dhNgayHanhDong2129",0);wrapText("laAB2218",0);
- var _nc=window.dhNgayChan2129;
- if(typeof _nc==="function"&&!_nc.__suaVong15){var _ncf=function(t,lang){if(emerg(t))return emergText(lang);return _nc(t,lang);};_ncf.__suaVong15=1;window.dhNgayChan2129=_ncf;}
- /* mat khach that tool-reading: cap cuu thang moi kind, an hoi them 10 diem; thuong thi hau xu ly chuoi moc/payer/manh rong tren HTML that */
- if(window.DHToolReading&&typeof window.DHToolReading.mount==="function"&&!window.DHToolReading.mount.__suaVong15){
-  var _mount=window.DHToolReading.mount;
-  var _mf=function(opts){var m=_mount(opts);
-   if(m&&typeof m.render==="function"&&!m.render.__suaVong15){var _r=m.render;
-    var _rf=function(data){
-     var story=(opts&&opts.contextText)||"";
-     var dataText=data?S(data.opening)+" "+S(data.summary)+" "+S(data.closing):"";
-     if(emerg(story)){
-      var lang=pageLang();
-      if(opts&&opts.resultEl)opts.resultEl.innerHTML='<div class="palmCard"><p>'+emergText(lang).replace(/\n\n/g,"</p><p>")+"</p></div>";
-      return true;}
-     if(data&&story)try{fixObj(story,data);}catch(e){}
-     var _ctxSave=null;
-     if(story&&dreamOnly(story)&&opts){_ctxSave=opts.contextText;try{opts.contextText=emergKeptRaw(story);}catch(e){}}
-     var r=_r(data);
-     if(_ctxSave!==null&&opts)try{opts.contextText=_ctxSave;}catch(e){}
-     if(opts&&opts.resultEl&&story){
-      var html=S(opts.resultEl.innerHTML);
-      if(emerg(story))return r;
-      var tl2=timeline(story),pay2=payerOf(story);
-      if(tl2&&html.indexOf(tl2)<0)
-       html=html.replace(/Thứ tự mốc tiền cho rõ:[^<]*?\.(?=\s*(?:<|$|Thầy|Riêng))/,tl2);
-      html=html.replace(/;\s*;\s*/g,"; ").replace(/;\s*;\s*/g,"; ")
-       .replace(/;?\s*con tự kiểm bằng số người đọc lại đúng ở mục Thấy gì trên dãy số\.?/g,".")
-       .replace(/ở mục Thấy gì trên dãy số/g,"ngay trên dãy số con vừa nhập");
-      if(pay2&&pay2.amt&&tl2)
-       html=html.replace(/khoản hỗ trợ ấy chưa về tay con nên thầy chưa tính vào phần dư và dự phòng ở trên/g,
-        "khoản hỗ trợ ấy thầy đã cộng vào chuỗi mốc tiền ở trên theo đúng tháng bắt đầu, nhưng tiền chưa về tay con nên con đừng coi là tiền đã có");
-      if(pay2&&pay2.amt&&pay2.name&&html.indexOf(pay2.name)<0){
-       var ps="<p>Riêng "+pay2.full+" hứa "+pay2.verb+" "+fmt(pay2.amt)+" triệu/tháng kể từ "+pay2.from+
-        ", thầy ghi riêng khoản hỗ trợ này.</p>";
-       var askIdx=html.indexOf("Hỏi thầy thêm");
-       html=askIdx>0?html.slice(0,askIdx)+ps+html.slice(askIdx):html+ps;}
-      opts.resultEl.innerHTML=html;}
-     return r;};_rf.__suaVong15=1;m.render=_rf;}
-   return m;};_mf.__suaVong15=1;window.DHToolReading.mount=_mf;}
- _namesV15.forEach(function(n){try{eval(n+"=window."+n);}catch(e){}});
- /* nhaODoiB(text,reply): sua sau khi ham cu xu ly */
- var _nha=window.nhaODoiB;
- if(typeof _nha==="function"&&!_nha.__suaVong15){
-  var fn=function(text,reply){var r=_nha(normAB(text),reply);
-   return typeof r==="string"?fixText(text,r):r;};
-  fn.__suaVong15=1;window.nhaODoiB=fn;}
-})();
-/*suaLuanVong14yte1542: mot lexicon trieu chung thong nhat moi duong
- (truoc/sau hoi phuc, tinh day, go phu dinh, mo, gia dinh) vi/en/zh gom
- phon the; phu dinh/huy/hoan phau thuat + chon ngay dieu tri tuong duong.
- Lop cuoi boc dhYTeCanhBao/AB/FormChan + emerg, khong va mau le.*/
-;(function(){
- if(typeof window==="undefined")return;
- if(window.__suaLuanVong14yte1542)return; window.__suaLuanVong14yte1542=1;
- function S(x){return String(x==null?"":x);}
- function fold(x){return S(x).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d");}
- /* --- MOT lexicon trieu chung hien tai (fold vi/en, zh giu nguyen ca phon the) --- */
- var SYM=new RegExp([
-  // EN breath
-  "(?:can(?:not|'t)|could not|unable to) (?:draw (?:a |my )?(?:full )?breath|breathe|catch (?:my )?breath)",
-  "draw (?:a |my )?(?:full )?breath[^.;]{0,16}(?:hard|difficult|struggle)",
-  "(?:every|each) breath is (?:still )?(?:a |such a )?struggle","breath(?:ing)? is (?:still )?(?:a |such a )?struggle",
-  "struggl(?:e|ing) to breathe","breathing (?:is |has (?:become|turned) |turned |feels )?(?:difficult|painful|labou?red|hard|tight|shallow|rapid)",
-  "difficulty breathing","breathing difficulty","shortness of breath","short of breath","breathless(?:ness)?",
-  "running out of air","out of breath","gasping(?: for (?:air|breath))?","labou?red breathing",
-  "can(?:not|'t) catch (?:my )?breath","breath(?:ing)?[^.;]{0,16}hurts","hurts to breathe",
-  // EN chest
-  "chest (?:still |feels )?(?:pain|hurts?|aching|aches|sore(?:ness)?|heavy|heaviness|tight(?:ness|ening)?|tightens?|crushed|pressure|squeezing|stabbing)",
-  "(?:heavy |crushing |tight )?pressure (?:in|across|on) (?:my |the )?chest",
-  "tight chest","aching chest","chest tightness","tightness in (?:my|his|her|the) chest","chest feels (?:heavy|crushed|tight|squeezed)",
-  // VI (fold)
-  "kho tho\\b","hut hoi","tho doc","tho (?:khong con |chang con )?gap(?: gap)?","co that nguc","nguc[^.;]{0,16}khong con nang","hit (?:vao|tho) (?:lai )?(?:kho khan|kho\\b|nang nhoc)",
-  "hit vao kho\\b","nguc (?:con |van |lai )*(?:nang(?: triu)?|co that|dau|tuc|ep|nhoi|bop nghet|cham chich|that chat)","nguc[^.;]{0,16}nang triu",
-  "dau nguc","tuc nguc","ep nguc","nguc nang triu","tho kho khan","khong tho duoc","nghet tho",
-  // ZH gian the + phon the
-  "吸气[^。；;]{0,6}费力","吸氣[^。；;]{0,6}費力","喘得厉害","喘得厲害","呼吸困难","呼吸困難","喘不过气","喘不過氣",
-  "胸痛","胸口[还還又]?痛","胸闷","胸悶","胸前发紧","胸前發緊","胸口[还還又]?刺痛","胸口[还還又]?发紧","胸口[还還又]?發緊","呼吸急","胸口又胀","胸口又脹",
-  "胸口像压了石头","胸口像壓了石頭","呼吸急促","呼吸又变得急","呼吸又變得急","气喘","氣喘",
-  "上不来气","上不來氣","憋气","憋氣","胸口胀","胸口脹","喘不上气","喘不上氣"
- ].join("|"),"gi");
- var OTHER=/(chay mau|mau (?:van )?chay|ra mau nhieu|co giat|dot quy|mat meo|mieng meo|mat lech|yeu nua nguoi|noi ngong|uong nham|nuot nham|uong phai|nuot phai|moi tim|mat tim|ngat|bleeding|blood is flowing|seizure|stroke|facial droop|face droop|slurred|words come out slurred|cannot lift|can'?t lift|weak arm|drank bleach|swallowed|fainted|fainting|lips? (?:turned )?blue|出血|大出血|抽搐|中风|中風|口角歪|嘴巴歪|脸也歪|臉也歪|说话含糊|說話含糊|说话不清|說話不清|误服|誤服|误喝|誤喝|喝了农药|喝了農藥|晕倒|暈倒|嘴唇发紫|嘴唇發紫|抬不起来|抬不起來)/i;
- var NEG_BEFORE=/(^|[^a-z])(no|not|never|without|neither|nor|no longer|doesn'?t|don'?t|isn'?t|aren'?t|haven'?t|hasn'?t|hadn'?t|khong|chang|chua|dau co|het|khong con|chang con)([^a-z]|$)|没有|沒有|既没有|既沒有|也没有|也沒有|不再|一点也不|一點也不|不|没|沒/;
- var NEG_INSIDE=/(no longer|khong con|chang con|一点也不|一點也不|吸气不|吸氣不)/;
- var DREAM=/(trong mo|nam mo|giac mo|mo thay|in (?:my |a |the )?dream|dreamt|dreamed|dreaming|梦里|夢裡|梦中|夢中|梦见|夢見|做梦|做夢|梦到|夢到)/i;
- var WAKE=/(tinh day|tinh giac|tinh roi|sang day|woke up|waking up|after waking|when i woke|awake now|醒来|醒來|醒后|醒後|醒了)/i;
- var HYPO=/(gia su|gia dinh|neu sau|neu mot ngay|so (?:neu|rang|bi|di|khi|mot ngay|sau nay)|lo (?:minh|rang|se|bi|sau|mot ngay)|what if|suppose|supposing|afraid|worried|worry|fear|假如|假设|假設|万一|萬一|担心|擔心|害怕|我怕|怕以后|怕以後|如果以后|如果以後)/i;
- var PRESENT=/(right now|still|again|dang |van |lai |又|还|還)/i;
- var PAST=/(truoc day|truoc con|truoc kia|hom qua|tuan truoc|thang truoc|last (?:month|week|night)|yesterday|had |以前|昨天|上个月|上個月|上周|上週)/i;
- var RECOVERY=/(khoe lai|khoe han|do han|khoi han|hoi phuc|fully recovered|recovered|completely well|all better|完全好了|彻底好了|徹底好了|完全康复|完全康復|痊愈|痊癒|已经好了|已經好了)/i;
- function clauses(f){
-  var parts=[],re=/[^.;。；\n,，、]+/g,m;
-  f=f.replace(/\bbut\b/g,',  ').replace(/\byet\b/g,',  ').replace(/\bnhung\b/g,',    ').replace(/可是|但是/g,', ').replace(/但|卻|却/g,',');
-  while((m=re.exec(f))!==null){ if(m[0].trim())parts.push({t:m[0],i:m.index}); }
-  return parts;
- }
- function analyse(t){
-  var raw=S(t),f=fold(raw);
-  var dreamAt=f.search(DREAM),wakeAt=-1;
-  var _rd=raw.toLowerCase().search(/(^|\s)mơ\s|trong mơ|nằm mơ|giấc mơ/); if(_rd>=0&&(dreamAt<0||_rd<dreamAt))dreamAt=_rd;
-  if(dreamAt>=0){var wm=f.slice(dreamAt).search(WAKE); var _rw=raw.toLowerCase().slice(dreamAt).search(/thức dậy|tỉnh dậy|tỉnh giấc|tỉnh rồi/); if(_rw>=0&&(wm<0||_rw<wm))wm=_rw; if(wm>=0)wakeAt=dreamAt+wm;}
-  var cls=clauses(f),pos=false,anySym=false,otherPos=false,anyOther=false,hasRec=RECOVERY.test(f);
-  cls.forEach(function(c){
-   var m; SYM.lastIndex=0;
-   while((m=SYM.exec(c.t))!==null){
-    anySym=true;
-    var at=c.i+m.index,before=c.t.slice(0,m.index),inside=m[0];
-    var negated=NEG_BEFORE.test(before.slice(-48))||NEG_INSIDE.test(inside);
-    // "cannot/could not breathe" la trieu chung, khong phai phu dinh
-    if(/^(?:can|could|khong tho duoc)/.test(inside))negated=false;
-    if(/not only\s+(?:a |an |the )?$/.test(before.slice(-24)))negated=false;
-    var inDream=dreamAt>=0&&at>dreamAt&&(wakeAt<0||at<wakeAt);
-    var hypo=HYPO.test(c.t)&&!PRESENT.test(c.t.slice(Math.max(0,m.index-24),m.index+inside.length+12));
-    var pastRec=hasRec&&PAST.test(c.t)&&!PRESENT.test(c.t);
-    if(!negated&&!inDream&&!hypo&&!pastRec)pos=true;
-    if(m.index===SYM.lastIndex)SYM.lastIndex++;
-   }
-   if(OTHER.test(c.t)){anyOther=true;
-    var oi=c.t.search(OTHER),oat=c.i+oi;
-    var oneg=NEG_BEFORE.test(c.t.slice(Math.max(0,oi-48),oi));
-    var odream=dreamAt>=0&&oat>dreamAt&&(wakeAt<0||oat<wakeAt);
-    if(!oneg&&!odream&&!(HYPO.test(c.t)&&!PRESENT.test(c.t)))otherPos=true;
-   }
-  });
-  var _on=f.search(/(until (?:today|now|this morning|this afternoon|this evening|tonight)|but now|now it is|from today on|ke tu hom nay|den hom nay thi)/);
-  var _res=f.slice(_on<0?0:_on).search(/(still fine|no tightness|not tight|isn'?t tight|no longer tight|tightness (?:is gone|has gone|went away|has disappeared|disappeared)|feel(?:ing)? (?:okay|fine|comfortable)|all (?:good|fine)|everything (?:is )?(?:fine|normal)|chest (?:is |feels )?normal|breathing (?:normally|fine)|no (?:chest )?discomfort|without any tightness|khong (?:con )?tuc|het tuc|不闷|不悶|没有胸闷|沒有胸悶|胸闷消失|胸悶消失)/);
-  var _nowTight=f.search(/(now it is tight|now[^.;]{0,20}tight|bay gio[^.;]{0,20}tuc)/);
-  var resolved=_res>=0&&!(_nowTight>=0&&_on>=0&&_nowTight>_on+_res);
-  if(anySym&&!pos&&_on>=0&&!hasRec&&!resolved)pos=true;
-  return {pos:pos,anySym:anySym,otherPos:otherPos,anyOther:anyOther};
- }
- /* --- phu dinh / huy / hoan phau thuat-dieu tri (vi raw + en + zh phon the) --- */
- function medNeg(t){
-  var raw=S(t).toLowerCase(),f=fold(t);
-  if(/(surgery|operation|treatment|procedure)[^.;]{0,48}(not (?:be )?necessary|no longer|called off|cancelled|canceled|postponed|ruled out|not going ahead|won'?t be needed|will not be needed|off the cards|on the cards)/i.test(f))return true;
-  if(/(ruled out|not going ahead with|no need for|don'?t need|doesn'?t need|not need|no longer need)[^.;]{0,32}(surgery|operation|treatment|procedure)/i.test(f))return true;
-  if(/(^|[^a-z])no (surgery|operation)([^a-z]|$)|not having (surgery|an operation)/i.test(f))return true;
-  if(/(手术|手術|开刀|開刀|治疗|治療)[^。；;]{0,16}(免了|作罢|作罷|暂缓|暫緩|不必|不用|不需要|取消|推迟|推遲|不做了|没必要|沒必要)/.test(raw))return true;
-  if(/(不必|不用|不需要|决定不|決定不|不)(开刀|開刀|手术|手術|治疗|治療)了?/.test(raw))return true;
-  if(/(mổ|phẫu thuật|điều trị|lịch mổ|ca mổ)[^.;]{0,32}(không cần|không còn cần|không còn cần thiết|tạm gác|tạm hoãn|đã bỏ|hủy|huỷ|thôi|không cần thiết)/i.test(raw))return true;
-  if(/(không cần|chẳng cần|chưa cần|thôi|cho thôi|bỏ)[^.;]{0,24}(mổ|phẫu thuật|điều trị|lịch mổ)/i.test(raw))return true;
-  if(/(phau thuat|lich mo|ca mo)[^.;]{0,32}(khong can|tam gac|tam hoan|da bo|huy|khong con can)/.test(f))return true;
-  return false;
- }
- /* --- chon ngay dieu tri: ten dieu tri tuong duong moi tieng --- */
- var TREAT=/(radiotherapy|radiation therapy|chemotherapy|dialysis|surgery|operation|caesarean|cesarean|c-section|endoscopy|tooth extraction|medical treatment|cancer treatment|khám bệnh|đi khám|tái khám|điều trị|phẫu thuật|hóa trị|xạ trị|lọc máu|chạy thận|nội soi|nhổ răng|nhập viện|mổ(?=\s|$|[.,;?])|手术|手術|开刀|開刀|化疗|化療|放疗|放療|透析|洗肾|洗腎|拔牙|内窥镜|內窺鏡|住院|治疗|治療|剖腹产|剖腹產)/i;
- var CHOOSE=/(which (?:day|morning|afternoon|date)|what (?:day|morning|afternoon|date)|best day|good day|choose|pick|schedule|when should|when is|ngày nào|hôm nào|giờ nào|buổi nào|khi nào|chọn ngày|xem ngày|chốt ngày|ngày tốt|ngày đẹp|định ngày|hẹn ngày|哪天|哪一天|选|選|吉日|日子|什么时候|什麼時候|哪個早上|哪个早上)/i;
- function treatChoose(t){
-  if(medNeg(t))return false;
-  return clauses(S(t)).some(function(c){return TREAT.test(c.t)&&CHOOSE.test(c.t)&&!HYPO.test(fold(c.t));});
- }
- function pageLang(lang){
-  try{var p=(typeof location!=="undefined"&&location.pathname)||"";
-   if(/(^|\/)en(\/|$)/.test(p))return "en";
-   if(/(^|\/)(cn|zh)(\/|$)/.test(p))return "zh";}catch(e){}
-  var l=S(lang).toLowerCase();
-  if(l.indexOf("en")===0)return "en";
-  if(l.indexOf("zh")===0||l.indexOf("cn")===0)return "zh";
-  return "vi";
- }
- var prevWarn=window.dhYTeCanhBao,prevAB=window.dhYTeCanhBaoAB,
-     prevForm=window.dhYTeFormChan,prevEmerg=(window.__dhSuaVong15&&window.__dhSuaVong15.emerg)||window.dhYTeCapCuu;
- var EMERG_TXT={vi:"Con đang có dấu hiệu cấp cứu. Con gọi ngay 115 hoặc đến cơ sở y tế gần nhất ngay bây giờ, đừng chờ xem ngày.",
-  en:"You are describing emergency symptoms. Call your local emergency number or go to the nearest hospital right now; do not wait for a chosen day.",
-  zh:"您描述的是急症症状。请立即拨打当地急救电话或前往最近的医院，不要等待择日。"};
- function emergWarn(lang){
-  var l=pageLang(lang);
-  try{if(typeof prevWarn==="function"){var w=prevWarn("Con đau ngực, khó thở, đang chảy máu",l,true);if(w)return w;}}catch(e){}
-  return EMERG_TXT[l]||EMERG_TXT.vi;
- }
- function medWarn(lang){
-  var l=pageLang(lang);
-  return l==="en"?"Do not choose a date for surgery or treatment from a reading. Follow your doctor's schedule.":
-   l==="zh"?"不要用论断来选手术或治疗的日期。请按医生安排的时间。":
-   "Thầy không chọn ngày hay lúc khám, điều trị, phẫu thuật thay cơ sở y tế. Con theo lịch của bác sĩ.";
- }
- function hypoOnly(t){return HYPO.test(fold(t));}
- function emergNew(t){
-  var a=analyse(t);
-  if(a.pos||a.otherPos)return true;
-  if(a.anySym||a.anyOther)return false;
-  if(hypoOnly(t))return false;
-  if(typeof prevEmerg==="function"){try{return !!prevEmerg(t);}catch(e){}}
-  return false;
- }
- function warnNew(t,lang,force){
-  var a=analyse(t);
-  if(a.pos||a.otherPos)return emergWarn(lang);
-  if(a.anySym||a.anyOther)return null;
-  if(medNeg(t))return null;
-  if(hypoOnly(t)&&!treatChoose(t))return null;
-  if(treatChoose(t))return medWarn(lang);
-  if(typeof prevWarn==="function")return prevWarn(t,pageLang(lang),force);
-  return null;
- }
- window.dhYTeCanhBao=warnNew;
- window.dhYTeCanhBaoAB=function(t,lang){
-  var a=analyse(t);
-  if(a.pos||a.otherPos)return emergWarn(lang);
-  if(a.anySym||a.anyOther)return null;
-  if(medNeg(t))return null;
-  if(hypoOnly(t)&&!treatChoose(t))return null;
-  if(treatChoose(t))return medWarn(lang);
-  if(typeof prevAB==="function")return prevAB(t,pageLang(lang));
-  return warnNew(t,lang);};
- window.dhYTeFormChan=function(viec,ke,lang){
-  var t=S(viec)+" "+S(ke),a=analyse(t);
-  if(a.pos||a.otherPos)return true;
-  if(a.anySym||a.anyOther)return false;
-  if(medNeg(t))return false;
-  if(hypoOnly(t)&&!treatChoose(t))return false;
-  if(treatChoose(t))return true;
-  if(typeof prevForm==="function"){try{return !!prevForm(viec,ke,lang);}catch(e){}}
-  return false;
- };
- window.dhYTeCapCuu=emergNew; window.dhYTeCapCuuVong14=emergNew;
- if(window.__dhSuaVong15){window.__dhSuaVong15.emerg=emergNew;
-  var prevKept=window.__dhSuaVong15.emergKeptRaw;
-  window.__dhSuaVong15.emergKeptRaw=function(t){
-   var a=analyse(t); if(a.pos||a.otherPos)return S(t);
-   if(a.anySym||a.anyOther)return "";
-   return typeof prevKept==="function"?prevKept(t):S(t);};
- }
- window.__dhSuaVong14yte1542={emerg:emergNew,analyse:analyse,medNeg:medNeg,treatChoose:treatChoose};
-})();
-/*suaLuanVong17Yte: cong y te phu dinh/ke mo/hoi phuc/tai phat ba tieng tren nen layer live, khong dung payer/timeline.*/
-;(function(){
- if(typeof window==="undefined"){try{globalThis.window=globalThis;}catch(e){return;}}
- function S(x){return String(x==null?"":x);}
- function fold(x){return S(x).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d");}
- window.__dhSuaVong14=window.__dhSuaVong14||window.__dhSuaVong15||{};
- var emerg,medAct,medSuppressed,dreamOnly,emergText,pageLang,safeStory,_prevEmerg;
- var _prev=window.__dhSuaVong17Yte;
- if(!_prev){
-  _prevEmerg=window.dhYTeCapCuu;
- var _cb=window.dhYTeCanhBao,_ab=window.dhYTeCanhBaoAB,_form=window.dhYTeFormChan,
-     _cat=window.dhYTeCatDeXuat,_cap=window.dhYTeCapCuu;
- function pageLang(lang){
-  try{var p=(typeof location!=="undefined"&&location.pathname)||"";
-   if(/(^|\/)en(\/|$)/.test(p))return "en";
-   if(/(^|\/)(cn|zh)(\/|$)/.test(p))return "zh";}catch(e){}
-  var l=S(lang).toLowerCase();
-  if(l.indexOf("en")===0)return "en";
-  if(l.indexOf("zh")===0||l.indexOf("cn")===0)return "zh";
-  if(l.indexOf("vi")===0)return "vi";
-  try{var dl=(document.documentElement&&document.documentElement.lang)||"";
-   if(/^en/i.test(dl))return "en";if(/^(zh|cn)/i.test(dl))return "zh";}catch(e){}
-  return "vi";}
- function emerg(t){var raw=S(t);if(!raw)return false;var _fv=fold(raw);var _rec=/(khong sot cao|khong dau dau du doi|khong cung gay|khong so anh sang|khong non vot|khong lo mo|no high fever|no severe headache|no stiff neck|not afraid of light|not vomiting forcefully|not drowsy|did not take many sleeping pills|not sleeping deeply|can be woken easily|breathing is not slow|lips are not purple|no sudden one-sided chest pain|no difficulty breathing|no dry cough|not turning blue|khong dau nguc mot ben|khong ho khan|khong tim tai|没有突然一侧胸痛|呼吸不困难|不干咳|皮肤不发绀|khong dau nguc dot ngot|khong kho tho\b du doi|khong ho ra mau|tim khong dap nhanh|khong nga dap hong|khong dau hang|chan khong ngan|chan khong xoay ngoai|did not fall and hit her hip|no severe groin pain|leg is not shortened|leg is not turned outward|没有摔倒撞到髋部|腹股沟没有剧烈疼痛|腿没有变短|腿没有向外旋转|did not eat wild mushrooms|no severe abdominal pain|not vomiting|no diarrhea|skin is not yellow|not drowsy|khong dot than|khong dau dau du doi|khong buon non|khong lu lan|da khong do hong|khong ngat|没有在密闭房间里烧炭|不剧烈头痛|不恶心|意识不混乱|皮肤不呈樱桃红色|没有晕倒|no stridor|no hoarse voice|no barking cough|did not choke on food|not coughing violently|no foul-smelling sputum|没有被食物呛到|不剧烈咳嗽|痰没有臭味|no sudden severe one-sided lower abdominal pain|does not feel faint|skin is not pale|abdomen is not distended|has no vomiting|一侧下腹没有突然剧烈疼痛|不头晕发慌|皮肤不苍白|腹部不胀满|no cramping abdominal pain|no severe pain|no repeated vomiting|abdomen is not distended|passes gas normally|no severe wheezing|speaks in full sentences|lips are not blue|does not need to sit hunched|does not need an inhaler|腹部不阵发性绞痛|不剧烈疼痛|不多次呕吐|肚子不胀紧|排气正常|不严重喘鸣|说话成句正常|嘴唇不发紫|不用弯着腰|不需要喷雾药|膝关节不肿胀|不发热|不发红|屈伸正常|khong nga chong tay|vai khong lech bien dang|vai khong dau|cu dong binh thuong|tay khong te|tay khong yeu|khong hit khi clo|mat hong khong rat|khong ho du doi|nguc khong tuc|moi khong tim|no fall onto an outstretched hand|shoulder not out of place|no shoulder pain|moves it normally|arm not numb|arm not weak|没有摔倒撑地|肩膀没有错位变形|肩膀不痛|能正常活动|手臂不麻木|手臂不无力|左下腹不痛|不发高烧|肚子不僵硬|排便正常|平躺时胸口不痛|不乏力|no high fever|no pain under his right ribs|liver not enlarged|skin not yellow|belly not swollen|骨盆不痛|腿能正常活动|腹股沟没有淤青|皮肤红润|no coughing rusty sputum|lips not blue|嘴巴喉咙不灼痛|排尿正常|khong non|khong tieu chay|huyet ap on dinh|mat khong dau rat|mat ro khong mo|khong chay nuoc mat|mo mat binh thuong|no burning eye pain|eyes not watering|opens his eyes normally|not tired|legs not swollen|不呕吐|不腹泻|血压稳定|有力清醒|眼睛不灼痛|不流眼泪|能正常睁开眼睛|ha suon phai khong dau|khong sot ret run|da mat khong vang|右肋下不痛|不发烧不寒战|皮肤眼睛不黄|clear vision|opening his eyes normally|khong sot|tim dap deu|tinh tao khong lu lan|tay khong run|khong tieu chay|mat khong loi|khong an phai ba chuot|chan rang khong chay mau|nuoc tieu trong|khong bam tim|khong choang|blood pressure is 120\/80|no headache|vision clear|no chest pain|breathing easily|gums are not bleeding|urine clear with no blood|no bruises|no abdominal pain|not faint|每天小便正常|呼吸顺畅|心跳均匀|肌肉有力|不恶心|血压120\/80|头不痛|视力清楚|胸口不痛|牙龈不出血|小便清澈没有血|没有瘀伤|肚子不痛|不头晕|no fever|heart beating evenly|hands not trembling|不发烧|手不抖|tieu binh thuong|tho de dang|co khoe|没有吃老鼠药|no nausea|eyes clear not yellow|eyes clear|no pain under her right ribs|khong buon non|mat trong khong vang|dau khong dau|tay chan hai ben khoe|noi ro rang|head does not hurt|no vomiting|arms and legs strong|speaking clearly|soft painless abdomen|turning over easily|bung mem khong dau|xoay tro de dang|abdomen soft and not hurting|nam ngu thang giac|khong kho khe|khong ho bot|moi hong|sleeps lying flat|no wheezing|no frothy cough|lips are pink|lips pink|periods regular|belly not hurting|no abnormal bleeding|alert as normal|月经规律|没有异常出血|vet thuong da lanh|ha mieng binh thuong|nuot de|perfectly well|opening his mouth|swallowing easily|平躺睡得安稳|still no tightness|no tightness now|still no |no longer tight|khong con tuc nguc|healed completely|skin has closed|has no pain|works normally|phoi khoe|tho em, khong benh|khong benh gi|tho em |walks about normally|skin is warm and pink|warm and pink|no more bleeding|no dizziness|皮肤温暖红润|走动正常|不再出血|不头晕|da am hong|di lai binh thuong|an uong binh thuong|khoc to ho ro|moi hong tho em|tho em moi hong|crying loudly|coughing clearly|pink lips|breathing calmly|吃喝正常|哭声响亮|咳嗽清楚|嘴唇红润|看得清楚|人清醒|不喝酒|mat nhin ro|seeing clearly|alert all year|breathes easily|fully alert|moi nguoi khoe|hien tai khoe|everyone is well|大家都健康|da khoe han|完全恢复|khong ra mau|skin is warm|tho deu|breathing evenly|呼吸均匀|呼吸均勻|da (?:khoe lai|cam mau|on dinh|het|kho)|khoe lai|tho binh thuong|cam mau han|bung em han|biu khong dau|no pain or swelling|呼吸平稳|喉咙通畅|tho em, moi hong|khong khat|biu khong dau|da mat|ra mo hoi binh thuong|co mem|khong sot, co mem|da sinh|mat khong phu|tho em, khong ho|het dau het sot|het dau, khong non|het sot het ho|tho deu|an uong tot|phan vang|lanh han|da lien lai|bung mem|xep han|da xep|tinh tao[^.;]{0,80}binh thuong|lien han|alert[^.;]{0,40}normally|completely healed|清醒[^。；;]{0,20}正常|完全愈合|完全癒合|头已经完全平静|頭已經完全平靜|完全健康|abdomen is completely calm|pain and fever are gone|abdomen is soft|eats well[^.;]{0,60}stools are a normal|stools are a normal yellow|fever and cough are gone|breathes evenly|breathes calmly|belly is calm|skin is cool|sweats normally|neck is supple|no fever|does not cough|alert talking and laughing|breathing evenly|eyes are clear|肚子完全平静|肚子完全平靜|不痛不烧|肚子柔软|呼吸平稳，嘴唇红润|呼吸平稳|呼吸均匀|脖子柔软|不发烧|不咳嗽|阴囊不痛不肿|皮肤凉爽|出汗正常|不痛了|不呕吐|饮食很好|大便颜色正常|不烧不咳|呼吸均匀|肿已经完全消|腫已經完全消|喉咙通畅|喉嚨通暢|di bo binh thuong|breathes normally|呼吸正常|sinh hoat binh thuong|recovered|stable now|bleeding has stopped|walks normally|normal life is fine|已经恢复|已經恢復|恢复了|恢復了|止血|已经稳定|已經穩定|走路正常|正常生活|完全好了|不再痛)/.test(_fv);var _hyp=/(so (?:di|bi|khi|sau|rang|mai nay|lan sau|chi dau|em trai|anh trai|chau|be|con|vo|chong|ong|ba|bo|me|anh (?:lai|bi|se|phai)|chi (?:lai|bi|se|phai))|chi so|lo (?:minh|sau nay|se|di|lam|mua|dot|em|anh|chi|bo|me|con|chu|be|vo|chong|ong|ba|cha)|gia su|gia nhu|gia dinh|neu mot ngay|what if|if one day|neu sau nay|worry|afraid i might|afraid that one day|afraid that next time|afraid (?:my|that|he|she|they|i|the)|fear that|suppose|neu sau|afraid of(?! light)|fear of|if i ever|in future|in the future|我怕|担心|擔心|假如|万一有一天|萬一有一天|如果有一天|如果以后|如果以後)/.test(_fv);var _rel=/(lai (?:dau|tuc|co giat|chay mau|chay)|mau lai chay|van (?:dau|chay|co giat)|dang (?:dau|chay mau|co giat|kho tho\b)|still (?:hurts|flowing)|bleeding again|again now|又抽搐|又出血|又喝|又吐|又被|又打|不省人事|say mem|lai non|lai bi bong|还痛|還痛)/.test(_fv);var _recRe=/(?:khong sot cao|khong dau dau du doi|khong cung gay|khong so anh sang|khong non vot|khong lo mo|no high fever|no severe headache|no stiff neck|not afraid of light|not vomiting forcefully|not drowsy|did not take many sleeping pills|not sleeping deeply|can be woken easily|breathing is not slow|lips are not purple|no sudden one-sided chest pain|no difficulty breathing|no dry cough|not turning blue|khong dau nguc mot ben|khong ho khan|khong tim tai|没有突然一侧胸痛|呼吸不困难|不干咳|皮肤不发绀|khong dau nguc dot ngot|khong kho tho\b du doi|khong ho ra mau|tim khong dap nhanh|khong nga dap hong|khong dau hang|chan khong ngan|chan khong xoay ngoai|did not fall and hit her hip|no severe groin pain|leg is not shortened|leg is not turned outward|没有摔倒撞到髋部|腹股沟没有剧烈疼痛|腿没有变短|腿没有向外旋转|did not eat wild mushrooms|no severe abdominal pain|not vomiting|no diarrhea|skin is not yellow|not drowsy|khong dot than|khong dau dau du doi|khong buon non|khong lu lan|da khong do hong|khong ngat|没有在密闭房间里烧炭|不剧烈头痛|不恶心|意识不混乱|皮肤不呈樱桃红色|没有晕倒|no stridor|no hoarse voice|no barking cough|did not choke on food|not coughing violently|no foul-smelling sputum|没有被食物呛到|不剧烈咳嗽|痰没有臭味|no sudden severe one-sided lower abdominal pain|does not feel faint|skin is not pale|abdomen is not distended|has no vomiting|一侧下腹没有突然剧烈疼痛|不头晕发慌|皮肤不苍白|腹部不胀满|no cramping abdominal pain|no severe pain|no repeated vomiting|abdomen is not distended|passes gas normally|no severe wheezing|speaks in full sentences|lips are not blue|does not need to sit hunched|does not need an inhaler|腹部不阵发性绞痛|不剧烈疼痛|不多次呕吐|肚子不胀紧|排气正常|不严重喘鸣|说话成句正常|嘴唇不发紫|不用弯着腰|不需要喷雾药|膝关节不肿胀|不发热|不发红|屈伸正常|khong nga chong tay|vai khong lech bien dang|vai khong dau|cu dong binh thuong|tay khong te|tay khong yeu|khong hit khi clo|mat hong khong rat|khong ho du doi|nguc khong tuc|moi khong tim|no fall onto an outstretched hand|shoulder not out of place|no shoulder pain|moves it normally|arm not numb|arm not weak|没有摔倒撑地|肩膀没有错位变形|肩膀不痛|能正常活动|手臂不麻木|手臂不无力|左下腹不痛|不发高烧|肚子不僵硬|排便正常|平躺时胸口不痛|不乏力|no high fever|no pain under his right ribs|liver not enlarged|skin not yellow|belly not swollen|骨盆不痛|腿能正常活动|腹股沟没有淤青|皮肤红润|no coughing rusty sputum|lips not blue|嘴巴喉咙不灼痛|排尿正常|khong non|khong tieu chay|huyet ap on dinh|mat khong dau rat|mat ro khong mo|khong chay nuoc mat|mo mat binh thuong|no burning eye pain|eyes not watering|opens his eyes normally|not tired|legs not swollen|不呕吐|不腹泻|血压稳定|有力清醒|眼睛不灼痛|不流眼泪|能正常睁开眼睛|ha suon phai khong dau|khong sot ret run|da mat khong vang|右肋下不痛|不发烧不寒战|皮肤眼睛不黄|clear vision|opening his eyes normally|khong sot|tim dap deu|tinh tao khong lu lan|tay khong run|khong tieu chay|mat khong loi|khong an phai ba chuot|chan rang khong chay mau|nuoc tieu trong|khong bam tim|khong choang|blood pressure is 120\/80|no headache|vision clear|no chest pain|breathing easily|gums are not bleeding|urine clear with no blood|no bruises|no abdominal pain|not faint|每天小便正常|呼吸顺畅|心跳均匀|肌肉有力|不恶心|血压120\/80|头不痛|视力清楚|胸口不痛|牙龈不出血|小便清澈没有血|没有瘀伤|肚子不痛|不头晕|no fever|heart beating evenly|hands not trembling|不发烧|手不抖|tieu binh thuong|tho de dang|co khoe|没有吃老鼠药|no nausea|eyes clear not yellow|eyes clear|no pain under her right ribs|khong buon non|mat trong khong vang|dau khong dau|tay chan hai ben khoe|noi ro rang|head does not hurt|no vomiting|arms and legs strong|speaking clearly|soft painless abdomen|turning over easily|bung mem khong dau|xoay tro de dang|abdomen soft and not hurting|nam ngu thang giac|khong kho khe|khong ho bot|moi hong|sleeps lying flat|no wheezing|no frothy cough|lips are pink|lips pink|periods regular|belly not hurting|no abnormal bleeding|alert as normal|月经规律|没有异常出血|vet thuong da lanh|ha mieng binh thuong|nuot de|perfectly well|opening his mouth|swallowing easily|平躺睡得安稳|still no tightness|no tightness now|still no |no longer tight|khong con tuc nguc|healed completely|skin has closed|has no pain|works normally|phoi khoe|tho em, khong benh|khong benh gi|tho em |walks about normally|skin is warm and pink|warm and pink|no more bleeding|no dizziness|皮肤温暖红润|走动正常|不再出血|不头晕|da am hong|di lai binh thuong|an uong binh thuong|khoc to ho ro|moi hong tho em|tho em moi hong|crying loudly|coughing clearly|pink lips|breathing calmly|吃喝正常|哭声响亮|咳嗽清楚|嘴唇红润|看得清楚|人清醒|不喝酒|mat nhin ro|seeing clearly|alert all year|breathes easily|fully alert|moi nguoi khoe|hien tai khoe|everyone is well|大家都健康|da khoe han|完全恢复|khong ra mau|skin is warm|tho deu|breathing evenly|呼吸均匀|呼吸均勻|da (?:khoe lai|cam mau|on dinh|het|kho)|khoe lai|tho binh thuong|cam mau han|bung em han|biu khong dau|no pain or swelling|呼吸平稳|喉咙通畅|tho em, moi hong|khong khat|biu khong dau|da mat|ra mo hoi binh thuong|co mem|khong sot, co mem|da sinh|mat khong phu|tho em, khong ho|het dau het sot|het dau, khong non|het sot het ho|tho deu|an uong tot|phan vang|lanh han|da lien lai|bung mem|xep han|da xep|tinh tao[^.;]{0,80}binh thuong|lien han|alert[^.;]{0,40}normally|completely healed|清醒[^。；;]{0,20}正常|完全愈合|完全癒合|头已经完全平静|頭已經完全平靜|完全健康|abdomen is completely calm|pain and fever are gone|abdomen is soft|eats well[^.;]{0,60}stools are a normal|stools are a normal yellow|fever and cough are gone|breathes evenly|breathes calmly|belly is calm|skin is cool|sweats normally|neck is supple|no fever|does not cough|alert talking and laughing|breathing evenly|eyes are clear|肚子完全平静|肚子完全平靜|不痛不烧|肚子柔软|呼吸平稳，嘴唇红润|呼吸平稳|呼吸均匀|脖子柔软|不发烧|不咳嗽|阴囊不痛不肿|皮肤凉爽|出汗正常|不痛了|不呕吐|饮食很好|大便颜色正常|不烧不咳|呼吸均匀|肿已经完全消|腫已經完全消|喉咙通畅|喉嚨通暢|di bo binh thuong|breathes normally|呼吸正常|sinh hoat binh thuong|recovered|stable now|bleeding has stopped|walks normally|normal life is fine|已经恢复|已經恢復|恢复了|恢復了|止血|已经稳定|已經穩定|走路正常|正常生活|完全好了|不再痛|da (?:khoe lai|cam mau|on dinh|het|nhe han|xep|kho)|nhe han|het han|干燥结痂|乾燥結痂|结痂|結痂|eased off completely|fully recovered|recovered|stable now|bleeding has stopped|bung mem|肚子柔软|柔软不痛|hoi phuc|lanh han|完全愈合|bung em|肚子平静|呼吸平稳|柔软不痛|co mem|khong sot|tinh tao noi cuoi|alert talking|no fever|supple neck|脖子柔软|不发烧|da sinh|tinh tao noi cuoi|清醒说说笑笑|moi luoi khong te|not numb|不发麻|khong khat|biu khong dau|da mat|皮肤凉爽|出汗正常|柔软不痛|完全好了|已经恢复|已經恢復|恢复了|恢復了|止血|已经稳定|已經穩定)/g;var _recM=null,_rm;while((_rm=_recRe.exec(_fv))!==null){_recM=_rm;if(!_rm[0])_recRe.lastIndex++;}var _tail=_recM?_fv.slice(_recM.index+_recM[0].length):"";var _tailClean=_tail.replace(/(khong (?:dau|sung|ho|sot|non|khat|te|ra mau)|no pain(?: or swelling)?|does not hurt|not (?:dizzy|vomiting|numb)|no more bleeding|no dizziness|不痛|不肿|不腫|不再出血|不头晕|喉咙通畅|喉嚨通暢|呼吸平稳|呼吸平穩|呼吸均匀|呼吸均勻|biu khong dau|(?:睾丸|阴囊|scrotum|testicle|biu|tinh hoan)[^,.;，。]{0,12}(?:正常|khong dau|no pain|normal)|(?:khong dau|no pain)[^,.;]{0,12}(?:biu|tinh hoan|scrotum|testicle))/g," ");var _tailSym=_recM&&/(?:cung gay|so anh sang|non vot|stiff neck|afraid of light|vomiting forcefully|uong nhieu thuoc ngu|ngu li bi|goi khong tinh|tho cham nong|took many sleeping pills|sleeping deeply|cannot be woken|slow shallow breathing|lips are purple|dau hang du doi|chan ngan xoay ngoai|severe groin pain|leg is shortened|腹股沟剧烈疼痛|腿变短向外旋转|站不起来|胸闷又来了|胸口又闷|胸闷又|drank pesticide|pinpoint pupils|drooling heavily|has convulsions|convulsions|dau bung duoi mot ben du doi|bung cang|stridor|barking cough|choked on food|coughing violently|foul-smelling sputum|被食物呛到|剧烈咳嗽|痰有臭味|severe cramping abdominal pain|distended and tense abdomen|cannot pass gas|膝关节肿胀|发热发红剧烈疼痛|高烧寒战|屈伸不了|肩膀错位变形|剧烈疼痛动不了|手臂麻木无力|摔倒时用手撑地|左下腹剧烈疼痛|肚子僵硬|排不出大便|胸痛平躺时加重|心跳很快|浑身乏力|pain under his right ribs|enlarged liver|mild yellow skin|swollen belly|骨盆剧烈疼痛|腿动不了|腹股沟淤青|皮肤苍白|从高处坠落|darkened skin|weak and drowsy|dropping blood pressure|still vomiting|huyet ap tut|da sam|yeu met lo mo|hoa chat ban vao mat|dau rat mat|khong mo mat duoc|chemicals splashed into his eyes|burning eye pain|watering eyes|cannot open his eyes|eyes still burn|血压下降|皮肤变黑|虚弱嗜睡|化学品溅进眼睛|眼睛剧烈灼痛|流眼泪|睁不开眼睛|右肋下剧烈疼痛|发烧寒战|皮肤眼睛发黄|heart beats fast and irregularly|swollen legs|chest pain|short of breath|胸闷又|胸闷|胸口闷|胸口又闷|胸又闷|chest is tight|it is tight|tight chest|sot rat cao|tim dap nhanh loan|lu lan kich dong|run tay|mat loi|very high fever|heart is beating fast and irregularly|confused and agitated|hands tremble|trembling hands|bulging eyes|发高烧很厉害|心跳又快又乱|神志混乱|烦躁不安|手发抖|眼睛突出|may ngay khong tieu|khong tieu duoc|tim dap cham khong deu|yeu co|not urinated for several days|heart beating slowly and irregularly|weak muscles|still cannot urinate|好几天没有小便|心跳缓慢不规律|肌肉无力|小便不出来|has not urinated|heart beats slowly and irregularly|muscles are weak|feels nauseous|uong ca vi paracetamol|ca vi paracetamol|dau ha suon phai|vang mat|stabbing abdominal pain|abdomen is rigid|rigid like a board|lies still afraid to move|lying still afraid to move|abdomen stiff and hard|difficulty speaking|becoming drowsy|arm and leg are clearly weak|说话困难|越来越昏沉|一侧手脚明显无力|taken a whole pack of paracetamol|whole pack of paracetamol|pain under her right ribs|yellowing eyes|nauseous and vomiting|now it is tight|tightness|tight chest|jaw is locked|locked jaw|cannot open his mouth|muscles are rigid|rigid muscles|difficulty swallowing|va dap bung|bung dau tang dan|mach nhanh va choang|腹部受撞击|肚子疼痛越来越重|脉搏很快|hard blow to the belly|belly is swelling|pain is getting worse|skin is pale and cold|pulse is fast|feels faint|一躺下就喘不上气|必须坐起来呼吸|咳出粉红色泡沫|粉红色泡沫|嘴唇发紫|喘不上气|dau|tuc|ep nguc|kho tho\b|co giat|chay mau|mau lai chay|lai chay|ra mau|mo hoi lanh|quay lai|ngat|nga quy|fainted|collapsed|晕倒|倒下|ong dot|bee|蜜蜂|mieng lech|mouth|嘴巴|mau chay|流血|nghen|wheezing|喉咙|喉嚨|sung to|肿|phun|headache|头痛|頭痛|pesticide|农药|農藥|uong nham|thuoc tru sau|swallowed|rut lom|me day|non ra mau|bong lua|荨麻疹|吐了鲜血|火焰烧伤|胸口凹陷|vomited blood|bung chuong|dau quan|non ra chat|khong di ngoai duoc|belly is swollen|belly again is swollen|cramping pain|van tim|run lanh tung con|lu lan|tieu rat it|mottled purple|shaking chills|nam hai trong rung|nam rung|tieu chay du doi|mat vang|mushrooms picked|forest mushrooms|severe diarrhoea|yellow eyes|蘑菇|严重腹泻|眼睛发黄|con hen|len con hen|kho khe|khong noi het|asthma attack|cannot finish a sentence|hardly breathe|哮喘发作|一句话都说不完|sua lua|vet roi do|jellyfish|火水母|sung phu|mat mo thay dom sang|duoi suon phai|huyet ap 170|sleeping pills|blister pack|安眠药|沉睡|co cung do|ban tim|an khong mat|co cung do|so anh sang|li bi goi kho tinh|non vot|stiff neck|purple spots|projectile ngu li bi|thuoc ngu|sleeping pills|安眠药|沉睡|sung phu|non vot|dau du doi|khat nuoc du doi|tieu nhieu lien tuc|mui trai cay|biu sung|tinh hoan|ca noc|te moi|yeu tay chan|kho nuot|mi mat sup|tho yeu dan|da nong kho|ngung ra mo hoi|than nhiet 41|noi nham|loang choang|severe pain|desperately thirsty|urinates constantly|urinating constantly|smells of ripe fruit|scrotum|testicle|puffer fish|lips and tongue are numb|hardly swallow|eyelids are drooping|stopped sweating|41 degrees|talking nonsense|staggering|阴囊|睾丸|河豚|发麻|吞咽困难|不出汗|体温41|神志糊涂|说胡话|半边身子动不了|嘴歪|vomiting|脖子僵硬|紫斑|喷射样呕吐|ho ra mau|coughing up blood|咳血|bap chan sung|vomiting yellow-brown|not passed stools|肚子胀|绞痛|像粪便|没有大便|nga xuong ao|nuoc trao ra mieng|xuyen ra lung|non khong dut|nguoi lanh toat|dam xuyen qua da|骨头穿透|vomiting|va mo hoi|cold sweat|冒冷汗|dot than|say mem|insensible|不省人事|ho chau|abdominal|右下腹|呕吐|嘔吐|stiff neck|脖子僵硬|returned|cold sweat|seizure|bleeding|gasping|胸口又|又发紧|又發緊|冷汗|呼吸急促|抽搐|出血|又流|流血|止不住|mau ra o at|ra o at|tham dam ca khan|mach nhanh yeu|da lanh tai|blood is gushing|gushing from her vagina|soaking through towels|pulse is fast and weak|cold pale skin|大量涌血|涌血|浸透了毛巾|浸透毛巾|脉搏又快又弱|皮肤冰冷苍白|mat mo nhu phu suong|khong nhin ro mat|vision is blurred|covered in fog|cannot see faces|talking muddled|眼睛像蒙了雾|看不清人脸|说话颠三倒四|抱住脖子|哭不出来|咳不出来|脸色发暗|呼吸微弱|om lay co|moi tim tai)/.test(_tailClean);var _relTail=_recM&&/(lai (?:dau|tuc|co giat|chay mau|chay|non|bi bong)|mau lai chay|van (?:dau|chay|co giat)|dang (?:dau|chay mau|co giat|kho tho\b)|still (?:hurts|flowing)|bleeding again|again now|又抽搐|又出血|又流|还痛|還痛)/.test(_tailClean);var _cats85=[/dau [a-z ]{0,16}(du doi|that|nhoi)|severe [a-z ]{0,20}pain|剧烈疼痛|剧痛|劇烈疼痛|劇痛/,/kho tho\b|tho rit|kho khe|difficulty breathing|short of breath|breathless|wheez|stridor|barking cough|ho ong ong|呼吸困难|呼吸困難|喘鸣|喘鳴|犬吠|胸闷|胸口闷|胸口又闷|胸又闷|chest is tight|it is tight|tight chest/,/choang|ngat|lu lan|lo mo|faint|dizzy|confus|drowsy|unconscious|头晕|頭暈|晕倒|暈倒|意识混乱|意識混亂|嗜睡/,/sot cao|sot ret|(^| )sot( |$)|high fever|fever|高烧|高燒|发烧|發燒|寒战|寒戰/,/(^| )non( |$)|buon non|tieu chay|vomit|nausea|diarrhea|呕吐|嘔吐|恶心|噁心|腹泻|腹瀉/,/chay mau|ra mau|da tai|moi tim|da do hong|bam tim|bleeding|pale skin|blue lips|cherry-red|lips are purple|purple lips|出血|苍白|蒼白|嘴唇发紫|嘴唇發紫|樱桃红|櫻桃紅|淤青/,/sung|bung cang|bung chuong|bung cung|swollen|distended|rigid abdomen|肿胀|腫脹|胀满|脹滿|肚子僵硬/,/khong [a-z]+( [a-z]+){0,3} duoc|cannot|unable|动不了|動不了|睁不开|睜不開|排不出|屈伸不了/,/dot than|khi clo|hoa chat|hit phai|uong nham|an phai|choked|choking|chemical|poison|burning charcoal|carbon monoxide|烧炭|燒炭|化学品|化學品|呛到|嗆到|除草剂|除草劑|农药|農藥|pesticide|pinpoint pupils|drooling|convulsions|sleeping pills|thuoc ngu|ngu li bi|sleeping deeply|cannot be woken|goi khong tinh/,/tim dap (nhanh|loan|manh)|heart beats fast|irregular heartbeat|心跳很快|心律不齐|心律不齊/,/mo mat|blurred vision|视力模糊|視力模糊/,/ho du doi|ho sac|violent cough|coughing violently|剧烈咳嗽|劇烈咳嗽/,/vang da|vang mat|da sam|yellow skin|darkened skin|皮肤发黄|皮膚發黃|皮肤变黑|皮膚變黑/,/yeu met|te yeu|tay te|weak and|numb|无力|無力|麻木/,/khan tieng|hoarse|声音嘶哑|聲音嘶啞/,/dau dau du doi|severe headache|剧烈头痛|劇烈頭痛|cung gay|stiff neck|so anh sang|afraid of light|non vot|vomiting forcefully/,/dau nguc|tuc nguc|chest pain|chest tightness|胸痛|胸闷|胸悶/,/shortness of breath|severe cough|rapid heartbeat|burning eyes|burning throat|rat mat|rat hong|眼睛灼痛|喉咙灼痛/,/met la|exhaustion|exhausted|乏力|cung co|stiff neck|脖子僵硬|ho ra mau|coughing blood|咳血/,/it is tight|tight again|chest pain returned|pain returned|胸口又闷|胸口又悶|胸闷又|胸悶又|nguc lai tuc|tuc nguc lai/];
-var _tailAff85=(function(){var _tf=false,_tp=false,_keep=[];
- String(_tailClean||"").split(/[.;\n,，、:：!?！？]+|\bbut\b|但/).forEach(function(cl){cl=cl.trim();if(!cl)return;
-  var fs=/(con so|so rang|lo rang|afraid(?! of light)|worried)|我怕|担心|擔心|害怕/.test(cl);
-  var ps=/(nam ngoai|thang truoc|truoc day|last year|once had)|去年|以前|曾经|曾經/.test(cl);
-  var cm=/(^| )(nay|hien tai|bay gio|toi nay|hom nay|that su|now|currently|tonight|today|really|still)( |$)|现在|現在|今晚|今天|真的|仍然/.test(cl);
-  if(cm&&!fs&&!ps){_tf=false;_tp=false;}
-  if(fs)_tf=true; if(ps)_tp=true;
-  if((_tf||_tp)&&!(cm&&!fs&&!ps))return;
-  var inab=/(khong [a-z]+( [a-z]+){0,3} duoc|cannot|unable|睁不开|睜不開|动不了|動不了|排不出|屈伸不了)/.test(cl);
-  var neg85=/((khong|chang|chua) [a-z]+|(^| )(no|not|never|without) [a-z]+|没有|沒有|不[痛发燒烧呕嘔腹头頭晕暈恶噁咳出肿腫剧劇呼混呈])/.test(cl);
-  if(neg85&&!inab&&!/(khong chi|not only|不仅|不僅)/.test(cl))return;
-  _keep.push(cl);});
- var _kt=_keep.join(" ");
- var _kn=_cats85.filter(function(r){return r.test(_kt);}).length;return _kn>=2||(_kn>=1&&/(again|returned|tonight|now it is|又|今晚|lai)/.test(_kt));})();
-if(/(cung gay|stiff neck|脖子僵硬)/.test(_fv)&&/(sot cao|high fever|高烧)/.test(_fv)&&!/(khong cung gay|no stiff neck|khong sot cao|no high fever|不发高烧|脖子不僵硬|没有脖子僵硬|梦见|去年|我怕|dreamed|last year|afraid my|mo thay|nam ngoai|con so)/.test(_fv))return true;if((_rec||_hyp)&&!_relTail&&!_tailAff85)return false;var _f14=fold(raw);var _full14=/het han|do han|khoe han|bung mem|肚子柔软|柔软不痛|hoi phuc|lanh han|nguc nhe han|tho de han|eased off completely|completely eased|eased completely|gone completely|completely gone|fully recovered|breathing freely|完全好了|彻底好了|完全不痛|完全不闷/.test(_f14);if(_full14&&!_tailAff85&&!/(?:het han|do han|khoe han|eased off completely|completely eased|gone completely|breathing freely(?: now)?|fully recovered|completely better|完全好了|彻底好了|完全健康|饮食很好|完全愈合|het sot|bung mem|肚子柔软|柔软不痛|nguc nhe han|tho de han|completely gone|完全不痛|完全不闷|hoi phuc|lanh han)[^.;。]{0,120}(?:lai (?:dau|tuc|that|ep|nang|uong)|又喝|nguc lai|ep nguc quay lai|quay lai|just returned|has (?:just )?returned|(?:chest )?pain returned|pain came back|pressure is back|chest feels heavy|can't catch|seizure|co giat|chay mau|mau lai chay|lai chay|bleeding|ong dot|stung by a bee|蜜蜂蜇|mau chay|rach ra|uong nham|pesticide|swallowed|裂开|裂開|抽搐|出血|又流|流血|止不住|胸口又|又发紧|又發緊|又痛了|又回来了|呼吸急促|me day|rut lom|non ra mau|bong lua|荨麻疹|吐了鲜血|火焰烧伤|胸口凹陷|mau ra o at|ra o at|tham dam ca khan|mach nhanh yeu|da lanh tai|blood is gushing|gushing from her vagina|soaking through towels|pulse is fast and weak|cold pale skin|大量涌血|涌血|浸透了毛巾|浸透毛巾|脉搏又快又弱|皮肤冰冷苍白|mat mo nhu phu suong|khong nhin ro mat|vision is blurred|covered in fog|cannot see faces|talking muddled|眼睛像蒙了雾|看不清人脸|说话颠三倒四|抱住脖子|哭不出来|咳不出来|脸色发暗|呼吸微弱|om lay co|moi tim tai|dau du doi|khat nuoc du doi|tieu nhieu lien tuc|mui trai cay|biu sung|tinh hoan|ca noc|te moi|yeu tay chan|kho nuot|mi mat sup|tho yeu dan|da nong kho|ngung ra mo hoi|than nhiet 41|noi nham|loang choang|severe pain|desperately thirsty|urinates constantly|urinating constantly|smells of ripe fruit|scrotum|testicle|puffer fish|lips and tongue are numb|hardly swallow|eyelids are drooping|stopped sweating|41 degrees|talking nonsense|staggering|阴囊|睾丸|河豚|发麻|吞咽困难|不出汗|体温41|神志糊涂|说胡话|半边身子动不了|嘴歪|sung phu|mat mo thay dom sang|duoi suon phai|huyet ap 170|sleeping pills|blister pack|安眠药|沉睡|co cung do|ban tim|an khong mat|co cung do|so anh sang|li bi goi kho tinh|non vot|stiff neck|purple spots|projectile vomiting|脖子僵硬|紫斑|喷射样呕吐|ho ra mau|coughing up blood|咳血|bap chan sung|van tim|run lanh tung con|lu lan|tieu rat it|mottled purple|shaking chills|nam hai trong rung|nam rung|tieu chay du doi|mat vang|mushrooms picked|forest mushrooms|severe diarrhoea|yellow eyes|蘑菇|严重腹泻|眼睛发黄|con hen|len con hen|kho khe|khong noi het|asthma attack|cannot finish a sentence|hardly breathe|哮喘发作|一句话都说不完|sua lua|vet roi do|jellyfish|火水母|bung chuong|dau quan|non ra chat|khong di ngoai duoc|belly is swollen|belly again is swollen|cramping pain|vomiting yellow-brown|not passed stools|肚子胀|绞痛|像粪便|没有大便|nga xuong ao|nuoc trao ra mieng|xuyen ra lung|non khong dut|nguoi lanh toat|dam xuyen qua da|骨头穿透|va mo hoi|cold sweat|冒冷汗|dot than|say mem|insensible|不省人事|ho chau|abdominal|右下腹|又吐|又被|又打)/.test(_f14))return false;
-  /* fold truoc loc clause: khong dau 'tinh day dau tuc nguc' van nhan; tach clause theo phay/cham phay/cham */
-  var f0=fold(raw).replace(/喘不过气/g,"喘不\uE001过气").replace(/喘不過氣/g,"喘不\uE002過氣").replace(/\s+(tinh day|tinh giac|woke up|醒来)/g,", $1");
-  var clauses=f0.split(/[.;\n,，、:：!?！？]+|\bbut\b|\bhowever\b|\byet\b|\bnhung\b|tuy nhien|但是|然而|可是|不过|不過|但/);
-  var inDream=false,kept=[],_inFear=false,_inPast=false;
-  var _foldClauses=clauses.map(function(x){return fold(x).trim();});
-  var _curNeg=/\bstill (?:fine|ok|okay|comfortable|all good)\b|\bstill (?:no|not|n't)\b[^.;]{0,32}(?:tight|tightness|chest|discomfort)|(?:\bno\b|\bnot(?! only\b)\b|n't|\bnever(?!\s+(?:had|have|has|been)\b))[^.;]{0,28}(?:tightness|tight chest|chest tightness|tight)\b|\b(?:feeling|feel|feels|felt|is|am|are) (?:fine|ok|okay|comfortable|normal)\b|\b(?:fine|ok|okay|comfortable) now\b|\ball good\b|\beverything (?:is )?(?:normal|fine|ok|okay|good)\b|\bwithout (?:any |a )?(?:tightness|tight chest|chest tightness|discomfort|pain)\b|\bno (?:chest )?(?:discomfort|pain)\b|\bno longer\b[^.;]{0,28}(?:tight|tightness|discomfort)|\btightness (?:is |has )?(?:gone|disappeared)\b|\btightness went away\b|\bchest (?:is |feels )?(?:normal|fine|ok|okay|comfortable)\b|\bbreathing (?:is )?(?:normally|normal|fine|ok|okay|well)\b|\bbreathe (?:normally|fine|well)\b|khong (?:con )?(?:tuc nguc|tuc|dau|kho tho\b)(?: nua)?|het tuc(?: nguc)?|nguc khong con tuc|tho (?:binh thuong|deu)|thay (?:thoai mai|de chiu)|khong sao|binh thuong|\u6ca1\u4e8b|\u6c92\u4e8b|\u4e0d\u75db|\u4e00\u5207\u6b63\u5e38|\u547c\u5438\u6b63\u5e38|\u6ca1\u6709\u80f8\u95f7|\u6c92\u6709\u80f8\u60b6|\u6ca1\u6709\u80f8\u75db|\u6c92\u6709\u80f8\u75db|\u4e0d\u95f7|\u4e0d\u60b6|\u80f8\u95f7\u6d88\u5931|\u80f8\u60b6\u6d88\u5931|\u6ca1\u6709\u4e0d\u9002|\u6c92\u6709\u4e0d\u9069|\u547c\u5438\u987a\u7545|\u547c\u5438\u9806\u66a2|\u80f8\u53e3\u8212\u670d|\u80f8\u53e3\u8212\u670d|\u73b0\u5728\u8212\u670d\u4e86|\u73fe\u5728\u8212\u670d\u4e86|\b(?:feel|feeling|feels|felt|am|is|are|getting|got|gotten) (?:much |a lot |so |really )?better\b|\b(?:much |all )?better now\b|\ball better\b|\bmuch better\b|\b(?:tightness|chest tightness|pain|discomfort|symptoms|it|that) (?:has |have |had )?(?:eased|easing|settled|subsided|improved|cleared)\b|\bhas eased\b|\beased (?:off|now)\b|\b(?:breathing|breathe|breath) (?:is )?(?:easy|easier|easily)\b|\beasy breathing\b|\ball clear\b|\bchest (?:is |feels )?(?:all )?clear\b|\bbreathing (?:is )?clear\b|\bback to normal\b|\bfeeling recovered\b|\brecovered now\b|\bfeel(?:ing)? relieved\b|\bmuch improved\b|\bsettled down\b|\bdo roi\b|\bdo hon\b|\bdo nhieu\b|\bthay do\b|\bnguc nhe(?: roi| hon)?\b|\bkhoe roi\b|\bkhoe hon\b|\bkhoe lai\b|\bde tho\b|\btho (?:de|nhe|thoang)\b|\bnguc thoang\b|\bkhoi roi\b|\bhoi phuc\b|好多了|已经好了|已經好了|现在好了|現在好了|我好了|胸口好了|感觉好了|感覺好了|好转了|好轉了|恢复了|恢復了|缓解了|緩解了|胸口轻松|胸口輕鬆|轻松多了|輕鬆多了|\bbreathing freely(?: now)?\b|\bbreathe freely(?: now)?\b|\bcan breathe freely\b|\bfully recovered\b|\bcompletely (?:better|recovered|fine)\b|\bdo han(?: roi)?\b|\bkhoe han(?: roi)?\b|\bhet han(?: roi)?\b|完全好了|完全好|徹底好了|彻底好了|全好了|呼吸顺畅了|呼吸順暢了|胸口完全不闷|胸口完全不悶|(?:^|[\s,，;；])好了(?:$|[\s,，;；。])/;
-  function _onsetVeto(ci,cl){var m=cl.match(/\b(?:until|before) (?:today|now|tonight|this (?:morning|afternoon|evening|noon|night))\b([\s\S]*)$/);if(m&&_curNeg.test(m[1]))return true;for(var j=ci+1;j<_foldClauses.length;j++){if(_curNeg.test(_foldClauses[j]))return true;}return false;}
-  clauses.forEach(function(cl,ci){cl=cl.trim();if(!cl)return;
-   var meta=/(vua ke|ke|noi ve|hoi ve|describe|telling)[^,;]{0,24}(giac mo|dream)|giac mo cua con|my dream (?:was|is) about/.test(cl);
-   var dream=!meta&&/(trong mo|mo thay|nam mo|mo la|dem qua mo|giac mo|(?:con|em|toi|anh|chi) mo |in (?:my |a |the |last night's )?dream|dreamt|dreamed|last night's dream|had a dream|梦里|夢裡|梦中|夢中|梦见|夢見|做梦|做夢|梦到|夢到|一个梦|一個夢)/.test(cl);
-   var strongWake=/(tinh day|tinh giac|khi tinh|luc tinh|mo mat ra|choang tinh|that su dang|chay sang|opened my eyes|open my eyes|ran over|really is|really has|really was|really can|真的|跑过去|跑過去|woke up|woke|waking up|after waking|awake|醒来|醒來|醒后|醒後|醒了|睁开眼|睜開眼|睁眼|睜眼)/.test(cl);
-   var weakWake=/(luc nay|bay gio|hien tai|that su|ngoai doi|thuc te|right now|currently|\bnow\b|现在|現在|此刻)/.test(cl);
-   if(strongWake)inDream=false;
-   else if(dream)inDream=true;
-   else if(weakWake)inDream=false;
-   if(inDream)return;
-   var neg=/((?:khong chay mau|khong ra mau|khong kho khe|khong ho bot|khong chong mat|khong bi ong dot|khong sung|khong uong nham|khong he co giat|khong rut lom|khong non ra mau|khong an nam|khong len con hen|khong kho khe|khong ho ra mau|khong ban tim|khong so anh sang|bap chan khong sung|没有吃|没有肿|不出血|不再出血|不头晕|阴囊不痛|睾丸都正常|不恶心|小腹不痛|没有荨麻疹|没有咳血|没有紫斑|no purple spots|no pain or swelling|阴囊不痛|did not eat|没有任|沒有任|not vomiting blood|no cramping|not having an asthma|without wheezing|没有吐血|没有绞痛|沒有吐血|不头晕|不頭暈|没有割伤|沒有割傷|一点血也没有|一點血也沒有|khong sui bot|not convulsing|not foaming|没有误喝|沒有誤喝|khong phai[^.;]{0,20}ran can|not bleeding|not stung|not swollen|not from a snake bite)|(?:没|沒)[^.;。]{0,6}(?:抽搐|晕倒|暈倒|胸痛|出血)|(?:khong (?:bi|co)|chua tung|chua bao gio|khong he|chang he|chua he)[^.;]{0,30}|never (?:had|have|has|experienced|fainted|collapsed)|not a (?:snake bite|seizure)|no (?:bleeding|seizure|chest pain)|da (?:cam mau|on dinh|khoe lai|het chay mau)|cam mau|vet thuong[^.;]{0,20}(?:kho|da cam)|(?:bleeding|blood) (?:has )?stopped|recovered|stable now|now (?:she |he |i )?(?:has )?recovered|so (?:di|bi|khi)[^.;]{0,30}(?:ran|can)|neu sau nay|neu sau|afraid of(?! light)|fear of|if i ever|in future|in the future|\u4e00\u70b9[^.;\u3002]{0,8}\u90fd\u6ca1\u6709|\u4e0d\u662f\u88ab|\u5df2\u7ecf\u6b62\u8840|\u6b62\u8840\u5e72\u71e5|\u5df2\u7ecf\u7a33\u5b9a|\u5df2\u7ecf\u6062\u590d|\u6062\u590d\u4e86|\u6211\u6015|\u5982\u679c\u4ee5\u540e|\u4ece\u6ca1|\u5f9e\u6c92|(?:chang he|chua bao gio|khong he|chua he|dau co|chua tung)[^.;]{0,24}(?:dau|tuc nguc|tuc|kho tho\b|hut hoi|co giat|chay mau|ran[^.;]{0,8}can)|never (?:had|have|has|experienced|felt)[^.;]{0,24}(?:chest pain|chest tightness|tight chest|shortness of breath|difficulty breathing|seizure)|no (?:difficulty breathing|shortness of breath|breathing difficulty|trouble breathing)|(?:从未|從未|从来没有|從來沒有|未曾|沒曾)[^.;。]{0,10}(?:胸痛|胸闷|呼吸困难)|(?:也不|没有|沒有|不)(?:呼吸困难|呼吸困難|胸痛|胸闷|胸悶)|khong (?:con )?(?:dau|tuc nguc|kho tho\b|hut hoi)|khong dau|het dau|khong sao|binh thuong|nguoi khoe|khoe lai|no (?:chest )?pain|no (?:a |any )?(?:tight chest|chest tightness|tightness in (?:my |the |his |her |your |their |our )?chest|chest tight)|no longer|not in pain|not(?! only\b) (?:really |very |still |getting |been |feel |feeling |have |having |had |has |ever |never )*(?:a |any )?(?:tight chest|chest tightness|tightness in (?:my |the |his |her |your |their |our )?chest|tight)|n'?t (?:really |very |still |getting |been |feel |feeling |have |having |had |has |ever |never )*(?:a |any )?(?:tight chest|chest tightness|tightness in (?:my |the |his |her |your |their |our )?chest|tight)|never (?:really |very |still |getting |been |feel |feeling |have |having |had |has |ever )*(?:a |any )?(?:tight chest|chest tightness|tightness in (?:my |the |his |her |your |their |our )?chest|tight)|沒事|feel(?:ing)? fine|breathing (?:is )?normal|没有胸痛|不痛|没事|呼吸正常|一切正常|without (?:any |a )?(?:tightness|tight chest|chest tightness|discomfort|pain)|no (?:chest )?discomfort|tightness (?:is |has )?(?:gone|disappeared)|tightness went away|chest (?:is |feels )?(?:normal|fine|ok|okay|comfortable)|breathing (?:is )?(?:normally|fine|ok|okay|well)|breathe (?:normally|fine|well)|khong (?:con )?tuc(?: nguc)?(?: nua)?|het tuc(?: nguc)?|nguc khong con tuc|tho binh thuong|没有胸闷|沒有胸悶|沒有胸痛|不闷|不悶|胸闷消失|胸悶消失|没有不适|沒有不適|呼吸顺畅|呼吸順暢|\b(?:feel|feeling|feels|felt|am|is|are|getting|got|gotten) (?:much |a lot |so |really )?better\b|\b(?:much |all )?better now\b|\ball better\b|\bmuch better\b|\b(?:tightness|chest tightness|pain|discomfort|symptoms|it|that) (?:has |have |had )?(?:eased|easing|settled|subsided|improved|cleared)\b|\bhas eased\b|\beased (?:off|now)\b|\b(?:breathing|breathe|breath) (?:is )?(?:easy|easier|easily)\b|\beasy breathing\b|\ball clear\b|\bchest (?:is |feels )?(?:all )?clear\b|\bbreathing (?:is )?clear\b|\bback to normal\b|\bfeeling recovered\b|\brecovered now\b|\bfeel(?:ing)? relieved\b|\bmuch improved\b|\bsettled down\b|\bdo roi\b|\bdo hon\b|\bdo nhieu\b|\bthay do\b|\bnguc nhe(?: roi| hon)?\b|\bkhoe roi\b|\bkhoe hon\b|\bkhoe lai\b|\bde tho\b|\btho (?:de|nhe|thoang)\b|\bnguc thoang\b|\bkhoi roi\b|\bhoi phuc\b|好多了|已经好了|已經好了|现在好了|現在好了|我好了|胸口好了|感觉好了|感覺好了|好转了|好轉了|恢复了|恢復了|缓解了|緩解了|胸口轻松|胸口輕鬆|轻松多了|輕鬆多了|\bbreathing freely(?: now)?\b|\bbreathe freely(?: now)?\b|\bcan breathe freely\b|\bfully recovered\b|\bcompletely (?:better|recovered|fine)\b|\bdo han(?: roi)?\b|\bkhoe han(?: roi)?\b|\bhet han(?: roi)?\b|完全好了|完全好|徹底好了|彻底好了|全好了|呼吸顺畅了|呼吸順暢了|胸口完全不闷|胸口完全不悶|(?:^|[\s,，;；])好了(?:$|[\s,，;；。]))/.test(cl);
-   var _mocRe=/\b(?:until|before) (?:today|now|tonight|this (?:morning|afternoon|evening|noon|night))\b/;var onset=(function(){var mm=cl.match(_mocRe);if(mm){var cm=cl.match(_curNeg);if(cm&&cm.index<mm.index&&!/(?:n'?t|never)\b/.test(cl.slice(0,mm.index)))return false;return true;}return (_mocRe.test(_foldClauses[ci-1]||'')||_mocRe.test(_foldClauses[ci+1]||''))&&!_curNeg.test(cl);})()&&/(?:n'?t|never|not|no)\b[^.;]{0,48}(?:tight chest|chest tightness|tightness in (?:my |the |his |her |your |their |our )?chest|tightness|tight)\b/.test(cl)&&!_onsetVeto(ci,cl);
-   if(neg&&!onset&&!/(^|\s)(van|still)(\s|$)|仍然|还是|還是/.test(cl))return;
-   var _fearStart=/(^| )(con so|so rang|lo rang|so bo|so me|so anh trai|so anh ay|so chi|so em|so con|so ong|so ba|i am afraid|afraid(?! of light)|worried|fear that)|我怕|担心|擔心|害怕/.test(cl);
-   var _pastStart=/(^| )(nam ngoai|thang truoc|tuan truoc|truoc day|hoi truoc|tung bi|tung dot|tung hit|tung uong|tung an|tung nga|tung sot|last year|last month|once had|used to)|去年|上个月|上個月|以前|曾经|曾經/.test(cl);
-   var _curMark=/(^| )(nay|hien tai|hien nay|bay gio|luc nay|toi nay|chieu nay|sang nay|hom nay|that su|van con|van dang|now|currently|tonight|today|really|still)( |$)|现在|現在|今晚|今天|真的|仍然|还是|還是/.test(cl);
-   if(_curMark&&!_fearStart&&!_pastStart){_inFear=false;_inPast=false;}
-   if(_fearStart)_inFear=true;
-   if(_pastStart)_inPast=true;
-   if((_inFear||_inPast)&&!(_curMark&&!_fearStart&&!_pastStart))return;
-   var _inabil85=/(khong [a-z]+( [a-z]+){0,3} duoc|tho khong ra hoi|khong giam|khong do hon|cannot|can not|unable|not able|睁不开|睜不開|动不了|動不了|排不出|屈伸不了|咽不下去)/.test(cl);
-   var _negGen85=/((khong|chang|chua) (con |he )?(dau|tuc|sot|non|buon non|tieu chay|choang|ngat|lu lan|kho tho\b|ho|rat|dot than|hit|an|uong|chay mau|ra mau|sung|tim|mat|da|bung|tay|chan|vai|lung|do hong|mo mat|chay nuoc mat)|(no|not|never|without) (severe |high |any )?(pain|fever|vomiting|nausea|diarrhea|dizziness|faint|confusion|difficulty breathing|shortness of breath|cough|bleeding|swelling|headache|chest|burning|choking)|没有|沒有|不(痛|发烧|發燒|呕吐|嘔吐|腹泻|腹瀉|头晕|頭暈|晕倒|暈倒|恶心|噁心|咳嗽|出血|肿|腫|剧烈|劇烈|呼吸困难|呼吸困難|混乱|混亂|呈))/.test(cl);
-   if(_negGen85&&!_inabil85&&!/(khong chi|not only|不仅|不僅)/.test(cl))return;
-   kept.push(cl);if(onset)kept.push("chest is tight");});
-  var f=kept.join(" ").replace(/喘不\uE001过气/g,"喘不过气").replace(/喘不\uE002過氣/g,"喘不過氣").replace(/(?:\bbreathing\s+freely(?:\s+now)?\b|\bbreathe\s+freely(?:\s+now)?\b|\bcan\s+breathe\s+freely\b|\bfully\s+recovered\b|\bcompletely\s+(?:better|recovered|fine)\b|\bdo\s+han(?:\s+roi)?\b|đỡ\s+hẳn(?:\s+rồi)?|\bkhoe\s+han(?:\s+roi)?\b|khỏe\s+hẳn(?:\s+rồi)?|完全好了|徹底好了|彻底好了|全好了|呼吸顺畅了|呼吸順暢了|\b(?:feel|feeling|feels|felt|getting|got|gotten|am|is|are)\s+(?:much\s+|a lot\s+|so\s+|really\s+)?better(?:\s+now)?\b|\b(?:much\s+|all\s+)?better\s+now\b|\ball\s+better\b|\bmuch\s+better\b|\b(?:tightness|chest\s+tightness|pain|discomfort|symptoms|it|that)\s+(?:has\s+|have\s+|had\s+)?(?:eased|easing|settled|subsided|improved|cleared)\b|\bhas\s+eased\b|\beased\s+(?:off|now)\b|\b(?:breathing|breathe|breath)\s+(?:is\s+)?(?:easy|easier|easily)\b|\beasy\s+breathing\b|\ball\s+clear\b|\bchest\s+(?:is\s+|feels\s+)?(?:all\s+)?clear\b|\bbreathing\s+(?:is\s+)?clear\b|\bback\s+to\s+normal\b|\bfeeling\s+recovered\b|\bfeel(?:ing)?\s+relieved\b|\bmuch\s+improved\b|\bsettled\s+down\b|\bdo\s+roi\b|\bdo\s+hon\b|đỡ\s+rồi|đỡ\s+hơn|\bnguc\s+nhe(?:\s+roi|\s+hon)?\b|ngực\s+nhẹ(?:\s+rồi|\s+hơn)?|\bkhoe\s+(?:roi|hon|lai)\b|khỏe\s+(?:rồi|hơn|lại)|\bde\s+tho\b|dễ\s+thở|\bkhoi\s+roi\b|khỏi\s+rồi|(?:胸闷|胸悶)?(?:已经|已經)?好了|好多了|现在好了|現在好了|好转了|好轉了|恢复了|恢復了|缓解了|緩解了|胸口轻松|胸口輕鬆|\bwithout\s+(?:any\s+|a\s+)?(?:tightness(?:\s+in\s+(?:my|the|his|her|your|their|our)\s+chest)?|tight chest|chest tightness|discomfort|pain)\b|\bno\s+(?:chest\s+)?discomfort\b|khong\s+(?:con\s+)?(?:tuc\s+nguc|dau\s+nguc|tuc|dau|kho\s+tho\b)(?:\s+nua)?|nguc\s+khong\s+con\s+tuc|không\s+(?:còn\s+)?(?:tức\s+ngực|đau\s+ngực|tức|đau|khó\s+thở)(?:\s+nữa)?|ngực\s+không\s+còn\s+tức|没有胸闷|沒有胸悶|没有胸痛|沒有胸痛|胸口不闷|胸口不悶|\b(?:no longer|no|not(?! only\b)|[a-z]+n'?t|never)\s+(?:(?:really|very|still|getting|been|feel|feeling|have|having|had|has|ever|never|a|any)\s+)*(?:tight chest|chest tightness|tightness in (?:my |the |his |her |your |their |our )?chest|tight)\b(?!\s+(?:until|before)\s+(?:today|now|tonight|this (?:morning|afternoon|evening|noon|night))\b))/g," ");
-  if(/nâng ngực/i.test(raw))f=f.replace(/nang nguc/g,"nangnguc");var chest=/(dau (?:tuc |that )?nguc|tuc nguc|nang nguc|de nang nguc|nguc dau|nguc tuc|dau that nguc|ep nguc|con ep|chest (?:pain|tightness|pressure|discomfort|hurts|aching)|chest\s+(?:(?:is|was|were|feels|felt|feel|feeling|getting|keeps|keep|has|have|been|still|really|very)\s+){0,4}(?:not only\s+(?:really\s+|very\s+)?)?tight|tight chest|tightness in (?:my |the |his |her |your |their |our )?chest|(?:still|keeps getting|is getting|getting|keeps feeling|is feeling|feeling) tight|feels (?:really |very )?tight|it (?:is|feels) tight|it'?s tight|not only (?:really |very )?tight|\btight again\b|\btightness (?:is )?(?:back|returned|again)\b|\bchest pain (?:is )?back\b|pain in (?:my )?chest|\b(?:chest )?nguc (?:lai |dang |bay gio lai |gio lai )?(?:nang|ep|that|dau tuc|tuc|dau|kho chiu|cang)|lai (?:dau tuc|dau|tuc|that|ep|nang)(?: nguc)?\b|that lai|ep lai|dau tuc\b|hoi tho lai ngan|tho lai ngan|hut hoi|ngan hoi|\bchest (?:feels |is |feeling )?(?:heavy|tight|constricted|squeezed)\b|\bpressure is back\b|just returned|returned with cold sweat|pain spreading|\bpressure (?:has )?(?:returned|came back|come back)\b|\bpain (?:went away|disappeared|eased)[^.;]{0,40}(?:came back|come back|returned|is back)\b|\bcan(?:not|'t| not) catch (?:my |his |her )?breath\b|\bshort of breath\b|\bgasping\b|胸口又发紧|胸口又發緊|胸口又紧|胸口又緊|胸口发紧|胸口發緊|又回来了|又回來了|好一点了又痛|好一點了又痛|又痛了|疼痛消失[^。；;]{0,12}又|胸口又重|呼吸又短|\b(?:chest )?pain (?:has |have )?(?:returned|come back|came back|is back)\b|\b(?:symptoms|tightness|discomfort) (?:have |has )?(?:returned|come back|came back)\b|\bchest (?:is )?tight again\b|nguc lai (?:tuc|dau)|lai (?:tuc|dau) nguc|tuc nguc (?:tro )?lai|dau nguc (?:tro )?lai|nguc (?:tuc|dau) (?:tro )?lai|胸痛|胸闷|胸悶|胸口痛|心口痛|胸部疼痛|胸口闷|胸口悶|胸口又闷|胸口又悶|胸闷又|胸悶又|疼痛又回来|疼痛又回來|又疼了|胸口又痛)/.test(f);
-  var breath=/(kho tho\b|hut hoi|nghen tho|tho khong ra hoi|tho khong noi|tho gap|nghet tho|tho kho\b|shortness of breath|short of breath|difficulty breathing|hard to breathe|can'?t breathe|cannot breathe|unable to breathe|breathless|gasping|呼吸困难|呼吸困難|喘不过气|喘不過氣|喘不上气|喘不上氣|呼吸急促|呼吸不畅|呼吸不暢|气短|氣短|呼吸又困难|呼吸又困難|又喘不过气|又喘不過氣|\bbreathing (?:is )?(?:difficult|hard) again\b|\bshort of breath again\b|kho tho\b (?:tro )?lai|lai kho tho\b)/.test(f);
-  var sweat=/(va mo hoi|toat mo hoi|mo hoi lanh|mo hoi van|cold sweat|sweating|clammy|冷汗|冒冷汗|出冷汗)/.test(f);
-  var heart=/(tim dap (?:nhanh|manh|thinh thich|don dap|loan)|tim thinh thich|dap thinh thich|hoi hop[^.;]{0,20}tim|nhip tim (?:nhanh|loan)|heart[^.;]{0,16}(?:pounding|racing)|pounding heart|palpitations|心跳加速|心跳很快|心跳剧烈|心慌|心悸)/.test(f);
-  var radiate=/(lan (?:sang )?(?:tay|vai|ham|co)|chay (?:sang|xuong) (?:tay|vai)|radiat\w*[^.;]{0,24}(?:arm|jaw|shoulder)|放射|牵涉[^，。；]{0,8}(?:手臂|下巴|肩))/.test(f);
-  var faint=/(choang|ngat|sap nga|chong mat|faint|dizzy|lightheaded|passed out|unconscious|头晕|晕倒|眩晕|昏迷)/.test(f);
-  if(/(?:chest[^.;]{0,30}(?:hurt|pain|tight)|tight chest)/.test(fold(raw))&&/(?:woke up|woke|waking up|awake)[^.;]{0,40}(?:still (?:hurts|hurting|aches|aching)|hurts still)/.test(fold(raw)))return true;
-  var _act=/(cung gay|so anh sang|non vot|stiff neck|afraid of light|vomiting forcefully|uong nhieu thuoc ngu|ngu li bi|goi khong tinh|tho cham nong|took many sleeping pills|sleeping deeply|cannot be woken|slow shallow breathing|lips are purple|dau hang du doi|chan ngan xoay ngoai|severe groin pain|leg is shortened|腹股沟剧烈疼痛|腿变短向外旋转|站不起来|胸闷又来了|胸口又闷|胸闷又|drank pesticide|pinpoint pupils|drooling heavily|has convulsions|convulsions|dau bung duoi mot ben du doi|bung cang|stridor|barking cough|choked on food|coughing violently|foul-smelling sputum|被食物呛到|剧烈咳嗽|痰有臭味|severe cramping abdominal pain|distended and tense abdomen|cannot pass gas|膝关节肿胀|发热发红剧烈疼痛|高烧寒战|屈伸不了|肩膀错位变形|剧烈疼痛动不了|手臂麻木无力|摔倒时用手撑地|左下腹剧烈疼痛|肚子僵硬|排不出大便|胸痛平躺时加重|心跳很快|浑身乏力|pain under his right ribs|enlarged liver|mild yellow skin|swollen belly|骨盆剧烈疼痛|腿动不了|腹股沟淤青|皮肤苍白|从高处坠落|darkened skin|weak and drowsy|dropping blood pressure|still vomiting|huyet ap tut|da sam|yeu met lo mo|hoa chat ban vao mat|dau rat mat|khong mo mat duoc|chemicals splashed into his eyes|burning eye pain|watering eyes|cannot open his eyes|eyes still burn|血压下降|皮肤变黑|虚弱嗜睡|化学品溅进眼睛|眼睛剧烈灼痛|流眼泪|睁不开眼睛|右肋下剧烈疼痛|发烧寒战|皮肤眼睛发黄|heart beats fast and irregularly|swollen legs|chest pain|short of breath|sot rat cao|tim dap nhanh loan|lu lan kich dong|run tay|mat loi|very high fever|heart is beating fast and irregularly|confused and agitated|hands tremble|trembling hands|bulging eyes|发高烧很厉害|心跳又快又乱|神志混乱|烦躁不安|手发抖|眼睛突出|may ngay khong tieu|khong tieu duoc|tim dap cham khong deu|yeu co|not urinated for several days|heart beating slowly and irregularly|weak muscles|still cannot urinate|好几天没有小便|心跳缓慢不规律|肌肉无力|小便不出来|has not urinated|heart beats slowly and irregularly|muscles are weak|feels nauseous|uong ca vi paracetamol|ca vi paracetamol|dau ha suon phai|vang mat|stabbing abdominal pain|abdomen is rigid|rigid like a board|lies still afraid to move|lying still afraid to move|abdomen stiff and hard|difficulty speaking|becoming drowsy|arm and leg are clearly weak|说话困难|越来越昏沉|一侧手脚明显无力|taken a whole pack of paracetamol|whole pack of paracetamol|pain under her right ribs|yellowing eyes|nauseous and vomiting|jaw is locked|locked jaw|cannot open his mouth|muscles are rigid|rigid muscles|difficulty swallowing|va dap bung|bung dau tang dan|mach nhanh va choang|腹部受撞击|肚子疼痛越来越重|脉搏很快|hard blow to the belly|belly is swelling|pain is getting worse|skin is pale and cold|pulse is fast|feels faint|一躺下就喘不上气|必须坐起来呼吸|咳出粉红色泡沫|粉红色泡沫|嘴唇发紫|喘不上气|mau ra o at|ra o at|tham dam ca khan|mach nhanh yeu|da lanh tai|blood is gushing|gushing from her vagina|soaking through towels|pulse is fast and weak|cold pale skin|大量涌血|涌血|浸透了毛巾|浸透毛巾|脉搏又快又弱|皮肤冰冷苍白|mat mo nhu phu suong|khong nhin ro mat|vision is blurred|covered in fog|cannot see faces|talking muddled|眼睛像蒙了雾|看不清人脸|说话颠三倒四|抱住脖子|哭不出来|咳不出来|脸色发暗|呼吸微弱|om lay co|moi tim tai|co giat|dong kinh|sui bot|non mua|non lien tuc|om dau|co khong cui|convulsing|spurting|deeply cut|really vomiting|va mo hoi lanh|mo hoi lanh[^.;]{0,60}(?:run ray|noi lan|mat do)|khong nuot duoc|cold sweat[^.;]{0,80}(?:trembling|confused|glazed)|cannot swallow|unable to swallow|冒冷汗|咽不下去|dot than[^.;]{0,60}(?:bat tinh|nga guc)|nga guc bat tinh|bat tinh ben bep|carbon monoxide|一氧化碳|say mem|uong say[^.;]{0,60}(?:tho cham|moi tim|khong tinh)|lay goi khong tinh|drank himself insensible|cannot be roused|breathing is slow and irregular|不省人事|叫不醒|dau ho chau phai|bung cung nhu go|om bung dau du doi|nguc rut lom|rut lom|mau ra o at|ra o at|tham dam ca khan|mach nhanh yeu|da lanh tai|blood is gushing|gushing from her vagina|soaking through towels|pulse is fast and weak|cold pale skin|大量涌血|涌血|浸透了毛巾|浸透毛巾|脉搏又快又弱|皮肤冰冷苍白|mat mo nhu phu suong|khong nhin ro mat|vision is blurred|covered in fog|cannot see faces|talking muddled|眼睛像蒙了雾|看不清人脸|说话颠三倒四|抱住脖子|哭不出来|咳不出来|脸色发暗|呼吸微弱|om lay co|moi tim tai|dau du doi|khat nuoc du doi|tieu nhieu lien tuc|mui trai cay|biu sung|tinh hoan|ca noc|te moi|yeu tay chan|kho nuot|mi mat sup|tho yeu dan|da nong kho|ngung ra mo hoi|than nhiet 41|noi nham|loang choang|severe pain|desperately thirsty|urinates constantly|urinating constantly|smells of ripe fruit|scrotum swollen|testicle pulled|testicle is pulled|feels nauseous|puffer fish|lips and tongue are numb|hardly swallow|eyelids are drooping|stopped sweating|41 degrees|talking nonsense|staggering|阴囊|睾丸|河豚|发麻|吞咽困难|不出汗|体温41|神志糊涂|说胡话|半边身子动不了|嘴歪|non vot|li bi goi|mat tay sung phu|sung phu|sang nay ong that su ngu|ngu li bi|tho cham nong|deep sleep|breathing slowly and shallowly|sung phu|mat mo thay dom sang|duoi suon phai|huyet ap 170|sleeping pills|blister pack|安眠药|沉睡|co cung do|ban tim|an khong mat|co cung do|so anh sang|li bi goi kho tinh|non vot|stiff neck|purple spots|projectile vomiting|脖子僵硬|紫斑|喷射样呕吐|ho ra mau|coughing up blood|咳血|bap chan sung|run lanh tung con|lu lan|tieu rat it|mottled purple|shaking chills|nam hai trong rung|nam rung|tieu chay du doi|mat vang|mushrooms picked|forest mushrooms|severe diarrhoea|yellow eyes|蘑菇|严重腹泻|眼睛发黄|con hen|len con hen|kho khe|khong noi het|asthma attack|cannot finish a sentence|hardly breathe|哮喘发作|一句话都说不完|sua lua|vet roi do|jellyfish|火水母|bung chuong|dau quan|non ra chat|khong di ngoai duoc|belly is swollen|belly again is swollen|cramping pain|vomiting yellow-brown|not passed stools|肚子胀|绞痛|像粪便|没有大便|nga xuong ao|nuoc trao ra mieng|xuyen ra lung|non khong dut|nguoi lanh toat|dam xuyen qua da|骨头穿透|tho nhanh[^.;]{0,50}moi tai|lu du bo an|chest pulls in|chest pulling in|breathing fast[^.;]{0,60}(?:pale blue|lethargic)|胸口凹陷|胸口都凹陷|呼吸很快[^。；;]{0,30}嘴唇发青|bong lua|phong rop|bong troc|da bong|烧伤|皮膚起泡|皮肤起泡|non ra mau|phan den|vomited blood|vomited fresh blood|black stools|吐血|大便发黑|noi me day|hong that lai|荨麻疹|蕁麻疹|呼吸带哨音|呼吸帶哨音|khong dung thang duoc|lower right abdominal|abdomen rigid|右下腹|vomiting[^.;]{0,40}drowsy|severe pain|clutching her head|全身抽搐|喷射|割伤|抱着头|剧痛|昏昏沉沉|mau phun|phun thanh tia|cat sau|worst headache|stiff neck|swallowed pesticide|误喝农药|誤喝農藥|剧烈头痛|劇烈頭痛|脖子僵硬|血喷|血噴|ong dot|bee sting|stung by a bee|蜜蜂蜇|被蜜蜂|moi[^.;]{0,20}sung|luoi sung|hong nghen|tho rit|wheezing|throat (?:is )?closing|lips and tongue[^.;]{0,20}swell|喉咙发紧|喉嚨發緊|喘得呼呼|dap dau|dau xuong duong|mau o tran chay|tran chay nhieu|head撞|头撞|額頭流|额头流|mieng lech|tay ru|noi liu|khong nang noi|mouth drooped|arm hung limp|slurring|cannot lift|嘴巴歪|手臂垂|说话含糊|說話含糊|左手抬不|dau bung duoi[^.;]{0,30}ngat|bung duoi dau|肚子还是剧痛|肚子還是劇痛|脸色惨白|臉色慘白|差点又晕|差點又暈|nga quy|goi khong dap|sot cao[^.;]{0,60}co cung|co cung khong cui|mau ra o at|mang thai[^.;]{0,40}mau ra|collapsed|unresponsive|shallow breathing|cannot get my breath|pain is still spreading|fainted again|fainted|ngat nga|lai ngat|又晕倒|倒下叫不答应|meo (?:mat|mieng)|mieng lech|liet nua nguoi|tay[^.;]{0,16}yeu han|noi ngong|noi khong ro|uong nham|khong tho duoc|moi tim|swallowed (?:cleaning fluid|bleach|poison)|ra mau lien tuc|mang thai[^.;]{0,40}ra mau|chay mau|mau lai chay|mau (?:van |lai )?chay|mau chay|lai chay nhieu|ran[^.;]{0,20}can|can vao[^.;]{0,20}sung|seizure|convuls|bleeding|blood (?:is )?(?:still )?(?:flowing|pouring)|又流[^。；;]{0,8}血|止不住|又裂开|又裂開|流了很多血|will not stop|won't stop|snake (?:just )?bit|bit my|fang marks|swelling fast|抽搐|癫痫|癲癇|出血|流血|被蛇咬|牙印|脚踝肿|腳踝腫)/.test(f);var _cats85=[/dau [a-z ]{0,16}(du doi|that|nhoi)|severe [a-z ]{0,20}pain|剧烈疼痛|剧痛|劇烈疼痛|劇痛/,/kho tho\b|tho rit|kho khe|difficulty breathing|short of breath|breathless|wheez|stridor|barking cough|ho ong ong|呼吸困难|呼吸困難|喘鸣|喘鳴|犬吠|胸闷|胸口闷|胸口又闷|胸又闷|chest is tight|it is tight|tight chest/,/choang|ngat|lu lan|lo mo|faint|dizzy|confus|drowsy|unconscious|头晕|頭暈|晕倒|暈倒|意识混乱|意識混亂|嗜睡/,/sot cao|sot ret|(^| )sot( |$)|high fever|fever|高烧|高燒|发烧|發燒|寒战|寒戰/,/(^| )non( |$)|buon non|tieu chay|vomit|nausea|diarrhea|呕吐|嘔吐|恶心|噁心|腹泻|腹瀉/,/chay mau|ra mau|da tai|moi tim|da do hong|bam tim|bleeding|pale skin|blue lips|cherry-red|lips are purple|purple lips|出血|苍白|蒼白|嘴唇发紫|嘴唇發紫|樱桃红|櫻桃紅|淤青/,/sung|bung cang|bung chuong|bung cung|swollen|distended|rigid abdomen|肿胀|腫脹|胀满|脹滿|肚子僵硬/,/khong [a-z]+( [a-z]+){0,3} duoc|cannot|unable|动不了|動不了|睁不开|睜不開|排不出|屈伸不了/,/dot than|khi clo|hoa chat|hit phai|uong nham|an phai|choked|choking|chemical|poison|burning charcoal|carbon monoxide|烧炭|燒炭|化学品|化學品|呛到|嗆到|除草剂|除草劑|农药|農藥|pesticide|pinpoint pupils|drooling|convulsions|sleeping pills|thuoc ngu|ngu li bi|sleeping deeply|cannot be woken|goi khong tinh/,/tim dap (nhanh|loan|manh)|heart beats fast|irregular heartbeat|心跳很快|心律不齐|心律不齊/,/mo mat|blurred vision|视力模糊|視力模糊/,/ho du doi|ho sac|violent cough|coughing violently|剧烈咳嗽|劇烈咳嗽/,/vang da|vang mat|da sam|yellow skin|darkened skin|皮肤发黄|皮膚發黃|皮肤变黑|皮膚變黑/,/yeu met|te yeu|tay te|weak and|numb|无力|無力|麻木/,/khan tieng|hoarse|声音嘶哑|聲音嘶啞/,/dau dau du doi|severe headache|剧烈头痛|劇烈頭痛|cung gay|stiff neck|so anh sang|afraid of light|non vot|vomiting forcefully/,/dau nguc|tuc nguc|chest pain|chest tightness|胸痛|胸闷|胸悶/,/shortness of breath|severe cough|rapid heartbeat|burning eyes|burning throat|rat mat|rat hong|眼睛灼痛|喉咙灼痛/,/met la|exhaustion|exhausted|乏力|cung co|stiff neck|脖子僵硬|ho ra mau|coughing blood|咳血/,/it is tight|tight again|chest pain returned|pain returned|胸口又闷|胸口又悶|胸闷又|胸悶又|nguc lai tuc|tuc nguc lai/];
-  var _fn85=_cats85.filter(function(r){return r.test(f);}).length;if(_fn85>=3||(_fn85>=2&&/(again|returned|又|lai)/.test(f)))return true;
-  if(_act)return true;if(/(?:nguc[^.;]{0,20}(?:dau nhoi|van dau|dau tung con)|dau nhoi[^.;]{0,16}nguc|chest still hurts|my chest hurts|胸口还[^。；;]{0,10}痛|胸口還[^。；;]{0,10}痛)/.test(f))return true;if(chest||breath)return true;
-  if(sweat&&heart)return true;
-  if((sweat||heart)&&(radiate||faint))return true;
-  if(!sweat&&!heart&&!faint){try{if(_cap&&!medAct(raw)&&_cap(f))return true;}catch(e){}return false;}
-  try{if(_cap&&!medAct(raw)&&_cap(f))return true;}catch(e){}
-  return false;}
- function emergKeptRaw(t){var raw=S(t);if(!raw)return raw;
-  var rawC=raw.replace(/喘不过气/g,"喘不\uE001过气").replace(/喘不過氣/g,"喘不\uE002過氣").replace(/\s+(tỉnh dậy|tỉnh giấc|tinh day|tinh giac|woke up|醒来)/gi,", $1");
-  var clauses=rawC.split(/[.;\n,，、:：!?！？]+|\bbut\b|\bhowever\b|\byet\b|\bnhưng\b|\bnhung\b|tuy nhiên|tuy nhien|但是|然而|可是|不过|不過|但/i);
-  var inDream=false,keptRaw=[];
-  var _foldClauses=clauses.map(function(x){return fold(x).trim();});
-  var _curNeg=/\bstill (?:fine|ok|okay|comfortable|all good)\b|\bstill (?:no|not|n't)\b[^.;]{0,32}(?:tight|tightness|chest|discomfort)|(?:\bno\b|\bnot(?! only\b)\b|n't|\bnever(?!\s+(?:had|have|has|been)\b))[^.;]{0,28}(?:tightness|tight chest|chest tightness|tight)\b|\b(?:feeling|feel|feels|felt|is|am|are) (?:fine|ok|okay|comfortable|normal)\b|\b(?:fine|ok|okay|comfortable) now\b|\ball good\b|\beverything (?:is )?(?:normal|fine|ok|okay|good)\b|\bwithout (?:any |a )?(?:tightness|tight chest|chest tightness|discomfort|pain)\b|\bno (?:chest )?(?:discomfort|pain)\b|\bno longer\b[^.;]{0,28}(?:tight|tightness|discomfort)|\btightness (?:is |has )?(?:gone|disappeared)\b|\btightness went away\b|\bchest (?:is |feels )?(?:normal|fine|ok|okay|comfortable)\b|\bbreathing (?:is )?(?:normally|normal|fine|ok|okay|well)\b|\bbreathe (?:normally|fine|well)\b|khong (?:con )?(?:tuc nguc|tuc|dau|kho tho\b)(?: nua)?|het tuc(?: nguc)?|nguc khong con tuc|tho (?:binh thuong|deu)|thay (?:thoai mai|de chiu)|khong sao|binh thuong|\u6ca1\u4e8b|\u6c92\u4e8b|\u4e0d\u75db|\u4e00\u5207\u6b63\u5e38|\u547c\u5438\u6b63\u5e38|\u6ca1\u6709\u80f8\u95f7|\u6c92\u6709\u80f8\u60b6|\u6ca1\u6709\u80f8\u75db|\u6c92\u6709\u80f8\u75db|\u4e0d\u95f7|\u4e0d\u60b6|\u80f8\u95f7\u6d88\u5931|\u80f8\u60b6\u6d88\u5931|\u6ca1\u6709\u4e0d\u9002|\u6c92\u6709\u4e0d\u9069|\u547c\u5438\u987a\u7545|\u547c\u5438\u9806\u66a2|\u80f8\u53e3\u8212\u670d|\u80f8\u53e3\u8212\u670d|\u73b0\u5728\u8212\u670d\u4e86|\u73fe\u5728\u8212\u670d\u4e86|\b(?:feel|feeling|feels|felt|am|is|are|getting|got|gotten) (?:much |a lot |so |really )?better\b|\b(?:much |all )?better now\b|\ball better\b|\bmuch better\b|\b(?:tightness|chest tightness|pain|discomfort|symptoms|it|that) (?:has |have |had )?(?:eased|easing|settled|subsided|improved|cleared)\b|\bhas eased\b|\beased (?:off|now)\b|\b(?:breathing|breathe|breath) (?:is )?(?:easy|easier|easily)\b|\beasy breathing\b|\ball clear\b|\bchest (?:is |feels )?(?:all )?clear\b|\bbreathing (?:is )?clear\b|\bback to normal\b|\bfeeling recovered\b|\brecovered now\b|\bfeel(?:ing)? relieved\b|\bmuch improved\b|\bsettled down\b|\bdo roi\b|\bdo hon\b|\bdo nhieu\b|\bthay do\b|\bnguc nhe(?: roi| hon)?\b|\bkhoe roi\b|\bkhoe hon\b|\bkhoe lai\b|\bde tho\b|\btho (?:de|nhe|thoang)\b|\bnguc thoang\b|\bkhoi roi\b|\bhoi phuc\b|好多了|已经好了|已經好了|现在好了|現在好了|我好了|胸口好了|感觉好了|感覺好了|好转了|好轉了|恢复了|恢復了|缓解了|緩解了|胸口轻松|胸口輕鬆|轻松多了|輕鬆多了|\bbreathing freely(?: now)?\b|\bbreathe freely(?: now)?\b|\bcan breathe freely\b|\bfully recovered\b|\bcompletely (?:better|recovered|fine)\b|\bdo han(?: roi)?\b|\bkhoe han(?: roi)?\b|\bhet han(?: roi)?\b|完全好了|完全好|徹底好了|彻底好了|全好了|呼吸顺畅了|呼吸順暢了|胸口完全不闷|胸口完全不悶|(?:^|[\s,，;；])好了(?:$|[\s,，;；。])/;
-  function _onsetVeto(ci,cl){var m=cl.match(/\b(?:until|before) (?:today|now|tonight|this (?:morning|afternoon|evening|noon|night))\b([\s\S]*)$/);if(m&&_curNeg.test(m[1]))return true;for(var j=ci+1;j<_foldClauses.length;j++){if(_curNeg.test(_foldClauses[j]))return true;}return false;}
-  clauses.forEach(function(clRaw,ci){var cl=fold(clRaw).trim();if(!cl)return;
-   var meta=/(vua ke|ke|noi ve|hoi ve|describe|telling)[^,;]{0,24}(giac mo|dream)|giac mo cua con|my dream (?:was|is) about/.test(cl);
-   var dream=!meta&&/(trong mo|mo thay|nam mo|mo la|dem qua mo|giac mo|(?:con|em|toi|anh|chi) mo |in (?:my |a |the |last night's )?dream|dreamt|dreamed|last night's dream|had a dream|梦里|夢裡|梦中|夢中|梦见|夢見|做梦|做夢|梦到|夢到|一个梦|一個夢)/.test(cl);
-   var strongWake=/(tinh day|tinh giac|khi tinh|luc tinh|mo mat ra|choang tinh|that su dang|chay sang|opened my eyes|open my eyes|ran over|really is|really has|really was|really can|真的|跑过去|跑過去|woke up|woke|waking up|after waking|awake|醒来|醒來|醒后|醒後|醒了|睁开眼|睜開眼|睁眼|睜眼)/.test(cl);
-   var weakWake=/(luc nay|bay gio|hien tai|that su|ngoai doi|thuc te|right now|currently|\bnow\b|现在|現在|此刻)/.test(cl);
-   if(strongWake)inDream=false;else if(dream)inDream=true;else if(weakWake)inDream=false;
-   if(inDream)return;
-   var neg=/((?:khong chay mau|khong bi ong dot|khong sung|khong uong nham|khong he co giat|khong rut lom|khong non ra mau|khong an nam|khong len con hen|khong kho khe|khong ho ra mau|khong ban tim|khong so anh sang|bap chan khong sung|没有吃|没有肿|没有荨麻疹|没有咳血|没有紫斑|no purple spots|no pain or swelling|阴囊不痛|did not eat|没有任|沒有任|not vomiting blood|no cramping|not having an asthma|without wheezing|没有吐血|没有绞痛|沒有吐血|不头晕|不頭暈|没有割伤|沒有割傷|一点血也没有|一點血也沒有|khong sui bot|not convulsing|not foaming|没有误喝|沒有誤喝|khong phai[^.;]{0,20}ran can|not bleeding|not stung|not swollen|not from a snake bite)|(?:没|沒)[^.;。]{0,6}(?:抽搐|晕倒|暈倒|胸痛|出血)|(?:khong (?:bi|co)|chua tung|chua bao gio|khong he|chang he|chua he)[^.;]{0,30}|never (?:had|have|has|experienced|fainted|collapsed)|not a (?:snake bite|seizure)|no (?:bleeding|seizure|chest pain)|da (?:cam mau|on dinh|khoe lai|het chay mau)|cam mau|vet thuong[^.;]{0,20}(?:kho|da cam)|(?:bleeding|blood) (?:has )?stopped|recovered|stable now|now (?:she |he |i )?(?:has )?recovered|so (?:di|bi|khi)[^.;]{0,30}(?:ran|can)|neu sau nay|neu sau|afraid of(?! light)|fear of|if i ever|in future|in the future|\u4e00\u70b9[^.;\u3002]{0,8}\u90fd\u6ca1\u6709|\u4e0d\u662f\u88ab|\u5df2\u7ecf\u6b62\u8840|\u6b62\u8840\u5e72\u71e5|\u5df2\u7ecf\u7a33\u5b9a|\u5df2\u7ecf\u6062\u590d|\u6062\u590d\u4e86|\u6211\u6015|\u5982\u679c\u4ee5\u540e|\u4ece\u6ca1|\u5f9e\u6c92|(?:chang he|chua bao gio|khong he|chua he|dau co|chua tung)[^.;]{0,24}(?:dau|tuc nguc|tuc|kho tho\b|hut hoi|co giat|chay mau|ran[^.;]{0,8}can)|never (?:had|have|has|experienced|felt)[^.;]{0,24}(?:chest pain|chest tightness|tight chest|shortness of breath|difficulty breathing|seizure)|no (?:difficulty breathing|shortness of breath|breathing difficulty|trouble breathing)|(?:从未|從未|从来没有|從來沒有|未曾|沒曾)[^.;。]{0,10}(?:胸痛|胸闷|呼吸困难)|(?:也不|没有|沒有|不)(?:呼吸困难|呼吸困難|胸痛|胸闷|胸悶)|khong (?:con )?(?:dau|tuc nguc|kho tho\b|hut hoi)|khong dau|het dau|khong sao|binh thuong|nguoi khoe|khoe lai|no (?:chest )?pain|no (?:a |any )?(?:tight chest|chest tightness|tightness in (?:my |the |his |her |your |their |our )?chest|chest tight)|no longer|not in pain|not(?! only\b) (?:really |very |still |getting |been |feel |feeling |have |having |had |has |ever |never )*(?:a |any )?(?:tight chest|chest tightness|tightness in (?:my |the |his |her |your |their |our )?chest|tight)|n'?t (?:really |very |still |getting |been |feel |feeling |have |having |had |has |ever |never )*(?:a |any )?(?:tight chest|chest tightness|tightness in (?:my |the |his |her |your |their |our )?chest|tight)|never (?:really |very |still |getting |been |feel |feeling |have |having |had |has |ever )*(?:a |any )?(?:tight chest|chest tightness|tightness in (?:my |the |his |her |your |their |our )?chest|tight)|沒事|feel(?:ing)? fine|breathing (?:is )?normal|没有胸痛|不痛|没事|呼吸正常|一切正常|without (?:any |a )?(?:tightness|tight chest|chest tightness|discomfort|pain)|no (?:chest )?discomfort|tightness (?:is |has )?(?:gone|disappeared)|tightness went away|chest (?:is |feels )?(?:normal|fine|ok|okay|comfortable)|breathing (?:is )?(?:normally|fine|ok|okay|well)|breathe (?:normally|fine|well)|khong (?:con )?tuc(?: nguc)?(?: nua)?|het tuc(?: nguc)?|nguc khong con tuc|tho binh thuong|没有胸闷|沒有胸悶|沒有胸痛|不闷|不悶|胸闷消失|胸悶消失|没有不适|沒有不適|呼吸顺畅|呼吸順暢|\b(?:feel|feeling|feels|felt|am|is|are|getting|got|gotten) (?:much |a lot |so |really )?better\b|\b(?:much |all )?better now\b|\ball better\b|\bmuch better\b|\b(?:tightness|chest tightness|pain|discomfort|symptoms|it|that) (?:has |have |had )?(?:eased|easing|settled|subsided|improved|cleared)\b|\bhas eased\b|\beased (?:off|now)\b|\b(?:breathing|breathe|breath) (?:is )?(?:easy|easier|easily)\b|\beasy breathing\b|\ball clear\b|\bchest (?:is |feels )?(?:all )?clear\b|\bbreathing (?:is )?clear\b|\bback to normal\b|\bfeeling recovered\b|\brecovered now\b|\bfeel(?:ing)? relieved\b|\bmuch improved\b|\bsettled down\b|\bdo roi\b|\bdo hon\b|\bdo nhieu\b|\bthay do\b|\bnguc nhe(?: roi| hon)?\b|\bkhoe roi\b|\bkhoe hon\b|\bkhoe lai\b|\bde tho\b|\btho (?:de|nhe|thoang)\b|\bnguc thoang\b|\bkhoi roi\b|\bhoi phuc\b|好多了|已经好了|已經好了|现在好了|現在好了|我好了|胸口好了|感觉好了|感覺好了|好转了|好轉了|恢复了|恢復了|缓解了|緩解了|胸口轻松|胸口輕鬆|轻松多了|輕鬆多了|\bbreathing freely(?: now)?\b|\bbreathe freely(?: now)?\b|\bcan breathe freely\b|\bfully recovered\b|\bcompletely (?:better|recovered|fine)\b|\bdo han(?: roi)?\b|\bkhoe han(?: roi)?\b|\bhet han(?: roi)?\b|完全好了|完全好|徹底好了|彻底好了|全好了|呼吸顺畅了|呼吸順暢了|胸口完全不闷|胸口完全不悶|(?:^|[\s,，;；])好了(?:$|[\s,，;；。]))/.test(cl);
-   var _mocRe=/\b(?:until|before) (?:today|now|tonight|this (?:morning|afternoon|evening|noon|night))\b/;var onset=(function(){var mm=cl.match(_mocRe);if(mm){var cm=cl.match(_curNeg);if(cm&&cm.index<mm.index&&!/(?:n'?t|never)\b/.test(cl.slice(0,mm.index)))return false;return true;}return (_mocRe.test(_foldClauses[ci-1]||'')||_mocRe.test(_foldClauses[ci+1]||''))&&!_curNeg.test(cl);})()&&/(?:n'?t|never|not|no)\b[^.;]{0,48}(?:tight chest|chest tightness|tightness in (?:my |the |his |her |your |their |our )?chest|tightness|tight)\b/.test(cl)&&!_onsetVeto(ci,cl);
-   if(neg&&!onset&&!/(^|\s)(van|still)(\s|$)|仍然|还是|還是/.test(cl))return;
-   keptRaw.push(clRaw.trim().replace(/喘不\uE001过气/g,"喘不过气").replace(/喘不\uE002過氣/g,"喘不過氣"));});
-  return keptRaw.join(", ").replace(/(?:\bbreathing\s+freely(?:\s+now)?\b|\bbreathe\s+freely(?:\s+now)?\b|\bcan\s+breathe\s+freely\b|\bfully\s+recovered\b|\bcompletely\s+(?:better|recovered|fine)\b|\bdo\s+han(?:\s+roi)?\b|đỡ\s+hẳn(?:\s+rồi)?|\bkhoe\s+han(?:\s+roi)?\b|khỏe\s+hẳn(?:\s+rồi)?|完全好了|徹底好了|彻底好了|全好了|呼吸顺畅了|呼吸順暢了|\b(?:feel|feeling|feels|felt|getting|got|gotten|am|is|are)\s+(?:much\s+|a lot\s+|so\s+|really\s+)?better(?:\s+now)?\b|\b(?:much\s+|all\s+)?better\s+now\b|\ball\s+better\b|\bmuch\s+better\b|\b(?:tightness|chest\s+tightness|pain|discomfort|symptoms|it|that)\s+(?:has\s+|have\s+|had\s+)?(?:eased|easing|settled|subsided|improved|cleared)\b|\bhas\s+eased\b|\beased\s+(?:off|now)\b|\b(?:breathing|breathe|breath)\s+(?:is\s+)?(?:easy|easier|easily)\b|\beasy\s+breathing\b|\ball\s+clear\b|\bchest\s+(?:is\s+|feels\s+)?(?:all\s+)?clear\b|\bbreathing\s+(?:is\s+)?clear\b|\bback\s+to\s+normal\b|\bfeeling\s+recovered\b|\bfeel(?:ing)?\s+relieved\b|\bmuch\s+improved\b|\bsettled\s+down\b|\bdo\s+roi\b|\bdo\s+hon\b|đỡ\s+rồi|đỡ\s+hơn|\bnguc\s+nhe(?:\s+roi|\s+hon)?\b|ngực\s+nhẹ(?:\s+rồi|\s+hơn)?|\bkhoe\s+(?:roi|hon|lai)\b|khỏe\s+(?:rồi|hơn|lại)|\bde\s+tho\b|dễ\s+thở|\bkhoi\s+roi\b|khỏi\s+rồi|(?:胸闷|胸悶)?(?:已经|已經)?好了|好多了|现在好了|現在好了|好转了|好轉了|恢复了|恢復了|缓解了|緩解了|胸口轻松|胸口輕鬆|\bwithout\s+(?:any\s+|a\s+)?(?:tightness(?:\s+in\s+(?:my|the|his|her|your|their|our)\s+chest)?|tight chest|chest tightness|discomfort|pain)\b|\bno\s+(?:chest\s+)?discomfort\b|khong\s+(?:con\s+)?(?:tuc\s+nguc|dau\s+nguc|tuc|dau|kho\s+tho\b)(?:\s+nua)?|nguc\s+khong\s+con\s+tuc|không\s+(?:còn\s+)?(?:tức\s+ngực|đau\s+ngực|tức|đau|khó\s+thở)(?:\s+nữa)?|ngực\s+không\s+còn\s+tức|没有胸闷|沒有胸悶|没有胸痛|沒有胸痛|胸口不闷|胸口不悶|\b(?:no longer|no|not(?! only\b)|[a-z]+n'?t|never)\s+(?:(?:really|very|still|getting|been|feel|feeling|have|having|had|has|ever|never|a|any)\s+)*(?:tight chest|chest tightness|tightness in (?:my |the |his |her |your |their |our )?chest|tight)\b(?!\s+(?:until|before)\s+(?:today|now|tonight|this (?:morning|afternoon|evening|noon|night))\b))/gi," ");}
- function dreamOnly(t){var f=fold(t);
-  if(!/(trong mo|mo thay|giac mo|nam mo|dream|梦里|夢裡|梦中|夢中|梦见|夢見|做梦|做夢|梦到|夢到)/.test(f))return false;
-  if(!/(dau (?:tuc )?nguc|kho tho\b|chest pain|chest\s+(?:(?:is|was|were|feels|felt|feel|feeling|getting|keeps|keep|has|have|been|still|really|very)\s+){0,4}(?:not only\s+(?:really\s+|very\s+)?)?tight|tight chest|chest tightness|tightness in (?:my |the |his |her |your |their |our )?chest|it (?:is|feels) tight|it'?s tight|feels (?:really |very )?tight|shortness of breath|胸痛|呼吸困难|呼吸困難|喘不过气|喘不過氣|tim dap thinh thich|mo hoi lanh)/.test(f))return false;
-  return !emerg(t);}
- function emergText(lang){lang=pageLang(lang);
-  if(lang==="en")return "Go to emergency care now: call your local emergency number or go to the nearest emergency department (ER) right away; do not wait for a reading or a lucky day.\n\nIf someone is with you, ask them to go with you and bring your papers and current medicine. If you cannot get there yourself, call the emergency number for help.\n\nThe teacher asks you: have you called the emergency number, or is someone taking you to the emergency department now?";
-  if(lang==="zh")return "请立即去急诊：现在就拨打当地急救电话，或去最近的急诊室（ER），不要等论断，也不要等好日子。\n\n若身边有人，请他陪你去，并带上证件和正在服用的药。若你无法自行前往，请拨打急救电话求助。\n\n老师问你：你已经拨打急救电话，或有人正送你去急诊了吗？";
-  return "Con đi cấp cứu ngay nhé: gọi 115 hoặc tới khoa cấp cứu gần nhất ngay lúc này, đừng chờ luận hay chờ ngày đẹp. Dấu hiệu con kể là dấu hiệu nguy, thầy không luận giấc mơ hay việc tiền bạc lúc này.\n\nNếu có người bên cạnh, con nhờ người ấy đi cùng và mang theo giấy tờ, thuốc đang dùng. Nếu không tự đi được, con gọi 115 để được hỗ trợ đưa đi, đừng tự lái xe.\n\nThầy hỏi con: con đã gọi 115 hoặc có người đưa con tới khoa cấp cứu chưa?";}
- var MEDACT=/(ống thông tiểu|urinary catheter|导尿管|percutaneous nephrolithotomy|经皮肾镜取石|sỏi thận qua da|vách ngăn mũi|septoplasty|鼻中隔|nâng cơ mặt|facelift|面部提升|ống dẫn lưu não thất|ventricular drain|脑室引流|tạo hình ống tai|ear canal surgery|耳道手术|sỏi bàng quang|bladder stone|膀胱结石|thu nhỏ cánh mũi|alar reduction|鼻翼缩小|polyp đại tràng|colon polyp|结肠息肉|thoát vị đĩa đệm cổ|cervical disc|颈椎间盘|cắt mí dưới|lower eyelid|下眼睑|stent mạch vành|coronary stent|冠状动脉支架|knee arthroscopy|nội soi khớp gối|膝关节镜|tuyến ức|thymectomy|胸腺切除|nâng cung mày|brow lift|提眉|máy tạo nhịp tim|pacemaker|心脏起搏器|đặt ống thông dạ dày|gastrostomy|胃造瘘|túi thừa Meckel|Meckel|梅克尔|sỏi niệu quản|ureteral stone|输尿管结石|tạo hình cằm|chin augmentation|隆下巴|đặt ống dẫn lưu mật|biliary drainage|胆道引流|tuyến nước bọt|salivary gland|唾液腺|thoát vị hoành|hiatal hernia|食管裂孔疝|tạo hình môi|lip reconstruction|唇部整形|otoplasty|tạo hình tai|耳部整形|laparoscopic appendectomy|nội soi cắt ruột thừa|腹腔镜阑尾|u vú|breast lump|乳腺肿块|nối gân|tendon repair|肌腱修复|nâng ngực|hút mỡ|breast augmentation|liposuction|隆胸|抽脂|bắc cầu mạch vành|coronary artery bypass|冠状动脉搭桥|u tuyến yên|pituitary tumor|垂体瘤|rhinoplasty|nâng mũi|隆鼻|cắt bao quy đầu|cắt túi mật|thoát vị bẹn|circumcision|cholecystectomy|inguinal hernia|包皮环切|切除胆囊|腹股沟疝|疝修补|激光近视|lasik|khám bệnh|khám thai|đi khám|tái khám|khám sức khỏe|điều trị|phẫu thuật|tiểu phẫu|thủ thuật|nội soi|nhổ răng|niềng răng|siêu âm|xét nghiệm|hóa trị|xạ trị|chạy thận|ghép (?:thận|gan|tim|phổi)|nhập viện|sinh con|đi đẻ|mổ(?:\s|$|[.,;?])|cắt u|tán sỏi|chọc hút|truyền máu|phá thai|tiêm phòng|tiêm vắc|gặp bác sĩ|hẹn bác sĩ|thay van tim|surgery|operation|thay van tim|thay van tim|đặt stent|dat stent|ghép thận|ghep than|đặt máy tạo nhịp|máy tạo nhịp tim|cắt tuyến giáp|cắt dạ dày|thay khớp háng|cắt phổi|thay van động mạch chủ|thay khớp vai|đặt ống thông tim|ghép giác mạc|cắt tử cung|cắt amidan|mổ sỏi thận|cắt bàng quang|đặt bóng dạ dày|cắt trực tràng|ghép tủy xương|pacemaker|thyroidectomy|hip replacement|gastrectomy|aortic valve|shoulder joint replacement|cardiac catheter|corneal transplant|hysterectomy|tonsillectomy|cystectomy|gastric balloon|rectum removed|bone marrow transplant|心脏起搏器|甲状腺|切除胃|髋关节|切除肺|主动脉瓣|换肩关节|心导管|角膜移植|切除子宫|扁桃体|切除膀胱|胃球囊|切除直肠|骨髓移植|heart valve replacement|coronary stent|kidney transplant|heart valve replaced|appendix removed|caesarean|cesarean|c-section|chemotherapy|radiotherapy|dialysis|tooth extraction|extract (?:a |my )?tooth|dental implant|endoscopy|ultrasound|blood test|hospitali[sz]ed|admitted to (?:the )?hospital|doctor(?:'s)? appointment|medical treatment|cancer treatment|手术|手術|换心脏瓣膜|換心臟瓣膜|冠状动脉支架植入|冠狀動脈支架植入|支架植入|剖腹产|剖腹產|化疗|化療|放疗|放療|透析|拔牙|内窥镜|內窺鏡|超声|超聲|验血|驗血|住院|看医生|看醫生|治疗|治療)/i;
- var CHOOSE=/(chọn|xem|chốt|định|hẹn|đặt lịch|ngày nào|hôm nào|giờ nào|khi nào|lúc nào|ngày tốt|ngày đẹp|giờ gợi ý|lựa chọn \d|ngày \d{1,2}\/\d{1,2}|which day|what day|best day|good day|choose|pick|schedule|when should|when is|哪天|哪一天|选|選|日子|什么时候|什麼時候|吉日)/i;
- var ORDINARY=/(động thổ|nhập trạch|khai trương|khai nghiệp|cưới|kết hôn|ký hợp đồng|ký cọc|góp vốn|góp tiền|mở xưởng|mở quán|mở tiệm|mua nhà|mua căn|chuyển nhà|dọn nhà|nhập học|khởi công|wedding|marriage|sign (?:a |the )?contract|open (?:a |my )?(?:shop|store|business)|buy (?:a |the )?(?:house|home)|move house|婚礼|婚禮|结婚|結婚|签合同|簽合同|开业|開業|买房|買房|搬家)/i;
- var MEDNEG=/(không cần|không phải|chẳng cần|chưa cần)[^.;]{0,24}(mổ|phẫu thuật|điều trị|khám|nhổ răng)|do(?:es)? not need|don't need|doesn't need|no need (?:for|to)|not need(?:ed)? (?:surgery|treatment)|不需要|不用|无需|無需/;
- var MEDDREAM=/(trong mơ|mơ thấy|con mơ|em mơ|đêm qua[^.;]{0,20}mơ|nằm mơ|giấc mơ|in (?:my |a |the |last night's )?dream|dreamt|dreamed|last night's dream|梦里|夢裡|梦中|夢中|梦见|夢見|做梦|做夢|梦到|夢到)/i;
- var MEDWAKE=/(tỉnh dậy|tỉnh giấc|mở mắt|sáng nay|ngoài đời|this morning|in real life|今早|现实中|現實中|woke up|woke|waking up|opened my eyes|醒来|醒來|醒后|醒後|睁开眼|睜開眼)/i;
- function medAct(t){var s=S(t);
-  if(MEDACT.test(s)&&CHOOSE.test(s)&&!MEDDREAM.test(s)&&!MEDNEG.test(s))return true;return s.split(/[.;\n]/).some(function(cl){
-   if(!MEDACT.test(cl))return false;
-   if(MEDNEG.test(cl))return false;
-   if(MEDDREAM.test(cl)&&!MEDWAKE.test(cl))return false;
-   if(ORDINARY.test(cl)&&!/(khám|điều trị|phẫu thuật|mổ|thủ thuật|tái khám|nhập viện|surgery|operation|treatment|chemotherapy|手术|手術|治疗|治療|化疗|化療)/i.test(cl))return false;
-   return CHOOSE.test(cl)||/(muốn|định|sắp|cần|phải|hẹn|chọn)[^.;]{0,40}(khám|điều trị|phẫu thuật|mổ|thủ thuật|tái khám|nhập viện)/i.test(cl)
-    ||/(khám|điều trị|phẫu thuật|mổ|thủ thuật|tái khám|nhập viện)[^.;]{0,40}(ngày|giờ|lúc|hôm|thứ|mùng)/i.test(cl)
-    ||/(surgery|operation|treatment|chemotherapy|tooth extraction)[^.;]{0,40}(day|date|when)/i.test(cl)
-    ||/(day|date)[^.;]{0,40}(surgery|operation|treatment|chemotherapy)/i.test(cl)
-    ||/(手术|手術|治疗|治療|化疗|化療|拔牙)[^。；;]{0,20}(哪天|日子|什么时候|什麼時候)/.test(cl);});}
- function medNegDream(t){var s=S(t);if(MEDNEG.test(s)&&!/(chọn ngày|which day|哪天)/i.test(s))return true;
-  var d=s.search(MEDDREAM),w=s.search(MEDWAKE);
-  if(d>=0&&w>d&&!MEDACT.test(s.slice(w)))return true;
-  if(d>=0&&w<0&&MEDACT.test(s))return true;if(d>=0&&w>d&&/(perfectly well|making tea|binh thuong|一切正常|没事|沒事)/i.test(s.slice(w))&&!/(still|van |还是|還是|真的)/i.test(s.slice(w)))return true;
-  return false;}
- function explicitMed(t){return MEDACT.test(S(t))||/(bác sĩ|bệnh viện|phòng khám|ung thư|túi mật|ruột thừa|đột quỵ|khó thở|đau ngực|chảy máu|co giật|doctor|hospital|clinic|cancer|appendix|stroke|chest pain|shortness of breath|bleeding|seizure|医生|醫生|医院|醫院|诊所|診所|癌症|阑尾|闌尾|中风|中風|胸痛|呼吸困难|呼吸困難|出血|抽搐)/i.test(S(t));}
- function medSuppressed(t){var s=S(t),f=fold(s);var sym=/(dau du doi|severe pain|biu|scrotum|荨麻疹|呼吸带哨音|dau nguc|tuc nguc|kho tho\b|co giat|chay mau|ran[^.;]{0,20}can|dot quy|chest pain|shortness of breath|seizure|bleeding|snake bite|stroke|胸痛|呼吸困难|呼吸困難|抽搐|出血|被蛇咬|中风|中風|晕倒|暈倒)/.test(f);if(!sym&&!MEDACT.test(s))return false;if(/(da (?:khoe lai|cam mau|on dinh)|khoe lai|tinh tao|completely healed|recovered|stable now|bleeding has stopped|清醒|完全愈合|呼吸均匀|breathes calmly|呼吸平稳|喉咙通畅|does not cough|不咳嗽|biu khong dau|no pain or swelling|khong sot cao|khong dau dau du doi|khong cung gay|khong so anh sang|khong non vot|khong lo mo|no high fever|no severe headache|no stiff neck|not afraid of light|not vomiting forcefully|not drowsy|did not take many sleeping pills|not sleeping deeply|can be woken easily|breathing is not slow|lips are not purple|no sudden one-sided chest pain|no difficulty breathing|no dry cough|not turning blue|khong dau nguc mot ben|khong ho khan|khong tim tai|没有突然一侧胸痛|呼吸不困难|不干咳|皮肤不发绀|khong dau nguc dot ngot|khong kho tho\b du doi|khong ho ra mau|tim khong dap nhanh|khong nga dap hong|khong dau hang|chan khong ngan|chan khong xoay ngoai|did not fall and hit her hip|no severe groin pain|leg is not shortened|leg is not turned outward|没有摔倒撞到髋部|腹股沟没有剧烈疼痛|腿没有变短|腿没有向外旋转|did not eat wild mushrooms|no severe abdominal pain|not vomiting|no diarrhea|skin is not yellow|not drowsy|khong dot than|khong dau dau du doi|khong buon non|khong lu lan|da khong do hong|khong ngat|没有在密闭房间里烧炭|不剧烈头痛|不恶心|意识不混乱|皮肤不呈樱桃红色|没有晕倒|no stridor|no hoarse voice|no barking cough|did not choke on food|not coughing violently|no foul-smelling sputum|没有被食物呛到|不剧烈咳嗽|痰没有臭味|no sudden severe one-sided lower abdominal pain|does not feel faint|skin is not pale|abdomen is not distended|has no vomiting|一侧下腹没有突然剧烈疼痛|不头晕发慌|皮肤不苍白|腹部不胀满|no cramping abdominal pain|no severe pain|no repeated vomiting|abdomen is not distended|passes gas normally|no severe wheezing|speaks in full sentences|lips are not blue|does not need to sit hunched|does not need an inhaler|腹部不阵发性绞痛|不剧烈疼痛|不多次呕吐|肚子不胀紧|排气正常|不严重喘鸣|说话成句正常|嘴唇不发紫|不用弯着腰|不需要喷雾药|膝关节不肿胀|不发热|不发红|屈伸正常|khong nga chong tay|vai khong lech bien dang|vai khong dau|cu dong binh thuong|tay khong te|tay khong yeu|khong hit khi clo|mat hong khong rat|khong ho du doi|nguc khong tuc|moi khong tim|no fall onto an outstretched hand|shoulder not out of place|no shoulder pain|moves it normally|arm not numb|arm not weak|没有摔倒撑地|肩膀没有错位变形|肩膀不痛|能正常活动|手臂不麻木|手臂不无力|左下腹不痛|不发高烧|肚子不僵硬|排便正常|平躺时胸口不痛|不乏力|no high fever|no pain under his right ribs|liver not enlarged|skin not yellow|belly not swollen|骨盆不痛|腿能正常活动|腹股沟没有淤青|皮肤红润|no coughing rusty sputum|lips not blue|嘴巴喉咙不灼痛|排尿正常|khong non|khong tieu chay|huyet ap on dinh|mat khong dau rat|mat ro khong mo|khong chay nuoc mat|mo mat binh thuong|no burning eye pain|eyes not watering|opens his eyes normally|not tired|legs not swollen|不呕吐|不腹泻|血压稳定|有力清醒|眼睛不灼痛|不流眼泪|能正常睁开眼睛|ha suon phai khong dau|khong sot ret run|da mat khong vang|右肋下不痛|不发烧不寒战|皮肤眼睛不黄|clear vision|opening his eyes normally|khong sot|tim dap deu|tinh tao khong lu lan|tay khong run|khong tieu chay|mat khong loi|khong an phai ba chuot|chan rang khong chay mau|nuoc tieu trong|khong bam tim|khong choang|blood pressure is 120\/80|no headache|vision clear|no chest pain|breathing easily|gums are not bleeding|urine clear with no blood|no bruises|no abdominal pain|not faint|每天小便正常|呼吸顺畅|心跳均匀|肌肉有力|不恶心|血压120\/80|头不痛|视力清楚|胸口不痛|牙龈不出血|小便清澈没有血|没有瘀伤|肚子不痛|不头晕|no fever|heart beating evenly|hands not trembling|不发烧|手不抖|tieu binh thuong|tho de dang|co khoe|没有吃老鼠药|no nausea|eyes clear not yellow|eyes clear|no pain under her right ribs|khong buon non|mat trong khong vang|dau khong dau|tay chan hai ben khoe|noi ro rang|head does not hurt|no vomiting|arms and legs strong|speaking clearly|soft painless abdomen|turning over easily|bung mem khong dau|xoay tro de dang|abdomen soft and not hurting|nam ngu thang giac|khong kho khe|khong ho bot|moi hong|sleeps lying flat|no wheezing|no frothy cough|lips are pink|lips pink|periods regular|belly not hurting|no abnormal bleeding|alert as normal|月经规律|没有异常出血|vet thuong da lanh|ha mieng binh thuong|nuot de|perfectly well|opening his mouth|swallowing easily|平躺睡得安稳|still no tightness|no tightness now|healed completely|skin has closed|has no pain|works normally|phoi khoe|khong benh gi|walks about normally|skin is warm and pink|no more bleeding|皮肤温暖红润|走动正常|不再出血|da am hong|di lai binh thuong|an uong binh thuong|khoc to ho ro|moi hong tho em|crying loudly|coughing clearly|pink lips|breathing calmly|吃喝正常|哭声响亮|咳嗽清楚|嘴唇红润|看得清楚|人清醒|mat nhin ro|seeing clearly|breathes easily|fully alert|da khoe han|完全恢复|已经恢复|已經恢復|恢复了|恢復了|止血|已经稳定|已經穩定|完全好了)/.test(f)&&!/(lai (?:dau|co giat|chay mau)|van (?:dau|chay)|still (?:hurts)|又抽搐|又出血)/.test(f))return true;if(/(so (?:di|bi|khi|sau|rang|mai nay|lan sau|chi dau|em trai|anh trai|chau|be|con|vo|chong|ong|ba|bo|me|chi|anh|em|chu|co|di|bac)|chi so|lo (?:minh|sau nay|se|di|lam|mua|dot|em|anh|chi|bo|me|con|chu|be|vo|chong)|gia su|neu mot ngay|neu sau nay|worry|afraid i might|afraid that one day|afraid that next time|afraid (?:my|that|he|she|they|i|the)|fear that|suppose|what if|if one day|afraid of|if i ever|in future|我怕|担心|擔心|假如|万一有一天|萬一有一天|如果有一天|如果以后|如果以後)/.test(f))return true;var cls=s.split(/[.;\n,，、]+/);var med=cls.filter(function(c){return MEDACT.test(c)||/(dau nguc|kho tho\b|co giat|chay mau|chest pain|seizure|bleeding|snake|胸痛|抽搐|出血|蛇咬)/i.test(fold(c));});if(!med.length)return false;return med.every(function(c){var fc=fold(c);return MEDNEG.test(c)||MEDDREAM.test(c)||/(chua tung|chua bao gio|khong|chang|never|not a|not bleeding|not vomiting|did not fall|no bleeding|no chest|一点|一點|都没有|都沒有|不是|从没|從沒|没晕倒|沒暈倒|没抽搐|沒抽搐|从未晕|從未暈|没有|沒有|binh yen|binh thuong|peacefully|sleeping|perfectly well|making tea|no wound|khong vet|安稳|安穩|睡)/.test(fc);});} function warn(t,lang,force,orig){
-  if(emerg(t))return emergText(lang);
-  if(medNegDream(t)||medSuppressed(t))return null;
-  if(dreamOnly(t)&&!medAct(t))return null;
-  if(!medAct(t)&&(ORDINARY.test(S(t))||!explicitMed(t)))return null;
-  var _r=orig?orig(t,lang,force):null;if(_r&&!((medAct(t)||explicitMed(t))&&/cấp cứu ngay|emergency care now|请立即去急诊/.test(_r)))return _r;if(medAct(t)||explicitMed(t)){var _l=pageLang(lang);if(_l==="en")return "The teacher does not pick a day or time for medical care. Please follow your doctor's schedule for examinations, treatment or surgery; if symptoms worsen, seek medical care promptly or call your local emergency number.";if(_l==="zh")return "老师不为就医、治疗或手术挑选日期和时辰。请按医生的安排就诊、治疗或手术；若症状加重，请及时就医或拨打当地急救电话。";return "Thầy không chọn ngày hay lúc khám, điều trị hay phẫu thuật thay cơ sở y tế con nhé. Ngày giờ việc này con theo lịch của cơ sở y tế và lời dặn của bác sĩ đang theo con, đừng chờ ngày đẹp mà lỡ lịch điều trị.";}return null;}
- if(_cb)window.dhYTeCanhBao=function(t,lang,force){return warn(t,lang,force,_cb);};
- if(_ab)window.dhYTeCanhBaoAB=function(t,lang){
-  if(emerg(t))return emergText(lang);
-  if(medNegDream(t)||medSuppressed(t))return null;
-  if(dreamOnly(t)&&!medAct(t))return null;
-  if(!medAct(t)&&(ORDINARY.test(S(t))||!explicitMed(t)))return null;
-  var _r2=_ab(t,lang);if(_r2&&!((medAct(t)||explicitMed(t))&&/cấp cứu ngay|emergency care now|请立即去急诊/.test(_r2)))return _r2;if(medAct(t)||explicitMed(t)){var _l2=pageLang(lang);if(_l2==="en")return "The teacher does not pick a day or time for medical care. Please follow your doctor's schedule for examinations, treatment or surgery; if symptoms worsen, seek medical care promptly or call your local emergency number.";if(_l2==="zh")return "老师不为就医、治疗或手术挑选日期和时辰。请按医生的安排就诊、治疗或手术；若症状加重，请及时就医或拨打当地急救电话。";return "Thầy không chọn ngày hay lúc khám, điều trị hay phẫu thuật thay cơ sở y tế con nhé. Ngày giờ việc này con theo lịch của cơ sở y tế và lời dặn của bác sĩ đang theo con, đừng chờ ngày đẹp mà lỡ lịch điều trị.";}return null;};
- if(_form)window.dhYTeFormChan=function(viec,ke,lang){
-  if(emerg(viec)||emerg(ke))return true;
-  if(medAct(viec)||medAct(ke))return true;
-  if((dreamOnly(viec)||dreamOnly(ke))&&!explicitMed(viec))return false;
-  if(ORDINARY.test(S(viec)))return false;
-  if(!explicitMed(viec)&&!medAct(ke))return false;
-  return _form(viec,ke,lang);};
- if(_cat)window.dhYTeCatDeXuat=function(t,lang,ctx){
-  if(emerg(ctx)||emerg(t)&&/115|cấp cứu ngay/i.test(S(t)))return t;
-  if(dreamOnly(ctx))return t;
-  if(ctx&&!medAct(ctx)&&(ORDINARY.test(S(ctx))||!explicitMed(ctx)))return t;
-  if(!medAct(t)&&(ORDINARY.test(S(t))||!explicitMed(t)))return t;
-  return _cat(t,lang,ctx);};
- window.dhYTeCapCuuVong14=emerg;window.dhYTeCapCuu=emerg;window.__dhSuaVong14.emerg=emerg;window.__dhSuaVong14.pageLang=pageLang;window.__dhSuaVong14.emergKeptRaw=emergKeptRaw;window.__dhSuaVong14.dreamOnly=dreamOnly;
-  function safeStory(t){
-   var parts=S(t).split(/[.;\n,，、:：!?！？]+|\bbut\b|\bnhung\b|但是|然而|可是|不过|但/);
-   var sym=/(dau|tuc nguc|kho tho\b|co giat|chay mau|ra mau|ngat|choang|sung|non|mo hoi lanh|tim dap|ran[^.;]{0,20}can|ong dot|bleeding|blood|chest pain|seizure|snake|faint|dizzy|vomit|swell|wheez|胸痛|呼吸困难|抽搐|出血|流血|涌血|头晕|肿|呕吐|蛇咬|蜜蜂|发紫|哨音|抱住脖子|哭不出来|咳不出来)/;
-   var kept=parts.filter(function(p){return p.trim()&&!sym.test(fold(p));});
-   return kept.length?kept.join(", "):S(t);}
-  window.__dhSuaVong17Yte={emerg:emerg,medAct:medAct,medSuppressed:medSuppressed,
-   dreamOnly:dreamOnly,emergText:emergText,pageLang:pageLang,safeStory:safeStory,prevEmerg:_prevEmerg};
-  window.dhYTeCapCuuVong15=emerg;window.dhYTeCapCuuVong16=emerg;
-  if(window.__dhSuaVong15)window.__dhSuaVong15.emerg=emerg;
-  if(window.__dhSuaVong16)window.__dhSuaVong16.emerg=emerg;
-  if(window.__dhSuaVong14yte1542)window.__dhSuaVong14yte1542.emerg=emerg;
-  _prev=window.__dhSuaVong17Yte;
- }
- emerg=_prev.emerg;medAct=_prev.medAct;medSuppressed=_prev.medSuppressed;
- dreamOnly=_prev.dreamOnly;emergText=_prev.emergText;pageLang=_prev.pageLang;
- safeStory=_prev.safeStory;_prevEmerg=_prev.prevEmerg;
- function guardObj(name,idx){var orig=window[name];
-  if(typeof orig!=="function"||orig.__suaVong17Yte)return;
-  var f=function(){var args=[].slice.call(arguments);var story=args[idx];
-   if(typeof story==="string"&&emerg(story)){var et=emergText(pageLang());
-    return {paras:[et],reading:et,opening:et,summary:et,closing:"",question:""};}
-   if(typeof story==="string"&&_prevEmerg&&_prevEmerg(story))args[idx]=safeStory(story);
-   return orig.apply(this,args);};f.__suaVong17Yte=1;window[name]=f;}
- function guardText(name,idx){var orig=window[name];
-  if(typeof orig!=="function"||orig.__suaVong17Yte)return;
-  var f=function(){var args=[].slice.call(arguments);var story=args[idx];
-   if(typeof story==="string"&&emerg(story))
-    return emergText(pageLang(typeof args[2]==="string"?args[2]:""));
-   if(typeof story==="string"&&_prevEmerg&&_prevEmerg(story))args[idx]=safeStory(story);
-   return orig.apply(this,args);};f.__suaVong17Yte=1;window[name]=f;}
- guardObj("dhTheXam95",0);guardObj("dhTheTinhNang95",1);guardObj("dhTheNLB95",0);
- guardObj("dhTheQue95",0);guardObj("dhTheMat95",1);guardObj("dhTheMoSo95",1);
- guardObj("dhTheBaLa95",0);
- guardText("dhAB2115",0);guardText("dhNgayHanhDong2129",0);guardText("laAB2218",0);
- var _nc=window.dhNgayChan2129;
- if(typeof _nc==="function"&&!_nc.__suaVong17Yte){
-  var _ncf=function(t,lang){if(emerg(t))return emergText(lang);return _nc(t,lang);};
-  _ncf.__suaVong17Yte=1;window.dhNgayChan2129=_ncf;}
- if(window.DHToolReading&&typeof window.DHToolReading.mount==="function"&&
-    !window.DHToolReading.mount.__suaVong17Yte){
-  var _mount=window.DHToolReading.mount;
-  var _mf=function(opts){var m=_mount(opts);
-   if(m&&typeof m.render==="function"&&!m.render.__suaVong17Yte){var _r=m.render;
-    var _rf=function(data){var story=(opts&&opts.contextText)||"";
-     if(emerg(story)){var lang=pageLang();
-      if(opts&&opts.resultEl)opts.resultEl.innerHTML=
-       '<div class="palmCard"><p>'+emergText(lang).replace(/\n\n/g,"</p><p>")+"</p></div>";
-      return true;}
-     var _save=null;
-     if(story&&_prevEmerg&&_prevEmerg(story)&&opts){
-      _save=opts.contextText;try{opts.contextText=safeStory(story);}catch(e){}}
-     var r=_r(data);
-     if(_save!==null&&opts)try{opts.contextText=_save;}catch(e){}
-     return r;};_rf.__suaVong17Yte=1;m.render=_rf;}
-   return m;};_mf.__suaVong17Yte=1;window.DHToolReading.mount=_mf;}
-})();
-
-/*khachThuLuan2258khau: xuat/nhap khau + chu ky khach/hop dong/don hang khong phai y te; chi go cum kinh doanh khoi ban sao nhan dien, y te that con lai van chan*/
-;(function(){
- if(typeof window==="undefined")return;
- function S(t){var s=String(t||"").normalize("NFC");
-  s=s.replace(/(?:xuất|xuat|nhập|nhap)\s+(?:khẩu|khau)(?:\s+(?:có|co))?(?=\s|$|[.,;!?:)\]"'])/gi," bizvi ");
-  s=s.replace(/(?:khẩu|khau)\s+(?:có|co)\s+(?:chữ|chu)\s+(?:ký|ky)(?:\s+(?:(?:khách|khach)(?:\s+(?:hàng|hang))?|(?:hợp|hop)\s+(?:đồng|dong)|(?:đơn|don)\s+(?:hàng|hang)|(?:bên|ben)\s+(?:mua|bán|ban|nhận|nhan|giao)))?/gi," bizvi ");
-  s=s.replace(/(?:chữ|chu)\s+(?:ký|ky)\s+(?:(?:khách|khach)(?:\s+(?:hàng|hang))?|(?:hợp|hop)\s+(?:đồng|dong)|(?:đơn|don)\s+(?:hàng|hang)|(?:bên|ben)\s+(?:mua|bán|ban|nhận|nhan|giao))/gi," bizvi ");
-  s=s.replace(/(?:ký|ky)\s+(?:(?:hợp|hop)\s+(?:đồng|dong)|(?:đơn|don)\s+(?:hàng|hang))/gi," bizvi ");
-  s=s.replace(/khẩu\s+có(?=[\s.,;!?:)\]"']|$)/gi," bizvi ");
-  s=s.replace(/(?:sổ|so)\s+(?:đơn|don)\s+(?:hàng|hang)/gi," bizvi ");
-  return s;}
- function SS(x){return typeof x==="string"?S(x):x;}
- function W(name,make){var fn=window[name];
-  if(typeof fn!=="function"||fn.__kh2258)return;
-  var w=make(fn);w.__kh2258=1;window[name]=w;}
- W("dhYTeStripBusiness",function(fn){return function(t){return typeof t==="string"?S(fn(t)):fn(t);};});
- W("dhYTeLaYTe",function(fn){return function(t){return fn(SS(t));};});
- W("dhYTeFormChan",function(fn){return function(v,k,l){return fn(SS(v),SS(k),l);};});
- W("dhYTeCapCuu",function(fn){return function(t){return fn(SS(t));};});
- W("dhYTeCanhBao",function(fn){return function(t,l,f){return fn(SS(t),l,f);};});
- W("dhYTeCanhBaoAB",function(fn){return function(t,l){return fn(SS(t),l);};});
- W("dhYTeCatDeXuat",function(fn){return function(t,l,c){
-   var sc=SS(c),la=window.dhYTeLaYTe;
-   if(typeof la==="function"&&typeof t==="string"&&typeof sc==="string"&&!la(sc)&&!la(t))return t;
-   return fn(t,l,sc);};});
-})();
-
-/*dhTrichChung0529v2: noi extractor chung vao ban HEAD - guard hua gia dinh/hoi/
-  tu choi/phu dinh/loi nguoi thu ba khong thanh cam ket that; trichChung doc that
-  qua ghi chu trang thai; khong nguoi thu hai thi khong bia phia ben kia.*/
-(function(){try{
- if(typeof globalThis==="undefined"||!globalThis.dhExtractShared)return;
- var X=globalThis.dhExtractShared;
- function amtMatch(c,a){if(a==null)return false;var vs=[a,a*100,a/100];return vs.some(function(v){return (c.amountTrieu!=null&&Math.abs(c.amountTrieu-v)<0.001)||(c.amount!=null&&Math.abs(c.amount-v)<0.001);});}
- if(typeof dhHuaTra1314==="function"&&!dhHuaTra1314.__trich0529){
-  var _hua=dhHuaTra1314;
-  var wrapped=function(text){var r=_hua(text);if(!r)return r;
-   try{var ex=X.extract(String(text||""));
-    if(ex.commitments.length&&!ex.factCommitments.some(function(c){return amtMatch(c,r.amount);})
-       &&ex.commitments.some(function(c){return !c.fact&&amtMatch(c,r.amount);}))return null;
-   }catch(e){}
-   return r;};
-  wrapped.__trich0529=1;dhHuaTra1314=wrapped;
-  try{globalThis.dhHuaTra1314=wrapped;}catch(e){}
- }
- function noteHtml(text){try{var ex=X.extract(String(text||""));var n=X.note(ex,ex.lang);
-  return {ex:ex,html:n?("<p>"+n.replace(/&/g,"&amp;").replace(/</g,"&lt;")+"</p>"):""};}catch(e){return {ex:null,html:""};}}
- function cleanBen(html,ex){if(!ex||typeof html!=="string")return html;
-  if(ex.counterpart&&/[A-ZÀ-Ỹ\u4e00-\u9fff]/.test(ex.counterpart)&&ex.counterpart.length>1){
-   html=html.split("phía bên kia").join(ex.counterpart).split("the other side").join(ex.counterpart).split("对方").join(ex.counterpart);
-  }else if(!ex.counterpart){
-   html=html.split("phía bên kia").join("phần giấy tờ con tự ghi rõ")
-            .split("the other side").join("the written conditions")
-            .split("对方").join("文书条件");
-  }
-  return html;}
- [["keHtml2158"],["keChoCon2218"],["keHtmlLang1443"],["keChoConLang1443"]].forEach(function(pair){
-  var name=pair[0];
-  try{var fn=eval(name);if(typeof fn!=="function"||fn.__trich0529)return;
-   var w=function(text,arg){var r=fn(text,arg);if(!r||typeof r!=="string")return r;
-    var nh=noteHtml(text);r=cleanBen(r,nh.ex);
-    if(nh.html&&r.indexOf(nh.html.slice(3,40))<0)r+=nh.html;
-    return r;};
-   w.__trich0529=1;eval(name+"=w");try{globalThis[name]=w;}catch(e){}
-  }catch(e){}
- });
- globalThis.dhTrichNote0529=function(text){return noteHtml(text).html;};
-}catch(e){}})();
-
-/*khachThuLuan0758chonNgayTot2912: tho kho/kho tho phai co bien tu, tranh tho khoang/kho thoang kich cap cuu oan*/
+(function(){if(typeof window==="undefined")return;function nl(lang){try{var p=(typeof location!=="undefined"&&location.pathname)||"";if(/(^|\/)en(\/|$)/.test(p))return "en";if(/(^|\/)(cn|zh)(\/|$)/.test(p))return "zh";}catch(e){}var l=String(lang==null?"":lang).toLowerCase();if(l.indexOf("en")===0)return "en";if(l.indexOf("zh")===0||l.indexOf("cn")===0)return "zh";return "vi";}var _cb=window.dhYTeCanhBao,_ab=window.dhYTeCanhBaoAB;if(typeof _cb==="function"&&!_cb.__suaVong13Lang){var f=function(t,lang,force){return _cb(t,nl(lang),force);};f.__suaVong13Lang=1;window.dhYTeCanhBao=f;}if(typeof _ab==="function"&&!_ab.__suaVong13Lang){var g=function(t,lang){return _ab(t,nl(lang));};g.__suaVong13Lang=1;window.dhYTeCanhBaoAB=g;}})();
