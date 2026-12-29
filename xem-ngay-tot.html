@@ -197,7 +197,7 @@ if(am){var _p1512=am.split("/"),_k1512=dhAm1512(+_p1512[0],+_p1512[1],+_p1512[2]
   +(tranh?" Con cần tránh: "+tranh+".":"")+(nam?" Năm sinh của người chính: "+nam+".":"")
   +(huong?" Hướng cửa chính: "+huong+".":"")+(ke?" Việc con đang cân nhắc: "+ke:"");/*khachThuLuan2118*/
  var _am2118=_kt1709.ds.slice(0,31).map(function(s){var p=s.split("-");var l=dhSolar2Lunar1512(+p[2],+p[1],+p[0]);return vn(s)+" là ngày "+l.d+"/"+l.m+" âm lịch"+(l.leap?" nhuận":"");}).join("; ");/*khachThuLuan2118chonNgay2812*/
- var q="Thầy xem ngày giúp con ạ. "+basis+" Ngày âm lịch tương ứng từng ngày khả thi: "+_am2118+"."+" Thầy đối chiếu giúp con năm sinh của người chính, hướng cửa, ngày giờ con cần tránh và hạn bắt buộc con đã ghi; tính giúp con số tiền của hai lựa chọn A và B con kể, nhắc đủ tên người liên quan và giấy tờ con chưa đưa, rồi chốt một ngày chính và một ngày dự phòng kèm giờ gợi ý buổi sáng giúp con ạ." /*kiemKhach2132: nhap khach thay chi la loi ke thuong, chi dan noi bo nam o worker*/
+ var q="Thầy xem ngày giúp con ạ. "+basis+" Ngày âm lịch tương ứng từng ngày khả thi: "+_am2118+"."+" Thầy đối chiếu giúp con năm sinh của người chính, hướng cửa, ngày giờ con cần tránh và hạn bắt buộc con đã ghi; tính giúp con số tiền của hai lựa chọn A và B con kể, nhắc đủ tên người liên quan và giấy tờ con chưa đưa, rồi "+(_soNgay1512===1?"chốt đúng ngày duy nhất ấy kèm giờ gợi ý buổi sáng giúp con ạ.":"chốt một ngày chính và một ngày dự phòng kèm giờ gợi ý buổi sáng giúp con ạ.")/*ngayTranhKhoang11212912*/ /*kiemKhach2132: nhap khach thay chi la loi ke thuong, chi dan noi bo nam o worker*/
   +" Danh sách ngày khả thi đã lọc theo khoảng con làm được"+(han?" và hạn bắt buộc":"")+": "+(_kt1709.n<=31?_ds1709:("gồm "+_kt1709.n+" ngày khả thi sau khi đã loại ngày con cần tránh; 31 ngày khả thi đầu tiên là "+_ds1709))+". Thầy chỉ chọn ngày trong danh sách này giúp con, không tự tính lại khoảng khác và không đề xuất ngày ngoài danh sách, kể cả ngày dự phòng."+(_soNgay1512===1?" Danh sách chỉ có đúng một ngày là "+vn(_kt1709.ds[0])+", thầy xem đúng ngày duy nhất đó kèm lý do và giờ gợi ý giúp con, không thêm ngày dự phòng nào khác nhé.":" Thầy cho con hai lựa chọn ngày trong danh sách trên, mỗi lựa chọn kèm lý do và giờ gợi ý, rồi chốt giúp con một ngày nên chọn nhất và một ngày dự phòng, cả hai đều nằm trong danh sách trên nhé.")+(han?(_soNgay1512===1?" Ngày đó phải trước hạn bắt buộc "+vn(han)+" giúp con nhé.":" Cả hai lựa chọn đều phải trước hạn bắt buộc "+vn(han)+" giúp con nhé."):"");/*kiemKhach1559*/
  var _gioTranh1036=(typeof dhGioTranh1036==="function")?dhGioTranh1036(tranh,ke):{};var _gioTxt1036=[_gioTranh1036.morning?"buổi sáng":"",_gioTranh1036.afternoon?"buổi chiều":"",_gioTranh1036.evening?"buổi tối":"",_gioTranh1036.night?"ban đêm":""].filter(Boolean).join(", ");if(_gioTxt1036)q+=" Thầy không gợi ý giờ vào "+_gioTxt1036+" vì con đã ghi cần tránh khoảng giờ ấy.";/*ngayTranhHuyHua10362912*/
  return {basis:basis,q:q};
@@ -262,7 +262,7 @@ toggleNgay();
   }catch(e){}
 })();
 </script><script>/*dhtlAuthBtn*/try{if(localStorage.getItem("dhtl_session")){var b=document.getElementById("authBtn");var a=JSON.parse(localStorage.getItem("dhtl_account")||"null");if(b)b.textContent=a&&a.email?("Tài khoản của con · "+a.email):"Tài khoản của con";}}catch(e){}</script><script src="ui.js?v=20261227videoXacMinhTieng0809" data-base="" defer></script><!--loaiTiengAnh0543: trang Viet khong tai i18n-->
-<script src="assets/dh-motion.js?v=20261223tarotDiem1121Boi" defer data-dh-gsap-lazy></script><!--seoTocDoConLai1123: share.js nap luoi boi ui.js khi co slot--><script src="dai-tu.js?v=20261229ngayTranhHuyHua1036" defer></script><script src="pwa.js?v=20261223kiemKhach1223-0423" defer></script><!--kiemKhach0138: gia mo dau Luot dau mien phi tron ho cong cu--><!--amDuong2136 o ngay hien that cham truc tiep--><!--kiemKhach0359--><script>/*queSong1826*/
+<script src="assets/dh-motion.js?v=20261223tarotDiem1121Boi" defer data-dh-gsap-lazy></script><!--seoTocDoConLai1123: share.js nap luoi boi ui.js khi co slot--><script src="dai-tu.js?v=20261229ngayTranhKhoang1121" defer></script><script src="pwa.js?v=20261223kiemKhach1223-0423" defer></script><!--kiemKhach0138: gia mo dau Luot dau mien phi tron ho cong cu--><!--amDuong2136 o ngay hien that cham truc tiep--><!--kiemKhach0359--><script>/*queSong1826*/
 (function(){
 "use strict";
 var hero=document.querySelector("[data-que-song='1826']");if(!hero)return;
@@ -374,7 +374,7 @@ function dhHuaDaHuy1036(text,index){
 }
 function dhNgayTranhClauses1036(text,explicit){
  var t=String(text||"").toLowerCase();
- t=t.replace(/(không cần tránh|không phải tránh|không tránh|chẳng cần tránh|khong can tranh|khong tranh|no need to avoid|do not need to avoid|don't need to avoid|not avoiding|不用避开|无需避开|不要避开|不必避开)[^,;.。；，、：]*/g," ");
+ t=t.replace(/(không cần phải tránh|không cần tránh|không phải tránh|không tránh|chẳng cần tránh|đừng tránh|khong can tranh|khong tranh|dung tranh|no need to avoid|do not need to avoid|don't need to avoid|not avoiding|don’t avoid|dont avoid|do not avoid|don't avoid|need not avoid|不用避开|无需避开|不要避开|不必避开|不需要避开|没必要避开)[^,;.。；，、：]*/g," ");
  t=t.replace(/(không bận|khong ban|not busy|没空的不是|不是没空)[^,;.。；，、：]*/g," ");
  if(explicit)return t;
  var parts=t.split(/[,;.。；，、：\n]+/),out=[];
@@ -401,6 +401,75 @@ function dhNgayTranh1036(avoidText,keText,iso,lunar){
   re=new RegExp("("+rangeAlt+")s?\\s*(đến|den|tới|toi|to|through|-|–|到|至)\\s*("+rangeAlt+")","g");
   while((m=re.exec(t))!==null){var a1036=rangeMap[m[1]],b1036=rangeMap[m[3]];if(a1036!=null&&b1036!=null&&((a1036<=b1036&&wd>=a1036&&wd<=b1036)||(a1036>b1036&&(wd>=a1036||wd<=b1036))))return true;}
   var m,re;
+  /*ngayTranhKhoang11212912: khoang ngay tranh 7-9/4, April 7-9, 4月7-9日 loai cung ca khoang*/
+  var _sep1121="\\s*(?:-|–|—|~|(?:đến|den|tới|toi)(?:\\s*(?:hết|het))?|through|thru|to|到|至)\\s*";
+  var _inRange1121=function(sy,sm,sd,ey,em,ed){
+   if(!(sm>=1&&sm<=12&&em>=1&&em<=12&&sd>=1&&sd<=31&&ed>=1&&ed<=31))return false;
+   var cur=Date.UTC(y,mo-1,d);
+   var _cum1121=[0,31,59,90,120,151,181,212,243,273,304,334];
+   var so=_cum1121[sm-1]+sd,eo=_cum1121[em-1]+ed,wrapLen=365-so+eo;
+   if(sy&&ey){
+    var a=Date.UTC(sy,sm-1,sd),b=Date.UTC(ey,em-1,ed);
+    if(b<a){var _t1121=a;a=b;b=_t1121;}
+    return b-a<=366*864e5&&cur>=a&&cur<=b;
+   }
+   if(sy||ey){
+    var anchor=sy||ey,y1=anchor,y2=anchor;
+    if(so>eo&&wrapLen>92){var _tm=sm,_td=sd;sm=em;sd=ed;em=_tm;ed=_td;}
+    else if(sy&&!ey&&em<sm)y2=sy+1;
+    else if(ey&&!sy&&sm>em)y1=ey-1;
+    var a2=Date.UTC(y1,sm-1,sd),b2=Date.UTC(y2,em-1,ed);
+    if(b2<a2){var _t2=a2;a2=b2;b2=_t2;}
+    return b2-a2<=366*864e5&&cur>=a2&&cur<=b2;
+   }
+   var co=_cum1121[mo-1]+d;
+   if(so<=eo)return co>=so&&co<=eo;
+   if(wrapLen<=92)return co>=so||co<=eo;
+   return co>=eo&&co<=so;
+  };
+  var _lunarSeg1121=function(idx){return /âm|am lich|lunar|农历/.test(t.slice(Math.max(0,idx-18),idx+30));};
+  re=new RegExp("(\\d{4})-(\\d{1,2})-(\\d{1,2})"+_sep1121+"(\\d{4})-(\\d{1,2})-(\\d{1,2})","g");
+  while((m=re.exec(t))!==null)if(_inRange1121(+m[1],+m[2],+m[3],+m[4],+m[5],+m[6]))return true;
+
+  re=new RegExp("(\\d{1,2})/(\\d{1,2})(?:/(\\d{4}))?"+_sep1121+"(?:(?:ngày|ngay)\\s*)?(\\d{1,2})/(\\d{1,2})(?:/(\\d{4}))?","g");
+  while((m=re.exec(t))!==null){
+   if(_lunarSeg1121(m.index))continue;
+   if(_inRange1121(m[3]?+m[3]:0,+m[2],+m[1],m[6]?+m[6]:0,+m[5],+m[4]))return true;
+   if(/(avoid|busy|unavailable|weekend|monday|tuesday|wednesday|thursday|friday|saturday|sunday|避开|不要选|别选|没空)/.test(t)&&_inRange1121(m[3]?+m[3]:0,+m[1],+m[2],m[6]?+m[6]:0,+m[4],+m[5]))return true;
+  }
+  re=new RegExp("(?<![0-9/])(?:ngày\\s*)?(\\d{1,2})"+_sep1121+"(?:ngày\\s*)?(\\d{1,2})/(\\d{1,2})(?:/(\\d{4}))?","g");
+  while((m=re.exec(t))!==null){if(_lunarSeg1121(m.index))continue;if(_inRange1121(0,+m[3],+m[1],m[4]?+m[4]:0,+m[3],+m[2]))return true;}
+  re=new RegExp("(?<![0-9/])(?:(?:ngày|ngay)\\s*)?(\\d{1,2})(?:\\s*(?:tháng|thang)\\s*(\\d{1,2}))?"+_sep1121+"(?:(?:ngày|ngay)\\s*)?(\\d{1,2})\\s*(?:tháng|thang)\\s*(\\d{1,2})(?:\\s*(?:năm|nam)\\s*(\\d{4}))?","g");
+  while((m=re.exec(t))!==null)if(_inRange1121(0,+(m[2]||m[4]),+m[1],m[5]?+m[5]:0,+m[4],+m[3]))return true;
+  var _mon1121={january:1,february:2,march:3,april:4,may:5,june:6,july:7,august:8,september:9,october:10,november:11,december:12,jan:1,feb:2,mar:3,apr:4,jun:6,jul:7,aug:8,sep:9,sept:9,oct:10,nov:11,dec:12};
+  var _monAlt1121="january|february|march|april|may|june|july|august|september|october|november|december|jan|feb|mar|apr|jun|jul|aug|sep|sept|oct|nov|dec";
+  re=new RegExp("\\b("+_monAlt1121+")\\.?\\s+(\\d{1,2})(?:st|nd|rd|th)?"+_sep1121+"(?:("+_monAlt1121+")\\.?\\s+)?(\\d{1,2})(?:st|nd|rd|th)?(?:,?\\s*(\\d{4}))?","g");
+  while((m=re.exec(t))!==null){if(/lunar/.test(t.slice(Math.max(0,m.index-12),m.index)))continue;if(_inRange1121(0,_mon1121[m[1]],+m[2],m[5]?+m[5]:0,_mon1121[m[3]||m[1]],+m[4]))return true;}
+  re=new RegExp("(?<![0-9/])\\b(\\d{1,2})(?:st|nd|rd|th)?"+_sep1121+"(\\d{1,2})(?:st|nd|rd|th)?\\s+("+_monAlt1121+")\\.?(?:,?\\s*(\\d{4}))?","g");
+  while((m=re.exec(t))!==null)if(_inRange1121(0,_mon1121[m[3]],+m[1],m[4]?+m[4]:0,_mon1121[m[3]],+m[2]))return true;
+  re=new RegExp("\\b(\\d{1,2})(?:st|nd|rd|th)?\\s+("+_monAlt1121+")\\.?"+_sep1121+"(\\d{1,2})(?:st|nd|rd|th)?\\s+("+_monAlt1121+")\\.?(?:,?\\s*(\\d{4}))?","g");
+  while((m=re.exec(t))!==null)if(_inRange1121(0,_mon1121[m[2]],+m[1],m[5]?+m[5]:0,_mon1121[m[4]],+m[3]))return true;
+  re=new RegExp("(?:(\\d{4})年)?(\\d{1,2})月(\\d{1,2})(?:日|号)?"+_sep1121+"(?:(\\d{1,2})月)?(\\d{1,2})(?:日|号)","g");
+  while((m=re.exec(t))!==null){if(/农历/.test(t.slice(Math.max(0,m.index-10),m.index)))continue;if(_inRange1121(m[1]?+m[1]:0,+m[2],+m[3],0,+(m[4]||m[2]),+m[5]))return true;}
+
+  re=new RegExp("(?:ngày|ngay)\\s*(\\d{1,2})\\s*(?:tháng|thang)\\s*(\\d{1,2})\\s*(?:năm|nam)\\s*(\\d{4})"+_sep1121+"(?:ngày|ngay)\\s*(\\d{1,2})\\s*(?:tháng|thang)\\s*(\\d{1,2})\\s*(?:năm|nam)\\s*(\\d{4})","g");
+  while((m=re.exec(t))!==null)if(_inRange1121(+m[3],+m[2],+m[1],+m[6],+m[5],+m[4]))return true;
+  re=new RegExp("\\b("+_monAlt1121+")\\.?\\s+(\\d{1,2})(?:st|nd|rd|th)?,?\\s*(\\d{4})"+_sep1121+"("+_monAlt1121+")\\.?\\s+(\\d{1,2})(?:st|nd|rd|th)?,?\\s*(\\d{4})","g");
+  while((m=re.exec(t))!==null)if(_inRange1121(+m[3],_mon1121[m[1]],+m[2],+m[6],_mon1121[m[4]],+m[5]))return true;
+  re=new RegExp("(\\d{4})年(\\d{1,2})月(\\d{1,2})(?:日|号)"+_sep1121+"(\\d{4})年(\\d{1,2})月(\\d{1,2})(?:日|号)","g");
+  while((m=re.exec(t))!==null)if(_inRange1121(+m[1],+m[2],+m[3],+m[4],+m[5],+m[6]))return true;
+  re=new RegExp("\\b("+_monAlt1121+")\\.?\\s+(\\d{1,2})(?:st|nd|rd|th)?,?\\s*(\\d{4})"+_sep1121+"(?:("+_monAlt1121+")\\.?\\s+)?(\\d{1,2})(?:st|nd|rd|th)?(?!\\s*,?\\s*\\d{4})","g");
+  while((m=re.exec(t))!==null)if(_inRange1121(+m[3],_mon1121[m[1]],+m[2],0,_mon1121[m[4]||m[1]],+m[5]))return true;
+  re=new RegExp("\\b(\\d{1,2})(?:st|nd|rd|th)?\\s+("+_monAlt1121+")\\.?\\s*(\\d{4})"+_sep1121+"(\\d{1,2})(?:st|nd|rd|th)?\\s+("+_monAlt1121+")\\.?(?:\\s*(\\d{4}))?","g");
+  while((m=re.exec(t))!==null)if(_inRange1121(+m[3],_mon1121[m[2]],+m[1],m[6]?+m[6]:0,_mon1121[m[5]],+m[4]))return true;
+  re=new RegExp("(?<![0-9]年)(\\d{1,2})月(\\d{1,2})(?:日|号)"+_sep1121+"(\\d{4})年(\\d{1,2})月(\\d{1,2})(?:日|号)","g");
+  while((m=re.exec(t))!==null){if(/农历/.test(t.slice(Math.max(0,m.index-10),m.index)))continue;if(_inRange1121(0,+m[1],+m[2],+m[3],+m[4],+m[5]))return true;}
+
+  re=new RegExp("(?:ngày|ngay)\\s*(\\d{1,2})\\s*(?:tháng|thang)\\s*(\\d{1,2})\\s*(?:năm|nam)\\s*(\\d{4})"+_sep1121+"(?:ngày|ngay)\\s*(\\d{1,2})(?:\\s*(?:tháng|thang)\\s*(\\d{1,2}))?(?!\\s*(?:năm|nam)\\s*\\d{4})","g");
+  while((m=re.exec(t))!==null)if(_inRange1121(+m[3],+m[2],+m[1],0,+(m[5]||m[2]),+m[4]))return true;
+  re=new RegExp("\\b(\\d{1,2})(?:st|nd|rd|th)?\\s+("+_monAlt1121+")\\.?\\s*(\\d{4})"+_sep1121+"(\\d{1,2})(?:st|nd|rd|th)?(?!\\s+("+_monAlt1121+"))","g");
+  while((m=re.exec(t))!==null)if(_inRange1121(+m[3],_mon1121[m[2]],+m[1],0,_mon1121[m[2]],+m[4]))return true;
+
   re=/(\d{4})-(\d{1,2})-(\d{1,2})/g;
   while((m=re.exec(t))!==null)if(+m[1]===y&&+m[2]===mo&&+m[3]===d)return true;
   re=/(?:ngày\s*)?(\d{1,2})\/(\d{1,2})(?:\/(\d{4}))?/g;
