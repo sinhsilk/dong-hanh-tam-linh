@@ -564,7 +564,7 @@ let fuPendingRef=null;
     const cap=CAP[st.so-1]||st.ten;
     return '<figure style="margin:0 0 10px;position:relative">'
       +'<img src="https://api.lll.vn/xam-img/'+st.so+'.webp" alt="Tranh điển tích '+escX(st.ten)+': '+escX(cap)+'" loading="lazy" style="display:block;width:100%;height:auto;border-radius:10px">'
-      +'<span style="position:absolute;top:0;left:0;right:0;padding:7px 14px;background:rgba(43,33,24,.72);color:#f7e8c9;font-family:Georgia,serif;font-size:16px;font-weight:700;border-radius:10px 10px 0 0">Xăm số '+st.so+' · Hạng '+escX(st.hangTen)+' · '+escX(st.ten)+'</span>'
+      +'<span style="position:absolute;top:0;left:0;right:0;padding:7px 14px;background:rgba(43,33,24,.72);color:#f7e8c9;font-family:Lora,\'Be Vietnam Pro\',\'Noto Serif SC\',\'Noto Serif\',serif;font-size:16px;font-weight:700;border-radius:10px 10px 0 0">Xăm số '+st.so+' · Hạng '+escX(st.hangTen)+' · '+escX(st.ten)+'</span>'
       +'<figcaption style="font-size:14.5px;line-height:1.5;color:#5c4a36;margin-top:6px;text-align:center">'+escX(cap)+'</figcaption></figure>';
   }
   /*hinhThiDiem0908: the xam SVG thay tranh webp vuot tran (thi diem, do doi chung).
@@ -1008,7 +1008,7 @@ function abCore2112(t,thuan){
         var old=document.querySelector('script[data-xam-share2034]');
         if(old&&!force){old.addEventListener("load",function(){if(!fill())fail();});old.addEventListener("error",fail);return;}
         if(old)old.remove();
-        var sc=document.createElement("script");sc.src="share.js?v=20261226bumpQuery2612";sc.async=true;sc.setAttribute("data-xam-share2034","1");
+        var sc=document.createElement("script");sc.src="share.js?v=20261230doChuFont1823";sc.async=true;sc.setAttribute("data-xam-share2034","1");
         sc.onload=function(){if(!fill())fail();};
         sc.onerror=function(){tries++;if(tries<2)setTimeout(function(){load(true);},800);else fail();};
         document.body.appendChild(sc);}

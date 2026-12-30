@@ -98,7 +98,7 @@
       '<g font-family="Lora,\'Be Vietnam Pro\',\'Noto Serif\',\'Times New Roman\',serif">' + deco +
       '<circle cx="360" cy="196" r="74" fill="' + P.bg + '" stroke="' + P.accent + '" stroke-width="2.5"/>' +
       '<text x="360" y="222" text-anchor="middle" font-size="72" font-weight="700" fill="' + P.accent + '">' + st.so + "</text>" +
-      '<text x="360" y="356" text-anchor="middle" font-size="27" font-weight="600" letter-spacing="3" fill="' + P.accent + '">' + esc(L.title.toUpperCase()) + "</text>" +
+      '<text x="360" y="356" text-anchor="middle" font-size="27" font-weight="600" letter-spacing="1" fill="' + P.accent + '">' + esc(L.title.toUpperCase()) + "</text>" +
       '<text x="360" y="408" text-anchor="middle" font-size="' + nameFs + '" font-weight="700" fill="' + P.ink + '">' + esc(st.ten) + "</text>" +
       '<text x="360" y="452" text-anchor="middle" font-size="25" font-weight="600" fill="' + P.ink + '">' +
         esc(stickLabel) + " · " + esc(L.grade) + " " + esc(hangTen) + "</text>" +

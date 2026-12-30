@@ -311,7 +311,7 @@
     var date=new Date().toLocaleDateString(loc);
     var w=window.open("","_blank");
     if(!w){dhPdfMsg2130(ev,T.blocked);return;}
-    w.document.write('<!doctype html><html lang="'+lang+'"><head><meta charset="utf-8"><title>'+escTitle+' — lll.vn</title><style>@page{margin:18mm}body{font-family:Georgia,serif;color:#173831;line-height:1.7;font-size:12pt;max-width:760px;margin:0 auto;padding:24px}h1{font-size:20pt;line-height:1.3}h2{font-size:15pt}h3{font-size:13pt}img{max-width:100%}table{border-collapse:collapse;width:100%}td,th{border:1px solid #999;padding:6px}.head{text-align:center;border-bottom:2px solid #A33E22;padding-bottom:12px;margin-bottom:18px}.brand{font-weight:800;font-size:16pt}.slogan{color:#A33E22}.foot{margin-top:28px;border-top:1px solid #ccc;padding-top:10px;font-size:10pt;color:#555}.bar{position:sticky;top:0;background:#FFFBF3;padding:12px;text-align:center}.bar button{min-height:56px;padding:0 28px;font-size:17px;font-weight:800;background:#A33E22;color:#fff;border:0;border-radius:10px}@media print{.bar{display:none}body{padding:0}}</style></head><body><div class="bar"><button type="button" data-kk0423="1" onclick="window.print()">'+T.save+'</button><div>'+scope1543+'</div><div>'+T.hint+'</div></div><div class="head"><div class="brand">'+(lang==="en"?"Calm Heart Guidance":lang==="zh"?"同行心灵":"Đồng Hành Tâm Linh")+' · lll.vn</div><div class="slogan">'+(lang==="en"?"Listen · Reflect · Find calm":lang==="zh"?"倾听 · 解读 · 心安":"Lắng nghe · Luận giải · Lòng an")+'</div><div>'+date+'</div></div>'+c.innerHTML+'<div class="foot">'+T.foot+'</div></body></html>');
+    w.document.write('<!doctype html><html lang="'+lang+'"><head><meta charset="utf-8"><title>'+escTitle+' — lll.vn</title><style>@page{margin:18mm}body{font-family:Lora,\'Be Vietnam Pro\',\'Noto Serif SC\',\'Noto Serif\',serif;color:#173831;line-height:1.7;font-size:12pt;max-width:760px;margin:0 auto;padding:24px}h1{font-size:20pt;line-height:1.3}h2{font-size:15pt}h3{font-size:13pt}img{max-width:100%}table{border-collapse:collapse;width:100%}td,th{border:1px solid #999;padding:6px}.head{text-align:center;border-bottom:2px solid #A33E22;padding-bottom:12px;margin-bottom:18px}.brand{font-weight:800;font-size:16pt}.slogan{color:#A33E22}.foot{margin-top:28px;border-top:1px solid #ccc;padding-top:10px;font-size:10pt;color:#555}.bar{position:sticky;top:0;background:#FFFBF3;padding:12px;text-align:center}.bar button{min-height:56px;padding:0 28px;font-size:17px;font-weight:800;background:#A33E22;color:#fff;border:0;border-radius:10px}@media print{.bar{display:none}body{padding:0}}</style></head><body><div class="bar"><button type="button" data-kk0423="1" onclick="window.print()">'+T.save+'</button><div>'+scope1543+'</div><div>'+T.hint+'</div></div><div class="head"><div class="brand">'+(lang==="en"?"Calm Heart Guidance":lang==="zh"?"同行心灵":"Đồng Hành Tâm Linh")+' · lll.vn</div><div class="slogan">'+(lang==="en"?"Listen · Reflect · Find calm":lang==="zh"?"倾听 · 解读 · 心安":"Lắng nghe · Luận giải · Lòng an")+'</div><div>'+date+'</div></div>'+c.innerHTML+'<div class="foot">'+T.foot+'</div></body></html>');
     w.document.close();
     try{w.focus();}catch(e){}/*pdfDuLieu1543: dung o ban xem truoc, khach kiem tra roi tu bam luu, khong tu mo hop in*/
   }
@@ -526,9 +526,9 @@
       if(hasBg){ctx.fillStyle="rgba(18,11,6,.66)";dhRoundRect0636(ctx,42,720+rise,636,430,30);ctx.fill();ctx.strokeStyle="rgba(232,179,75,.38)";ctx.lineWidth=2;ctx.stroke();}
       ctx.strokeStyle="rgba(232,179,75,.55)";ctx.lineWidth=2;
       ctx.beginPath();ctx.arc(360,815+rise,64,0,7);ctx.stroke();
-      ctx.font="800 64px Georgia,serif";ctx.fillStyle="#f3dfae";
+      ctx.font="800 64px Lora,\'Be Vietnam Pro\',\'Noto Serif SC\',\'Noto Serif\',serif";ctx.fillStyle="#f3dfae";
       ctx.fillText("lll.vn",360,837+rise);
-      ctx.font="800 52px Georgia,serif";ctx.fillStyle="#fff7e8";
+      ctx.font="800 52px Lora,\'Be Vietnam Pro\',\'Noto Serif SC\',\'Noto Serif\',serif";ctx.fillStyle="#fff7e8";
       var bl=dhWrapLines0537(ctx,T.brand,590);
       bl.forEach(function(ln,k){ctx.fillText(ln,360,945+rise+k*64);});
       ctx.font="600 38px Inter,Arial,sans-serif";ctx.fillStyle="rgba(255,247,232,.88)";
@@ -542,12 +542,12 @@
     var slide=(1-Math.min(1,local/.45))*42;
     ctx.globalAlpha=Math.max(0,fade);
     var fs=sc.text.length<=45?68:(sc.text.length<=78?60:52);
-    ctx.font="800 "+fs+"px Georgia,serif";
+    ctx.font="800 "+fs+"px Lora,\'Be Vietnam Pro\',\'Noto Serif SC\',\'Noto Serif\',serif";
     var lines=dhWrapLines0537(ctx,sc.text,560);
     /*videoSua3Loi1018: chu canh dai tran hai mep — tu thu nho chu toi khi
       moi dong nam gon trong khung an toan 560px*/
     while(fs>38&&lines.some(function(ln){return ctx.measureText(ln).width>560;})){
-      fs-=4;ctx.font="800 "+fs+"px Georgia,serif";
+      fs-=4;ctx.font="800 "+fs+"px Lora,\'Be Vietnam Pro\',\'Noto Serif SC\',\'Noto Serif\',serif";
       lines=dhWrapLines0537(ctx,sc.text,560);
     }
     var lh=fs*1.3,y0=(hasBg?905:620)-(lines.length-1)*lh/2+slide;/*videoSua3Loi1018: the chu ha xuong duoi, khong che rau/nguc thay*/
