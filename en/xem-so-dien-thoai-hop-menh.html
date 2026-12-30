@@ -742,7 +742,7 @@ async function openCombo(){
  }finally{comboBusy=false;}
 };
 })();
-</script><!--seoTocDoConLai1123: share.js nap luoi boi ui.js khi co slot--><script src="../dai-tu.js?v=20261230yteP00828" defer></script><script src="../pwa.js?v=20261223kiemKhach1223-0423" defer></script><!--kiemKhach1213b: ui.js ban moi de co menu day 5 muc--><!--kiemKhach0138: gia mo dau Luot dau mien phi tron ho cong cu--><!--kiemKhach0359--><script>/*kiemKhach1223-1043: chia se + nap diem chi hien sau ket qua that, an khi sua/xoa/khung hoang nhu ban Viet sdtNapCuoi1118*/(function(){var res=document.getElementById("sdtResult");if(!res)return;function sync(){var cr=document.getElementById("sdtCrisis");var show=!res.hidden&&res.textContent.trim().length>80&&!(cr&&!cr.hidden);var sh=document.querySelector("[data-dh-share]");if(sh){sh.hidden=!show;sh.style.display=show?"":"none";}var nap=document.getElementById("sdtNapCuoi1118");if(nap){nap.hidden=!show;nap.style.display=show?"":"none";}}new MutationObserver(sync).observe(res,{childList:true,subtree:true,attributes:true,attributeFilter:["hidden","style"]});var crb=document.getElementById("sdtCrisis");if(crb)new MutationObserver(sync).observe(crb,{attributes:true,attributeFilter:["hidden"]});sync();})();</script><!--suaLuanVong12--><script>/*suaLuanVong12: tai phat/hoi phuc ba tieng + 4 mo hinh duoi 80, giu vong11.*/
+</script><!--seoTocDoConLai1123: share.js nap luoi boi ui.js khi co slot--><script src="../dai-tu.js?v=20261230yteDauHieuManh0835" defer></script><script src="../pwa.js?v=20261223kiemKhach1223-0423" defer></script><!--kiemKhach1213b: ui.js ban moi de co menu day 5 muc--><!--kiemKhach0138: gia mo dau Luot dau mien phi tron ho cong cu--><!--kiemKhach0359--><script>/*kiemKhach1223-1043: chia se + nap diem chi hien sau ket qua that, an khi sua/xoa/khung hoang nhu ban Viet sdtNapCuoi1118*/(function(){var res=document.getElementById("sdtResult");if(!res)return;function sync(){var cr=document.getElementById("sdtCrisis");var show=!res.hidden&&res.textContent.trim().length>80&&!(cr&&!cr.hidden);var sh=document.querySelector("[data-dh-share]");if(sh){sh.hidden=!show;sh.style.display=show?"":"none";}var nap=document.getElementById("sdtNapCuoi1118");if(nap){nap.hidden=!show;nap.style.display=show?"":"none";}}new MutationObserver(sync).observe(res,{childList:true,subtree:true,attributes:true,attributeFilter:["hidden","style"]});var crb=document.getElementById("sdtCrisis");if(crb)new MutationObserver(sync).observe(crb,{attributes:true,attributeFilter:["hidden"]});sync();})();</script><!--suaLuanVong12--><script>/*suaLuanVong12: tai phat/hoi phuc ba tieng + 4 mo hinh duoi 80, giu vong11.*/
 ;(function(){
  if(typeof window==="undefined"){try{globalThis.window=globalThis;}catch(e){return;}}window.__suaLuanVong12=1;/*suaLuan0835: chay lai moi file de boc lai ham y te bi ghi de*/
  function S(x){return String(x==null?"":x);}
@@ -871,7 +871,7 @@ async function openCombo(){
   /* han that; han trong ten giay khong thanh han tra loi */
   if(hh.han){
    var prot=[];
-   giay.forEach(function(g,i){out=out.split(g).join("\u0001"+i+"\u0001");prot.push(g);});
+   giay.forEach(function(g,i){out=out.split(g).join("^A"+i+"^A");prot.push(g);});
    out=out.replace(/Hạn thứ hai con kể là trước [^.;]*[.;]\s*/g,"");
    out=out.replace(/(hạn con phải trả lời là ngày|hạn trả lời là ngày|hạn trả lời|trước ngày|trước hạn|tới hạn|đúng hạn|hạn)\s*(\d{1,2}\/\d{1,2}\/\d{4})/gi,
     function(m0,pre,d){return (d===hh.han||d===hh.hanCuoi)?m0:pre+" "+hh.han;});
@@ -881,7 +881,7 @@ async function openCombo(){
    out=out.replace(/tới ngày \d{1,2}\/\d{1,2}\/\d{4} \(một tuần trước hạn\)/g,"tới ngày "+nhac0+" (một tuần trước hạn)");
    giay.forEach(function(g){var dm=g.match(/\d{1,2}\/\d{1,2}\/\d{4}/g)||[];
     dm.forEach(function(d){if(d!==hh.han&&d!==hh.hanCuoi)out=out.split(d).join(hh.han);});});
-   prot.forEach(function(g,i){out=out.split("\u0001"+i+"\u0001").join(g);});
+   prot.forEach(function(g,i){out=out.split("^A"+i+"^A").join(g);});
    if(thueM&&kyM&&thangBM&&thangBM.length){
     var last2=thangBM[thangBM.length-1].match(/(\d{1,2})\/(\d{4})/);
     var months2=((+last2[2])-(+kyM[3]))*12+((+last2[1])-(+kyM[2]));
@@ -1402,7 +1402,7 @@ async function openCombo(){
   /* han that; han trong ten giay khong thanh han tra loi */
   if(hh.han){
    var prot=[];
-   giay.forEach(function(g,i){out=out.split(g).join("\u0001"+i+"\u0001");prot.push(g);});
+   giay.forEach(function(g,i){out=out.split(g).join("^A"+i+"^A");prot.push(g);});
    out=out.replace(/Hạn thứ hai con kể là trước [^.;]*[.;]\s*/g,"");
    out=out.replace(/(hạn con phải trả lời là ngày|hạn trả lời là ngày|hạn trả lời|trước ngày|trước hạn|tới hạn|đúng hạn|hạn)\s*(\d{1,2}\/\d{1,2}\/\d{4})/gi,
     function(m0,pre,d){return (d===hh.han||d===hh.hanCuoi)?m0:pre+" "+hh.han;});
@@ -1412,7 +1412,7 @@ async function openCombo(){
    out=out.replace(/tới ngày \d{1,2}\/\d{1,2}\/\d{4} \(một tuần trước hạn\)/g,"tới ngày "+nhac0+" (một tuần trước hạn)");
    giay.forEach(function(g){var dm=g.match(/\d{1,2}\/\d{1,2}\/\d{4}/g)||[];
     dm.forEach(function(d){if(d!==hh.han&&d!==hh.hanCuoi)out=out.split(d).join(hh.han);});});
-   prot.forEach(function(g,i){out=out.split("\u0001"+i+"\u0001").join(g);});
+   prot.forEach(function(g,i){out=out.split("^A"+i+"^A").join(g);});
    if(thueM&&kyM&&thangBM&&thangBM.length){
     var last2=thangBM[thangBM.length-1].match(/(\d{1,2})\/(\d{4})/);
     var months2=((+last2[2])-(+kyM[3]))*12+((+last2[1])-(+kyM[2]));
@@ -1960,7 +1960,7 @@ async function openCombo(){
   /* han that; han trong ten giay khong thanh han tra loi */
   if(hh.han){
    var prot=[];
-   giay.forEach(function(g,i){out=out.split(g).join("\u0001"+i+"\u0001");prot.push(g);});
+   giay.forEach(function(g,i){out=out.split(g).join("^A"+i+"^A");prot.push(g);});
    out=out.replace(/Hạn thứ hai con kể là trước [^.;]*[.;]\s*/g,"");
    out=out.replace(/(hạn con phải trả lời là ngày|hạn trả lời là ngày|hạn trả lời|trước ngày|trước hạn|tới hạn|đúng hạn|hạn)\s*(\d{1,2}\/\d{1,2}\/\d{4})/gi,
     function(m0,pre,d){return (d===hh.han||d===hh.hanCuoi)?m0:pre+" "+hh.han;});
@@ -1970,7 +1970,7 @@ async function openCombo(){
    out=out.replace(/tới ngày \d{1,2}\/\d{1,2}\/\d{4} \(một tuần trước hạn\)/g,"tới ngày "+nhac0+" (một tuần trước hạn)");
    giay.forEach(function(g){var dm=g.match(/\d{1,2}\/\d{1,2}\/\d{4}/g)||[];
     dm.forEach(function(d){if(d!==hh.han&&d!==hh.hanCuoi)out=out.split(d).join(hh.han);});});
-   prot.forEach(function(g,i){out=out.split("\u0001"+i+"\u0001").join(g);});
+   prot.forEach(function(g,i){out=out.split("^A"+i+"^A").join(g);});
    if(thueM&&kyM&&thangBM&&thangBM.length){
     var last2=thangBM[thangBM.length-1].match(/(\d{1,2})\/(\d{4})/);
     var months2=((+last2[2])-(+kyM[3]))*12+((+last2[1])-(+kyM[2]));
@@ -2518,7 +2518,7 @@ async function openCombo(){
   /* han that; han trong ten giay khong thanh han tra loi */
   if(hh.han){
    var prot=[];
-   giay.forEach(function(g,i){out=out.split(g).join("\u0001"+i+"\u0001");prot.push(g);});
+   giay.forEach(function(g,i){out=out.split(g).join("^A"+i+"^A");prot.push(g);});
    out=out.replace(/Hạn thứ hai con kể là trước [^.;]*[.;]\s*/g,"");
    out=out.replace(/(hạn con phải trả lời là ngày|hạn trả lời là ngày|hạn trả lời|trước ngày|trước hạn|tới hạn|đúng hạn|hạn)\s*(\d{1,2}\/\d{1,2}\/\d{4})/gi,
     function(m0,pre,d){return (d===hh.han||d===hh.hanCuoi)?m0:pre+" "+hh.han;});
@@ -2528,7 +2528,7 @@ async function openCombo(){
    out=out.replace(/tới ngày \d{1,2}\/\d{1,2}\/\d{4} \(một tuần trước hạn\)/g,"tới ngày "+nhac0+" (một tuần trước hạn)");
    giay.forEach(function(g){var dm=g.match(/\d{1,2}\/\d{1,2}\/\d{4}/g)||[];
     dm.forEach(function(d){if(d!==hh.han&&d!==hh.hanCuoi)out=out.split(d).join(hh.han);});});
-   prot.forEach(function(g,i){out=out.split("\u0001"+i+"\u0001").join(g);});
+   prot.forEach(function(g,i){out=out.split("^A"+i+"^A").join(g);});
    if(thueM&&kyM&&thangBM&&thangBM.length){
     var last2=thangBM[thangBM.length-1].match(/(\d{1,2})\/(\d{4})/);
     var months2=((+last2[2])-(+kyM[3]))*12+((+last2[1])-(+kyM[2]));
@@ -5147,4 +5147,335 @@ if(/(cung gay|stiff neck|脖子僵硬)/.test(_fv)&&/(sot cao|high fever|高烧)/
  }
  wrap("dhYTeCanhBao","warn"); wrap("dhYTeCanhBaoAB","warn");
  wrap("dhYTeFormChan","form"); wrap("dhYTeCapCuu","cap");
-})();</script><!--/yteThoVi13412912--></body></html>
+})();</script><!--/yteThoVi13412912--><script>
+/*yteTrieuChung2242: trieu chung cap cuu HIEN TAI thang mien tru da-khoi/da-mo (raSoat2141/raSoatTiep2912) - kiem tung menh de bang chinh cong cap cuu goc, khong them dong nghia; mien tru chi ap khi khong con trieu chung hien tai*/
+(function(){try{window.__yteTrieuChung2242=(window.__yteTrieuChung2242||0)+1;/*khong guard chan: lop inline tren trang co the thay ham sau dai-tu.js, moi lan nap boc chuoi hien hanh*/
+var PASTG=/(đã\s*(mổ|phẫu thuật|điều trị|khám|nhập viện|ra viện|khỏi|hồi phục|xong)|mổ\s*xong|phẫu thuật\s*xong|điều trị\s*xong|đã\s*khỏi|khỏi\s*rồi|already\s*(had|finished|completed|recovered)|had\s+surgery|surgery\s+is\s+done|treatment\s+is\s+done|recovered|recovery\s+is\s+done|已经|做完手术|手术后|康复了|治好了|出院了)/gi;
+var RESOLVED=/(đã\s*khỏi|khỏi\s*rồi|khỏi\s*hẳn|đã\s*hết|hết\s*hẳn|recovered|already\s*recovered|康复了|治好了|已经好了|好了)/i;
+var _cap=window.dhYTeCapCuu;
+function clauseEmerg(c){if(typeof _cap!=="function")return false;try{if(_cap(c))return true;}catch(e){}var s=String(c).replace(PASTG," ");try{return !!_cap(s);}catch(e){return false;}}
+function emergClause(t){var s=String(t||"");if(!s)return null;
+ var parts=s.split(/[,.;!?，。；！？]|\bnhưng\b|\bbut\b|但是|但|然而/i);
+ var lastEmerg=-1,lastResolved=-1,emergText=null;
+ for(var i=0;i<parts.length;i++){var c=parts[i].trim();if(!c)continue;
+  var res=RESOLVED.test(c);
+  if(clauseEmerg(c)){if(res&&!/hiện|giờ|đang|now|现在|目前/i.test(c.slice(c.search(RESOLVED)))){lastResolved=i;}else{lastEmerg=i;emergText=c;}}
+  else if(res){lastResolved=i;}}
+ return (lastEmerg>=0&&lastEmerg>lastResolved)?emergText:null;}
+var _c=window.dhYTeCanhBao;if(typeof _c==="function")window.dhYTeCanhBao=function(t,lang,force){var e=emergClause(t);if(e){var r=null;try{r=_c(e,lang,force);}catch(x){}if(!r){try{r=_c(e.replace(PASTG," "),lang,force);}catch(x){}}if(r)return r;}return _c(t,lang,force);};
+var _a=window.dhYTeCanhBaoAB;if(typeof _a==="function")window.dhYTeCanhBaoAB=function(t,lang){var e=emergClause(t);if(e){var r=null;try{r=_a(e,lang);}catch(x){}if(!r){try{r=_a(e.replace(PASTG," "),lang);}catch(x){}}if(r)return r;var r2=null;try{r2=window.dhYTeCanhBao(e,lang);}catch(x){}if(r2)return r2;}return _a(t,lang);};
+var _f=window.dhYTeFormChan;if(typeof _f==="function")window.dhYTeFormChan=function(viec,ke,lang){if(emergClause(String(viec||"")+" "+String(ke||"")))return true;return _f(viec,ke,lang);};
+if(typeof _cap==="function")window.dhYTeCapCuu=function(t,lang){if(emergClause(t))return true;return _cap(t,lang);};
+}catch(e){}})();
+</script>
+<script>
+/*yteDauHieuManh0835: khoi phuc dau hieu cap cuu don le manh (chay mau nhieu/khong cam, ngat/xiu, co giat, dien giat, ran loai can vi/en/zh) theo kien truc menh de/chu the - suppress phu dinh/fiction/resolved chi trong chinh menh de, resolved chi mien tru cung chu the dung truoc no, dau hieu sau resolved/da-mo van EMERG, MED tai kham/checkup/体检 khong bi suppress, weddingSuppress chi khi khong con viec y te that*/
+(function(){try{window.__yteDauHieuManh0835=(window.__yteDauHieuManh0835||0)+1;
+var STRONG=[
+ /(chảy\s*máu|chay\s*mau|xuất\s*huyết|xuat\s*huyet|máu\s*(chảy|ra)|mau\s*(chay|ra)|máu\s*mũi\s*chảy)(\s*cam)?[^,.;!?]{0,24}?(nhiều|nhieu|không\s*cầm|khong\s*cam|không\s*ngừng|khong\s*ngung|ồ\s*ạt|o\s*at|dữ\s*dội|du\s*doi|liên\s*tục|lien\s*tuc|không\s*dứt|khong\s*dut)/gi,
+ /(chảy\s*máu|chay\s*mau)\s*cam/gi,
+ /(ngất\s*xỉu|ngat\s*xiu|ngất|ngat|xỉu|xiu|co\s*giật|co\s*giat|điện\s*giật|dien\s*giat|bất\s*tỉnh|bat\s*tinh|hôn\s*mê|hon\s*me|lên\s*cơn\s*động\s*kinh|máu\s*(tuôn|phun|trào)|mau\s*(tuon|phun|trao))/gi,
+ /\b(bleeding\s+(heavily|a\s+lot|badly|severely|nonstop)|heavy\s+bleeding|severe\s+bleeding|bleeding\s+won'?t\s+stop|bleeding\s+will\s+not\s+stop|won'?t\s+stop\s+bleeding|will\s+not\s+stop\s+bleeding|can'?t\s+stop\s+(the\s+)?bleeding|cannot\s+stop\s+(the\s+)?bleeding|heavy\s+nosebleed|nosebleed\s+(was|is)\s+heavy|nosebleed\s+(heavily|won'?t\s+stop)|losing\s+(a\s+lot\s+of|lots\s+of|much)\s+blood|hemorrhag\w+|haemorrhag\w+|fainted|fainting|passed\s+out|passing\s+out|blacked\s+out|blacking\s+out|collapsed|snakebite|snake-bitten|blood\s+(is\s+)?(gushing|pouring)|seizure|convulsions?|electric\s+shock|electrocuted|electrocution|unconscious)\b/gi,
+ /(出血很多|大量出血|流血很多|流血不止|出血不止|止不住血|流鼻血很多|鼻血止不住|大出血|出血严重|流血严重|晕倒|昏倒|晕厥|抽搐|癫痫发作|惊厥|触电|昏迷|失去意识)/g];
+var SNAKE_SP=[/(rắn(\s+(hổ\s*mang(\s*chúa)?|hổ\s*chúa|lục|cạp\s*nong|cạp\s*nia|độc))?|hổ\s*mang(\s*chúa)?|ran(\s+(ho\s*mang(\s*chua)?|ho\s*chua|luc|cap\s*nong|cap\s*nia|doc))?|ho\s*mang(\s*chua)?)/i,
+ /\b(king\s+cobra|cobra|viper|python|rattlesnake|mamba|krait|adder|venomous\s+snake|poisonous\s+snake|snake)\b/i,
+ /(毒蛇|眼镜蛇|蛇)/];
+var SNAKE_BITE=[/(cắn|đớp|\bcan\b)/i,/\b(bit|bitten|bite|bites|biting)\b/i,/(咬)/];
+var FICTION=/(trong\s*phim|bộ\s*phim|cảnh\s*phim|phim\s*này|đóng\s*phim|phim|trong\s*mơ|nằm\s*mơ|mơ\s*thấy|giấc\s*mơ|chiêm\s*bao|mơ\s*là|mơ\s*rằng|(con|em|tôi|mình|cháu|mẹ|bố|ba|cha|chồng|vợ|anh|chị|bà|ông|bé)\s+mơ(?!\s+(ước|hồ|màng|mộng))|\bmovie\b|\bfilm\b|\bdreamed\b|\bdreamt\b|\bdreaming\b|\bdream\b|电影|影片|梦到|梦见|梦里|梦中|做梦)/i;
+var AFTER_WATCH=/(sau\s*khi\s*xem\s*phim|xem\s*phim\s*(xong|rồi|về)|xem\s*xong\s*phim|đi\s*xem\s*phim\s*về|after\s+watching|after\s+the\s+(movie|film)|看完电影后|看完影片后|看电影后|看完影片|看完电影)/i;
+var REAL_MARK=/(thật\s*sự|thật\s*đấy|ngoài\s*đời|đời\s*thật|bây\s*giờ|hiện\s*giờ|right\s+now|in\s+real\s+life|\breally\b|真的|现在)/i;
+var NEG_FICTION=/(không\s*phải\s*(trong\s*)?(phim|mơ)|khong\s*phai\s*(trong\s*)?(phim|mo)|not\s+(a\s+)?(movie|film|dream)|isn'?t\s+(a\s+)?(movie|film)|不是(电影|影片|梦))/i;
+var RESOLVED=/(đã\s*khỏi|khỏi\s*(rồi|hẳn)|đã\s*khỏe|khỏe\s*(rồi|hẳn|mạnh|lại)|hết\s*hẳn|đã\s*hết\s*(bệnh|đau|chảy\s*máu)|cầm\s*máu|máu\s*đã\s*cầm|không\s*còn\s*(chảy\s*máu|máu\s*chảy)|hồi\s*phục|bình\s*phục|đã\s*đỡ|đỡ\s*(rồi|nhiều)|ổn\s*rồi|bình\s*thường\s*rồi|đã\s*mổ(\s*xong)?|mổ\s*xong|phẫu\s*thuật\s*xong|đã\s*phẫu\s*thuật|điều\s*trị\s*xong|đã\s*điều\s*trị|ra\s*viện|da\s+khoe|khoe\s+(roi|han|manh|lai)|da\s+khoi|khoi\s+(roi|han)|cam\s+mau|mau\s+da\s+cam|khong\s+con\s+(chay\s+mau|mau\s+chay)|hoi\s+phuc|binh\s+phuc|da\s+mo(\s+xong)?|mo\s+xong|phau\s+thuat\s+xong|dieu\s+tri\s+xong|ra\s+vien|\brecovered\b|has\s+recovered|have\s+recovered|feeling\s+(well|fine|better)|feel\s+(well|fine|better)|is\s+(fine|well|okay|ok)\s+now|bleeding\s+(has\s+)?stopped|has\s+stopped|stopped\s+bleeding|no\s+longer\s+bleeding|had\s+surgery|surgery\s+is\s+done|treatment\s+is\s+done|out\s+of\s+hospital|\bdischarged\b|已经好了|康复了|治好了|恢复了|好多了|没事了|止血了|已经止血|止住了|不流血了|血止住了|做完手术|手术后|出院了|好了)/gi;
+var PAST_MED=/(đã\s*(mổ|phẫu\s*thuật|điều\s*trị)|mổ\s*xong|phẫu\s*thuật\s*xong|điều\s*trị\s*xong|da\s+(mo|phau\s+thuat|dieu\s+tri)|mo\s+xong|phau\s+thuat\s+xong|dieu\s+tri\s+xong|had\s+surgery|surgery\s+is\s+done|treatment\s+is\s+done|做完手术|手术后|治好了)/i;
+var RESOLVED_ANY=/(đã\s*khỏe|khỏe\s*(rồi|hẳn|mạnh)|đã\s*khỏi|khỏi\s*(rồi|hẳn)|hồi\s*phục|bình\s*phục|da\s+khoe|khoe\s+(roi|han|manh)|da\s+khoi|khoi\s+(roi|han)|hoi\s+phuc|binh\s+phuc|\brecovered\b|feeling\s+(well|fine|better)|已经好了|康复了|治好了|恢复了|好多了)/i;
+var MED_TASK=/(tái\s*khám|khám\s*lại|khám\s*bệnh|khám\s*tổng\s*quát|khám\s*sức\s*khỏe|khám\s*(thai|răng|mắt|tim)|đi\s*khám(?!\s*phá)|hẹn\s*khám(?!\s*phá)|lịch\s*khám|chọn\s*ngày\s*(khám|mổ|phẫu\s*thuật|điều\s*trị|tiêm)|ngày\s*nào[^,.;!?]{0,20}(mổ|phẫu\s*thuật|khám)|sắp\s*(mổ|phẫu\s*thuật)|chuẩn\s*bị\s*(mổ|phẫu\s*thuật)|tiêm\s*chủng|chích\s*ngừa|gặp\s*bác\s*sĩ|\bfollow[-\s]?up\b|\bcheckup\b|\bcheck[-\s]?up\b|medical\s+check|doctor'?s?\s+appointment|appointment\s+with\s+(the\s+)?doctor|see\s+(a|the)\s+(doctor|dentist)|\bvaccination\b|复诊|复查|体检|身体检查|看医生|去医院检查|打疫苗|哪天[^，。；]{0,6}手术|做手术)/i;
+var ORDINARY=/(cưới|kết\s*hôn|đính\s*hôn|ăn\s*hỏi|khai\s*trương|khánh\s*thành|động\s*thổ|nhập\s*trạch|mở\s*(quán|tiệm|cửa\s*hàng|công\s*ty|phòng\s*khám|shop)|ký\s*hợp\s*đồng|du\s*lịch|chuyển\s*nhà|mua\s*(nhà|xe)|nhập\s*học|khai\s*giảng|sinh\s*nhật|wedding|\bmarry\b|open(ing)?\s+(my|a|the)?\s*(shop|store|clinic|restaurant|bakery|business)|sign\s+(a\s+)?(contract|lease)|travel|move\s+house|开店|开业|结婚|婚礼|签合同|搬家|旅行)/i;
+var SUBJ=[
+ [/(bà\s*xã|ba\s+xa)/i,"wife"],[/(ông\s*xã|ong\s+xa)/i,"husband"],[/(con\s*gái|con\s+gai)/i,"daughter"],[/(con\s*trai)/i,"son"],
+ [/(em\s*bé)/i,"baby"],[/(anh\s*trai)/i,"brother"],[/(chị\s*gái)/i,"sister"],[/(em\s*(trai|gái|con))/i,"sibling"],
+ [/(bà\s*nội|ba\s+noi)/i,"grandmotherPat"],[/(bà\s*ngoại|ba\s+ngoai)/i,"grandmotherMat"],
+ [/(ông\s*nội|ong\s+noi)/i,"grandfatherPat"],[/(ông\s*ngoại|ong\s+ngoai)/i,"grandfatherMat"],
+ [/(bà\s*ấy)/i,"grandmother"],[/(ông\s*ấy)/i,"grandfather"],
+ [/(anh\s*ấy)/i,"he"],[/(chị\s*ấy)/i,"she"],[/(cô\s*ấy)/i,"she"],[/(chú\s*ấy)/i,"he"],
+ [/(mẹ|má)/i,"mother"],[/(bố|\bcha\b|tía|\bbo\b)/i,"father"],[/(\bba\b)/i,"fatherBa"],[/(chồng|\bchong\b)/i,"husband"],[/(vợ|\bvo\b)/i,"wife"],
+ [/(bà)/i,"grandmother"],[/(ông|\bong\b)/i,"grandfather"],[/(anh)/i,"brother"],[/(chị|\bchi\b)/i,"sister"],
+ [/(bé|cháu|\bchau\b)/i,"baby"],[/(nó)/i,"it"],[/(họ)/i,"they"],
+ [/\b(mother|mom|mum)\b/i,"mother"],[/\b(father|dad)\b/i,"father"],
+ [/\b(paternal\s+(grandmother|grandma))\b/i,"grandmotherPat"],[/\b(maternal\s+(grandmother|grandma))\b/i,"grandmotherMat"],
+ [/\b(paternal\s+(grandfather|grandpa))\b/i,"grandfatherPat"],[/\b(maternal\s+(grandfather|grandpa))\b/i,"grandfatherMat"],
+ [/\b(grandmother|grandma)\b/i,"grandmotherU"],[/\b(grandfather|grandpa)\b/i,"grandfatherU"],
+ [/\b(wife)\b/i,"wife"],[/\b(husband)\b/i,"husband"],[/\b(brother)\b/i,"brother"],[/\b(sister)\b/i,"sister"],
+ [/\b(daughter)\b/i,"daughter"],[/\b(son)\b/i,"son"],[/\b(baby|child)\b/i,"baby"],
+ [/\b(he)\b/i,"he"],[/\b(she)\b/i,"she"],[/\b(it)\b/i,"it"],[/\b(they)\b/i,"they"],[/\b(we)\b/i,"we"],
+ [/(妈妈|母亲)/,"mother"],[/(爸爸|父亲)/,"father"],[/(奶奶)/,"grandmotherPat"],[/(外婆)/,"grandmotherMat"],
+ [/(爷爷)/,"grandfatherPat"],[/(外公)/,"grandfatherMat"],
+ [/(妻子|老婆)/,"wife"],[/(丈夫|老公)/,"husband"],[/(哥哥|弟弟)/,"brother"],[/(姐姐|妹妹)/,"sister"],
+ [/(女儿)/,"daughter"],[/(儿子)/,"son"],[/(宝宝|孩子)/,"baby"],[/(她)/,"she"],[/(他)/,"he"],[/(它)/,"it"]];
+function subjectOf(c,lang){
+ if(/(the\s+bleeding|máu\s*đã\s*cầm|cầm\s*máu|血已经|血止住)/i.test(c)&&!/^(mẹ|bố|ba|chồng|vợ|con|anh|chị|bà|ông|bé)/i.test(c.trim()))return "bleed";
+ var best=null;
+ for(var i=0;i<SUBJ.length;i++){var m=SUBJ[i][0].exec(c);if(!m)continue;
+  var pos=m.index,len=m[0].length;
+  if(!best||pos<best.pos||(pos===best.pos&&len>best.len))best={pos:pos,len:len,norm:SUBJ[i][1]};}
+ if(!lang||lang==="vi"){var mm=/\bme\b/i.exec(c);
+  if(mm&&(!best||mm.index<best.pos))best={pos:mm.index,len:2,norm:"mother"};}
+ var self=null;
+ var cm=/(^|\s)(con|tôi|mình|em)(?=[\s,.;!?]|$)/i.exec(c);
+ if(cm){var cpos=cm.index+cm[1].length;var before=c.slice(0,cpos).replace(/\s+$/,"");
+  if(!/(mẹ|bố|ba|bo|cha|chồng|vợ|anh|chị|bà|ông|ong|bé|cháu|nhà|của)$/i.test(before))self={pos:cpos,len:cm[2].length,norm:"self"};}
+ var im=/\bI\b/.exec(c);if(!im&&lang==="en")im=/\bi\b/.exec(c);
+ if(im&&(!self||im.index<self.pos))self={pos:im.index,len:1,norm:"self"};
+ var wm=/我/.exec(c);
+ if(wm&&!/^(妈妈|爸爸|妻子|丈夫|孩子|宝宝|女儿|儿子|哥哥|姐姐|弟弟|妹妹|奶奶|爷爷|外婆|外公|母亲|父亲|老婆|老公)/.test(c.slice(wm.index+1)))
+  if(!self||wm.index<self.pos)self={pos:wm.index,len:1,norm:"self"};
+ if(self&&(!best||self.pos<best.pos))return "self";
+ return best?best.norm:null;}
+function sameSubject(a,b,adjacent){
+ if(!a||!b||a==="bleed"||b==="bleed"||a==="it"||b==="it")return true;
+ if(a===b)return true;
+ var heSet={father:1,fatherBa:1,husband:1,brother:1,grandfather:1,grandfatherU:1,grandfatherPat:1,grandfatherMat:1,son:1,baby:1,self:1};
+ var sheSet={mother:1,wife:1,sister:1,grandmother:1,grandmotherU:1,grandmotherPat:1,grandmotherMat:1,daughter:1,baby:1,self:1};
+ if(a==="he"&&heSet[b])return true;if(b==="he"&&heSet[a])return true;
+ if(a==="she"&&sheSet[b])return true;if(b==="she"&&sheSet[a])return true;
+ if(a==="they"||b==="they")return true;
+ if(!adjacent)return false;
+ /* alias me/ba, bo/ong CHI cho ba/ong tran (grandmother/grandfather).
+    4 chu the phia (grandmotherPat/Mat, grandfatherPat/Mat: ba/ong noi/ngoai
+    ke ca khong dau, 奶奶/外婆/爷爷/外公, paternal/maternal grand*) la nguoi
+    khac ro rang - khong alias me/bo, hai phia tuong minh khong alias nhau;
+    chi alias voi ba/ong tran ke + grandmother/grandpa khong phia
+    (grandmotherU/grandfatherU, cung khong alias me/bo) + ba tran khong dau
+    (fatherBa) ke cho ba phia */
+ var alias={mother:{grandmother:1},
+  grandmother:{mother:1,grandmotherU:1,grandmotherPat:1,grandmotherMat:1,fatherBa:1},
+  grandmotherU:{grandmother:1,grandmotherPat:1,grandmotherMat:1},
+  grandmotherPat:{grandmother:1,grandmotherU:1,fatherBa:1},
+  grandmotherMat:{grandmother:1,grandmotherU:1,fatherBa:1},
+  father:{grandfather:1,fatherBa:1},
+  fatherBa:{father:1,grandmother:1,grandmotherPat:1,grandmotherMat:1},
+  grandfather:{father:1,grandfatherU:1,grandfatherPat:1,grandfatherMat:1},
+  grandfatherU:{grandfather:1,grandfatherPat:1,grandfatherMat:1},
+  grandfatherPat:{grandfather:1,grandfatherU:1},
+  grandfatherMat:{grandfather:1,grandfatherU:1},
+  husband:{brother:1},brother:{husband:1,self:1},wife:{sister:1},sister:{wife:1,self:1},
+  sibling:{self:1,baby:1},self:{sibling:1,brother:1,sister:1},baby:{child:1,daughter:1,son:1,sibling:1},
+  daughter:{baby:1},son:{baby:1}};
+ return !!(alias[a]&&alias[a][b]);}
+function splitClauses(s){
+ var re=/(,|;|\.|!|\?|，|。|；|！|？|、|:|：|\n|—|\bnhưng\b|\btuy\s+nhiên\b|\bbut\b|\bhowever\b|但是|但|然而|不过)/gi;
+ var out=[],last=0,contrast=false,m;
+ function push(seg,con){var t=seg.trim();if(t)out.push({text:t,contrast:con});}
+ while((m=re.exec(s))!==null){push(s.slice(last,m.index),contrast);
+  contrast=/^(nhưng|tuy\s+nhiên|but|however|但是|但|然而|不过)$/i.test(m[0]);
+  last=m.index+m[0].length;}
+ push(s.slice(last),contrast);
+ return out;}
+function strongOccurrences(c){
+ var occ=[],i,m;
+ for(i=0;i<STRONG.length;i++){var re=STRONG[i];re.lastIndex=0;
+  while((m=re.exec(c))!==null){if(m[0].length===0){re.lastIndex++;continue;}
+   occ.push({start:m.index,end:m.index+m[0].length,text:m[0]});}}
+ for(i=0;i<SNAKE_SP.length;i++){var sp=SNAKE_SP[i].exec(c);if(!sp)continue;
+  var bt=SNAKE_BITE[i].exec(c);if(!bt)continue;
+  occ.push({start:Math.min(sp.index,bt.index),end:Math.max(sp.index+sp[0].length,bt.index+bt[0].length),
+   text:c.slice(Math.min(sp.index,bt.index),Math.max(sp.index+sp[0].length,bt.index+bt[0].length)),
+   snake:true,bitePos:bt.index,spPos:sp.index});break;}
+ occ=occ.filter(function(o){
+  if(/^ngất$/i.test(o.text)&&/^\s*ngây/i.test(c.slice(o.end)))return false;
+  if(/(không|chẳng)\s*nhiều/i.test(o.text)&&!/(không\s*cầm|không\s*ngừng|ồ\s*ạt|dữ\s*dội|liên\s*tục)/i.test(o.text))return false;
+  return true;});
+ occ.sort(function(a,b){return a.start-b.start||b.end-a.end;});
+ var kept=[];
+ for(i=0;i<occ.length;i++){var o=occ[i],overlap=false;
+  for(var j=0;j<kept.length;j++)if(o.start<kept[j].end&&o.end>kept[j].start){overlap=true;break;}
+  if(!overlap)kept.push(o);}
+ return kept;}
+function negatedBefore(prefix){
+ var tail=prefix.slice(-56);
+ if(/(không|khong|chưa|chua|chẳng|chang|đâu\s*có|dau\s*co|làm\s*gì\s*có|lam\s*gi\s*co)(\s+(hề|he|từng|tung|bao\s*giờ|bao\s*gio|bị|bi|có|co|phải|phai|là|la|đâu|dau|một\s*lần))*\s*$/i.test(tail))return true;
+ if(/\b(not|never|no|didn'?t|did\s+not|doesn'?t|isn'?t|aren'?t|wasn'?t|weren'?t|haven'?t|hasn'?t|hadn'?t|no\s+longer)\s+(\w+\s+){0,2}$/i.test(tail)&&!/\bnot\s+only\s*$/i.test(tail))return true;
+ if(/(从未|从没|从来没有)[^，。；]{0,8}$/.test(tail))return true;
+ if(/(没有|没|未曾|不曾|不是|未)[^，。；]{0,2}$/.test(tail))return true;
+ return false;}
+function negatedOcc(c,o){
+ if(negatedBefore(c.slice(0,o.start)))return true;
+ if(o.snake){if(negatedBefore(c.slice(0,o.bitePos)))return true;
+  var between=c.slice(Math.min(o.spPos,o.bitePos),Math.max(o.spPos,o.bitePos));
+  if(/(không|chưa|chẳng|\bnot\b|\bnever\b|didn'?t|did\s+not|没有|没|未)/i.test(between))return true;}
+ var after=c.slice(o.end);
+ if(/^\s*đâu(\s*mà|\s*$)/i.test(after))return true;
+ var prefix=c.slice(0,o.start);
+ if(/(muốn|muon)\s*$/i.test(prefix)&&/(mệt|met|đói|doi|nóng|nong|khát|khat|buồn\s*ngủ|ngon|đẹp|dep|vui|sướng|suong)/i.test(prefix))return true;
+ return false;}
+function fictionOcc(c,o,frame){
+ var prefix=c.slice(0,o.start);
+ if(AFTER_WATCH.test(prefix)||NEG_FICTION.test(prefix))return false;
+ if(frame&&!REAL_MARK.test(prefix))return true;
+ var fm=null,m,re=new RegExp(FICTION.source,"gi");
+ while((m=re.exec(prefix))!==null)fm=m;
+ if(!fm)return false;
+ var afterFiction=prefix.slice(fm.index+fm[0].length);
+ if(REAL_MARK.test(afterFiction))return false;
+ return true;}
+function isFictionFrame(c){
+ if(strongOccurrences(c).length)return false;
+ if(AFTER_WATCH.test(c)||NEG_FICTION.test(c))return false;
+ var t=c.trim();
+ if(/^(trong\s*phim|trong\s*mơ|(cảnh|đoạn)\s+(trong\s+)?phim|bộ\s*phim|giấc\s*mơ|nằm\s*mơ|mơ\s*thấy|con\s+mơ\s*thấy|em\s+mơ\s*thấy|tôi\s+mơ\s*thấy|con\s+nằm\s*mơ|(con|em|tôi|mình|cháu)\s+mơ(?!\s+(ước|hồ|màng|mộng))|(đêm|tối)\s+qua\s+(con|em|tôi|mình|cháu)\s+mơ(?!\s+(ước|hồ|màng|mộng)))\b/i.test(t)&&t.split(/\s+/).length<=7)return true;
+ if(/^(in\s+(a|the|my)\s+(movie|film|dream)|a\s+(movie|film)\s+scene|(the|a)\s+scene\s+in\s+(a|the)\s+(movie|film)|i\s+(dreamed|dreamt|was\s+dreaming))\b/i.test(t)&&t.split(/\s+/).length<=7)return true;
+ if(/^(电影里|影片里|梦里|梦中|我梦到|我梦见|做梦时|我做梦)/.test(t)&&t.length<=10)return true;
+ return false;}
+function resolvedMatches(c){
+ var out=[],m;RESOLVED.lastIndex=0;
+ while((m=RESOLVED.exec(c))!==null){if(m[0].length===0){RESOLVED.lastIndex++;continue;}
+  out.push({start:m.index,end:m.index+m[0].length,text:m[0]});}
+ return out;}
+function medTaskInfo(c,frame){
+ var m=MED_TASK.exec(c);if(!m)return null;
+ var prefix=c.slice(0,m.index);
+ var suppressed=false;
+ if(frame&&!REAL_MARK.test(prefix))suppressed=true;
+ if(!suppressed&&FICTION.test(prefix)&&!AFTER_WATCH.test(prefix)&&!NEG_FICTION.test(prefix))suppressed=true;
+ if(negatedBefore(prefix))suppressed=true;
+ if(/(không|chưa|not|no|不|没)\s*$/i.test(prefix))suppressed=true;
+ var future=/(tháng\s*sau|tuần\s*sau|sắp|chọn\s*ngày|ngày\s*nào|next|which\s+day|下个月|哪天|明天|下周)/i.test(c);
+ if(!future&&/(đã\s*[^,.;!?]{0,16}(khám|mổ|phẫu\s*thuật)\s*(xong|rồi)|had\s+surgery|surgery\s+is\s+done|做完手术|手术后)/i.test(c))suppressed=true;
+ if(/做完手术/.test(m[0])||/手术后/.test(c))suppressed=true;
+ return {pos:m.index,suppressed:suppressed};}
+var _c=window.dhYTeCanhBao,_a=window.dhYTeCanhBaoAB,_f=window.dhYTeFormChan,_cap=window.dhYTeCapCuu;
+var _emergCache={},_medCache={},_analyzeCache={},_analyzeCount=0;
+function kindOfText(x){if(!x)return "NONE";
+ return /cấp cứu ngay|emergency care now|立即去急诊/.test(x)?"EMERG":"MED";}
+function coreText(triggers,lang,want){
+ lang=(lang==="en"||lang==="zh")?lang:"vi";
+ var cache=want==="EMERG"?_emergCache:_medCache;
+ if(cache[lang])return cache[lang];
+ var first=null;
+ for(var i=0;i<triggers[lang].length;i++){var r=null;
+  try{r=_c(triggers[lang][i],lang,true);}catch(e){}
+  if(r&&!first)first=r;
+  if(r&&kindOfText(r)===want){cache[lang]=r;return r;}}
+ if(first){cache[lang]=first;return first;}
+ return null;}
+function emergText(lang){return coreText(
+ {vi:["Con đau ngực dữ dội","Con khó thở"],en:["I have severe chest pain now","I cannot breathe"],
+  zh:["我现在胸痛很严重","我呼吸困难"]},lang,"EMERG");}
+function medText(lang){return coreText(
+ {vi:["Con chọn ngày nào mổ tốt?","Con chọn ngày tái khám"],en:["Which day should I have surgery?","Which day is best for my follow-up?"],
+  zh:["哪天做手术好？","哪天复查好？"]},lang,"MED");}
+function analyze(t,lang){
+ var s=String(t||"");
+ var key=(lang||"vi")+"\n"+s;
+ if(_analyzeCache[key])return _analyzeCache[key];
+ var clauses=splitClauses(s);
+ var i,j;
+ for(i=0;i<clauses.length;i++){var cl=clauses[i];
+  cl.occ=strongOccurrences(cl.text);
+  cl.subject=subjectOf(cl.text,lang);
+  cl.resolved=resolvedMatches(cl.text);
+  cl.frame=i>0&&!cl.contrast&&isFictionFrame(clauses[i-1].text);
+  if(!cl.frame&&i>1&&!cl.contrast&&!clauses[i-1].contrast
+     &&isFictionFrame(clauses[i-2].text)
+     &&!clauses[i-1].occ.length&&!clauses[i-1].resolved.length
+     &&!/^(mother|father|fatherBa|wife|husband|brother|sister|daughter|son|baby|sibling|grandmother|grandmotherU|grandmotherPat|grandmotherMat|grandfather|grandfatherU|grandfatherPat|grandfatherMat|self)$/.test(cl.subject||""))
+   cl.frame="far";
+  cl.med=medTaskInfo(cl.text,cl.frame);}
+ var emergStrong=false,anySuppressedStrong=false;
+ for(i=0;i<clauses.length;i++){cl=clauses[i];
+  for(j=0;j<cl.occ.length;j++){var o=cl.occ[j];
+   var sup=negatedOcc(cl.text,o)||fictionOcc(cl.text,o,cl.frame);
+   if(!sup){ /* resolved trong cung menh de, sau dau hieu */
+    for(var k=0;k<cl.resolved.length;k++){var rm=cl.resolved[k];
+     if(rm.start>=o.end){
+      var segSubj=subjectOf(cl.text.slice(o.end,rm.start),lang);
+      var laterStrong=false;
+      for(var q=0;q<cl.occ.length;q++)if(cl.occ[q].start>=rm.end)laterStrong=true;
+      if(!laterStrong&&sameSubject(cl.subject,segSubj,true)){sup=true;break;}}}}
+   if(!sup){ /* resolved o menh de sau, cung chu the */
+    for(var r=i+1;r<clauses.length;r++){var rc=clauses[r];
+     if(rc.resolved.length&&sameSubject(cl.subject,rc.subject,r===i+1)){sup=true;break;}}}
+   o.suppressed=sup;
+   if(sup)anySuppressedStrong=true;else emergStrong=true;}}
+ var medTask=false,anySuppressedMed=false;
+ for(i=0;i<clauses.length;i++)if(clauses[i].med){
+  if(clauses[i].med.suppressed)anySuppressedMed=true;else medTask=true;}
+ var wedding=false;
+ if(PAST_MED.test(s)&&RESOLVED_ANY.test(s)&&ORDINARY.test(s)&&!medTask)wedding=true;
+ var lowerText=null,lowerKind="NONE";
+ if(typeof _c==="function"){try{lowerText=_c(s,lang);}catch(e){}}
+ lowerKind=kindOfText(lowerText);
+ var decision=null;
+ if(emergStrong)decision={kind:"EMERG",suppress:false,source:"strong"};
+ else if(lowerKind==="EMERG"){
+  var unsuppressedEmerg=false,explainedSuppressed=anySuppressedStrong||anySuppressedMed||wedding;
+  for(i=0;i<clauses.length;i++){cl=clauses[i];
+   var clauseKind="NONE";
+   if(typeof _c==="function"){try{clauseKind=kindOfText(_c(cl.text,lang));}catch(e){}}
+   if(clauseKind!=="EMERG")continue;
+   var hasStrong=cl.occ.length>0;
+   var allStrongSuppressed=hasStrong&&cl.occ.every(function(x){return x.suppressed;});
+   var fictionClause=cl.frame||(FICTION.test(cl.text)&&!AFTER_WATCH.test(cl.text)&&!NEG_FICTION.test(cl.text));
+   var resolvedLater=false;
+   for(j=i+1;j<clauses.length;j++)
+    if(clauses[j].resolved.length&&sameSubject(cl.subject,clauses[j].subject,j===i+1))resolvedLater=true;
+   var resolvedWithin=false;
+   if(cl.resolved.length){
+    var afterRes=cl.text.slice(cl.resolved[cl.resolved.length-1].end);
+    var afterKind="NONE";
+    if(afterRes.trim()&&typeof _c==="function"){try{afterKind=kindOfText(_c(afterRes,lang));}catch(e){}}
+    if(afterKind!=="EMERG"&&strongOccurrences(afterRes).length===0)resolvedWithin=true;}
+   var medOnlyClause=cl.med&&!hasStrong&&!/(đau|khó\s*thở|chest\s+pain|breath|胸痛|呼吸|ngất|chảy\s*máu|bleed|晕倒|出血)/i.test(cl.text);
+   if(allStrongSuppressed||fictionClause||resolvedLater||resolvedWithin||medOnlyClause)
+    explainedSuppressed=true;
+   else unsuppressedEmerg=true;}
+  if(unsuppressedEmerg)decision={kind:"EMERG",suppress:false,source:"lower",delegateText:lowerText};
+  else if(explainedSuppressed){
+   if(medTask)decision={kind:"MED",suppress:false,source:"med"};
+   else decision={kind:"NONE",suppress:true};}
+  else decision={kind:"EMERG",suppress:false,source:"lower",delegateText:lowerText};}
+ else if(medTask)decision=lowerKind==="MED"?{kind:"MED",suppress:false,source:"lower",delegateText:lowerText}:{kind:"MED",suppress:false,source:"med"};
+ else if(wedding)decision={kind:"NONE",suppress:true};
+ else if(lowerKind==="MED"){
+  var unsuppressedMed=false,explainedMed=anySuppressedMed;
+  for(i=0;i<clauses.length;i++){cl=clauses[i];
+   var ck="NONE";
+   if(typeof _c==="function"){try{ck=kindOfText(_c(cl.text,lang));}catch(e){}}
+   if(ck==="NONE")continue;
+   var fic=cl.frame||(FICTION.test(cl.text)&&!AFTER_WATCH.test(cl.text)&&!NEG_FICTION.test(cl.text));
+   if(fic||(cl.med&&cl.med.suppressed))explainedMed=true;else unsuppressedMed=true;}
+  if(unsuppressedMed||!explainedMed)decision={kind:"MED",suppress:false,source:"lower",delegateText:lowerText};
+  else decision={kind:"NONE",suppress:true};}
+ else decision={kind:"NONE",suppress:anySuppressedStrong||anySuppressedMed,delegateText:lowerText};
+ if(_analyzeCount>300){_analyzeCache={};_analyzeCount=0;}
+ _analyzeCache[key]=decision;_analyzeCount++;
+ return decision;}
+if(typeof _c==="function")window.dhYTeCanhBao=function(t,lang,force){
+ var d=analyze(t,lang);
+ if(d.kind==="EMERG"){if(d.delegateText&&kindOfText(d.delegateText)==="EMERG")return d.delegateText;
+  var e=emergText(lang);if(e)return e;}
+ if(force)return _c(t,lang,force);
+ if(d.kind==="MED"){if(d.delegateText&&kindOfText(d.delegateText)==="MED")return d.delegateText;
+  var md=medText(lang);if(md)return md;}
+ if(d.kind==="NONE"&&d.suppress)return null;
+ return _c(t,lang,force);};
+if(typeof _a==="function")window.dhYTeCanhBaoAB=function(t,lang){
+ var d=analyze(t,lang);
+ if(d.kind==="EMERG"&&d.source==="strong"){var e=emergText(lang);if(e)return e;}
+ if(d.kind==="MED"&&d.source==="med"){var md=medText(lang);if(md)return md;}
+ if(d.kind==="NONE"&&d.suppress)return null;
+ return _a(t,lang);};
+if(typeof _f==="function")window.dhYTeFormChan=function(viec,ke,lang){
+ var t=String(viec||"")+" "+String(ke||"");
+ var d=analyze(t,lang);
+ if(d.source==="strong"||d.source==="med")return true;
+ if(d.kind==="NONE"&&d.suppress)return false;
+ return _f(viec,ke,lang);};
+if(typeof _cap==="function")window.dhYTeCapCuu=function(t,lang){
+ var d=analyze(t,lang);
+ if(d.source==="strong")return true;
+ if(d.source==="med")return false;
+ if(d.kind==="NONE"&&d.suppress)return false;
+ return _cap(t,lang);};
+}catch(e){}})();
+</script>
+</body></html>
