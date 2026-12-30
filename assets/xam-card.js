@@ -49,14 +49,14 @@
   function clean(stick) {
     if (!stick || typeof stick !== "object") return null;
     var so = Number(stick.so);
-    var ten = String(stick.ten || "").trim();
+    var ten = String(stick.ten || "").trim().normalize("NFC");
     var hang = String(stick.hang || "").trim().toLowerCase();
     if (!hang) { /* suy hang tu hangTen tieng Viet neu may chu chi tra hangTen */
-      var ht = String(stick.hangTen || "").trim().toLowerCase();
+      var ht = String(stick.hangTen || "").trim().normalize("NFC").toLowerCase();
       hang = ht === "thượng" ? "thuong" : ht === "trung" ? "trung" : ht === "hạ" ? "ha" : "";
     }
     var tho = Array.isArray(stick.tho)
-      ? stick.tho.map(function (x) { return String(x || "").trim(); }).filter(Boolean) : [];
+      ? stick.tho.map(function (x) { return String(x || "").trim().normalize("NFC"); }).filter(Boolean) : [];
     if (!Number.isInteger(so) || so < 1 || so > 100 || !ten || !PALETTE[hang] || tho.length !== 4) return null;
     return { so: so, ten: ten, hang: hang, tho: tho }; /* trang: bo moi truong khac */
   }
@@ -87,7 +87,7 @@
     }
     var thoSvg = st.tho.map(function (line, j) {
       return '<text x="360" y="' + (560 + j * 52) + '" text-anchor="middle" font-size="' +
-        thoFs + '" fill="' + P.ink + '">' + esc(line) + "</text>";
+        thoFs + '" font-weight="600" fill="' + P.ink + '">' + esc(line) + "</text>";
     }).join("");
     return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 900" width="720" height="900" ' +
       'role="img" aria-label="' + esc(L.alt(st.so, hangTen, st.ten)) + '">' +
@@ -95,12 +95,12 @@
       '<rect width="720" height="900" fill="' + P.bg + '"/>' +
       '<rect x="26" y="26" width="668" height="848" rx="26" fill="none" stroke="' + P.accent + '" stroke-width="3"/>' +
       '<rect x="40" y="40" width="640" height="820" rx="20" fill="none" stroke="' + P.accent + '" stroke-width="1" opacity="0.5"/>' +
-      '<g font-family="Georgia,\'Times New Roman\',serif">' + deco +
+      '<g font-family="Lora,\'Be Vietnam Pro\',\'Noto Serif\',\'Times New Roman\',serif">' + deco +
       '<circle cx="360" cy="196" r="74" fill="' + P.bg + '" stroke="' + P.accent + '" stroke-width="2.5"/>' +
       '<text x="360" y="222" text-anchor="middle" font-size="72" font-weight="700" fill="' + P.accent + '">' + st.so + "</text>" +
-      '<text x="360" y="356" text-anchor="middle" font-size="27" letter-spacing="3" fill="' + P.accent + '">' + esc(L.title.toUpperCase()) + "</text>" +
+      '<text x="360" y="356" text-anchor="middle" font-size="27" font-weight="600" letter-spacing="3" fill="' + P.accent + '">' + esc(L.title.toUpperCase()) + "</text>" +
       '<text x="360" y="408" text-anchor="middle" font-size="' + nameFs + '" font-weight="700" fill="' + P.ink + '">' + esc(st.ten) + "</text>" +
-      '<text x="360" y="452" text-anchor="middle" font-size="25" fill="' + P.ink + '">' +
+      '<text x="360" y="452" text-anchor="middle" font-size="25" font-weight="600" fill="' + P.ink + '">' +
         esc(stickLabel) + " · " + esc(L.grade) + " " + esc(hangTen) + "</text>" +
       '<line x1="210" y1="488" x2="510" y2="488" stroke="' + P.accent + '" stroke-width="1.6" opacity="0.7"/>' +
       thoSvg +
