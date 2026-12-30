@@ -26,7 +26,7 @@
 <meta name="twitter:image:alt" content="Ống xăm sơn mài, sen vàng và đèn lồng đỏ — Đồng Hành Tâm Linh">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="https://api.lll.vn/icon-180.png">
-<meta name="theme-color" content="#170f0a">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" type="image/svg+xml" href="/logo.svg">
 <link rel="icon" type="image/png" sizes="180x180" href="https://api.lll.vn/icon-180.png">
 <style>
@@ -574,7 +574,71 @@ html.cineJs .cineChap.live{pointer-events:auto}
 @media (max-height:700px){.cineCards{gap:7px;margin-top:16px}.cineCards a{min-height:48px;padding:8px 14px}.cineCards a span{font-size:13.5px}.cineChap h2{font-size:clamp(26px,7vw,40px)}}
 @media (prefers-reduced-motion:reduce){.cineTrack{height:auto}.cineStage{position:static;height:auto;overflow:visible}#cineCanvas,.cineBar,.cineDots,.cineGlow{display:none}html.cineJs .cineChap{opacity:1!important;transform:none!important;pointer-events:auto;position:static;min-height:0;padding:56px 22px}}
 </style>
-</head>
+<style>/*nenTrang1840: trang chu trang toan bo, chu nau dam tuong phan cao, 3D dong phia duoi giu cinematic-scroll*/
+html,body.homeApp{background:#ffffff!important;color:#2f1a0c!important}
+body.homeApp main{background:#ffffff!important}
+html body.homeApp #xamBox{background:#ffffff!important;border:1px solid #e8dcc8!important;box-shadow:0 10px 34px rgba(90,50,20,.08)!important;color:#2f1a0c!important}
+html body.homeApp .xamHead h1{color:#7a2418!important}
+html body.homeApp #xamScene{background:radial-gradient(90% 65% at 50% 32%,rgba(232,150,70,.14),transparent 62%),#ffffff!important;box-shadow:inset 0 0 0 1px rgba(122,36,24,.18)!important}
+html body.homeApp #luHint{color:#7a2418!important;background:rgba(255,255,255,.9)!important}
+html body.homeApp #xamWish{background:#ffffff!important;border:1.5px solid #c9a35f!important;color:#2f1a0c!important}
+html body.homeApp #xamMsg,html body.homeApp .cineHint{color:#5c3a1e!important}
+html body.homeApp #xamResult,html body.homeApp #log{background:#ffffff!important;color:#2f1a0c!important}
+body.homeApp footer{background:#ffffff!important}
+body.homeApp footer a{color:#7a2418!important}
+body.homeApp .dh-bottomnav{background:rgba(255,255,255,.97)!important;border-top:1px solid #e8dcc8!important;box-shadow:0 -8px 24px rgba(90,50,20,.10)!important}
+body.homeApp .dh-bottomnav a{color:#5c3a1e!important}
+body.homeApp .dh-bottomnav a.dh-on{color:#8e2013!important}
+body.homeApp dialog{background:#ffffff!important;color:#2f1a0c!important;border-color:#e8dcc8!important}
+body.homeApp dialog input{background:#ffffff!important;color:#2f1a0c!important;border-color:#c9a35f!important}
+body.homeApp dialog button{background:#fff8ec!important;color:#2f1a0c!important;border-color:#c9a35f!important}
+body.homeApp dialog button.primary{background:#8e2013!important;color:#ffffff!important}
+body.homeApp .privacy{color:#5c3a1e!important}
+.trangDay{background:#ffffff;color:#2f1a0c;max-width:760px;margin:0 auto;padding:64px 22px 24px}
+.trangDay h2{font-family:Lora,Georgia,serif;font-size:clamp(26px,6.4vw,38px);color:#3d1c08;text-align:center;margin:0 0 8px}
+.trangDay .sub{text-align:center;color:#5c3a1e;font-size:16.5px;line-height:1.6;margin:0 auto 26px;max-width:34rem}
+.trangGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.trangCard{background:#ffffff;border:1.5px solid rgba(122,36,24,.35);border-radius:18px;padding:20px;box-shadow:0 8px 24px rgba(90,50,20,.07)}
+.trangCard h3{font-family:Lora,Georgia,serif;color:#7a2418;font-size:19px;margin:0 0 8px}
+.trangCard p{color:#42301e;font-size:15.5px;line-height:1.6;margin:0}
+.trangCard a{display:inline-flex;align-items:center;min-height:48px;color:#8e2013;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.trangDay .gia{text-align:center;background:#fff8ec;border:1.5px solid rgba(122,36,24,.35);border-radius:18px;padding:20px;margin-top:14px;font-size:16.5px;line-height:1.65;color:#42301e}
+.trangDay .gia b{color:#7a2418}
+</style>
+<style>/*nenTrang1840v2 specificity ngang rule toi cu*/
+html:has(body.homeApp){background:#ffffff!important}
+html body.homeApp .dh-bottomnav{background:rgba(255,255,255,.97)!important;border-top:1px solid #e8dcc8!important;box-shadow:0 -8px 24px rgba(90,50,20,.10)!important}
+html body.homeApp .dh-bottomnav a{color:#5c3a1e!important}
+html body.homeApp .dh-bottomnav a.dh-on{color:#8e2013!important}
+html body.homeApp:not(.xamShowResult) #xamWish,html body.homeApp #xamWish{background:#ffffff!important;color:#2f1a0c!important;border:1.5px solid #c9a35f!important}
+html body.homeApp:not(.xamShowResult) #xamWish::placeholder,html body.homeApp #xamWish::placeholder{color:#7a5a36!important;opacity:1!important}
+html body.homeApp #xamResult,html body.homeApp #log{background:#ffffff!important;color:#2f1a0c!important}
+html body.homeApp #xamResult *,html body.homeApp #log *{color:#2f1a0c!important}
+html body.homeApp #xamResult .xaSum,html body.homeApp #xamResult .xaChips,html body.homeApp #xamResult .xaFrame,html body.homeApp #log .fuSugg,html body.homeApp #log .fuText,html body.homeApp #log .fuLoginBox{background:#fff8ec!important;background-image:none!important;border-color:#e8dcc8!important}
+html body.homeApp #xamResult .xaChip{background:#ffffff!important;border:1.5px solid rgba(122,36,24,.45)!important;color:#7a2418!important}
+html body.homeApp #xamNewBtn,html body.homeApp #xamFuBtn{background:#8e2013!important;color:#ffffff!important}
+html body.homeApp #xamResult .xamHang{color:#2f1a0c!important}
+html body.homeApp #xamScene::after{content:none!important;display:none!important}
+.trangCard a:focus-visible{outline:3px solid #7a2418;outline-offset:3px}
+</style>
+<style>/*nenTrang1840v3 ID lap thang specificity rule con cu*/
+html body.homeApp #xamResult#xamResult *,html body.homeApp #log#log *{color:#2f1a0c!important}
+html body.homeApp #xamResult#xamResult .xaChip{color:#7a2418!important}
+html body.homeApp #xamResult#xamResult #xamNewBtn,html body.homeApp #xamResult#xamResult #xamFuBtn{color:#ffffff!important}
+html body.homeApp #log#log .fuText::placeholder,html body.homeApp #log#log .fuText::-webkit-input-placeholder{color:#7a5a36!important;opacity:1!important}
+html body.homeApp .dh-bottomnav a#navAsk{color:#8e2013!important}
+html body.homeApp #crisis#crisis{background:#fff3f0!important;color:#5b1a10!important;border:2px solid #b3261e!important}
+html body.homeApp #crisis#crisis a{background:#8e2013!important;color:#ffffff!important}
+html body.homeApp #crisis#crisis button{color:#5b1a10!important;border-color:#b3261e!important}
+html body.homeApp #authMsg#authMsg{color:#8e2013!important}
+html body.homeApp .xamTicks.xamTicks{color:#5c3a1e!important}
+html body.homeApp:not(.xamShowResult) #xamWish::-webkit-input-placeholder{color:#7a5a36!important;opacity:1!important}
+html body.homeApp .xamHead,.xamHead h1{text-shadow:none!important}
+</style>
+<style>html body.homeApp #xamResult#xamResult .dhShare a,html body.homeApp #xamResult#xamResult .dhShare button{color:#ffffff!important}</style><style>/*nenTrang1840v4*/
+html body.homeApp #log#log .fuBtn,html body.homeApp #xamResult#xamResult .xsHang,html body.homeApp #xamResult#xamResult .dhShare a *,html body.homeApp #xamResult#xamResult .dhShare button *{color:#ffffff!important}
+@media (max-height:640px){html body.homeApp:not(.xamShowResult) #xamBox{min-height:0!important;height:auto!important;overflow:visible!important}.cineChap{padding-top:24px;padding-bottom:96px}.cineCards{gap:6px}.cineCards a{min-height:48px;padding:6px 12px}.cineChap h2{font-size:26px}}
+</style><style>html body.homeApp #log#log .msg.teacher{background:#fff8ec!important}html body.homeApp #log#log .msg.user{background:#f3e5c3!important}</style></head>
 <body class="homeApp">
 <main>
 
@@ -641,7 +705,17 @@ html.cineJs .cineChap.live{pointer-events:auto}
 </div>
 </div>
 </section>
-
+<section class="trangDay" aria-label="Cách dùng, giá điểm và tra cứu"><!--nenTrang1840 bo tri tron ven-->
+<h2>Trọn vẹn trong một nơi</h2>
+<p class="sub">Xin quẻ mỗi ngày, hỏi thầy khi việc còn vướng, tra cứu văn khấn, lịch âm và ngày tốt — tất cả miễn phí phần đầu, rõ giá trước khi dùng điểm.</p>
+<div class="trangGrid">
+<div class="trangCard"><h3>1 · Xin quẻ</h3><p>Thắp ba nén nhang, nói rõ việc đang lo, nhận quẻ Quan Âm và lời luận theo đúng việc hỏi.</p><a href="/xin-xam-quan-am">Xin xăm Quan Âm</a></div>
+<div class="trangCard"><h3>2 · Hỏi thầy thêm</h3><p>Quẻ chưa gỡ hết thì hỏi tiếp một mạch, thầy luận sâu hai đường thắng và gãy, việc làm ngay.</p><a href="/hoi-thay">Hỏi thầy</a></div>
+<div class="trangCard"><h3>3 · Tra cứu mỗi ngày</h3><p>Lịch âm, ngày tốt, văn khấn và hơn 3.300 bài tra cứu cho Tết, lễ, giỗ, cưới hỏi, làm ăn.</p><a href="/lich-am">Lịch âm</a> <a href="/xem-ngay-tot">Xem ngày tốt</a></div>
+<div class="trangCard"><h3>Riêng tư, rõ ràng</h3><p>Không cần khai tên thật hay ngày sinh để xin quẻ. Luận không hứa chắc, không thay bác sĩ hay chuyên gia.</p><a href="/chinh-sach-rieng-tu">Chính sách riêng tư</a> <a href="/gioi-thieu">Giới thiệu</a></div>
+</div>
+<p class="gia"><b>Giá rõ trước khi bấm:</b> đăng ký tặng 30 điểm · 1 điểm = 1.000đ · hỏi thêm hoặc xin quẻ khác 10 điểm = 10.000đ · gói 10.000đ và 39.000đ, không tự trừ khi con chưa bấm.</p>
+</section>
 
 <div hidden aria-hidden="true"><img id="poster" alt=""><img id="stillThreeQuarter" alt=""><img id="stillSide" alt=""><img id="stillWide" alt=""><video id="vGreeting"></video><video id="vListening"></video><video id="vThinking"></video><video id="vCasting"></video><video id="vAnswer"></video><video id="vComfort"></video><video id="vEnding"></video><button id="talkBtn" type="button"></button><p id="talkStatus"></p><button id="replayBtn" type="button"></button><p id="talkLive"></p><div id="chips"></div><form method="post" id="form"><textarea id="input"></textarea><button id="send" type="submit"></button></form><p id="voiceNote"></p><div id="subLinks"></div><button id="todayBtn" type="button"></button><div id="todayBox"></div></div>
 <dialog id="authDlg">
@@ -668,7 +742,7 @@ html.cineJs .cineChap.live{pointer-events:auto}
   <div class="row"><button id="authClose" type="button">Đóng</button></div>
 </dialog>
 
-<script src="assets/xam-card.js?v=20261230doChuFont1823" defer></script><script src="assets/home.js?v=20261230doChuFont1823" defer></script>
+<script src="assets/xam-card.js?v=20261230xamFont1819" defer></script><script src="assets/home.js?v=20261230hinhThiDiem0908" defer></script>
 <script>document.getElementById("todayBtn").onclick=function(){var b=document.getElementById("todayBox");b.hidden=!b.hidden;this.setAttribute("aria-expanded",String(!b.hidden));if(!b.hidden)b.scrollIntoView({behavior:"smooth",block:"nearest"});};</script>
 <script>/*goSw0736 go han SW + xoa cache, pagespeed90_1403 chay luc ranh*/(window.requestIdleCallback||function(f){setTimeout(f,2000)})(function(){if('serviceWorker' in navigator){navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){r.unregister();});}).catch(function(){});}if(window.caches){caches.keys().then(function(ks){ks.forEach(function(k){caches.delete(k);});}).catch(function(){});}});</script>
 <footer style="text-align:center;padding:18px 16px 96px"><nav aria-label="Công cụ chính" data-seoTop1_1852-nav style="display:flex;flex-wrap:wrap;justify-content:center;gap:2px 6px;max-width:640px;margin:0 auto"><a href="/lien-hoa-don" style="display:inline-flex;align-items:center;min-height:48px;padding:6px 10px;color:#e6d3ab;font-size:15px;text-decoration:underline;text-underline-offset:4px">Liên Hoa Độn online miễn phí gieo quẻ hai số</a><a href="/xem-que-seri-tien" style="display:inline-flex;align-items:center;min-height:48px;padding:6px 10px;color:#e6d3ab;font-size:15px;text-decoration:underline;text-underline-offset:4px">Xem quẻ seri tiền online miễn phí</a><a href="/xem-bien-so-xe" style="display:inline-flex;align-items:center;min-height:48px;padding:6px 10px;color:#e6d3ab;font-size:15px;text-decoration:underline;text-underline-offset:4px">Xem biển số xe phong thủy miễn phí</a><a href="/xin-xam-quan-am" style="display:inline-flex;align-items:center;min-height:48px;padding:6px 10px;color:#e6d3ab;font-size:15px;text-decoration:underline;text-underline-offset:4px">Xin xăm Quan Âm 100 quẻ luận theo việc hỏi</a><a href="/la-so-tu-vi" style="display:inline-flex;align-items:center;min-height:48px;padding:6px 10px;color:#e6d3ab;font-size:15px;text-decoration:underline;text-underline-offset:4px">Lập lá số tử vi online miễn phí luận từng cung</a></nav><a href="/cong-bo-thong-tin" style="display:inline-flex;align-items:center;min-height:48px;padding:6px 14px;color:#e6d3ab;font-size:15px;font-weight:700;text-decoration:underline;text-underline-offset:4px">Công bố thông tin</a></footer><!--bct0900-->
@@ -681,7 +755,7 @@ html.cineJs .cineChap.live{pointer-events:auto}
 </nav>
 <script>/*tocDo0659: 3D/gsap/confetti/share tai sau khi trang hien, khong chan hien thi*/
 (function(){var done=false;function load(){if(done)return;done=true;
- ['assets/vendor/gsap.min.js','assets/vendor/confetti.min.js','assets/dh-motion.js?v=20261226bumpQuery2612','share.js?v=20261230doChuFont1823'].forEach(function(u){var s=document.createElement('script');s.src=u;s.async=true;document.body.appendChild(s);});}
+ ['assets/vendor/gsap.min.js','assets/vendor/confetti.min.js','assets/dh-motion.js?v=20261226bumpQuery2612','share.js?v=20261227audioLuong1854'].forEach(function(u){var s=document.createElement('script');s.src=u;s.async=true;document.body.appendChild(s);});}
  var dh3dDone=false;function load3d(){if(dh3dDone)return;dh3dDone=true;import('./assets/dh3d.bundle.js?v=20261223banThoMatDinh0444').catch(function(){window.__dh3dImportFail=true;document.body.classList.add('xam3d-fail');});} /*pagespeed90_1403: 3D goc giu nguyen, chi doi thoi diem nap*/
  ['pointerdown','keydown','touchstart'].forEach(function(e){addEventListener(e,load3d,{once:true,passive:true});});
  /*banTho3DTuHien2151: thay chon 21:51 chi ban tho 3D tu hien - dung ngay sau khung hinh dau
