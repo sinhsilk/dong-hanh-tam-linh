@@ -8,7 +8,7 @@
 }
 html,body{background:var(--giay)!important;color:var(--muc)!important;
   font-family:"Be Vietnam Pro",system-ui,sans-serif!important;line-height:1.55}
-h1,h2,h3,.brand{font-family:"Lora",Georgia,serif!important;color:var(--muc)!important;
+h1,h2,h3,.brand{font-family:Lora,'Be Vietnam Pro','Noto Serif SC','Noto Serif',serif!important;color:var(--muc)!important;
   letter-spacing:0!important;text-transform:none!important}
 a{color:var(--son)}
 /* bỏ thẻ nổi, viên thuốc, bóng, gradient */

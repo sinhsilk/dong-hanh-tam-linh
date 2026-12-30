@@ -9,7 +9,7 @@
 }
 html,body{background:var(--giay)!important;color:var(--muc)!important;
   font-family:"Be Vietnam Pro",system-ui,sans-serif!important;line-height:1.55}
-h1,h2,h3,.brand{font-family:"Lora",Georgia,serif!important;color:var(--muc)!important;
+h1,h2,h3,.brand{font-family:Lora,'Be Vietnam Pro','Noto Serif SC','Noto Serif',serif!important;color:var(--muc)!important;
   letter-spacing:0!important;text-transform:none!important}
 a{color:var(--son)}
 /* bỏ thẻ nổi, viên thuốc, bóng, gradient */
@@ -462,7 +462,7 @@ main p,main li{color:var(--muc,#2b2118)!important}
 
 /* daiTu1840 — bài viết theo chương trình đại tu: giấy #FFFBF3, mực #173831, son #A33E22 */
 body{background:#FFFBF3!important;color:#173831!important;font-family:"Inter","Be Vietnam Pro",system-ui,sans-serif!important;font-size:17.5px;line-height:1.7}
-h1,h2,h3{font-family:"Lora",Georgia,serif!important;color:#173831!important}
+h1,h2,h3{font-family:Lora,'Be Vietnam Pro','Noto Serif SC','Noto Serif',serif!important;color:#173831!important}
 a{color:#A33E22}
 article,main{max-width:720px;margin:0 auto}
 button,a.btn,.btn{min-height:52px;border-radius:12px!important}

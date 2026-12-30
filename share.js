@@ -311,8 +311,8 @@
     var date=new Date().toLocaleDateString(loc);
     var w=window.open("","_blank");
     if(!w){dhPdfMsg2130(ev,T.blocked);return;}
-    w.document.write('<!doctype html><html lang="'+lang+'"><head><meta charset="utf-8"><title>'+escTitle+' — lll.vn</title><style>@page{margin:18mm}body{font-family:Lora,\'Be Vietnam Pro\',\'Noto Serif SC\',\'Noto Serif\',serif;color:#173831;line-height:1.7;font-size:12pt;max-width:760px;margin:0 auto;padding:24px}h1{font-size:20pt;line-height:1.3}h2{font-size:15pt}h3{font-size:13pt}img{max-width:100%}table{border-collapse:collapse;width:100%}td,th{border:1px solid #999;padding:6px}.head{text-align:center;border-bottom:2px solid #A33E22;padding-bottom:12px;margin-bottom:18px}.brand{font-weight:800;font-size:16pt}.slogan{color:#A33E22}.foot{margin-top:28px;border-top:1px solid #ccc;padding-top:10px;font-size:10pt;color:#555}.bar{position:sticky;top:0;background:#FFFBF3;padding:12px;text-align:center}.bar button{min-height:56px;padding:0 28px;font-size:17px;font-weight:800;background:#A33E22;color:#fff;border:0;border-radius:10px}@media print{.bar{display:none}body{padding:0}}</style></head><body><div class="bar"><button type="button" data-kk0423="1" onclick="window.print()">'+T.save+'</button><div>'+scope1543+'</div><div>'+T.hint+'</div></div><div class="head"><div class="brand">'+(lang==="en"?"Calm Heart Guidance":lang==="zh"?"同行心灵":"Đồng Hành Tâm Linh")+' · lll.vn</div><div class="slogan">'+(lang==="en"?"Listen · Reflect · Find calm":lang==="zh"?"倾听 · 解读 · 心安":"Lắng nghe · Luận giải · Lòng an")+'</div><div>'+date+'</div></div>'+c.innerHTML+'<div class="foot">'+T.foot+'</div></body></html>');
-    w.document.close();
+    w.document.write('<!doctype html><html lang="'+lang+'"><head><meta charset="utf-8"><title>'+escTitle+' — lll.vn</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&family=Lora:wght@600;700&family=Noto+Serif+SC:wght@600;700&display=swap"><style>@page{margin:18mm}body{font-family:\'Be Vietnam Pro\',Lora,\'Noto Serif SC\',sans-serif;color:#173831;line-height:1.7;font-size:12pt;max-width:760px;margin:0 auto;padding:24px}h1,h2,h3,.brand{font-family:Lora,\'Be Vietnam Pro\',\'Noto Serif SC\',serif}h1{font-size:20pt;line-height:1.3}h2{font-size:15pt}h3{font-size:13pt}/*videoLora1922*/img{max-width:100%}table{border-collapse:collapse;width:100%}td,th{border:1px solid #999;padding:6px}.head{text-align:center;border-bottom:2px solid #A33E22;padding-bottom:12px;margin-bottom:18px}.brand{font-weight:800;font-size:16pt}.slogan{color:#A33E22}.foot{margin-top:28px;border-top:1px solid #ccc;padding-top:10px;font-size:10pt;color:#555}.bar{position:sticky;top:0;background:#FFFBF3;padding:12px;text-align:center}.bar button{min-height:56px;padding:0 28px;font-size:17px;font-weight:800;background:#A33E22;color:#fff;border:0;border-radius:10px}@media print{.bar{display:none}body{padding:0}}</style></head><body><div class="bar"><button type="button" id="dhPdfPrint1922" data-kk0423="1" disabled onclick="window.print()">'+T.save+'</button><div>'+scope1543+'</div><div>'+T.hint+'</div></div><div class="head"><div class="brand">'+(lang==="en"?"Calm Heart Guidance":lang==="zh"?"同行心灵":"Đồng Hành Tâm Linh")+' · lll.vn</div><div class="slogan">'+(lang==="en"?"Listen · Reflect · Find calm":lang==="zh"?"倾听 · 解读 · 心安":"Lắng nghe · Luận giải · Lòng an")+'</div><div>'+date+'</div></div>'+c.innerHTML+'<div class="foot">'+T.foot+'</div></body></html>');
+    w.document.close();try{var _pb1922=w.document.getElementById('dhPdfPrint1922');if(w.document.fonts&&w.document.fonts.ready){w.document.fonts.ready.then(function(){if(_pb1922)_pb1922.disabled=false;});setTimeout(function(){if(_pb1922)_pb1922.disabled=false;},4000);}else if(_pb1922)_pb1922.disabled=false;}catch(e){}/*videoLora1922v3: khoa nut in toi khi phong san, toi da 4 giay*/
     try{w.focus();}catch(e){}/*pdfDuLieu1543: dung o ban xem truoc, khach kiem tra roi tu bam luu, khong tu mo hop in*/
   }
   window.dhExportPdf=dhExportPdf;
@@ -341,7 +341,7 @@
     return t?t.charAt(0).toUpperCase()+t.slice(1):t;
   }
   function dhVideoBad0600(t){
-    return !t||t.length<18||/\?\s*$/.test(t)
+    return !t||t.length<8||/\?\s*$/.test(t)/*videoLora1922v2: luan rat ngan van la luan*/
       ||/Đồng Hành Tâm Linh|Lắng nghe\s*·\s*Luận giải\s*·\s*Lòng an|Calm Heart Guidance|Listen\s*·\s*Reflect\s*·\s*Find calm|同行心灵|倾听\s*·\s*解读\s*·\s*心安|lll\.vn|Mỗi ngày một quẻ miễn phí|A free reading every day|每天.*免费求一签/i.test(t)
       ||/trí tuệ nhân tạo hỗ trợ|artificial intelligence|人工智能.*(协助|撰写)|không thay lời khuyên|Kết quả tham khảo|không hứa chắc|for reflection only|future is not promised|仅供参考|不保证未来/i.test(t)
       ||/Mở đọc|Thu lại|Hỏi thầy thêm|Nạp điểm|Xuất PDF|Xuất video|Chia sẻ|Đăng nhập|đăng ký|theo dõi|bấm nút|bấm lại|chưa trừ điểm|trừ 10 điểm|tặng 30 điểm|mỗi lượt.*điểm|Top up|follow-up.*points|share this|follow us|subscribe|充值|追问.*点|分享|关注/i.test(t)
@@ -374,11 +374,16 @@
       if(h&&/Thầy hỏi|老师问|teacher asks/i.test(h.textContent||""))sec.remove();
     });
     var texts=[];
-    if(src.id==="log"){
-      var msgs=Array.prototype.slice.call(c.querySelectorAll(".msg.teacher"));
-      for(var i=msgs.length-1;i>=0;i--){
-        var mt=dhVideoClean0600(msgs[i].textContent);
-        if(mt.length>=80&&!dhVideoBad0600(mt)){texts=[mt];break;}
+    var meta1922={pending:false,doneAt:0,turnId:""};
+    if(src.id==="log"){/*videoLora1922: khoa dung loi luan hoan tat moi nhat theo ma luot nhu PDF, du ngan; dang cho tra loi thi pending, khong lay nham noi dung dang cho/cu dai hon*/
+      var r1922=dhTurnPdf2209(src);
+      meta1922.pending=!!r1922.pending;
+      if(r1922.pick){
+        meta1922.doneAt=parseInt(r1922.pick.getAttribute("data-dh-done-at")||"",10)||0;
+        meta1922.turnId=r1922.pick.getAttribute("data-dh-turn-id")||"";
+        var pc1922=r1922.pick.cloneNode(true);
+        pc1922.querySelectorAll("script,style,button,input,select,textarea,label,canvas,video,.dhShare,[data-dh-share],[id$='FuBox']").forEach(function(e){e.remove();});
+        texts=[pc1922.textContent];
       }
     }else{
       var specific=c.querySelectorAll("#xamReadBox .xaSecB p,.palmSec > p,.palmCard > p,.card.luan p,.luan p");/*videoChiLuan0644: chi than muc luan, khong khung mo/ket*/
@@ -392,6 +397,7 @@
       }
     }
     var sentences=dhVideoSentences0600(texts);
+    if(!sentences.length&&meta1922.turnId&&texts.length){var fb1922=dhVideoClean0600(texts[0]);if(fb1922)sentences=[fb1922];}/*videoLora1922v3: luot khoa du ngan/dau hoi van dung chinh no*/
     /* Mot mach lien tuc tu dau than luan, chi cau tron ven: khong cat cau
        bang dau ba cham, khong chen cau dan de noi cac cau lai voi nhau. */
     /*videoCuon0651: trich doan keo nguoi xem o lai — cau chot mo dau,
@@ -438,6 +444,7 @@
       });
     });
     pushScene();
+    scenes.dhPending1922=meta1922.pending;scenes.dhDoneAt1922=meta1922.doneAt;scenes.dhTurnId1922=meta1922.turnId;/*videoLora1922*/
     return scenes;
   }
   function dhWrapLines0537(ctx,text,maxW){
@@ -597,13 +604,44 @@
     var scrolled=false;
     function say(t){if(msg){msg.textContent=t;if(!scrolled){scrolled=true;var r=msg.getBoundingClientRect();if(r.top<0||r.bottom>window.innerHeight-96)msg.scrollIntoView({behavior:"smooth",block:"center"});}}}
     var src=dhReadingEl2130();
+    var log1922=document.getElementById("log");
+    if(log1922&&dhTurnPdf2209(log1922).pick)src=log1922;/*videoLora1922: co luot hoan tat thi khoa vao log, ke ca luan ngan*/
     if(!src){say(T.none);return;}
     if(btn&&btn.disabled)return;
     var scenes=dhVideoScenes0537(src,T);
     if(!scenes.length){say(T.none);return;}
     var script=scenes.map(function(s){return s.text;}).join(" ");/*videoChiLuan0600*/
+    /*videoLora1922: xem truoc dung noi dung se ghi (khoa luot hoan tat moi nhat) truoc khi lam video*/
+    var PV1922={vi:{title:"Xem trước nội dung video",scope:"Video chỉ gồm lời luận đã hoàn tất gần nhất{time}, không gồm câu con đã gõ hay tin nhắn cũ. Đây là trích đoạn ngắn từ lời luận đó, cuối video có thẻ lll.vn.{pending} Con kiểm tra kỹ, bỏ phần riêng tư trước khi đăng công khai nhé.",doneAt:", hoàn tất lúc ",pending:" Lượt con vừa hỏi đang chờ trả lời nên chưa nằm trong video này.",make:"Làm video với nội dung này",cancel:"Hủy",plain:"Video gồm trích đoạn ngắn từ kết quả luận đang hiện, cuối video có thẻ lll.vn. Con kiểm tra kỹ, bỏ phần riêng tư trước khi đăng công khai nhé."},
+      en:{title:"Preview the video content",scope:"The video contains only the most recent completed reading{time}, not what you typed or older messages. This is a short excerpt from that reading, with an lll.vn end card.{pending} Please check it and remove anything private before posting publicly.",doneAt:", completed at ",pending:" The turn you just asked is still waiting for its reply, so it is not in this video.",make:"Make the video with this content",cancel:"Cancel",plain:"The video is a short excerpt from the reading on screen, with an lll.vn end card. Please check it and remove anything private before posting publicly."},
+      zh:{title:"预览视频内容",scope:"视频只包含最近完成的一篇解读{time}，不包含你输入的内容或旧消息。这是那篇解读的短摘录，结尾有 lll.vn 卡片。{pending}公开前请仔细检查，去掉私人内容。",doneAt:"，完成于",pending:"你刚问的这一轮还在等待回复，因此不在这段视频里。",make:"用这份内容制作视频",cancel:"取消",plain:"视频是画面上解读的短摘录，结尾有 lll.vn 卡片。公开前请仔细检查，去掉私人内容。"}}[lang]||null;
+    if(!PV1922)PV1922={title:"Preview",scope:T.confirm,doneAt:", ",pending:"",make:"Make video",cancel:"Cancel"};
+    var scope1922=(src.id==="log"?PV1922.scope:(PV1922.plain||PV1922.scope)).replace("{time}",scenes.dhDoneAt1922?PV1922.doneAt+new Date(scenes.dhDoneAt1922).toLocaleString({vi:"vi-VN",en:"en-GB",zh:"zh-CN"}[lang]||"vi-VN",{hour:"2-digit",minute:"2-digit",day:"2-digit",month:"2-digit",year:"numeric",timeZone:"Asia/Ho_Chi_Minh"}):"").replace("{pending}",scenes.dhPending1922?PV1922.pending:"");
+    if(msg&&msg.parentNode){
+      var oldPv1922=msg.parentNode.querySelector("[data-dh-video-preview]");if(oldPv1922)oldPv1922.remove();
+      var pv1922=document.createElement("div");pv1922.setAttribute("data-dh-video-preview","");
+      pv1922.style.cssText="text-align:left;background:#FFFBF3!important;color:#173831!important;border:1px solid #e8dcc4;border-radius:14px;padding:14px 12px;margin-top:10px";
+      var pvT1922=document.createElement("div");pvT1922.textContent=PV1922.title;
+      pvT1922.style.cssText="font-size:18px;font-weight:800;text-align:center;margin-bottom:8px;color:#173831!important";
+      var pvS1922=document.createElement("p");pvS1922.textContent=scope1922;
+      pvS1922.style.cssText="margin:0 0 10px;font-size:16px;line-height:1.55;color:#173831!important";
+      var pvB1922=document.createElement("blockquote");pvB1922.textContent=script;
+      pvB1922.style.cssText="margin:0 0 12px;padding:12px;border-left:4px solid #A33E22;background:#fff!important;color:#173831!important;font-size:17px;line-height:1.6;white-space:pre-wrap";
+      var pvMake1922=document.createElement("button");pvMake1922.type="button";pvMake1922.textContent=PV1922.make;
+      pvMake1922.style.cssText="display:block;width:100%;min-height:60px;margin-bottom:10px;border:0;border-radius:12px;background:#173831;color:#fff!important;font-size:18px;font-weight:800;cursor:pointer";
+      var pvCancel1922=document.createElement("button");pvCancel1922.type="button";pvCancel1922.textContent=PV1922.cancel;
+      pvCancel1922.style.cssText="display:block;width:100%;min-height:56px;border:2px solid #A33E22;border-radius:12px;background:#fff!important;color:#A33E22!important;font-size:17px;font-weight:800;cursor:pointer";
+      pvMake1922.onclick=function(){pv1922.remove();dhStartVideo1922();};
+      pvCancel1922.onclick=function(){pv1922.remove();say(L.cancelled);};
+      pv1922.appendChild(pvT1922);pv1922.appendChild(pvS1922);pv1922.appendChild(pvB1922);
+      pv1922.appendChild(pvMake1922);pv1922.appendChild(pvCancel1922);
+      msg.parentNode.insertBefore(pv1922,msg.nextSibling);
+      pv1922.scrollIntoView({behavior:"smooth",block:"center"});
+    }else if(!window.confirm(scope1922+"\n\n"+script)){return;}
+    else dhStartVideo1922();
+    function dhStartVideo1922(){
     var canRec=!!(window.MediaRecorder&&document.createElement("canvas").captureStream);
-    /* Mo tieng ngay trong cu bam cua khach, truoc hop xac nhan. */
+    /* Mo tieng ngay trong cu bam xac nhan xem truoc cua khach. */
     var actx0=null,dest0=null,unlockOsc=null;
     try{
       actx0=new (window.AudioContext||window.webkitAudioContext)();
@@ -614,7 +652,6 @@
       unlockOsc.start();
       if(actx0.resume)actx0.resume();
     }catch(e){actx0=null;dest0=null;}
-    if(!window.confirm(T.confirm)){try{if(unlockOsc)unlockOsc.stop();}catch(e){} if(actx0&&actx0.close)actx0.close();return;}
     if(actx0&&actx0.resume)actx0.resume();
     if(btn)btn.disabled=true;
     var cancelled=false,finishedAll=false,abortCtrl=null,tickTimer=null,recRef=null,frameTimerRef=null,sourceRef=null;
@@ -1055,6 +1092,7 @@
       return;
     }
     startVoice();
+    }/*videoLora1922: dong dhStartVideo1922*/
   }
   window.dhExportVideo=dhExportVideo;
 
