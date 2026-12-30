@@ -36,6 +36,7 @@ details{background:#fff!important;border:1px solid #e5d9b8;border-radius:14px;pa
 <section class="card" id="plateResult" aria-live="polite" hidden>
 <div class="plate" id="plateShown"></div><p class="note" id="plateKind"></p>
 <h2>How your plate is split</h2><table id="plateTable"></table>
+<h2>Divide-by-80 and triple digits (folk convention)</h2><div id="r80"></div>
 <h2>What is strong in this number</h2><div id="rStrong"></div>
 <h2>What to keep an eye on</h2><div id="rWatch"></div>
 <h2>What it suits</h2><div id="rFit"></div>
@@ -157,6 +158,69 @@ function parsePlate1240(raw,choice){
 
 var EL={water:"Water",fire:"Fire",wood:"Wood",metal:"Metal",earth:"Earth"};
 var PAIR={"68":"68 is commonly read as prosperity","86":"86 is commonly read as prosperity","39":"39 is commonly read as a small wealth god","79":"79 is commonly read as a great wealth god","38":"38 is commonly read as the earth god","78":"78 is commonly read as the great earth god","52":"52 is commonly read as money","53":"53 is commonly read as wealth","56":"56 is commonly read as fortune","99":"99 is an easy pair to remember","88":"88 is an easy pair to remember","66":"66 is an easy pair to remember"};
+
+/*bienSo80TamHoa1431: chia 80 minh bach + nhan dien tam hoa/tu quy/ngu quy; bang tra 80 khong thong nhat nen khong gan cat/hung*/
+function plate80TamHoa1431(digits,lang){
+ var T={
+  vi:{sep:",",row80:"Chia 80 (số tra)",rowTam:"Tam hoa / tứ quý / ngũ quý",none:"Không có",
+   calc:function(n,q,dec,rem,res){return "Cách tính chia 80 của biển này: lấy toàn bộ nhóm số cuối "+n+" (không lấy mã tỉnh và sê-ri), chia 80 được "+q+dec.replace(/^0/,"")+"; phần thập phân "+dec+" nhân ngược 80 bằng "+rem+(rem===0?", phần thập phân bằng 0 nên theo quy ước dân gian lấy số 80 thay vì 0":"")+". Số tra của biển này là "+res+" trong thang 1–80.";},
+   ex:"Ví dụ để con tự đối chiếu: nhóm số cuối 98765 chia 80 được 1234,5625; phần thập phân 0,5625 nhân 80 bằng 45, nên số tra là 45.",
+   folk:"Thầy chỉ tính ra con số, không gán cát hay hung: bảng ý nghĩa 80 số là bảng dân gian lưu truyền và không thống nhất giữa các nguồn, cùng một số nơi ghi cát nơi ghi bình hoặc hung. Con đọc như một góc tham khảo đặt cạnh tổng nút, đừng đổi biển hay lo lắng chỉ vì một bảng tra.",
+   maskedCalc:function(res){return "Chia 80: số tra của biển này là "+res+" trong thang 1–80. Bản sao chép đã che biển nên không kèm dãy số gốc và phép tính chi tiết; con xem phép tính đầy đủ ngay trên trang.";},
+   tam:function(kind,run,pos,mean){return "Nhận diện dãy lặp: biển này có "+kind+" "+run+" ở "+pos+". "+mean;},
+   noTam:"Nhận diện dãy lặp: dãy số này không có tam hoa (ba số giống nhau liền kề), cũng không có tứ quý hay ngũ quý. Tam hoa là ba số giống nhau đứng liền nhau, ví dụ đuôi 888; bốn số liền nhau là tứ quý, năm số là ngũ quý.",
+   pos:{tail:"đuôi biển",head:"đầu nhóm số",mid:"giữa nhóm số",whole:"toàn bộ nhóm số"},
+   kind:{3:"tam hoa",4:"tứ quý",5:"ngũ quý"},
+   mean:{"8":"Trong cách đọc dân gian số 8 gắn với chữ phát, nên dãy này được nhiều người ưa vì lời chúc phát đạt lặp lại; thầy không hứa tài lộc chắc chắn, lợi ích thật nhất là dễ nhớ.",
+         "6":"Trong cách đọc dân gian số 6 gắn với lộc, nên dãy này nghe thuận tai; thầy không hứa tài lộc chắc chắn, lợi ích thật nhất là dễ nhớ.",
+         "9":"Trong cách đọc dân gian số 9 gắn với sự lâu bền, nên dãy này được ưa vì cảm giác bền vững; thầy không hứa chắc chắn điều gì, lợi ích thật nhất là dễ nhớ.",
+         "_":"Dãy lặp đều như vậy dễ đọc, dễ nhớ qua điện thoại và khi ghi giấy tờ; thầy không gán thêm ý nghĩa chắc chắn cho con số này."}},
+  en:{sep:".",row80:"Divide-by-80 (lookup number)",rowTam:"Triple / quadruple / quintuple digits",none:"None",
+   calc:function(n,q,dec,rem,res){return "Divide-by-80 for this plate: take the whole final digit group "+n+" (not the province code or series), divide by 80 to get "+q+dec.replace(/^0/,"")+"; the decimal part "+dec+" multiplied back by 80 gives "+rem+(rem===0?", and because the decimal part is 0 the folk convention takes 80 instead of 0":"")+". This plate's lookup number is "+res+" on the 1–80 scale.";},
+   ex:"Worked example to check against: final group 98765 divided by 80 is 1234.5625; the decimal part 0.5625 times 80 is 45, so the lookup number is 45.",
+   folk:"We only work out the number and assign no good-or-bad verdict: the 80-number meaning table is a folk table that differs between sources, so the same number is called lucky in one place and plain or unlucky in another. Read it as one reference angle beside the digit total; do not change plates or worry over one lookup table.",
+   maskedCalc:function(res){return "Divide-by-80: this plate's lookup number is "+res+" on the 1–80 scale. This copy hides the plate, so it omits the original digit group and the detailed working; see the full calculation on the page.";},
+   tam:function(kind,run,pos,mean){return "Repeated-digit check: this plate has a "+kind+" "+run+" at the "+pos+". "+mean;},
+   noTam:"Repeated-digit check: this sequence has no triple (three identical digits in a row), and no quadruple or quintuple either. A triple is three identical digits side by side, for example a tail of 888; four in a row is a quadruple, five a quintuple.",
+   pos:{tail:"tail of the plate",head:"start of the digit group",mid:"middle of the digit group",whole:"whole digit group"},
+   kind:{3:"triple",4:"quadruple",5:"quintuple"},
+   mean:{"8":"In the folk reading 8 stands for prosperity, so this run is liked as a repeated good wish; we promise no certain wealth — the real benefit is that it is easy to remember.",
+         "6":"In the folk reading 6 stands for good fortune, so this run sounds pleasing; we promise no certain wealth — the real benefit is that it is easy to remember.",
+         "9":"In the folk reading 9 stands for lastingness, so this run is liked for a sense of endurance; we promise nothing certain — the real benefit is that it is easy to remember.",
+         "_":"An even run like this is easy to read and remember over the phone and on paper; we assign no further certain meaning to this digit."}},
+  cn:{sep:".",row80:"除以80（查表数）",rowTam:"三连号 / 四连号 / 五连号",none:"没有",
+   calc:function(n,q,dec,rem,res){return "这块车牌的除以80算法：取最后整组数字 "+n+"（不取省份代码和字母系列），除以80得 "+q+dec.replace(/^0/,"")+"；小数部分 "+dec+" 乘回80等于 "+rem+(rem===0?"，小数部分为0时按民间约定取80而不是0":"")+"。这块车牌的查表数是1–80中的 "+res+"。";},
+   ex:"对照例子：最后组数字98765除以80得1234.5625；小数部分0.5625乘80等于45，所以查表数是45。",
+   folk:"我们只算出这个数，不判定吉凶：80数含义表是民间流传的表，各来源并不一致，同一个数有的说吉、有的说平或凶。请把它当作总点数之外的一个参考角度，不要只因一张查表就换牌或担忧。",
+   maskedCalc:function(res){return "除以80：这块车牌的查表数是1–80中的 "+res+"。此副本已遮挡车牌，因此不附原始数字组和详细算法；完整计算请看页面。";},
+   tam:function(kind,run,pos,mean){return "连号识别：这块车牌在"+pos+"有"+kind+" "+run+"。"+mean;},
+   noTam:"连号识别：这串数字没有三连号（三个相同数字相连），也没有四连号或五连号。三连号是三个相同数字相连，例如尾号888；四个相连是四连号，五个是五连号。",
+   pos:{tail:"车牌尾部",head:"数字组开头",mid:"数字组中间",whole:"整个数字组"},
+   kind:{3:"三连号",4:"四连号",5:"五连号"},
+   mean:{"8":"民间读法中8与“发”相连，所以这一串常被喜爱，寓意祝福重复；我们不承诺必然发财，真正的好处是容易记住。",
+         "6":"民间读法中6与“禄”相连，所以这一串听起来顺耳；我们不承诺必然发财，真正的好处是容易记住。",
+         "9":"民间读法中9与长久相连，所以这一串常被喜爱；我们不承诺任何必然结果，真正的好处是容易记住。",
+         "_":"这样整齐的连号容易读、容易在电话和纸面上记住；我们不再为这个数字附加确定的含义。"}}
+ }[lang];
+ var n=parseInt(digits,10),q=Math.floor(n/80),rem=n%80,res=rem===0?80:rem;
+ var decInt=rem*125,decStr=String(decInt);
+ while(decStr.length<4)decStr="0"+decStr;
+ decStr=decStr.replace(/0+$/,"");
+ var dec=decStr?T.sep+decStr:"";var decFull="0"+(decStr?T.sep+decStr:"");
+ var runs=[],i=0;
+ while(i<digits.length){var j=i;while(j+1<digits.length&&digits[j+1]===digits[i])j++;
+  if(j-i+1>=3)runs.push({len:j-i+1,run:digits.slice(i,j+1),start:i,end:j});i=j+1;}
+ var lines=[T.calc(digits,q,decFull,rem,res),T.ex,T.folk],tamRow=T.none;
+ if(runs.length){
+  tamRow=runs.map(function(x){return T.kind[x.len]+" "+x.run;}).join(" · ");
+  runs.forEach(function(x){
+   var pos=(x.start===0&&x.end===digits.length-1)?"whole":(x.end===digits.length-1?"tail":(x.start===0?"head":"mid"));
+   lines.push(T.tam(T.kind[x.len],x.run,T.pos[pos],T.mean[x.run[0]]||T.mean._));});
+ }else lines.push(T.noTam);
+ var linesMasked=[T.maskedCalc(res),T.folk];/*copy khong kem dong tam hoa: to hop kind/vi tri+so tra+nut suy nguoc duy nhat day goc (checker v3)*/
+ return{lines:lines,linesMasked:linesMasked,row80:String(res),rowTam:tamRow,label80:T.row80,labelTam:T.rowTam};
+}
+
 function reading(r){
  var s=[],w=[],f=[];
  if(r.patterns.indexOf("repeat")>=0)s.push("The digits repeat evenly, so the plate is remembered after one look and family can spot your vehicle easily.");
@@ -181,9 +245,9 @@ function paras(el,arr){el.innerHTML="";arr.forEach(function(t){var p=document.cr
 document.getElementById("plateForm").addEventListener("submit",function(e){
  e.preventDefault();
  var r=parsePlate1240(document.getElementById("plateInput").value,window.__plateType1424||"");window.__plateType1424=null;window.__plateAutoToken2130=window.__plateAuto2130;window.__plateAuto2130=0;
- var err=document.getElementById("plateErr"),box=document.getElementById("plateResult");
- if(!r.ok){err.textContent=LBL.err;box.hidden=true;return;}
- if(r.ambiguous){/*bienSoAudit1931: dinh dang mo ho hoi o to/xe may*/
+ var err=document.getElementById("plateErr"),box=document.getElementById("plateResult");document.getElementById("copyMsg").textContent="";
+ if(!r.ok){err.textContent=LBL.err;box.hidden=true;lastText="";lastMasked="";document.getElementById("askMore").setAttribute("href",_askHref1431);return;}
+ if(r.ambiguous){lastText="";lastMasked="";document.getElementById("askMore").setAttribute("href",_askHref1431);/*bienSoAudit1931: dinh dang mo ho hoi o to/xe may*/
   err.textContent="This form could be a car or a motorbike plate. Please choose:";box.hidden=true;
   ["car","moto"].forEach(function(t){var b=document.createElement("button");
    b.type="button";b.className="btn";b.textContent=t==="car"?LBL.car:LBL.moto;
@@ -196,21 +260,23 @@ document.getElementById("plateForm").addEventListener("submit",function(e){
  var rows=[[LBL.prov,r.province||"Not provided yet"],[LBL.series,r.series||"Not provided yet"]];
  if(!r.four)rows.push([LBL.before,r.before],[LBL.after,r.after]);
  rows.push([LBL.whole,r.digits],[LBL.sum,String(r.sum)],[LBL.nut,String(r.nut)]);
+ var _p80=plate80TamHoa1431(r.digits,"en");rows.push([_p80.label80,_p80.row80],[_p80.labelTam,_p80.rowTam]);
  var tb=document.getElementById("plateTable");tb.innerHTML="";
  rows.forEach(function(x){var tr=document.createElement("tr");var th=document.createElement("th");th.textContent=x[0];var td=document.createElement("td");td.textContent=x[1];tr.appendChild(th);tr.appendChild(td);tb.appendChild(tr);});
  var rd=reading(r);
+ paras(document.getElementById("r80"),_p80.lines);
  paras(document.getElementById("rStrong"),rd.strong);
  paras(document.getElementById("rWatch"),rd.watch);
  paras(document.getElementById("rFit"),rd.fit);
  document.getElementById("rNow").textContent=rd.now;
  lastMasked=r.masked;
- lastText=r.masked+"\n"+rd.strong.join("\n")+"\n"+rd.watch.join("\n")+"\n"+rd.now;
+ lastText=r.masked+"\n"+_p80.linesMasked.join("\n")+"\n"+rd.strong.join("\n")+"\n"+rd.watch.join("\n")+"\n"+rd.now;
  document.getElementById("askMore").href="../en/hoi-thay?hoi="+encodeURIComponent(lastMasked+" ");
  var _auto2130=window.__plateAutoToken2130;window.__plateAutoToken2130=0;if(_auto2130){if(!window.__plateScrolled2130){window.__plateScrolled2130=1;box.scrollIntoView({block:"start",behavior:"smooth"});}}else{window.__plateScrolled2130=1;box.scrollIntoView({block:"start",behavior:"smooth"});}/*bienLienHoa2130*//*bien00402x2247*/
 });
 /*bien00402x2247 tu luan khi nhap dung day 4-5 so*/
-var _plateT2247=null;document.getElementById("plateInput").addEventListener("input",function(){clearTimeout(_plateT2247);var v=this.value;if(!v.trim()){window.__plateScrolled2130=0;window.__plateAuto2130=0;}_plateT2247=setTimeout(function(){var r=parsePlate1240(v,"");if(r.ok&&!r.ambiguous){window.__plateAuto2130=1;document.getElementById("plateForm").dispatchEvent(new Event("submit",{cancelable:true}));}},450);});
-document.getElementById("copyBtn").addEventListener("click",function(){
+var _plateT2247=null;var _askHref1431=document.getElementById("askMore").getAttribute("href");document.getElementById("plateInput").addEventListener("input",function(){clearTimeout(_plateT2247);var v=this.value;/*bienSo80TamHoa1431: doi du lieu thi an ket qua cu ngay, khong de nut Hoi thay cua bien cu*/document.getElementById("plateResult").hidden=true;lastText="";lastMasked="";document.getElementById("askMore").setAttribute("href",_askHref1431);document.getElementById("copyMsg").textContent="";document.getElementById("plateErr").textContent="";if(!v.trim()){window.__plateScrolled2130=0;window.__plateAuto2130=0;}_plateT2247=setTimeout(function(){var r=parsePlate1240(v,"");if(r.ok&&!r.ambiguous){window.__plateAuto2130=1;document.getElementById("plateForm").dispatchEvent(new Event("submit",{cancelable:true}));}},450);});
+document.getElementById("copyBtn").addEventListener("click",function(){if(!lastText){document.getElementById("copyMsg").textContent="";return;}
  var msg=document.getElementById("copyMsg");
  function done(){msg.textContent=LBL.copied;}
  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(lastText).then(done,function(){msg.textContent=lastText;});}
