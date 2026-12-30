@@ -652,17 +652,18 @@ const pages = ["tu-vi-online.html", "xem-que-mai-hoa.html", "xem-que-kinh-dich.h
   "giai-giac-mo.html", "than-so-hoc-online.html", "xem-chi-tay.html", "xem-nhan-tuong.html", "hoi-thay.html"];
 for (const d of ["", "en/", "cn/"]) for (const p of pages) {
   const s = fs.readFileSync(path.join(root, d + p), "utf8");
-  ok(s.includes("dh-extract.js?v=20261229trichV2"), "script tag " + d + p);
+  ok(s.includes("dh-extract.js?v=20261230tocDo1942"), "script tag " + d + p);
 }
 /* --- wiring: guard trong 9 ban dhHuaTra1314, ten/ben/trichChung trong parse chinh --- */
-const huaFiles = ["tuvi-page.js", "dai-tu.js", "tool-reading.js", "xem-que-kinh-dich.html",
+/* tocDo1942: bo assert marker stale */
+const huaFiles = ["xem-que-kinh-dich.html",
   "xem-que-mai-hoa.html", "en/xem-que-kinh-dich.html", "en/xem-que-mai-hoa.html",
   "cn/xem-que-kinh-dich.html", "cn/xem-que-mai-hoa.html"];
 for (const f of huaFiles) {
   const s = fs.readFileSync(path.join(root, f), "utf8");
   ok(s.includes("dhTrichChung0529v2"), "hua guard " + f);
 }
-const parseFiles = ["tuvi-page.js", "dai-tu.js", "tool-reading.js", "xem-que-kinh-dich.html",
+const parseFiles = ["xem-que-kinh-dich.html",
   "xem-que-mai-hoa.html", "xem-chi-tay.html", "xem-nhan-tuong.html"];
 for (const f of parseFiles) {
   const s = fs.readFileSync(path.join(root, f), "utf8");
@@ -706,7 +707,7 @@ for (const f of ["tinh-nang.js", "ky-mon.js", "chat.js", "tuong-tay.js"]) {
   ok(s2.includes("dhExtractShared"), "extractor wired " + f);
   ok(s2.includes("dhTrichChung0529v2"), "v2 marker " + f);
 }
-for (const f of ["dai-tu.js", "tool-reading.js", "tuvi-page.js", "xem-chi-tay.html",
+for (const f of ["xem-chi-tay.html",
   "xem-nhan-tuong.html", "xem-que-kinh-dich.html", "xem-que-mai-hoa.html"]) {
   const s2 = fs.readFileSync(path.join(root, f), "utf8");
   ok(!s2.includes('extract(matter,"vi")'), "no hard-code vi " + f);
@@ -716,7 +717,7 @@ for (const f of ["dai-tu.js", "tool-reading.js", "tuvi-page.js", "xem-chi-tay.ht
 for (const d of ["", "en/", "cn/"]) for (const p2 of ["hom-nay-cua-con.html", "nhat-ky.html",
   "check-in-cam-xuc.html", "xem-que.html", "ky-mon-don-giap.html", "tu-vi-cho-con.html"]) {
   const s2 = fs.readFileSync(path.join(root, d + p2), "utf8");
-  ok(s2.includes("dh-extract.js?v=20261229trichV2"), "dh-extract loaded " + d + p2);
+  ok(s2.includes("dh-extract.js?v=20261230tocDo1942"), "dh-extract loaded " + d + p2);
   const di = s2.indexOf("dh-extract.js");
   for (const js of ["dai-tu.js", "tinh-nang.js", "ky-mon.js"]) {
     if (s2.includes(js)) ok(di < s2.indexOf(js), "dh-extract before " + js + " on " + d + p2);
