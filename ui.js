@@ -287,7 +287,7 @@ ready(function(){
   if(!document.querySelector("[data-dh-share]")){
    var slot=document.createElement("div");slot.setAttribute("data-dh-share",topic||"Đồng Hành Tâm Linh");
    if(foot&&foot.parentNode)foot.parentNode.insertBefore(slot,foot);else main.appendChild(slot);
-   var sc=document.createElement("script");sc.src="/share.js?v=20261230videoLora1922"/*kiemKhach1222-1148*//*kiemKhach1222-1153*//*tach3TheGioi2212*//*pdfKetQua1625*/;sc.defer=true;
+   var sc=document.createElement("script");sc.src="/share.js?v=20261230luanDeDoc1939"/*kiemKhach1222-1148*//*kiemKhach1222-1153*//*tach3TheGioi2212*//*pdfKetQua1625*/;sc.defer=true;
    document.body.appendChild(sc);
   }
  }
@@ -387,7 +387,7 @@ ready(function(){
 (function(){if(location.pathname==="/"||location.pathname==="/index.html")return;
  function go(){if(!document.querySelector("[data-dh-share]"))return;
   if(document.querySelector('script[src*="share.js"]'))return;
-  var sc=document.createElement("script");sc.src="/share.js?v=20261230videoLora1922"/*kiemKhach1222-1148*//*kiemKhach1222-1153*//*tach3TheGioi2212*/;sc.defer=true;document.body.appendChild(sc);}
+  var sc=document.createElement("script");sc.src="/share.js?v=20261230luanDeDoc1939"/*kiemKhach1222-1148*//*kiemKhach1222-1153*//*tach3TheGioi2212*/;sc.defer=true;document.body.appendChild(sc);}
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go();})();
 
 /*lll1213: lll = Lang nghe Luan giai Long an, chan trang trang con, trang chu nguyen*/
@@ -501,3 +501,111 @@ addEventListener('pagehide',function(){
  if(pct>=3)save(pct);
 });
 }catch(e){}})();
+/*luanDeDoc1939: bo tri lai hien thi luan moi mo hinh - doan ngan xuong dong, tho/ket luan rieng, de doc mobile (thay bao 19:39 30/12/2026)*/
+(function(){
+if(window.__dhLuanDeDoc1939)return;window.__dhLuanDeDoc1939=1;
+var KET=/^(Nhận định của thầy|Thầy chốt(?: cho con| lại)?|Thầy kết luận|Kết luận|Tóm lại|Việc nên làm trước|Việc con nên làm|Điều con cần tránh|Điều cần tránh|Dấu hiệu luận đúng|Dấu hiệu luận sai|In short|Conclusion|The bottom line|老师的判断|结论|总的来说)\s*[:：]/i;
+var THO=/(Thơ nguyên văn[^:：]{0,40}|Lời xăm gốc|Bài thơ[^:：]{0,30}|Thơ rằng|Nguyên văn bài thơ|Original verse|The original poem|原诗|签诗原文)\s*[:：]\s*/i;
+function sents(t){
+  var out=[],cur="",i,ch,nx;
+  for(i=0;i<t.length;i++){ch=t[i];cur+=ch;
+    if(".!?…。！？".indexOf(ch)>=0){
+      nx=t[i+1]||"";
+      if(ch==="."&&/\d/.test(t[i-1]||"")&&/\d/.test(nx))continue;
+      if(ch==="."&&nx===".")continue;
+      if(nx===""||/\s/.test(nx)||"。！？".indexOf(ch)>=0){out.push(cur.trim());cur="";}
+    }}
+  if(cur.trim())out.push(cur.trim());
+  return out.filter(Boolean);
+}
+function blocks(text){
+  var res=[];
+  String(text||"").split(/\n\s*\n|\n/).map(function(x){return x.trim();}).filter(Boolean).forEach(function(para){
+    var rest=para;
+    while(rest){
+      var m=rest.match(THO),slash=(rest.match(/\s\/\s/g)||[]).length;
+      if(m&&slash>=2&&m.index>0){var before=rest.slice(0,m.index).trim();
+        if(before)blocks(before).forEach(function(x){res.push(x);});
+        rest=rest.slice(m.index);continue;}
+      if((m||slash>=2)&&slash>=2){
+        var head=m?rest.slice(0,m[0].length):"",body=m?rest.slice(m[0].length):rest;
+        var parts=body.split(/\s\/\s/);
+        var thoThat=m||(parts.length>=4&&parts.every(function(x){return (sents(x)[0]||"").length<=70;}));
+        if(parts.length>=3&&thoThat){
+          var last=parts[parts.length-1],ls=sents(last);
+          var lines=parts.slice(0,-1).concat([ls[0]||last]);
+          res.push({t:"tho",head:head.trim(),lines:lines.map(function(x){return x.trim();}).filter(Boolean)});
+          rest=ls.slice(1).join(" ").trim();continue;
+        }
+      }
+      break;
+    }
+    if(!rest)return;
+    var ss=sents(rest),buf="";
+    function flush(){if(buf){res.push({t:KET.test(buf)?"ket":"p",text:buf});buf="";}}
+    ss.forEach(function(s){
+      if(KET.test(s)){flush();buf=s;flush();return;}
+      if(s.length>380){
+        flush();
+        var cl=s.split(/;\s+|\s—\s+/);
+        if(cl.length>1&&cl.every(function(c){return c.length>40;})){
+          cl.forEach(function(c,i){res.push({t:"p",text:c.trim()+(i<cl.length-1&&!/[\.!?…。！？]$/.test(c.trim())?";":"")});});
+        }else res.push({t:"p",text:s});
+        return;
+      }
+      if(buf&&(buf.length+s.length>(/[\u4e00-\u9fff]/.test(buf)?120:260))){flush();buf=s;}
+      else buf=buf?buf+" "+s:s;
+    });
+    flush();
+  });
+  return res;
+}
+window.__dhLuanBlocks1939=blocks;
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+function html(text){
+  return blocks(text).map(function(b){
+    if(b.t==="tho")return '<blockquote class="dhDocTho">'+(b.head?'<div class="dhDocThoH">'+esc(b.head)+'</div>':"")
+      +b.lines.map(function(l){return '<div class="dhDocThoL">'+esc(l)+'</div>';}).join("")+'</blockquote>';
+    if(b.t==="ket"){var i=b.text.search(/[:：]/);
+      return '<p class="dhDocKet"><b>'+esc(b.text.slice(0,i+1))+'</b>'+esc(b.text.slice(i+1))+'</p>';}
+    return '<p class="dhDocP">'+esc(b.text)+'</p>';
+  }).join("");
+}
+function css(){
+  if(document.getElementById("dhDocCss1939"))return;
+  var st=document.createElement("style");st.id="dhDocCss1939";
+  st.textContent=".dhDocP{color:inherit;margin:0 0 12px!important;line-height:1.8!important}"
+   +".dhDocTho.dhDocTho.dhDocTho.dhDocTho{color:#2b2118!important;margin:14px 0!important;padding:14px 16px!important;background:#fff8ec!important;border:1px solid #e4d3a8!important;border-left:5px solid #c9a24b!important;border-radius:12px!important;font-style:italic}"
+   +".dhDocThoH{font-style:normal;font-weight:800;color:#8c2f22;margin-bottom:8px}"
+   +".dhDocThoL{line-height:1.75;margin:0 0 4px}"
+   +".dhDocKet.dhDocKet.dhDocKet.dhDocKet{color:#2b2118!important;margin:14px 0!important;padding:12px 14px!important;background:#fdf3e0!important;border-left:5px solid #b03a2a!important;border-radius:10px!important;line-height:1.8!important}"
+   +".dhDocKet.dhDocKet.dhDocKet.dhDocKet b{color:#8c2f22!important}"
+   +".msg.teacher .dhDocP:last-child,.msg.teacher .dhDocKet:last-child{margin-bottom:0!important}";
+  (document.head||document.documentElement).appendChild(st);
+}
+var SEL=".xaSecB p,.xaSum p,.palmSec p,.banBSec p,.lh-sec p,.dt-part p,.palmSum p,.banBSum p,.msg.teacher";
+function fmt(el){
+  if(!el||el.dataset.dhDoc1939)return;
+  if(el.querySelector("button,a,input,textarea,select,img,svg,table,ul,ol,b,strong,em,i,br,span"))return;
+  var txt=(el.textContent||"").trim();
+  if(txt.length<(/^[\s\S]*[\u4e00-\u9fff]/.test(txt)&&(txt.match(/[\u4e00-\u9fff]/g)||[]).length>txt.length/4?140:320))return;
+  var bs=blocks(txt);
+  if(bs.length<2)return;
+  css();el.dataset.dhDoc1939="1";
+  if(el.classList&&el.classList.contains("msg")){el.innerHTML=html(txt);return;}
+  var tmp=document.createElement("div");tmp.innerHTML=html(txt);
+  var nodes=[].slice.call(tmp.childNodes);
+  nodes.forEach(function(n){if(n.dataset)n.dataset.dhDoc1939="1";});
+  el.replaceWith.apply(el,nodes);
+}
+var timer=null;
+function scan(){
+  try{document.querySelectorAll(SEL).forEach(fmt);}catch(e){}
+}
+function queue(){clearTimeout(timer);timer=setTimeout(scan,350);}
+function start(){
+  scan();
+  try{new MutationObserver(queue).observe(document.documentElement,{childList:true,subtree:true,characterData:true});}catch(e){}
+}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start);else start();
+})();
