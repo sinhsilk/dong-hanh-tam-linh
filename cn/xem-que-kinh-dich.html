@@ -162,6 +162,7 @@ section.card:has(>[data-dh-share]){background:transparent!important;border:0!imp
 <p class="note">首问免费。追问每轮10点。</p><button class="btn" type="submit" id="castSubmit" disabled style="opacity:.55">摇满6次后老师解读 · 免费</button><!--lucHaoThat1217-->
 </form></div>
 <div class="card" id="queResult" hidden aria-live="polite"></div><div hidden id="dhShare0758" data-dh-share="同行心灵 — 每天一支免费签，来看看：" style="max-width:640px;margin:18px auto;padding:0 16px"></div><p id="nap0758" hidden style="max-width:640px;margin:10px auto;padding:0 16px"><a href="diem" style="display:inline-flex;align-items:center;min-height:52px;color:#A33E22;font-weight:800;text-decoration:underline">充值点数</a></p><!--khachThuLuan0758-->
+<script src="/assets/kinh-dich-svg.js?v=20261230hinhThiDiem0908"></script>
 <script>
 (function(){
 var form=document.getElementById("queForm");
@@ -200,7 +201,7 @@ function p2Restore(){var s=null;try{s=JSON.parse(localStorage.getItem("dhtl_p2_k
  var sb=document.getElementById("castSubmit");if(sb){sb.disabled=false;sb.style.opacity="1";sb.textContent="请老师解读这一卦 · 免费";}
  var cm=document.getElementById("coinMsg");if(cm)cm.textContent="这件事的六次摇卦老师已原样保留，你不用重摇。";
  origAskedAt2155=(typeof s.askedAt==="string"&&!isNaN(Date.parse(s.askedAt)))?s.askedAt:null;queCode2155=(typeof s.queCode==="string"&&s.queCode)?s.queCode:("cast:"+castVals.join("-"));origTimeZone2252=(typeof s.timeZone==="string"&&s.timeZone)?s.timeZone:null;origBasisMissing2252=!(origAskedAt2155&&queCode2155&&origTimeZone2252);consentSig2252=null;/*riengTuMaiHoa2252: que cu thieu gio/mui gio/ma goc thi bao ro, khong dung gio hien tai*/try{setBirthChoice2214(true);}catch(e){}lastBasis=typeof s.basis==="string"?s.basis:"";lastMethod=typeof s.method==="string"?s.method:"";lastText=typeof s.text==="string"?s.text:"";thread=Array.isArray(s.thread)?s.thread.filter(function(m){return m&&typeof m.role==="string"&&typeof m.text==="string";}):[];/*kiemKhach1405*/
- box.hidden=false;box.innerHTML=s.html+followupHtml("这是老师上次留在这台设备上的结果，重新打开不产生新卦。另一件事请点为另一件事重摇。");
+ box.hidden=false;box.innerHTML=s.html+followupHtml("这是老师上次留在这台设备上的结果，重新打开不产生新卦。另一件事请点为另一件事重摇。");if(window.dhKinhDichSvgRestore)dhKinhDichSvgRestore(box,castVals,"cn");
  bindFollowup();bindA();p2BindClear();}
 
 function say(msg,focusEl){/*kiemKhach2313: loi hien canh o sai*/if(qEl&&qEl!==focusEl){qEl.style.removeProperty("border");qEl.removeAttribute("aria-invalid");}if(focusEl===qEl){if(msg){qEl.style.border="3px solid #b3261e";qEl.setAttribute("aria-invalid","true");}else{qEl.style.removeProperty("border");qEl.removeAttribute("aria-invalid");}}/*kiemKhach1405: vien do dung o nhu Mai Hoa*/var qe=document.getElementById("qErr");if(qe)qe.textContent=(focusEl===qEl&&msg)?msg:"";if(note){note.textContent=(focusEl===qEl?"":msg);if(focusEl!==qEl&&msg){note.style.setProperty("color","#b3261e","important");note.style.fontWeight="700";}else{note.style.removeProperty("color");note.style.fontWeight="";}/*kiemKhach1108b: .note co color !important, inline thuong khong thang*/}/*kiemKhach1108: loi bao mau do ro, khong xanh xam nhu ghi chu*//*kiemKhach2313c*/if(focusEl)focusEl.focus();if(msg&&note)setTimeout(function(){note.scrollIntoView({behavior:"smooth",block:"center"});},60);}
@@ -376,13 +377,13 @@ async function ask(text,retried){if(!retried)askSig1721=sig1721();var mySig1721=
   var d=await r.json().catch(function(){return{};});clearTimeout(timer);/*kiemCheo1503*/
   if(!r.ok||!d.ok||typeof d.text!=="string"||!d.text.trim()||d.fallback)throw/*kiemKhach1549*/ new Error(d.error==="crisis"?"crisis":((d.error==="agent_busy"||d.error==="agent_unavailable"||d.fallback)?"busy":"agent")); /*kiemKhach0943d: fallback hoi nguoc la may chu ban, noi that khong do mang*//*kiemKhach0713: loi hoi nguoc du phong khong phai ket qua, bao loi that + Thu lai*/
   if(sig1721()!==mySig1721){show("<h2>老师已收到上一件事的解读</h2><p>老师看时你改了事实，所以老师不把旧解读放在新事实下面。请点重看新事，这部分免费。</p>");/*kiemKhach1721*/}else{thread=[{role:"user",text:text},{role:"model",text:d.text}];
-  show("<h2>老师为你看</h2>"+p2BasisHtml()+bangHtml(d.que)+p2ExplainHtml()+dhQueTien1418(qEl.value,renderA(d.text),"zh")+p2CheckHtml()+ /*lucHaoBangHien1947 bang an que giu hien nguyen, giai thich tuy chon sau bang*/
+  show("<h2>老师为你看</h2>"+p2BasisHtml()+bangHtml(d.que)+(window.dhKinhDichSvgHtml?dhKinhDichSvgHtml(castVals,"cn"):"")+p2ExplainHtml()+dhQueTien1418(qEl.value,renderA(d.text),"zh")+p2CheckHtml()+ /*lucHaoBangHien1947 bang an que giu hien nguyen, giai thich tuy chon sau bang*/
    "<p class=\"note\">读来参考，自己权衡。</p>"+followupHtml(""));
   bindFollowup();bindA();p2BindClear();p2Save();var _sh=document.getElementById("dhShare0758");if(_sh)_sh.hidden=false;var _np=document.getElementById("nap0758");if(_np)_np.hidden=false;} /*khachThuLuan0758*/
  }catch(e){
   if(sig1721()!==mySig1721){show("<h2>老师已收到上一件事的解读</h2><p>老师看时你改了事实，所以老师不把旧解读放在新事实下面。请点重看新事，这部分免费。</p>");/*kiemKhach1721*/}
   else if(!retried&&!(e&&e.message==="crisis")){clearTimeout(_prog);show("<h2>老师正在为你重试</h2><p>上一轮老师没收到，正在马上为你重看。请稍等，这部分免费。</p>");/*kiemKhach1815: tu thu lai phai bao ro*/await new Promise(function(res){setTimeout(res,1500);});return ask(text,true);}/*kiemKhach1108*/
-  var _bang1510="";try{_bang1510=bangClient();}catch(_e1510){}show("<h2>老师还没能看</h2>"+_bang1510+"<p>"+(e&&e.message==="busy"?"老师同时忙着看很多人。等几分钟再点重试，这部分免费。":"老师正忙着看很多人，还回答不了。")+" 你说的话还完整在上面的框里。你的六次掷还完整，不要重掷；点重试老师就解读这一卦。老师在这里，陪你继续解。</p>" /*luanDemBan1*/ /*kiemKhach0943*/+
+  var _bang1510="";try{_bang1510=bangClient();}catch(_e1510){}show("<h2>老师还没能看</h2>"+_bang1510+(window.dhKinhDichSvgHtml?dhKinhDichSvgHtml(castVals,"cn"):"")+"<p>"+(e&&e.message==="busy"?"老师同时忙着看很多人。等几分钟再点重试，这部分免费。":"老师正忙着看很多人，还回答不了。")+" 你说的话还完整在上面的框里。你的六次掷还完整，不要重掷；点重试老师就解读这一卦。老师在这里，陪你继续解。</p>" /*luanDemBan1*/ /*kiemKhach0943*/+
    "<button class=\"btn\" type=\"button\" id=\"queRetry\">重试</button>");
   var rb=document.getElementById("queRetry");
   if(rb)rb.addEventListener("click",function(){if(!busy)ask(lastText);});

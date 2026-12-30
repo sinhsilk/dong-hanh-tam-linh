@@ -567,6 +567,11 @@ let fuPendingRef=null;
       +'<span style="position:absolute;top:0;left:0;right:0;padding:7px 14px;background:rgba(43,33,24,.72);color:#f7e8c9;font-family:Georgia,serif;font-size:16px;font-weight:700;border-radius:10px 10px 0 0">Xăm số '+st.so+' · Hạng '+escX(st.hangTen)+' · '+escX(st.ten)+'</span>'
       +'<figcaption style="font-size:14.5px;line-height:1.5;color:#5c4a36;margin-top:6px;text-align:center">'+escX(cap)+'</figcaption></figure>';
   }
+  /*hinhThiDiem0908: the xam SVG thay tranh webp vuot tran (thi diem, do doi chung).
+     Duong lui: doi 2 cho goi xamArtThiDiem ve xamArt + bo script xam-card o index.html.
+     Module hong/khong tai duoc/du kien hong thi tu quay ve tranh cu, khong vo trang.*/
+  function xamArtThiDiem(st){ try{ if(window.DhXamCard){ var _c=DhXamCard.cardHtml(st,"vi"); if(_c)return _c; } }catch(e){} return xamArt(st); }
+  function xamCardBindThiDiem(st){ try{ if(window.DhXamCard)DhXamCard.bind(res,st,"vi"); }catch(e){} }
   function lockScroll(){ if(document.body.classList.contains("xamLock"))return;
     xamLockY=window.scrollY; document.body.classList.add("xamLock");
     document.body.style.top=(-xamLockY)+"px"; }
@@ -967,7 +972,7 @@ function abCore2112(t,thuan){
       :_ab2112?'<div class="xaSum"><h3>Thầy chốt cho con</h3>'+_ab2112.paras.map((x,_i95)=>'<p>'+escX(_i95===0?('Lá xăm số '+st.so+' ('+st.ten+'), hạng '+st.hangTen+(st.y?(', ý chung là: '+String(st.y).split(/(?<=[.!?…])\s+/)[0]):'')+' '+x):x)+'</p>').join("")+'</div>'/*doiD95: the chot neo dung la xam*/ /*doiA2112*/
       :((_dap1907||_lam1907)?'<div class="xaSum"><h3>Quẻ nhắc gì?</h3>'+(_dap1907?'<p>'+escX(_dap1907)+'</p>':"")+(_lam1907?'<p style="margin-top:8px"><b>Việc nên làm trước:</b> '+escX(_lam1907)+'</p>':"")+'</div>':"");
     res.hidden=false;
-    res.innerHTML=_top1907+'<div class="xamCard">'+xamArt(st)+'<span class="xamNo">Xăm số '+st.so+' · '+escX(st.ten)+'</span>' /*canCuQue0610*/
+    res.innerHTML=_top1907+'<div class="xamCard">'+xamArtThiDiem(st)+'<span class="xamNo">Xăm số '+st.so+' · '+escX(st.ten)+'</span>' /*canCuQue0610*/
       +'<span class="xamHang hang-'+st.hang+'">Hạng '+escX(st.hangTen)+'</span>'
       +'<div class="xamTho">'+st.tho.map(escX).join("<br>")+'</div>'
       +'<div class="xamTich"><b>Điển tích '+escX(st.ten)+'.</b> '+escX(st.tich)+'</div>'
@@ -979,7 +984,7 @@ function abCore2112(t,thuan){
       +'<div class="xamTich" style="margin-top:8px;text-align:center">Mỗi ngày thầy tặng một quẻ miễn phí, xin lại trong ngày vẫn là quẻ hôm nay. Muốn xin quẻ khác ngay, con dùng 10 điểm, quẻ mới ngẫu nhiên và khác quẻ này.</div>'
       +'<div class="xamTich" style="margin-top:8px;text-align:center">Con trả lời câu thầy hỏi ở cuối bài, hoặc bấm nút trên để hỏi sâu thêm về quẻ này nhé.</div>'
       +(window.dhShareBar?window.dhShareBar("Con vừa xin được xăm số "+st.so+" "+st.ten+" hạng "+st.hangTen+" ở Đồng Hành Tâm Linh. Mỗi ngày một quẻ xăm miễn phí, con xem thử nhé:"):'<div id="xamShareSlot" aria-live="polite" style="margin:12px 0 4px;background:#FFFBF3;border:1px solid #e8dcc4;border-radius:14px;padding:14px 12px;color:#173831;text-align:center;font-size:16px;line-height:1.55">Thầy đang mở phần chia sẻ, lưu PDF và xuất video cho con…</div>'); /*chiaSePdfVideo2034: share.js tai muon khong duoc lam mat khoi*/
-    xamLuanABind();
+    xamLuanABind(); xamCardBindThiDiem(st); /*hinhThiDiem0908*/
     const _rb1907=$("xamRetryBtn");
     if(_rb1907)_rb1907.onclick=async()=>{ _rb1907.disabled=true; _rb1907.textContent="Thầy đang nối lại cho con…";
       const _m1907=$("xamRetryMsg");
@@ -1045,10 +1050,11 @@ function abCore2112(t,thuan){
   }
   function showStickCard(st){
     res.hidden=false;
-    res.innerHTML='<div class="xamCard">'+xamArt(st)+'<span class="xamNo">Xăm số '+st.so+' · '+escX(st.ten)+'</span>' /*canCuQue0610*/
+    res.innerHTML='<div class="xamCard">'+xamArtThiDiem(st)+'<span class="xamNo">Xăm số '+st.so+' · '+escX(st.ten)+'</span>' /*canCuQue0610*/
       +'<span class="xamHang hang-'+st.hang+'">Hạng '+escX(st.hangTen)+'</span>'
       +'<div class="xamTho">'+st.tho.map(escX).join("<br>")+'</div>'
       +'<div class="xamTich"><b>Điển tích '+escX(st.ten)+'.</b> '+escX(st.tich)+'</div></div>';
+    xamCardBindThiDiem(st); /*hinhThiDiem0908*/
   }
   function openReading(d){ if(!xamDataOk2043(d)){xamRetryDraw2043();return;} /*xamThieuQueNhaO2043*/ /* xamNoKeo1740: thay lenh 19/12 17:40 bo gieo keo cho gon buoc - rut que xong mo luan ngay duoi the, khong nut xac nhan nua. */
     if(d.reading){ show(d,!!d.already); return; }
