@@ -121,7 +121,7 @@ section.card:has(>[data-dh-share]){background:transparent!important;border:0!imp
 <a class="skip" href="#noi-dung">Skip to main content</a>
 <main id="noi-dung" tabindex="-1"><div class="palmWrap">
 <h1>A look at your palm</h1><!--khachThuLuan2038: nut nap trong luong--><a class="dh-nap-trong" href="/en/diem#nap-diem">Top up</a>
-<p>Send a photo of your palm and the teacher will note the lines visible in the photo, explain the traditional reading, and suggest one step for the matter you describe. The first reading is free. Follow-up questions are 10 points each, and a new account receives 30 welcome points.</p>
+<p>Send a photo of your palm and the teacher will note the lines visible in the photo, explain the traditional reading, and suggest one step for the matter you describe. The first reading is free. Follow-up questions are 10 points = 10,000 VND each, and a new account receives 30 welcome points.</p>
 <button type="button" id="sampleBtn" aria-expanded="false" aria-controls="samplePanel" onclick="var p=document.getElementById('samplePanel');var o=p.hidden;p.hidden=!o;this.setAttribute('aria-expanded',String(o));this.textContent=o?'Hide the sample report · No points charged':'See a sample report · No points charged'" style="display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;margin:14px 0;padding:12px 16px;border-radius:12px;border:2px solid #c9a45c;background:#fff7e0;color:#2b2118;font:inherit;font-size:18px;font-weight:800;cursor:pointer">See a sample report · No points charged</button>
 <section id="samplePanel" hidden aria-label="Short sample report" style="background:#fffdf6;border:1.5px solid #cbbd8f;border-radius:14px;padding:16px 18px;margin:0 0 18px;color:#2b2118;line-height:1.65;font-size:17px;text-align:left"><h2 style="margin:0 0 8px;font-size:22px">Short sample report — Looking at your palm</h2><p><i>This sample shows how the teacher writes; it is not your result. Viewing the sample charges no points. Your real reading is based on your own photo and details and is longer and more detailed than this sample.</i></p><p><b>What can be seen in the sample photo:</b> the head line is clear and long, and the heart line curves gently. The teacher only describes what is visible and does not infer personality or money from palm lines.</p><p><b>The traditional reading:</b> the old custom treats these marks as a prompt for reflection — working steadily step by step, and saying clearly what you need to those close to you — not as a conclusion about a person or about money to come.</p><p><b>One thing you can do:</b> write down what you spend on family for one month, and you will see where to hold back, based on your own real figures.</p><p>This sample is not taken from your photo; your own reading follows the photo and the hand you send.</p></section>
 <div class="palmCard">
@@ -130,7 +130,7 @@ section.card:has(>[data-dh-share]){background:transparent!important;border:0!imp
 <p>If you can photograph <b>both palms in one photo</b> it is fuller still: the main hand is your root, the other is the present you are building. One hand alone can still be read in full.</p>
 <p>For a clear photo: open the palm flat, photograph straight down from above, with enough light, showing all the lines in the palm and the fingers, with no glare and no blur.</p>
 <div id="p2PhotoPrivacy" style="border:1.5px solid #cbbd8f;border-radius:12px;padding:12px 14px;margin:12px 0;background:#fffdf6;line-height:1.6">
-<p style="margin:0"><b>Before you choose a photo:</b> Your photo is only used for the reading and is not kept on the system. When you tap to view, the photo and the matter you describe with it are sent to an artificial intelligence platform to prepare the reading. Send only a photo of your own hand, never someone else’s and never a child’s. If the photo is blurred or too dark, the teacher will simply say it cannot be read and will not guess at the blurred parts. The lines in a palm do not say how long you will live or what illness you may have. If you would rather not send a photo, <a href="/en/hoi-thay">tell the teacher about the matter worrying you · First question free, follow-ups 10 points</a><!--kiemKhach1233-->, with no photo needed.</p>
+<p style="margin:0"><b>Before you choose a photo:</b> Your photo is only used for the reading and is not kept on the system. When you tap to view, the photo and the matter you describe with it are sent to an artificial intelligence platform to prepare the reading. Send only a photo of your own hand, never someone else’s and never a child’s. If the photo is blurred or too dark, the teacher will simply say it cannot be read and will not guess at the blurred parts. The lines in a palm do not say how long you will live or what illness you may have. If you would rather not send a photo, <a href="/en/hoi-thay">tell the teacher about the matter worrying you · First question free, follow-ups 10 points = 10,000 VND</a><!--kiemKhach1233-->, with no photo needed.</p>
 </div>
 <button type="button" id="palmPick" class="palmBtn palmBtn2">Choose a photo of your palm</button><!--chiTayBanPhim1636-->
 <input id="palmFile" type="file" accept="image/*" style="display:none!important" aria-hidden="true" tabindex="-1"><!--kiemKhach2328-->
@@ -261,16 +261,16 @@ function renderReading(){
   +'<div class="palmCard"><p style="font-size:18px;line-height:1.75;color:#2b2118">'+esc(reading.closing)+'</p>'
   +'<p style="font-size:18px;line-height:1.75;color:#2b2118"><b>The teacher asks you:</b> '+esc(reading.question)+'</p></div>'
   +'<div class="palmCard" id="palmFu"><h2>Would you like to ask the teacher more?</h2>'
-  +(!token()?'<div class="palmLogin"><p><b>Log in to ask more</b></p><p>Log in or register as new and receive 30 welcome points. Each follow-up question is 10 points.</p><a href="/en/tai-khoan">Log in</a><a class="alt" href="/en/tai-khoan?dang=ky">Register as new · 30 welcome points</a></div>':'')
-  +'<p class="palmNote">Tap a suggested question and the teacher will put it in the box for you. You can edit it, then tap the follow-up button below. Each question sent charges 10 points.</p>'/*kiemKhach1634: gia tren hang chip*/
+  +(!token()?'<div class="palmLogin"><p><b>Log in to ask more</b></p><p>Log in or register as new and receive 30 welcome points. Each follow-up question is 10 points = 10,000 VND.</p><a href="/en/tai-khoan">Log in</a><a class="alt" href="/en/tai-khoan?dang=ky">Register as new · 30 welcome points</a></div>':'')
+  +'<p class="palmNote">Tap a suggested question and the teacher will put it in the box for you. You can edit it, then tap the follow-up button below. Each question sent charges 10 points = 10,000 VND.</p>'/*kiemKhach1634: gia tren hang chip*/
   +'<button class="palmSug" type="button">About the matter worrying me most, what does my palm say?</button>'
   +'<button class="palmSug" type="button">What should I focus on most this year?</button>'
   +'<button class="palmSug" type="button">What on my hand does the teacher think I should notice most?</button>'
   +'<label for="palmAsk" style="font-weight:700">Or ask the teacher yourself</label>'
   +'<textarea id="palmAsk" maxlength="600" placeholder="Write your question here" autocomplete="off" data-kk0143="1" enterkeyhint="enter" data-kk0343="1"></textarea>'
   +'<div id="palmFuBox"></div>'
-  +'<button class="palmBtn" id="palmAskBtn" type="button" style="margin-top:12px">Ask the teacher more · 10 points</button>'
-  +'<p class="palmNote">The first reading is free. Each follow-up question charges 10 points, and a new account receives 30 welcome points.</p></div>';
+  +'<button class="palmBtn" id="palmAskBtn" type="button" style="margin-top:12px">Ask the teacher more · 10 points = 10,000 VND</button>'
+  +'<p class="palmNote">The first reading is free. Each follow-up question charges 10 points = 10,000 VND, and a new account receives 30 welcome points.</p></div>';
  result.scrollIntoView({behavior:"smooth",block:"start"});
  if(!progBound1538){progBound1538=true;/*kiemKhach1538: mot listener cuon duy nhat*/window.addEventListener("scroll",function(){
   var bar=document.getElementById("palmProgBar"),h=document.documentElement,max=h.scrollHeight-h.clientHeight;
@@ -302,7 +302,7 @@ function loginBox(q){
  var old=document.querySelector("#palmFu .palmLogin");
  if(old){old.scrollIntoView({behavior:"smooth",block:"center"});old.style.outline="3px solid #A33E22";setTimeout(function(){old.style.outline="";},2500);return;}
  box.innerHTML='<div class="palmLogin"><p><b>Log in to ask more</b></p>'
-  +'<p>Please log in and then ask the teacher again. New members receive 30 welcome points; each follow-up question is 10 points. '+(function(){try{return localStorage.getItem("dhtl_guest_nosave")==="1"?"You turned on Do not save, so the teacher has not kept this question; after signing in, please write it again.":"Your question is kept here exactly as you wrote it.";}catch(e){return "Your question is kept here exactly as you wrote it.";}})()+'</p>'/*riengTu1141*/
+  +'<p>Please log in and then ask the teacher again. New members receive 30 welcome points; each follow-up question is 10 points = 10,000 VND. '+(function(){try{return localStorage.getItem("dhtl_guest_nosave")==="1"?"You turned on Do not save, so the teacher has not kept this question; after signing in, please write it again.":"Your question is kept here exactly as you wrote it.";}catch(e){return "Your question is kept here exactly as you wrote it.";}})()+'</p>'/*riengTu1141*/
   +'<a href="/en/tai-khoan">Log in</a>'
   +'<a class="alt" href="/en/tai-khoan?dang=ky">Register as new · 30 welcome points</a></div>';
  box.scrollIntoView({behavior:"smooth",block:"center"});
@@ -328,7 +328,7 @@ function askFlow(){
   if(bal<10){box.innerHTML='<div class="palmLogin"><p>You have '+bal+' points, not yet enough for a 10-point follow-up question. Go to Points to collect free points every day. Your question is kept as it is.</p><a href="/en/diem">Get free points</a></div>';
    box.scrollIntoView({behavior:"smooth",block:"center"});return}
   box.innerHTML='<div class="palmLogin"><p><b>'+esc(q)+'</b></p>'
-   +'<p>This question charges 10 points. You have '+bal+' points; after sending you will have '+(bal-10)+' points.</p>'
+   +'<p>This question charges 10 points = 10,000 VND. You have '+bal+' points; after sending you will have '+(bal-10)+' points.</p>'
    +'<button class="palmBtn" id="palmSend" type="button">Send my question</button>'
    +'<button class="palmBtn palmBtn2" id="palmEdit" type="button" style="margin-top:10px">Edit my question</button>'
    +'<p class="palmNote">No points are charged until you tap Send.</p></div>';

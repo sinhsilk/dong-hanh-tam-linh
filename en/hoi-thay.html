@@ -201,7 +201,7 @@ body.kb .composer{bottom:0!important}
     <textarea id="input" rows="2" maxlength="2000" enterkeyhint="send" placeholder="For example: Will I find a job next month?" aria-label="Tell the teacher" autocomplete="off" data-kk0143="1"></textarea>
     <button class="big" id="send" type="submit" aria-label="Send, first turn free" style="font-size:17px;font-weight:800;width:auto;min-width:72px;border-radius:999px;padding:0 18px">Send question</button>
   </form>
-  <p id="giaHoi0536" style="margin:8px 2px 4px;font-size:16px;font-weight:700;color:#173831">First question free · Follow-ups 10 points each</p><p class="dhPriv0551">What you share stays private; delete it anytime in Account.</p>
+  <p id="giaHoi0536" style="margin:8px 2px 4px;font-size:16px;font-weight:700;color:#173831">First question free · Follow-ups 10 points = 10,000 VND each</p><p class="dhPriv0551">What you share stays private; delete it anytime in Account.</p>
   <div class="chips" id="chips"><span class="chipsNote">Examples:</span><button type="button">Will I find a job next month?</button><button type="button">Should my partner and I stay together?</button><button type="button">How can I make peace with my mother?</button></div><!--kiemKhach1655: tieu de hien ro dau trang, khong an offscreen-->
   <!--boLiveHoiThay1955: thay lenh 19:55 22/12/2026 bo live noi chuyen, web chi nhan tin chu; live de khi len app-->
 
@@ -514,7 +514,7 @@ if(__dhForm0018)__dhForm0018.addEventListener("submit",function(e){e.preventDefa
   <button id="replayBtn" type="button" style="display:none">🔊 Hear the teacher</button><!--kiemKhach1738: nut nghe lai nam ngoai khoi noi da an-->
   <div data-dh-share="Calm Heart Guidance — one free fortune stick every day:" style="max-width:640px;margin:18px auto;padding:0 16px;display:none" hidden data-khachThuLuan2318="1"></div><!--khachThuLuan1458: share + top-up right after the result, not inside the folded section-->
   <p style="margin:10px auto;max-width:640px;padding:0 16px;box-sizing:border-box"><!--khachThuLuan1638--><a class="dh-nap-cuoi" href="/en/diem#nap-diem" style="display:inline-flex;align-items:center;min-height:48px;color:#A33E22;font-weight:700">Top up</a></p>
-  <script>/*giaHoiThay1846: nut Gui ghi gia dung luot - luot dau mien phi, sau khi co cau hoi+loi dap that trong history moi ghi hoi them 10 diem; loi chao/cho/loi khong kich hoat*/(function(){var log=document.getElementById("log"),send=document.getElementById("send");if(!log||!send)return;/*khachThuLuan2318: vao viec moi chu-de= thi luot dau mien phi du history cu, khong bi coi hoi them 10 diem; chia se/PDF/video an toi khi luan luot nay that hien*/try{window.__dhViecMoi2318=!!new URLSearchParams(location.search).get("chu-de");}catch(e){window.__dhViecMoi2318=false;}window.__dhDaTraLoi2318=false;var sh2318=document.querySelector("[data-dh-share]");if(sh2318){sh2318.hidden=true;sh2318.style.display="none";}window.__dhHienChiaSe2318=function(){window.__dhDaTraLoi2318=true;var s=document.querySelector("[data-dh-share]");if(s){s.hidden=false;s.style.display="";s.dataset.dh2318="1";}upd();};function upd(){var paid=false;try{paid=typeof history!=="undefined"&&history.some(function(h){return h.role==="user"})&&history.some(function(h){return h.role==="model"})&&!(window.__dhViecMoi2318&&!window.__dhDaTraLoi2318);}catch(e){}send.textContent=paid?"Follow up · 10 points":"Send question";send.setAttribute("aria-label",paid?"Send follow-up, 10 points per turn":"Send, first turn free");}new MutationObserver(upd).observe(log,{childList:true});upd();})();</script><details class="gonPhu" id="viecKhac"><summary>More: sign in, your day today, privacy</summary>
+  <script>/*giaHoiThay1846: nut Gui ghi gia dung luot - luot dau mien phi, sau khi co cau hoi+loi dap that trong history moi ghi hoi them 10 diem; loi chao/cho/loi khong kich hoat*/(function(){var log=document.getElementById("log"),send=document.getElementById("send");if(!log||!send)return;/*khachThuLuan2318: vao viec moi chu-de= thi luot dau mien phi du history cu, khong bi coi hoi them 10 diem; chia se/PDF/video an toi khi luan luot nay that hien*/try{window.__dhViecMoi2318=!!new URLSearchParams(location.search).get("chu-de");}catch(e){window.__dhViecMoi2318=false;}window.__dhDaTraLoi2318=false;var sh2318=document.querySelector("[data-dh-share]");if(sh2318){sh2318.hidden=true;sh2318.style.display="none";}window.__dhHienChiaSe2318=function(){window.__dhDaTraLoi2318=true;var s=document.querySelector("[data-dh-share]");if(s){s.hidden=false;s.style.display="";s.dataset.dh2318="1";}upd();};function upd(){var paid=false;try{paid=typeof history!=="undefined"&&history.some(function(h){return h.role==="user"})&&history.some(function(h){return h.role==="model"})&&!(window.__dhViecMoi2318&&!window.__dhDaTraLoi2318);}catch(e){}send.textContent=paid?"Follow up · 10 points = 10,000 VND":"Send question";send.setAttribute("aria-label",paid?"Send follow-up, 10 points = 10,000 VND per turn":"Send, first turn free");}new MutationObserver(upd).observe(log,{childList:true});upd();})();</script><details class="gonPhu" id="viecKhac"><summary>More: sign in, your day today, privacy</summary>
   <div id="subLinks" class="quickRow">
     <button id="authBtn" type="button">Sign in so the teacher remembers you</button>
     <button id="todayBtn" type="button" aria-expanded="false" aria-controls="todayBox">Your day today</button>
@@ -977,7 +977,7 @@ async function ask(text,isRetry,voice,autoRetried,fu){
       try{const _q1122=(fu.card&&fu.card.querySelector(".fuText")?fu.card.querySelector(".fuText").value.trim():"")||text||"";if(_q1122){if(localStorage.getItem("dhtl_guest_nosave")==="1"){localStorage.removeItem("dhtl_fu_pending");}else localStorage.setItem("dhtl_fu_pending",JSON.stringify({q:_q1122,queNums:null,page:"hoi-thay",lang:DH_LANG1141,ctx:"fu:",thread:dhThread1141(),ts:Date.now()})/*riengTu1141*/);}}catch(e){}/*seoChuyenDoi1122: giu cau hoi them truoc khi sang Diem/Dang nhap, Khong luu thi khong giu*/
       const m=addMsg("model","");
       m.innerHTML=d.error==="insufficient"
-        ?"You have "+(typeof d.balance==="number"?d.balance:0)+" points, not yet the 10 points for this follow-up. Your question is still in the box below. Open Points to top up or receive free points, then come back and ask again. <a href=\"/en/diem#nap-diem\">Top up / get free points</a>"
+        ?"You have "+(typeof d.balance==="number"?d.balance:0)+" points, not yet the 10 points = 10,000 VND for this follow-up. Your question is still in the box below. Open Points to top up or receive free points, then come back and ask again. <a href=\"/en/diem#nap-diem\">Top up / get free points</a>"
         :"Please sign in; a new account receives 30 points for follow-ups, enough for 3 turns. <a href=\"/en/tai-khoan\">Sign in / Register</a>";
       if(typeof d.balance==="number"){try{const a=JSON.parse(localStorage.getItem("dhtl_account")||"null")||{};a.points=d.balance;localStorage.setItem("dhtl_account",JSON.stringify(a));}catch(e){}}
       m.style.scrollMarginTop="16px";requestAnimationFrame(()=>m.scrollIntoView({behavior:"smooth",block:"start"}));/*kiemKhach1238*/
@@ -1065,7 +1065,7 @@ let fuPendingRef=null;
       +'<div class="xamTho">'+st.tho.map(escX).join("<br>")+'</div>'
       +'<div class="xamTich"><b>The story of '+escX(st.ten)+'.</b> '+escX(st.tich)+'</div></div>'
       +'<div class="xamRead">'+escX(d.reading)+'</div>'
-      +'<button type="button" id="xamFuBtn">Ask the teacher more about this stick · 10 points</button>';
+      +'<button type="button" id="xamFuBtn">Ask the teacher more about this stick · 10 points = 10,000 VND</button>';
     msg.textContent=already
       ? "This is your fortune stick for today. Come back tomorrow and the teacher will give you a new one."
       : "Here is your fortune stick for today. Come back tomorrow and the teacher will give you a new one.";
@@ -1143,7 +1143,7 @@ function addFollowupCard(queNums,prevFu){
    +'<a class="fuLoginBtn" href="/en/tai-khoan?ve=hoi-thay&dang=nhap" style="flex:1 1 140px;display:flex;align-items:center;justify-content:center;min-height:60px;padding:12px 10px;background:#8c2f22;color:#fff;font-size:19px;font-weight:900;border-radius:12px;text-decoration:none;border:2px solid #ffd98a">Sign in</a>'
    +'<a class="fuLoginBtn" href="/en/tai-khoan?ve=hoi-thay&dang=ky" style="flex:1 1 160px;display:flex;align-items:center;justify-content:center;min-height:60px;padding:12px 10px;background:#d9a94f;color:#2b1608;font-size:19px;font-weight:900;border-radius:12px;text-decoration:none;border:2px solid #ffe9b0">Register · 30 points free</a>'
    +'</div></div>':"")
-   +'<div style="font-size:15px;margin-bottom:10px">Each follow-up costs <b>10 points</b>. A new account receives 30 points, enough for 3 turns.'
+   +'<div style="font-size:15px;margin-bottom:10px">Each follow-up costs <b>10 points = 10,000 VND</b>. A new account receives 30 points, enough for 3 turns.'
    +(prevFu&&prevFu.charged?" 10 points have been charged.":"")
    +(bal!==null?" You have <b>"+bal+" points</b>.":"")+'</div>'
    +sugg.map(q=>'<button type="button" class="fuSugg" style="display:block;width:100%;text-align:left;background:#fffdf6;border:1px solid #cbbd8f;border-radius:10px;padding:12px 14px;font:inherit;font-size:16px;min-height:52px;margin-bottom:8px;cursor:pointer">'+q+'</button>').join("")
@@ -1156,7 +1156,7 @@ function addFollowupCard(queNums,prevFu){
    +'<button type="button" class="fuConfirmSend" style="display:block;width:100%;min-height:56px;font:inherit;font-size:18px;font-weight:800;background:#8c2f22;color:#fff;border:0;border-radius:10px;cursor:pointer;margin-bottom:8px">Send to the teacher</button>'
    +'<button type="button" class="fuConfirmEdit" style="display:block;width:100%;min-height:56px;font:inherit;font-size:17px;font-weight:700;background:#fff;color:#8c2f22;border:1.5px solid #8c2f22;border-radius:10px;cursor:pointer">Edit the question</button>'
    +'</div>'
-   +'<button type="button" class="fuBtn" style="display:block;width:100%;min-height:60px;font:inherit;font-size:19px;font-weight:800;background:#8c2f22;color:#fff;border:0;border-radius:10px;cursor:pointer">Ask the teacher more · 10 points</button>';
+   +'<button type="button" class="fuBtn" style="display:block;width:100%;min-height:60px;font:inherit;font-size:19px;font-weight:800;background:#8c2f22;color:#fff;border:0;border-radius:10px;cursor:pointer">Ask the teacher more · 10 points = 10,000 VND</button>';
   const savePending=q=>{try{if(localStorage.getItem("dhtl_guest_nosave")==="1"){localStorage.removeItem("dhtl_fu_pending");}/*seoChuyenDoi1122: Khong luu thi khong giu cau*/else localStorage.setItem("dhtl_fu_pending",JSON.stringify({q:q||"",queNums:queNums||null,page:"hoi-thay",lang:DH_LANG1141,ctx:"fu:"+dhQueKey1141(queNums),thread:dhThread1141(),ts:Date.now()})/*riengTu1141*/);}catch(e){}};
   card.querySelectorAll(".fuLoginBtn").forEach(a=>a.addEventListener("click",()=>savePending(card.querySelector(".fuText").value.trim())));
   if(!needLogin){try{if(guestNoSave())localStorage.removeItem("dhtl_fu_pending");else{const pd=JSON.parse(localStorage.getItem("dhtl_fu_pending")||"null");if(pd&&pd.q&&pd.lang===DH_LANG1141&&String(pd.page||"").indexOf("hoi-thay")>=0&&pd.ctx==="fu:"+dhQueKey1141(queNums)&&pd.thread&&pd.thread===dhThread1141()&&pd.ts&&Date.now()-pd.ts<86400000){card.querySelector(".fuText").value=pd.q;localStorage.removeItem("dhtl_fu_pending");/*riengTu1141: dung que/mach moi mo, mo xong xoa*/
@@ -1211,11 +1211,11 @@ function addFollowupCard(queNums,prevFu){
       fuMsgEl.textContent="Your points could not be checked just now, so your question has not been sent and no points have been charged. Please press Ask the teacher more again.";
       fuMsgEl.scrollIntoView({behavior:"smooth",block:"center"});return;}
     if(balNow<10){savePending(q);/*seoChuyenDoi1122*/
-      fuMsgEl.innerHTML="You have "+balNow+" points, not yet the 10 points for this follow-up. Your question is still in the box below so you can come back and ask again. Open Points to top up or receive free points, then come back and ask again. <a href=\"/en/diem#nap-diem\">Top up / get free points</a>";
+      fuMsgEl.innerHTML="You have "+balNow+" points, not yet the 10 points = 10,000 VND for this follow-up. Your question is still in the box below so you can come back and ask again. Open Points to top up or receive free points, then come back and ask again. <a href=\"/en/diem#nap-diem\">Top up / get free points</a>";
       fuMsgEl.scrollIntoView({behavior:"smooth",block:"center"});return;}
     confirmQ=q;confirmTk=sendTk2008;/*kiemKhach2008*/
     card.querySelector(".fuConfirmQ").textContent=q;
-    card.querySelector(".fuConfirmCost").innerHTML="This turn costs <b>10 points</b>. You have <b>"+balNow+" points</b>; after sending you will have <b>"+(balNow-10)+" points</b>.";
+    card.querySelector(".fuConfirmCost").innerHTML="This turn costs <b>10 points = 10,000 VND</b>. You have <b>"+balNow+" points</b>; after sending you will have <b>"+(balNow-10)+" points</b>.";
     fuMsgEl.textContent="";
     fuBtn.style.display="none";
     card.querySelectorAll(".fuSugg").forEach(b=>b.style.display="none");
@@ -1250,7 +1250,7 @@ function addFollowupCard(queNums,prevFu){
   fuBtn.onclick=()=>send(fuText.value);
   card.querySelectorAll(".fuSugg").forEach(b=>b.onclick=()=>{/*kiemKhach1458: chip chi ghi nhap, giu nhap dang go, chua gui chua tru diem*/
     if(fuText.value.trim()&&fuText.value.trim()!==b.textContent.trim()){fuMsgEl.style.color="#A33E22";fuMsgEl.textContent="You are part-way through writing in the follow-up box, so your words are kept and the suggestion has not overwritten them. Send what you are writing, or clear it and choose a suggestion again.";}
-    else{fuText.value=b.textContent.trim();fuText.dispatchEvent(new Event("input",{bubbles:true}));fuMsgEl.style.color="#173831";fuMsgEl.textContent="This suggestion is now in the follow-up box. Read it over, edit if you wish, then press Ask the teacher more · 10 points.";}
+    else{fuText.value=b.textContent.trim();fuText.dispatchEvent(new Event("input",{bubbles:true}));fuMsgEl.style.color="#173831";fuMsgEl.textContent="This suggestion is now in the follow-up box. Read it over, edit if you wish, then press Ask the teacher more · 10 points = 10,000 VND.";}
     fuText.focus();fuText.scrollIntoView({behavior:"smooth",block:"center"});});
   log.scrollTop=log.scrollHeight;
   return card;
