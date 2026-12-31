@@ -202,7 +202,7 @@ body.kb .composer{bottom:0!important}
     <textarea id="input" rows="2" maxlength="2000" enterkeyhint="send" placeholder="Ví dụ: Tháng tới con có xin được việc không?" aria-label="Kể cho thầy nghe" autocomplete="off" data-kk0143="1"></textarea>
     <button class="big" id="send" type="submit" aria-label="Gửi, lượt đầu miễn phí" style="font-size:17px;font-weight:800;width:auto;min-width:72px;border-radius:999px;padding:0 18px">Gửi câu hỏi</button>
   </form>
-  <p id="giaHoi0536" style="margin:8px 2px 4px;font-size:16px;font-weight:700;color:#173831">Lượt đầu miễn phí · Hỏi tiếp 10 điểm/lượt</p><p class="dhPriv0551">Chuyện con kể được giữ riêng, xoá được trong Tài khoản.</p>
+  <p id="giaHoi0536" style="margin:8px 2px 4px;font-size:16px;font-weight:700;color:#173831">Lượt đầu miễn phí · Hỏi tiếp 10 điểm = 10.000đ/lượt</p><p class="dhPriv0551">Chuyện con kể được giữ riêng, xoá được trong Tài khoản.</p><p style="margin:6px 2px 0;font-size:15px"><a href="mailto:hotro@lll.vn" style="display:inline-flex;align-items:center;min-height:48px;color:#A33E22;font-weight:700">Cần hỗ trợ: hotro@lll.vn</a></p><!--hotro3112-->
   <div class="chips" id="chips"><span class="chipsNote">Câu mẫu:</span><button type="button">Tháng tới con có xin được việc không?</button><button type="button">Con và người ấy có nên tiếp tục không?</button><button type="button">Con nên làm hòa với mẹ thế nào?</button></div><!--kiemKhach1655: tieu de hien ro dau trang, khong an offscreen-->
   <!--boLiveHoiThay1955: thay lenh 19:55 22/12/2026 bo live noi chuyen, web chi nhan tin chu; live de khi len app-->
 
@@ -514,7 +514,7 @@ if(__dhForm0018)__dhForm0018.addEventListener("submit",function(e){e.preventDefa
   <p class="note" id="voiceNote"></p>
   <button id="replayBtn" type="button" style="display:none">🔊 Nghe thầy nói</button><!--kiemKhach1738: nut nghe lai nam ngoai khoi noi da an-->
   <!--khachThuLuan0738share: chia se + PDF/video ngay sau ket qua, khong nam trong muc gap Viec khac--><div data-dh-share="Đồng Hành Tâm Linh — mỗi ngày một quẻ xăm miễn phí, con xem thử nhé:" style="max-width:640px;margin:18px auto;padding:0 16px;display:none" hidden data-khachThuLuan2318="1"></div>
-  <p style="margin:10px auto;max-width:640px;padding:0 16px;box-sizing:border-box"><!--khachThuLuan1638--><a class="dh-nap-cuoi" href="diem#nap-diem" style="display:inline-flex;align-items:center;min-height:48px;color:#A33E22;font-weight:700">Nạp điểm</a></p><!--khachThuLuan1458--><script>/*giaHoiThay1846: nut Gui ghi gia dung luot - luot dau mien phi, sau khi co cau hoi+loi dap that trong history moi ghi hoi them 10 diem; loi chao/cho/loi khong kich hoat*/(function(){var log=document.getElementById("log"),send=document.getElementById("send");if(!log||!send)return;/*khachThuLuan2318: vao viec moi chu-de= thi luot dau mien phi du history cu, khong bi coi hoi them 10 diem; chia se/PDF/video an toi khi luan luot nay that hien*/try{window.__dhViecMoi2318=!!new URLSearchParams(location.search).get("chu-de");}catch(e){window.__dhViecMoi2318=false;}window.__dhDaTraLoi2318=false;var sh2318=document.querySelector("[data-dh-share]");if(sh2318){sh2318.hidden=true;sh2318.style.display="none";}window.__dhHienChiaSe2318=function(){window.__dhDaTraLoi2318=true;var s=document.querySelector("[data-dh-share]");if(s){s.hidden=false;s.style.display="";s.dataset.dh2318="1";}upd();};function upd(){var paid=false;try{paid=typeof history!=="undefined"&&history.some(function(h){return h.role==="user"})&&history.some(function(h){return h.role==="model"})&&!(window.__dhViecMoi2318&&!window.__dhDaTraLoi2318);}catch(e){}send.textContent=paid?"Hỏi tiếp · 10 điểm":"Gửi câu hỏi";send.setAttribute("aria-label",paid?"Gửi hỏi thêm, 10 điểm một lượt":"Gửi, lượt đầu miễn phí");}new MutationObserver(upd).observe(log,{childList:true});upd();})();</script>
+  <p style="margin:10px auto;max-width:640px;padding:0 16px;box-sizing:border-box"><!--khachThuLuan1638--><a class="dh-nap-cuoi" href="diem#nap-diem" style="display:inline-flex;align-items:center;min-height:48px;color:#A33E22;font-weight:700">Nạp điểm</a></p><!--khachThuLuan1458--><script>/*giaHoiThay1846: nut Gui ghi gia dung luot - luot dau mien phi, sau khi co cau hoi+loi dap that trong history moi ghi hoi them 10 diem; loi chao/cho/loi khong kich hoat*/(function(){var log=document.getElementById("log"),send=document.getElementById("send");if(!log||!send)return;/*khachThuLuan2318: vao viec moi chu-de= thi luot dau mien phi du history cu, khong bi coi hoi them 10 diem; chia se/PDF/video an toi khi luan luot nay that hien*/try{window.__dhViecMoi2318=!!new URLSearchParams(location.search).get("chu-de");}catch(e){window.__dhViecMoi2318=false;}window.__dhDaTraLoi2318=false;var sh2318=document.querySelector("[data-dh-share]");if(sh2318){sh2318.hidden=true;sh2318.style.display="none";}window.__dhHienChiaSe2318=function(){window.__dhDaTraLoi2318=true;var s=document.querySelector("[data-dh-share]");if(s){s.hidden=false;s.style.display="";s.dataset.dh2318="1";}upd();};function upd(){var paid=false;try{paid=typeof history!=="undefined"&&history.some(function(h){return h.role==="user"})&&history.some(function(h){return h.role==="model"})&&!(window.__dhViecMoi2318&&!window.__dhDaTraLoi2318);}catch(e){}send.textContent=paid?"Hỏi tiếp · 10 điểm = 10.000đ":"Gửi câu hỏi";send.setAttribute("aria-label",paid?"Gửi hỏi thêm, 10 điểm = 10.000đ một lượt":"Gửi, lượt đầu miễn phí");}new MutationObserver(upd).observe(log,{childList:true});upd();})();</script>
   <details class="gonPhu" id="viecKhac"><summary>Việc khác: đăng nhập, hôm nay của con, riêng tư</summary>
   <div id="subLinks" class="quickRow">
     <button id="authBtn" type="button">Đăng nhập để thầy nhớ con</button>
@@ -2106,7 +2106,7 @@ let fuPendingRef=null;
       +'<div class="xamTho">'+st.tho.map(escX).join("<br>")+'</div>'
       +'<div class="xamTich"><b>Điển tích '+escX(st.ten)+'.</b> '+escX(st.tich)+'</div></div>'
       +'<div class="xamRead">'+escX(d.reading)+'</div>'
-      +'<button type="button" id="xamFuBtn">Hỏi thầy thêm về quẻ này · 10 điểm</button>';
+      +'<button type="button" id="xamFuBtn">Hỏi thầy thêm về quẻ này · 10 điểm = 10.000đ</button>';
     msg.textContent=already
       ? "Đây là quẻ xăm hôm nay của con. Mai con quay lại, thầy tặng con quẻ mới nhé."
       : "Quẻ xăm hôm nay của con đây. Mai con quay lại, thầy tặng con quẻ mới nhé.";
@@ -2184,7 +2184,7 @@ function addFollowupCard(queNums,prevFu){
    +'<a class="fuLoginBtn" href="tai-khoan?ve=hoi-thay&dang=nhap" style="flex:1 1 140px;display:flex;align-items:center;justify-content:center;min-height:60px;padding:12px 10px;background:#8c2f22;color:#fff;font-size:19px;font-weight:900;border-radius:12px;text-decoration:none;border:2px solid #ffd98a">Đăng nhập</a>'
    +'<a class="fuLoginBtn" href="tai-khoan?ve=hoi-thay&dang=ky" style="flex:1 1 160px;display:flex;align-items:center;justify-content:center;min-height:60px;padding:12px 10px;background:#d9a94f;color:#2b1608;font-size:19px;font-weight:900;border-radius:12px;text-decoration:none;border:2px solid #ffe9b0">Đăng ký mới · tặng 30 điểm</a>'
    +'</div></div>':"")
-   +'<div style="font-size:15px;margin-bottom:10px">Mỗi lượt hỏi thêm trừ <b>10 điểm</b>. Khách mới được tặng 30 điểm, hỏi được 3 lượt.'
+   +'<div style="font-size:15px;margin-bottom:10px">Mỗi lượt hỏi thêm trừ <b>10 điểm = 10.000đ</b>. Khách mới được tặng 30 điểm, hỏi được 3 lượt.'
    +(prevFu&&prevFu.charged?" Đã trừ 10 điểm.":"")
    +(bal!==null?" Con đang còn <b>"+bal+" điểm</b>.":"")+'</div>'
    +sugg.map(q=>'<button type="button" class="fuSugg" style="display:block;width:100%;text-align:left;background:#fffdf6;border:1px solid #cbbd8f;border-radius:10px;padding:12px 14px;font:inherit;font-size:16px;min-height:52px;margin-bottom:8px;cursor:pointer">'+q+'</button>').join("")
@@ -2197,7 +2197,7 @@ function addFollowupCard(queNums,prevFu){
    +'<button type="button" class="fuConfirmSend" style="display:block;width:100%;min-height:56px;font:inherit;font-size:18px;font-weight:800;background:#8c2f22;color:#fff;border:0;border-radius:10px;cursor:pointer;margin-bottom:8px">Gửi hỏi thầy</button>'
    +'<button type="button" class="fuConfirmEdit" style="display:block;width:100%;min-height:56px;font:inherit;font-size:17px;font-weight:700;background:#fff;color:#8c2f22;border:1.5px solid #8c2f22;border-radius:10px;cursor:pointer">Sửa câu hỏi</button>'
    +'</div>'
-   +'<button type="button" class="fuBtn" style="display:block;width:100%;min-height:60px;font:inherit;font-size:19px;font-weight:800;background:#8c2f22;color:#fff;border:0;border-radius:10px;cursor:pointer">Hỏi thầy thêm · 10 điểm</button>';
+   +'<button type="button" class="fuBtn" style="display:block;width:100%;min-height:60px;font:inherit;font-size:19px;font-weight:800;background:#8c2f22;color:#fff;border:0;border-radius:10px;cursor:pointer">Hỏi thầy thêm · 10 điểm = 10.000đ</button>';
   const savePending=q=>{try{if(localStorage.getItem("dhtl_guest_nosave")==="1"){localStorage.removeItem("dhtl_fu_pending");}/*seoChuyenDoi1122: Khong luu thi khong giu cau*/else localStorage.setItem("dhtl_fu_pending",JSON.stringify({q:q||"",queNums:queNums||null,page:"hoi-thay",lang:DH_LANG1141,ctx:"fu:"+dhQueKey1141(queNums),thread:dhThread1141(),ts:Date.now()})/*riengTu1141*/);}catch(e){}};
   card.querySelectorAll(".fuLoginBtn").forEach(a=>a.addEventListener("click",()=>savePending(card.querySelector(".fuText").value.trim())));
   if(!needLogin){try{if(guestNoSave())localStorage.removeItem("dhtl_fu_pending");else{const pd=JSON.parse(localStorage.getItem("dhtl_fu_pending")||"null");if(pd&&pd.q&&pd.lang===DH_LANG1141&&String(pd.page||"").indexOf("hoi-thay")>=0&&pd.ctx==="fu:"+dhQueKey1141(queNums)&&pd.thread&&pd.thread===dhThread1141()&&pd.ts&&Date.now()-pd.ts<86400000){card.querySelector(".fuText").value=pd.q;localStorage.removeItem("dhtl_fu_pending");/*riengTu1141: dung que/mach moi mo, mo xong xoa*/
@@ -2256,7 +2256,7 @@ function addFollowupCard(queNums,prevFu){
       fuMsgEl.scrollIntoView({behavior:"smooth",block:"center"});return;}
     confirmQ=q;confirmTk=sendTk2008;/*kiemKhach2008*/
     card.querySelector(".fuConfirmQ").textContent=q;
-    card.querySelector(".fuConfirmCost").innerHTML="Lượt này trừ <b>10 điểm</b>. Con đang còn <b>"+balNow+" điểm</b>, gửi xong con còn <b>"+(balNow-10)+" điểm</b>.";
+    card.querySelector(".fuConfirmCost").innerHTML="Lượt này trừ <b>10 điểm = 10.000đ</b>. Con đang còn <b>"+balNow+" điểm</b>, gửi xong con còn <b>"+(balNow-10)+" điểm</b>.";
     fuMsgEl.textContent="";
     fuBtn.style.display="none";
     card.querySelectorAll(".fuSugg").forEach(b=>b.style.display="none");
@@ -2291,7 +2291,7 @@ function addFollowupCard(queNums,prevFu){
   fuBtn.onclick=()=>send(fuText.value);
   card.querySelectorAll(".fuSugg").forEach(b=>b.onclick=()=>{/*kiemKhach1458: chip chi ghi nhap, giu nhap dang go, chua gui chua tru diem*/
     if(fuText.value.trim()&&fuText.value.trim()!==b.textContent.trim()){fuMsgEl.style.color="#A33E22";fuMsgEl.textContent="Con đang ghi dở trong ô hỏi thêm nên thầy giữ nguyên lời của con, chưa ghi đè ý gợi ý. Con gửi lời đang ghi, hoặc xoá hết rồi chọn lại ý gợi ý nhé.";}
-    else{fuText.value=b.textContent.trim();fuText.dispatchEvent(new Event("input",{bubbles:true}));fuMsgEl.style.color="#173831";fuMsgEl.textContent="Thầy ghi sẵn ý này vào ô hỏi thêm rồi. Con đọc lại, sửa thêm nếu muốn, rồi bấm Hỏi thầy thêm · 10 điểm nhé.";}
+    else{fuText.value=b.textContent.trim();fuText.dispatchEvent(new Event("input",{bubbles:true}));fuMsgEl.style.color="#173831";fuMsgEl.textContent="Thầy ghi sẵn ý này vào ô hỏi thêm rồi. Con đọc lại, sửa thêm nếu muốn, rồi bấm Hỏi thầy thêm · 10 điểm = 10.000đ nhé.";}
     fuText.focus();fuText.scrollIntoView({behavior:"smooth",block:"center"});});
   log.scrollTop=log.scrollHeight;
   return card;
