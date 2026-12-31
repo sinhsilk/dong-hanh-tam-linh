@@ -271,7 +271,7 @@ document.getElementById("plateForm").addEventListener("submit",function(e){
  document.getElementById("rNow").textContent=rd.now;
  lastMasked=r.masked;
  lastText=r.masked+"\n"+_p80.linesMasked.join("\n")+"\n"+rd.strong.join("\n")+"\n"+rd.watch.join("\n")+"\n"+rd.now;
- document.getElementById("askMore").href="../cn/hoi-thay?hoi="+encodeURIComponent(lastMasked+" ");
+ dhChuyenHoi0932(document.getElementById("askMore"),lastMasked+" ");
  var _auto2130=window.__plateAutoToken2130;window.__plateAutoToken2130=0;if(_auto2130){if(!window.__plateScrolled2130){window.__plateScrolled2130=1;box.scrollIntoView({block:"start",behavior:"smooth"});}}else{window.__plateScrolled2130=1;box.scrollIntoView({block:"start",behavior:"smooth"});}/*bienLienHoa2130*//*bien00402x2247*/
 });
 /*bien00402x2247 tu luan khi nhap dung day 4-5 so*/
@@ -284,4 +284,6 @@ document.getElementById("copyBtn").addEventListener("click",function(){if(!lastT
 });
 </script>
 <script src="../ui.js?v=20261230tocDo1942" data-base="/cn/" defer></script>
-</body></html>
+<script>/*hoiDongChatLuong0932: cau hoi khach qua sessionStorage, khong qua URL*/
+function dhChuyenHoi0932(el,q){try{if(localStorage.getItem('dhtl_guest_nosave')==='1')throw 0;sessionStorage.setItem('dhtl_draft_hoi',JSON.stringify({q:q,lang:(location.pathname.indexOf('/en/')===0?'en':location.pathname.indexOf('/cn/')===0?'zh':'vi'),ctx:'transfer:'+location.pathname,ts:Date.now()}));if(JSON.parse(sessionStorage.getItem('dhtl_draft_hoi')||'{}').q!==q)throw 0;el.href='hoi-thay';}catch(e){el.href='hoi-thay';}}
+</script></body></html>

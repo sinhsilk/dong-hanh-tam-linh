@@ -255,7 +255,7 @@ document.getElementById('castBtn').addEventListener('click',function(){
  var html=reading(r,document.getElementById('purpose').value,qStrip);
  var res=document.getElementById('result');res.innerHTML=html;res.hidden=false;
  document.getElementById('actions').hidden=false;window.__reading=res.innerText;var qClean=qStrip;
- document.getElementById('askBtn').href='hoi-thay?hoi='+encodeURIComponent((qClean||T.h1)+' | '+hexName(r)+' -> '+bienName(r)+' | '+(T.lang==='vi'?'hào động ':T.lang==='en'?'moving line ':'动爻')+r.move+' | '+tm('the','Thế')+' '+r.the+'/'+tm('ung','Ứng')+' '+r.ung+' | '+tm('than',DUNG[document.getElementById('purpose').value]));
+ dhChuyenHoi0932(document.getElementById('askBtn'),((qClean||T.h1)+' | '+hexName(r)+' -> '+bienName(r)+' | '+(T.lang==='vi'?'hào động ':T.lang==='en'?'moving line ':'动爻')+r.move+' | '+tm('the','Thế')+' '+r.the+'/'+tm('ung','Ứng')+' '+r.ung+' | '+tm('than',DUNG[document.getElementById('purpose').value])));
  res.scrollIntoView({behavior:'smooth',block:'start'});});
 document.getElementById('clearBtn').addEventListener('click',function(){
  document.getElementById('seri').value='';document.getElementById('seri').focus();});
@@ -336,4 +336,6 @@ try{localStorage.removeItem(KEY)}catch(e){}
 msgEl.textContent=L.cleared||"";render()});
 render();
 })();
+</script><script>/*hoiDongChatLuong0932: cau hoi khach qua sessionStorage, khong qua URL*/
+function dhChuyenHoi0932(el,q){try{if(localStorage.getItem('dhtl_guest_nosave')==='1')throw 0;sessionStorage.setItem('dhtl_draft_hoi',JSON.stringify({q:q,lang:(location.pathname.indexOf('/en/')===0?'en':location.pathname.indexOf('/cn/')===0?'zh':'vi'),ctx:'transfer:'+location.pathname,ts:Date.now()}));if(JSON.parse(sessionStorage.getItem('dhtl_draft_hoi')||'{}').q!==q)throw 0;el.href='hoi-thay';}catch(e){el.href='hoi-thay';}}
 </script></body></html>

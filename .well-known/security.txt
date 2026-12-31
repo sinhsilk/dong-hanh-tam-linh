@@ -1,0 +1,4 @@
+Contact: mailto:hotro@lll.vn
+Preferred-Languages: vi, en, zh
+Canonical: https://lll.vn/.well-known/security.txt
+Expires: 2027-12-31T00:00:00.000Z

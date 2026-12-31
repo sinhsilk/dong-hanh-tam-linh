@@ -19,3 +19,7 @@
 # seoGopCung2324: hub cung hoang dao, slash/html ve clean
 /cung-hoang-dao/ /cung-hoang-dao 301
 /cung-hoang-dao.html /cung-hoang-dao 301
+# hoiDongChatLuong0932: URL khach de doan
+/tu-vi /tu-vi-online 301
+/kinh-dich /xem-que-kinh-dich 301
+/manifest.json /manifest.webmanifest 301
