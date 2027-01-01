@@ -1,6 +1,6 @@
 "use strict";
 /* Ngày giờ sinh của con — hỏi từng bước, thiếu giờ thì hỏi thêm điều con nhớ. */
-(function(){
+(function(){/*homNayNgay1030: chay mot lan, Thu lai khong nhan doi the/nut*/if(window.__dhBirth1030)return;window.__dhBirth1030=1;
 const API="https://api.lll.vn";
 const $=id=>document.getElementById(id);
 const BUOI=[["Sáng sớm, trời vừa sáng",["Dần","Mão","Thìn"]],["Buổi sáng",["Thìn","Tỵ"]],
