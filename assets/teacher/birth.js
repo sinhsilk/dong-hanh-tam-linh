@@ -1,6 +1,6 @@
 "use strict";
 /* Ngày giờ sinh của con — hỏi từng bước, thiếu giờ thì hỏi thêm điều con nhớ. */
-(function(){/*khoaPhienBan1136: chi danh dau ok sau khoi tao thanh cong; loi thi don DOM de Thu lai chay lai*/if(window.__dhBirthV2==="ok")return;/*khoaPhienBan1136b: go observer/listener cua lan khoi tao loi truoc*/if(window.__dhBirthV2Obs){window.__dhBirthV2Obs.forEach(function(o){try{o.disconnect();}catch(_){}});window.__dhBirthV2Obs=[];}if(window.__dhBirthV2Storage){window.removeEventListener("storage",window.__dhBirthV2Storage);window.__dhBirthV2Storage=null;}try{
+(function(){/*homNayNgay1030: chay mot lan, Thu lai khong nhan doi the/nut*/if(window.__dhBirthV2==="ok")return;/*khoiPhuc1030-1340: tab da chay ban V2 thi khong khoi tao lai, tranh nhan doi the*/if(window.__dhBirth1030)return;window.__dhBirth1030=1;
 const API="https://api.lll.vn";
 const $=id=>document.getElementById(id);
 const BUOI=[["Sáng sớm, trời vừa sáng",["Dần","Mão","Thìn"]],["Buổi sáng",["Thìn","Tỵ"]],
@@ -39,7 +39,8 @@ function tr2048(root){if(LANG2048==="vi"||!root)return;
   const v=el.getAttribute(a);if(v){const t=trStr2048(v);if(t!==v)el.setAttribute(a,t);}}}
 let trBusy2048=false;
 function watch2048(el){if(LANG2048==="vi"||!el)return;tr2048(el);
- const o2048=new MutationObserver(()=>{if(trBusy2048)return;trBusy2048=true;try{tr2048(el);}finally{trBusy2048=false;}});(window.__dhBirthV2Obs=window.__dhBirthV2Obs||[]).push(o2048);o2048.observe(el,{childList:true,subtree:true,characterData:true});}
+ new MutationObserver(()=>{if(trBusy2048)return;trBusy2048=true;try{tr2048(el);}finally{trBusy2048=false;}})
+ .observe(el,{childList:true,subtree:true,characterData:true});}
 watch2048(dlg);
 
 /*kiemKhach1355: ngay Viet Nam + han cho mang + vien do dung o cho ho so sinh*/
@@ -260,7 +261,7 @@ function updateBtn(){btn.textContent=trStr2048(birth?"Ngày giờ sinh của con
 updateBtn();btn.onclick=openBirth;
 const sub=document.getElementById("subLinks");if(sub)sub.insertBefore(btn,sub.firstChild);
 const chips=$("chips");
-if(chips){const c=document.createElement("button");c.type="button";c.id="dhBirthChipV2";
+if(chips){const c=document.createElement("button");c.type="button";
   c.textContent=trStr2048("Thầy xem năm tới cho con");
   c.onclick=()=>{if(!birth){openBirth();return;}
     const input=$("input");input.value=trStr2048("Thầy xem năm tới cho con dựa trên ngày giờ sinh của con");
@@ -272,11 +273,11 @@ if(chips){const c=document.createElement("button");c.type="button";c.id="dhBirth
     const d=await r.json().catch(()=>null);
     if(r.ok&&d&&d.ok&&d.birth&&(localStorage.getItem("dhtl_session")||"")===token){/*kiemKhach2058: ho so ve muon lech phien khong ghi ngay sinh nguoi truoc len may tai khoan moi*/birth=d.birth;localStorage.setItem("dhtl_birth",JSON.stringify(birth));updateBtn();if(window.DHTL_BIRTH&&DHTL_BIRTH.daily)DHTL_BIRTH.daily();}
   }catch(e){}})();
-window.__dhBirthV2Storage=e=>{if(!e||(e.key!=="dhtl_session"&&e.key!=="dhtl_birth"&&e.key!==null))return;/*kiemKhach2058: doi/dang xuat tai khoan o tab khac thi bo ngay sinh nguoi truoc, tai ho so tai khoan hien tai*/
+window.addEventListener("storage",e=>{if(!e||(e.key!=="dhtl_session"&&e.key!=="dhtl_birth"&&e.key!==null))return;/*kiemKhach2058: doi/dang xuat tai khoan o tab khac thi bo ngay sinh nguoi truoc, tai ho so tai khoan hien tai*/
  try{birth=JSON.parse(localStorage.getItem("dhtl_birth")||"null");}catch(_){birth=null;}
  updateBtn();if(typeof renderDaily==="function")renderDaily();
  const token2058=localStorage.getItem("dhtl_session")||"";
- if(token2058&&!birth){fetch1355(API+"/agent/birth",{headers:{Authorization:"Bearer "+token2058}},10000).then(r=>r.json().catch(()=>null).then(d=>({r,d}))).then(({r,d})=>{if(r.ok&&d&&d.ok&&d.birth&&(localStorage.getItem("dhtl_session")||"")===token2058){birth=d.birth;try{localStorage.setItem("dhtl_birth",JSON.stringify(birth));}catch(_){}updateBtn();if(typeof renderDaily==="function")renderDaily();}}).catch(()=>{});}};window.addEventListener("storage",window.__dhBirthV2Storage);
+ if(token2058&&!birth){fetch1355(API+"/agent/birth",{headers:{Authorization:"Bearer "+token2058}},10000).then(r=>r.json().catch(()=>null).then(d=>({r,d}))).then(({r,d})=>{if(r.ok&&d&&d.ok&&d.birth&&(localStorage.getItem("dhtl_session")||"")===token2058){birth=d.birth;try{localStorage.setItem("dhtl_birth",JSON.stringify(birth));}catch(_){}updateBtn();if(typeof renderDaily==="function")renderDaily();}}).catch(()=>{});}});
 
 /* Thẻ Hôm nay của con — đề xuất mỗi ngày từ ngày giờ sinh */
 const dailyCard=document.createElement("section");dailyCard.id="dailyCard";
@@ -319,6 +320,7 @@ renderDaily();
 const _save=save;save=async function(){await _save();renderDaily();};
 
 watch2048(dailyCard);watch2048(btn);watch2048(document.getElementById("chips"));
-window.DHTL_BIRTH={get:()=>birth,open:openBirth,daily:renderDaily};window.__dhBirthV2="ok";}catch(e){window.__dhBirthV2="fail";["birthDlg","birthBtn","dailyCard","dhBirthChipV2"].forEach(function(id){var el=document.getElementById(id);if(el)el.remove();});if(window.console)console.error(e);}})();
+window.DHTL_BIRTH={get:()=>birth,open:openBirth,daily:renderDaily};
+})();
 
 /*fixToanBo2121*/
