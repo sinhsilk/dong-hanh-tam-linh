@@ -23,3 +23,10 @@
 /tu-vi /tu-vi-online 301
 /kinh-dich /xem-que-kinh-dich 301
 /manifest.json /manifest.webmanifest 301
+# sitemapIndex1400 (02/01/2027): sitemap WordPress cu con nop trong GSC
+# (sitemap_index.xml 404 + bao HTML) va cac ten sitemap cu cung ho ->
+# chuyen 301 ve sitemap.xml dung duy nhat (robots.txt chi khai file nay).
+/sitemap_index.xml /sitemap.xml 301
+/bai-viet-sitemap.xml /sitemap.xml 301
+/sitemap-lich-am.xml /sitemap.xml 301
+/sitemap-tu-vi.xml /sitemap.xml 301
