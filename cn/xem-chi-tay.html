@@ -135,7 +135,7 @@ section.card:has(>[data-dh-share]){background:transparent!important;border:0!imp
 </head><body>
 <a class="skip" href="#noi-dung">跳到主要内容</a>
 <main id="noi-dung" tabindex="-1"><div class="palmWrap">
-<h1>看你的手相</h1><!--khachThuLuan2038: nut nap trong luong--><a class="dh-nap-trong" href="/cn/diem#nap-diem">充值点数</a>
+<h1>看你的手相</h1><!--khachThuLuan2038: nut nap trong luong--><a class="dh-nap-trong" href="/cn/diem#nap-diem" style="display:inline-flex;align-items:center;min-height:48px;padding:0 6px">充值点数</a>
 <p>上传手掌照片，老师点评照片中看得见的纹路，说明传统解读，并按你讲述的事情给一个可做的步骤。首问免费，追问每轮10点 = 10.000越南盾，新用户注册赠送30点。</p>
 <button type="button" id="sampleBtn" aria-expanded="false" aria-controls="samplePanel" onclick="var p=document.getElementById('samplePanel');var o=p.hidden;p.hidden=!o;this.setAttribute('aria-expanded',String(o));this.textContent=o?'隐藏样本报告 · 不扣点':'看样本报告 · 不扣点'/*kiemKhach1222-0913*/" style="display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;margin:14px 0;padding:12px 16px;border-radius:12px;border:2px solid #c9a45c;background:#fff7e0;color:#2b2118;font:inherit;font-size:18px;font-weight:800;cursor:pointer">看样本报告 · 不扣点</button>
 <section id="samplePanel" hidden aria-label="样本报告（简版）" style="background:#fffdf6;border:1.5px solid #cbbd8f;border-radius:14px;padding:16px 18px;margin:0 0 18px;color:#2b2118;line-height:1.65;font-size:17px;text-align:left"><h2 style="margin:0 0 8px;font-size:22px">样本报告（简版）— 看手相</h2><p><i>这是样本，让你先看老师怎么写，不是你的结果。看样本不扣点。正式版依据你自己写的情况，比样本更长、更细。</i></p><p><b>样本照片中能看到的：</b>智慧线清晰而长，感情线微微弯曲。老师只描述看得见的，不从掌纹推断一个人的性格或钱财。</p><p><b>传统解读：</b>旧例把这两处当作反思的提示——做事一步一步来，把自己的需要向亲人说清楚——而不是对一个人或将来钱财的结论。</p><p><b>你可以做的一件事：</b>记录一个月给家里的支出，你会看到哪里需要守住，依据是你自己真实的数字。</p><p>这份样本不是取自你的手照片；你的版本老师按你发的照片和手解读。</p></section>
@@ -163,7 +163,7 @@ section.card:has(>[data-dh-share]){background:transparent!important;border:0!imp
 <p id="palmMsg" aria-live="polite"></p>
 <button class="palmSmall" id="palmClear" type="button" hidden>删除这张照片</button>
 </div>
-<div id="palmResult" aria-live="polite" data-kk1628="1"></div><!--khachThuLuan0358: Nap diem ngay sau ket qua--><p id="palmNapCuoi2022" hidden data-kk1033="1"><a href="/cn/diem#nap-diem" data-kk1435="1">充值点数</a></p><style>html{scroll-padding-bottom:150px}#palmGo,#palmResult{scroll-margin-bottom:150px}</style>
+<div id="palmResult" aria-live="polite" data-kk1628="1"></div><!--khachThuLuan0358: Nap diem ngay sau ket qua--><p id="palmNapCuoi2022" hidden data-kk1033="1"><a href="/cn/diem#nap-diem" data-kk1435="1" style="display:inline-flex;align-items:center;min-height:48px;padding:0 6px">充值点数</a></p><style>html{scroll-padding-bottom:150px}#palmGo,#palmResult{scroll-margin-bottom:150px}</style>
 <section class="card"><div data-dh-share=""></div></section>
 </div></main>
 <script>/*palm1942*/
@@ -414,13 +414,13 @@ try{
 <nav aria-label="法律信息" style="display:flex;flex-wrap:wrap;gap:4px 10px;justify-content:center"><!--kiemKhach0408--><a href="/cn/article/" style="display:inline-flex;align-items:center;min-height:48px;padding:0 6px">文章</a><a href="/cn/about" style="display:inline-flex;align-items:center;min-height:48px;padding:0 6px">关于我们</a><a href="/cn/privacy" style="display:inline-flex;align-items:center;min-height:48px;padding:0 6px">隐私</a><a href="/cn/terms" style="display:inline-flex;align-items:center;min-height:48px;padding:0 6px">条款</a><a href="/cn/refund" style="display:inline-flex;align-items:center;min-height:48px;padding:0 6px">点数退款</a></nav>
 
 <p class="ai-note1903" style="font-size:12px;line-height:1.5;opacity:.65;margin-top:8px">本站内容由人工智能协助撰写，仅供参考。</p>
-</footer>
+<p class="dh-hotro0930" style="font-size:13.5px;line-height:1.6;margin:10px 0 4px">10点 = 10.000越南盾 · 只扣点数，不按次收费 · 客服 <a href="mailto:hotro@lll.vn">hotro@lll.vn</a></p></footer>
 <script>try{if(localStorage.getItem("dhtl_session")){var b=document.getElementById("authBtn");var a=JSON.parse(localStorage.getItem("dhtl_account")||"null");if(b)b.textContent=a&&a.email?("你的账户 · "+a.email+(a.points?" · "+a.points+" 点":"")):"你的账户";}}catch(e){}</script>
 <script src="/pwa.js?v=20261223kiemKhach1223-0423" defer></script>
-<script src="/ui.js?v=20261230tocDo1942" data-base="/cn/" defer></script>
+<script src="/ui.js?v=20270102hoi0930" data-base="/cn/" defer></script>
 
 <!--cnWorld20261222: i18n loader removed in cn world-->
-<script src="/assets/dh-motion.js?v=20261223tarotDiem1121Boi" defer data-dh-gsap-lazy></script><!--seoTocDoConLai1123: share.js nap luoi boi ui.js khi co slot--><script src="/dh-extract.js?v=20261230tocDo1942" defer></script><!--dhTrichChung0529v2--><script src="/dai-tu.js?v=20261230tocDo1942" defer fetchpriority="low"></script><script>/*kiemKhach0248: loi nhac chi tay cap nhat theo buoc con thieu that*/
+<script src="/assets/dh-motion.js?v=20261223tarotDiem1121Boi" defer data-dh-gsap-lazy></script><!--seoTocDoConLai1123: share.js nap luoi boi ui.js khi co slot--><script src="/dh-extract.js?v=20261230tocDo1942" defer></script><!--dhTrichChung0529v2--><script src="/dai-tu.js?v=20270102hoi0930" defer fetchpriority="low"></script><script>/*kiemKhach0248: loi nhac chi tay cap nhat theo buoc con thieu that*/
 (function(){var need=document.getElementById("palmNeed"),go=document.getElementById("palmGo"),f=document.getElementById("palmFile");if(!need||!go)return;
 function capNhat(){/*khachThuLuan1138*/var coAnh=f&&f.files&&f.files.length&&go.dataset.imgReady1637==="1",msg=document.getElementById("palmMsg"),ban=msg&&/Thầy đang bận xem cho nhiều người|老师正忙/.test(msg.textContent||"");need.textContent=ban&&coAnh?"你的照片还准备好了，老师正忙着看很多人。请等按钮上的秒数走完再点查看，不扣点。":coAnh?"你的照片准备好了。请点上面这行的查看按钮。":"你只需选好手照片，上面这行的查看按钮就会打开可点。哪只手和性别两格想答再答，不强制。";}
 new MutationObserver(capNhat).observe(go,{attributes:true,attributeFilter:["disabled","aria-disabled"]});

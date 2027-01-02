@@ -289,7 +289,7 @@ document.getElementById("copyBtn").addEventListener("click",function(){if(!lastT
  else msg.textContent=lastText;
 });
 </script>
-<script src="ui.js?v=20261230tocDo1942" data-base="" defer></script>
+<script src="ui.js?v=20270102hoi0930" data-base="" defer></script>
 <script>/*hoiDongChatLuong0932: cau hoi khach qua sessionStorage, khong qua URL*/
 function dhChuyenHoi0932(el,q){try{if(localStorage.getItem('dhtl_guest_nosave')==='1')throw 0;sessionStorage.setItem('dhtl_draft_hoi',JSON.stringify({q:q,lang:(location.pathname.indexOf('/en/')===0?'en':location.pathname.indexOf('/cn/')===0?'zh':'vi'),ctx:'transfer:'+location.pathname,ts:Date.now()}));if(JSON.parse(sessionStorage.getItem('dhtl_draft_hoi')||'{}').q!==q)throw 0;el.href='hoi-thay';}catch(e){el.href='hoi-thay';}}
 </script></body></html>

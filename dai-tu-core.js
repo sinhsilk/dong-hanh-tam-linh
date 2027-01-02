@@ -104,7 +104,7 @@ if(/^\/(baiviet|en\/article|cn\/article)\/(?!index(?:\.html)?$).+(?:\.html)?$/.t
   if(art){var title=(document.querySelector("h1")||{}).textContent||"bài này";
     var box=el('<section class="dt-card"><h2>'+DT.artH+'</h2>'+
       '<p>'+DT.artP+'</p>'+
-      '<p><a class="btn" href="'+root+'hoi-thay?hoi='+encodeURIComponent(DT.artPre(title.trim()))+
+      '<p><a class="btn" href="'+root+'hoi-thay" data-dhtl-draft-hoi="'+DT.artPre(title.trim()).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;')+'" onclick="return window.dhDraftHoi0201?dhDraftHoi0201(this):true'+
       '" style="display:inline-flex;align-items:center;min-height:52px;padding:10px 22px;background:#A33E22;color:#fff;text-decoration:none">'+DT.artBtn+'</a></p></section>');/*tach3TheGioi2212 kiemKhach2122*/
     art.appendChild(box);}
 }
