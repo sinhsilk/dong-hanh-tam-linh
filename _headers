@@ -172,3 +172,6 @@ https://:project.pages.dev/*
   X-Robots-Tag: noindex
 https://:version.:project.pages.dev/*
   X-Robots-Tag: noindex
+# taiNhe0201: khoi inline lon tach file rieng theo hash, noi dung khong doi, cache immutable.
+/assets/tai-nhe-0201/*
+  Cache-Control: public, max-age=31536000, immutable
