@@ -30,3 +30,13 @@
 /bai-viet-sitemap.xml /sitemap.xml 301
 /sitemap-lich-am.xml /sitemap.xml 301
 /sitemap-tu-vi.xml /sitemap.xml 301
+# gscIndex1423 (02/01/2027): URL WordPress cu GSC bao alternate/duplicate,
+# live 404, dich tuong duong that dang live canonical tu tro. Giu 404:
+# lich-am-duong/lich-am-* (mat moc thang/nam), tuoi-hoi/2019-2025 (khong bai tuong duong).
+/baiviet/lich-am-duong /lich-am 301
+/baiviet/lich-am-duong/ /lich-am 301
+/baiviet/12-con-giap /baiviet/tu-vi-12-con-giap-nam-2027-tuoi-nao-thuan-tuoi-nao-can-can-than 301
+/baiviet/12-con-giap/ /baiviet/tu-vi-12-con-giap-nam-2027-tuoi-nao-thuan-tuoi-nao-can-can-than 301
+/baiviet/12-con-giap/tuoi-hoi /baiviet/tu-vi-tuoi-hoi-nam-2027 301
+/baiviet/12-con-giap/tuoi-hoi/2026 /baiviet/tu-vi-tuoi-hoi-2026 301
+/baiviet/12-con-giap/tuoi-hoi/2027 /baiviet/tu-vi-tuoi-hoi-nam-2027 301
